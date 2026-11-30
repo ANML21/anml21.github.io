@@ -129,6 +129,12 @@ html[lang="ko"] .hero-lang-pair>.hero-lang-ko{visibility:visible}
 .hero-links .hero-lang-pair{display:inline-grid;grid-template-columns:auto;vertical-align:middle}
 .hero-copy .hero-lang-en{overflow-wrap:break-word}
 
+
+/* Align dropdown and plain navigation labels on the same baseline. */
+.top .links>.nav-single,.top .links>.nav-group>.nav-parent,.top .links>.mobile-contact{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:1.65;letter-spacing:inherit}
+.top .links>.nav-group>.nav-parent{margin:0;appearance:none;-webkit-appearance:none}
+.top .links>.nav-group>.nav-parent>svg{display:block;flex:0 0 10px}
+@media(min-width:821px){.top .links{align-items:center}.top .links>.nav-group{align-self:center}.top .links>.nav-single,.top .links>.nav-group>.nav-parent{display:flex;align-items:center;min-height:36px;padding:0}}
 </style>
 </head>
 <body>
