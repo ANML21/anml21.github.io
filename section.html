@@ -259,6 +259,8 @@ html[lang="ko"] .hero h1{line-height:1.18;letter-spacing:-.045em}
 .paper-cover img{display:block;width:100%;height:auto;max-height:180px;object-fit:contain;border:1px solid var(--line);background:white}
 @media(max-width:600px){.paper-item.has-cover{grid-template-columns:29px minmax(0,1fr) 84px;gap:8px}.paper-cover{width:84px}.paper-cover img{max-height:118px}}
 
+
+.paper-authors .paper-pi-author{font-weight:750;color:inherit}
 </style>
 </head>
 <body>
@@ -286,7 +288,7 @@ orderedPapers.forEach(p=>{const key=groupKey(p);if(!sections.has(key)){const sec
 const item=make('article','paper-item');item.id='paper-'+p.num;
 const num=make('span','paper-index');num.textContent=p.num;
 const details=make('div','paper-details');const title=make('h3');if(p.url){const a=make('a','paper-title-link');a.textContent=p.title;a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';if(p.linkKind==='scholar-search'){a.title='Search Google Scholar';const hint=translated('span',' [Google Scholar]',' [Google Scholar 검색]');hint.className='paper-search-hint';a.append(hint)}title.append(a)}else{title.textContent=p.title}
-const authors=make('p','paper-authors');authors.textContent=p.authors;
+const authors=make('p','paper-authors');const authorText=p.authors||'';let authorOffset=0;for(const match of authorText.matchAll(/\bS\.\s*[-‐‑–]?\s*J\.\s*Hwang\b/gi)){authors.append(document.createTextNode(authorText.slice(authorOffset,match.index)));const highlighted=make('strong','paper-pi-author');highlighted.textContent=match[0];authors.append(highlighted);authorOffset=match.index+match[0].length}authors.append(document.createTextNode(authorText.slice(authorOffset)));
 const citation=make('div','paper-citation');if(p.journal){const j=make('strong');j.textContent=p.journal;citation.append(j)}
 if(p.citation||p.dateLabel){const c=make('span');c.textContent=[p.citation,p.dateLabel].filter(Boolean).join(' · ');citation.append(c)}
 const status=translated('span',...(statuses[p.status]||[p.status,p.status]));status.className='paper-status';status.dataset.status=p.status;
