@@ -1,0 +1,36 @@
+name: Sync publication DOI metadata
+on:
+  schedule:
+    - cron: '23 20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: anml-doi-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test manual priority rules
+        run: node scripts/sync-doi.cjs --test
+      - name: Fetch Crossref metadata
+        run: node scripts/sync-doi.cjs
+      - name: Save only changed publication records
+        run: |
+          if git diff --quiet -- data/papers.json; then
+            echo "No publication metadata changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/papers.json
+          git commit -m "Sync DOI publication metadata"
+          git push origin HEAD:main
