@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v4';
+const BUILD = 'anml-auth-v5';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.yonsei.ac.kr';
 const REPO = 'ANML21/anml21.github.io';
@@ -21,6 +21,9 @@ function redirect(to,cookies=[]){
  return new Response(null,{status:303,headers:h});
 }
 function json(data,status=200){return response(JSON.stringify(data),status,'application/json; charset=utf-8')}
+function loginPage(){
+ return response('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANML21 관리자 로그인</title><style>body{font:16px/1.6 system-ui;color:#102946;background:#f3f6f9;margin:0}main{max-width:540px;margin:70px auto;padding:30px;background:white;border:1px solid #dce4eb;border-radius:8px}a{display:inline-block;background:#102946;color:white;text-decoration:none;border-radius:5px;padding:12px 20px}small{color:#647789}</style><main><h1>ANML21 관리자 로그인</h1><p>연구실 저장소에 쓰기 권한이 있는 GitHub 계정으로 로그인하세요.</p><p><a href="/login">GitHub 계정으로 로그인</a></p><small>ANML21 · Publication management</small></main></html>',200,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",'X-Robots-Tag':'noindex, nofollow'});
+}
 function errorPage(message,status=400){
  return response('<!doctype html><meta charset="utf-8"><title>ANML21 Admin</title><main style="font:16px system-ui;max-width:600px;margin:80px auto;padding:20px"><h2>ANML21 관리자 로그인</h2><p>'+message+'</p><p><a href="/login">다시 로그인</a> · <a href="'+SITE+'/admin.html">기존 토큰 방식</a></p></main>',status,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"});
 }
@@ -122,12 +125,17 @@ export default {async fetch(request,env){
    if(s){try{await fetch('https://api.github.com/applications/'+encodeURIComponent(env.GITHUB_CLIENT_ID)+'/token',{method:'DELETE',headers:{...ghHeaders(s.token),'Authorization':'Basic '+btoa(env.GITHUB_CLIENT_ID+':'+env.GITHUB_CLIENT_SECRET),'Content-Type':'application/json'},body:JSON.stringify({access_token:s.token}),redirect:'error'})}catch{}}
    return response(null,204,'text/plain',{'Set-Cookie':cookie(SESSION,'',0)});
   }
+  if(method==='GET'&&path==='/signed-out')return loginPage();
   if(method==='GET'&&path==='/section.html')return redirect(SITE+'/section.html?view=paper');
   const session=await openSession(request,env);
   if(method==='GET'&&(path==='/'||path==='/admin.html')){
-   if(!session)return redirect(HOST+'/login');
+   if(!session)return loginPage();
    stage='A1';
-   const r=await fetch(RAW+'admin.html',{redirect:'manual',cf:{cacheTtl:0}});
+   const ref=await githubFetch(API+'/git/ref/heads/main',{headers:ghHeaders(session.token)});
+   if(!ref.ok)return errorPage('관리자 화면의 최신 버전을 확인하지 못했습니다.',502);
+   const sha=(await ref.json())?.object?.sha;
+   if(!/^[a-f0-9]{40}$/.test(sha||''))return errorPage('관리자 화면의 버전 정보가 올바르지 않습니다.',502);
+   const r=await fetch('https://raw.githubusercontent.com/'+REPO+'/'+sha+'/admin.html',{redirect:'manual',cf:{cacheTtl:0}});
    if(!r.ok)return errorPage('관리자 화면을 불러오지 못했습니다.',502);
    return response(await r.text(),200,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.crossref.org https://api.github.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",'X-Robots-Tag':'noindex, nofollow'});
   }
