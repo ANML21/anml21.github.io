@@ -556,7 +556,7 @@
             "Kk-011AS",
             "(Korea Kiyon)"
           ],
-          "img": "facility-04.jpg"
+          "img": "covers/facility-admin-768abe06-bc7b-407d-9817-da69170976d9.webp"
         },
         {
           "id": 5,
@@ -567,7 +567,7 @@
             "V-760",
             "(Jasco)"
           ],
-          "img": "facility-05.jpg"
+          "img": "covers/facility-admin-a1b62ec3-90ee-4b3c-b35f-c4983af2ff2b.webp"
         },
         {
           "id": 6,
@@ -642,7 +642,7 @@
             "WBCS3000",
             "(Wonatech)"
           ],
-          "img": "facility-12.jpg"
+          "img": "covers/facility-admin-9d877f78-0d96-47e7-8785-f5787fcd83a4.webp"
         },
         {
           "id": 13,
@@ -737,7 +737,7 @@
           "spec": [
             "6 multi stirrer (X5)"
           ],
-          "img": "facility-21.jpg"
+          "img": "covers/facility-admin-13d8f0cb-db6b-49c7-932d-cd206f314489.webp"
         },
         {
           "id": 22,
@@ -843,7 +843,7 @@
           "spec": [
             "(Scientific Industry)"
           ],
-          "img": "facility-31.jpg"
+          "img": "covers/facility-admin-6b539280-676a-4692-b9f9-d18cb2cbb9b0.webp"
         },
         {
           "id": 32,
@@ -875,7 +875,7 @@
             "Model : FL 8500",
             "(Perkin Elmer)"
           ],
-          "img": "facility-34.jpg"
+          "img": "covers/facility-admin-8a8ab7f0-fce1-4bdb-8e88-aa7e5f8a3c9d.webp"
         },
         {
           "id": 35,
@@ -905,7 +905,7 @@
           "ko": "광촉매 실험장치",
           "original": "Photocatalyst setup",
           "spec": [],
-          "img": "facility-37.jpg"
+          "img": "covers/facility-admin-2fcb09ac-e39b-4dc7-948d-2bfae32a23b3.webp"
         },
         {
           "id": 38,
@@ -916,7 +916,7 @@
             "FD8508",
             "(Ilshin bioBase)"
           ],
-          "img": "facility-38.jpg"
+          "img": "covers/facility-admin-ee7361ba-0bcd-4de9-9ed8-6626cf1978fb.webp"
         },
         {
           "id": 39,
@@ -927,7 +927,7 @@
             "RRDE-3A",
             "(ALS Co.,)"
           ],
-          "img": "facility-39.jpg"
+          "img": "covers/facility-admin-fb283792-7ebf-44dd-b97b-4c02bf23ac94.webp"
         },
         {
           "id": 40,
@@ -938,7 +938,7 @@
             "Fleta 4, Max 4000",
             "(Hanil)"
           ],
-          "img": "facility-40.jpg"
+          "img": "covers/facility-admin-142d5286-782a-4f4a-941f-b6429b1e58b3.webp"
         },
         {
           "id": 41,
@@ -949,7 +949,7 @@
             "Max 13500",
             "(Daihan Scientific Co.)"
           ],
-          "img": "facility-41.jpg"
+          "img": "covers/facility-admin-29113b8b-8417-461a-8fda-847ddcc0c307.webp"
         },
         {
           "id": 42,
@@ -1001,7 +1001,7 @@
           "ko": "광촉매 반응기",
           "original": "[Photocatalyst reactor]",
           "spec": [],
-          "img": "facility-46.jpg"
+          "img": "covers/facility-admin-81d33c32-3d0b-4d6f-b125-b6f8e746a763.webp"
         },
         {
           "id": 47,
@@ -1012,7 +1012,7 @@
             "VC505",
             "(Sonics & Materials)"
           ],
-          "img": "facility-47.jpg"
+          "img": "covers/facility-admin-82a9c4a1-9528-4856-856e-e721f3e18949.webp"
         },
         {
           "id": 48,
@@ -1022,7 +1022,7 @@
           "spec": [
             "WE&TECH"
           ],
-          "img": "facility-48.jpg"
+          "img": "covers/facility-admin-a2b02326-819a-4bd7-8821-508f53554ba2.webp"
         },
         {
           "id": 49,
@@ -1033,7 +1033,7 @@
             "SERIES 4000",
             "(MACCOR)"
           ],
-          "img": "facility-49.jpg"
+          "img": "covers/facility-admin-23729d84-ab71-4ea9-8fbf-aaaa490201d4.webp"
         },
         {
           "id": 50,
@@ -1044,7 +1044,7 @@
             "FT/IR-4600",
             "(JASCO)"
           ],
-          "img": "facility-50.jpg"
+          "img": "covers/facility-admin-de568d05-f14e-487e-bbcb-2fcbfc9ce3ca.webp"
         },
         {
           "id": 51,
@@ -1055,7 +1055,7 @@
             "MiniFlex",
             "(Rigaku)"
           ],
-          "img": "facility-51.jpg"
+          "img": "covers/facility-admin-95c93a36-86bf-4d37-9da2-831d0d9b0445.webp"
         },
         {
           "id": 52,
@@ -1066,7 +1066,7 @@
             "MSR rotator",
             "(Pine)"
           ],
-          "img": "facility-52.jpg"
+          "img": "covers/facility-admin-63d6a892-4d7a-4c29-9712-60808ca4d81f.webp"
         },
         {
           "id": 53,
@@ -1088,7 +1088,7 @@
             "BELSORP-miniX",
             "(MicrotracBEL)"
           ],
-          "img": "facility-54.jpg"
+          "img": "covers/facility-admin-aeb7c97b-bbdd-452d-8e7a-351331f8fb9c.webp"
         }
       ],
       "categories": [
