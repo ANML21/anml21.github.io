@@ -289,7 +289,7 @@ if(p.citation||p.dateLabel){const c=make('span');c.textContent=[p.citation,p.dat
 const status=translated('span',...(statuses[p.status]||[p.status,p.status]));status.className='paper-status';status.dataset.status=p.status;
 citation.append(status);details.append(title,authors,citation);
 if(p.note){const note=make('p','paper-note');note.textContent=p.note;details.append(note)}
-if(p.url){const a=translated('a','Article link ↗','논문 링크 ↗');a.className='paper-link';a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';details.append(a)}
+if(p.url){const a=p.linkKind==='scholar-search'?translated('a','Search Google Scholar ↗','Google Scholar 검색 ↗'):translated('a','Article link ↗','논문 링크 ↗');a.className='paper-link';a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';details.append(a)}
 item.append(num,details);if(p.cover){const cover=make('a','paper-cover');cover.href=p.cover;cover.target='_blank';cover.rel='noopener noreferrer';const img=make('img');img.src=p.cover;img.alt='Journal cover: '+p.journal;img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>{cover.remove();item.classList.remove('has-cover')});cover.append(img);item.classList.add('has-cover');item.append(cover)}sections.get(p.year).sec.append(item);rendered.push({item,p,search:[p.title,p.authors,p.journal,p.year,p.note,p.citation].join(' ').normalize('NFKC').toLowerCase()})});
 const empty=translated('p','No matching publications.','검색 조건에 맞는 논문이 없습니다.');empty.className='paper-empty';main.append(empty);
 const summary=make('p','paper-results');const resultNum=make('strong');const resultLabel=translated('span',' records','건');summary.append(resultNum,resultLabel);main.insertBefore(summary,list);
