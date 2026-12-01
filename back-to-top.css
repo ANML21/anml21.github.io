@@ -1,0 +1,16 @@
+/* Floating return-to-top control for public pages. */
+.anml-back-top {
+ position:fixed; right:24px; bottom:24px; z-index:90;
+ width:46px; height:46px; display:grid; place-items:center;
+ padding:0; border:1px solid #dce4eb; border-radius:50%;
+ background:#fff; color:#102946; box-shadow:0 3px 12px #10294618;
+ cursor:pointer; opacity:0; visibility:hidden; pointer-events:none;
+ transform:translateY(8px);
+ transition:opacity .18s ease,transform .18s ease,visibility .18s,background .18s,color .18s;
+}
+.anml-back-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.anml-back-top:hover{background:#102946;color:white;border-color:#102946}
+.anml-back-top:focus-visible{outline:2px solid #26717d;outline-offset:4px}
+.anml-back-top svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+@media(max-width:600px){.anml-back-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.anml-back-top{transition:none}}
