@@ -1,0 +1,64 @@
+name: Update Google Scholar metrics
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scholar-metrics
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch and validate Scholar metrics
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse
+          from datetime import datetime, timezone
+          from pathlib import Path
+          key = os.environ.get("SERPAPI_KEY")
+          if not key:
+              raise SystemExit("SERPAPI_KEY is not configured")
+          params = urllib.parse.urlencode({
+              "engine": "google_scholar_author",
+              "author_id": "W7ATlgIAAAAJ",
+              "hl": "en",
+              "api_key": key,
+          })
+          try:
+              with urllib.request.urlopen("https://serpapi.com/search.json?" + params, timeout=60) as response:
+                  data = json.load(response)
+              table = data["cited_by"]["table"]
+              metrics = {k: v["all"] for row in table for k, v in row.items()}
+              citations, h_index = metrics["citations"], metrics["h_index"]
+              if type(citations) is not int or type(h_index) is not int or not (citations >= h_index > 0):
+                  raise ValueError("Invalid metrics")
+          except Exception:
+              raise SystemExit("Scholar query or validation failed; previous data retained") from None
+          result = {"author_id": "W7ATlgIAAAAJ", "citations": citations,
+                    "h_index": h_index, "updated_at": datetime.now(timezone.utc).isoformat()}
+          Path("scholar-metrics.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+          print("Scholar metrics validated")
+          PY
+      - name: Save metrics only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scholar-metrics.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update Google Scholar metrics"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
