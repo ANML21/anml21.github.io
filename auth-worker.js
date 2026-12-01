@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v7';
+const BUILD = 'anml-auth-v8';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const REPO = 'ANML21/anml21.github.io';
@@ -161,7 +161,7 @@ function validateImage(path,data){
  requireOK(m&&m[2].length%4===0,'이미지 데이터 형식 오류');
  const ext=path.split('.').pop();requireOK((m[1]==='jpeg'&&['jpg','jpeg'].includes(ext))||m[1]===ext,'이미지 확장자 불일치');
  let raw;try{raw=atob(m[2])}catch{throw new RequestError('이미지 인코딩 오류')}
- const n=raw.length;let valid=false;
+ const n=raw.length;requireOK(!/^covers\/gallery-/.test(path)||n<=350000,'갤러리 사진은 저장 시 350KB 이하이어야 합니다.',413);let valid=false;
  if(m[1]==='jpeg')valid=n>4&&raw.charCodeAt(0)===255&&raw.charCodeAt(1)===216&&raw.charCodeAt(n-2)===255&&raw.charCodeAt(n-1)===217;
  if(m[1]==='png')valid=n>=45&&raw.slice(0,8)==='\x89PNG\r\n\x1a\n'&&raw.slice(12,16)==='IHDR'&&raw.slice(n-8,n-4)==='IEND';
  if(m[1]==='webp')valid=n>=20&&raw.slice(0,4)==='RIFF'&&raw.slice(8,12)==='WEBP'&&((raw.charCodeAt(4)|raw.charCodeAt(5)<<8|raw.charCodeAt(6)<<16|raw.charCodeAt(7)<<24)>>>0)===n-8;
@@ -195,6 +195,47 @@ async function saveContent(request,env,user){
  const commit=await apiJSON(token,'/git/commits','POST',{message:title+'\n\nEditor: '+user.login+' (GitHub ID '+user.id+')',tree:tr.sha,parents:[b.head]});
  requireOK(SHA.test(commit.sha),'GitHub 커밋 응답 오류',502);
  await apiJSON(token,'/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});return json({sha:commit.sha});
+}
+
+
+const LARGE_FIGURES=new Set(['Figure1.png','Figure2.png','Figure3.png','Figure5.png']);
+const IMAGE_EXT=/\.(?:jpe?g|png|webp|gif|svg|ico)$/i;
+const COVER_FILE=/^covers\/[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp)$/i;
+async function maintenanceScan(token){
+ const ref=await apiJSON(token,'/git/ref/heads/main'),head=ref.object?.sha;
+ requireOK(SHA.test(head),'저장소 버전 확인 실패',502);
+ const commit=await apiJSON(token,'/git/commits/'+head);
+ const tree=await apiJSON(token,'/git/trees/'+commit.tree.sha+'?recursive=1');
+ requireOK(!tree.truncated&&Array.isArray(tree.tree),'파일 목록이 너무 커서 안전하게 검사할 수 없습니다.',409);
+ const blobs=tree.tree.filter(x=>x.type==='blob');
+ const texts=blobs.filter(x=>/\.(?:html?|js|json|md|txt|css|ya?ml|xml|svg)$/i.test(x.path));
+ requireOK(texts.length<=38&&texts.every(x=>x.size<=1000000),'텍스트 파일이 너무 많거나 커서 안전하게 검사할 수 없습니다.',409);
+ const contents=await Promise.all(texts.map(async x=>{
+  const r=await fetch('https://raw.githubusercontent.com/'+REPO+'/'+head+'/'+x.path.split('/').map(encodeURIComponent).join('/'),{redirect:'manual',cf:{cacheTtl:0}});
+  requireOK(r.ok,'참조 파일 확인 실패: '+x.path,502);
+  return {path:x.path,text:await r.text()};
+ }));
+ const groups={images:0,data:0,other:0,thumbnails:0};
+ for(const b of blobs){const size=b.size||0;if(/^covers\/thumb-/.test(b.path))groups.thumbnails+=size;else if(IMAGE_EXT.test(b.path))groups.images+=size;else if(b.path.startsWith('data/'))groups.data+=size;else groups.other+=size}
+ const candidates=blobs.filter(b=>COVER_FILE.test(b.path)||LARGE_FIGURES.has(b.path));
+ const unused=candidates.filter(b=>!contents.some(c=>{if(LARGE_FIGURES.has(b.path)&&['admin.html','auth-worker.js'].includes(c.path))return false;return c.text.includes(b.path)||c.text.includes(b.path.split('/').pop())})).map(b=>({path:b.path,size:b.size,sha:b.sha})).sort((a,b)=>b.size-a.size);
+ const figureData=JSON.parse(contents.find(x=>x.path==='data/professor.json')?.text||'{}');
+ const figures=blobs.filter(b=>LARGE_FIGURES.has(b.path)&&figureData.sitePages?.research?.fields?.some(r=>r.img===b.path)).map(b=>({path:b.path,size:b.size}));
+ const largest=blobs.filter(b=>IMAGE_EXT.test(b.path)).sort((a,b)=>b.size-a.size).slice(0,12).map(b=>({path:b.path,size:b.size}));
+ return {head,groups,total:blobs.reduce((sum,b)=>sum+(b.size||0),0),count:blobs.length,unused,figures,largest};
+}
+async function maintenanceDelete(request,env,user){
+ const b=await readBody(request,128000);
+ requireOK(SHA.test(b.head||'')&&Array.isArray(b.paths)&&b.paths.length>0&&b.paths.length<=100&&b.paths.every(p=>typeof p==='string')&&new Set(b.paths).size===b.paths.length,'삭제 요청 형식 오류');
+ const token=await installationToken(env),scan=await maintenanceScan(token);
+ requireOK(scan.head===b.head,'저장소가 변경되었습니다. 다시 검사하세요.',409);
+ const allowed=new Set(scan.unused.map(x=>x.path));
+ requireOK(b.paths.every(p=>allowed.has(p)),'현재 참조 중이거나 보호된 파일은 삭제할 수 없습니다.',403);
+ const current=await apiJSON(token,'/git/commits/'+scan.head);
+ const tr=await apiJSON(token,'/git/trees','POST',{base_tree:current.tree.sha,tree:b.paths.map(path=>({path,mode:'100644',type:'blob',sha:null}))});
+ const commit=await apiJSON(token,'/git/commits','POST',{message:'Remove '+b.paths.length+' unreferenced image files\n\nEditor: '+user.login+' (GitHub ID '+user.id+')',tree:tr.sha,parents:[scan.head]});
+ await apiJSON(token,'/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});
+ return json({sha:commit.sha,deleted:b.paths.length});
 }
 
 export default {async fetch(request,env){
@@ -271,10 +312,26 @@ export default {async fetch(request,env){
    if(!/^image\/(jpeg|png|webp)(;|$)/i.test(type))return response('Invalid image',415);
    return response(r.body,200,type);
   }
+  if(method==='GET'&&LARGE_FIGURES.has(path.slice(1))){
+   const user=session?await identity(session.token,env):null;
+   if(user?.role!=='owner')return response('Forbidden',403);
+   const r=await fetch(RAW+path.slice(1),{redirect:'manual',cf:{cacheTtl:0}});
+   if(!r.ok)return response('Not found',404);
+   if(!/^image\/png(?:;|$)/i.test(r.headers.get('Content-Type')||''))return response('Invalid image',415);
+   return response(r.body,200,'image/png');
+  }
   if(path.startsWith('/api/')){
    const user=session?await identity(session.token,env):null;
    if(!user)return json({message:'로그인이 만료되었거나 관리자 권한이 없습니다.'},401);
    const endpoint=path.slice(4);
+   if(endpoint==='/maintenance/scan'&&method==='GET'&&!url.search){
+    if(user.role!=='owner')return json({message:'총괄 관리자 전용 기능입니다.'},403);
+    return json(await maintenanceScan(await installationToken(env)));
+   }
+   if(endpoint==='/maintenance/delete'&&method==='POST'&&!url.search){
+    if(user.role!=='owner'||request.headers.get('Origin')!==HOST)return json({message:'총괄 관리자 전용 기능입니다.'},403);
+    return await maintenanceDelete(request,env,user);
+   }
    if(method==='GET'&&readPermitted(endpoint,url.search)){
     const r=await githubFetch(API+endpoint+url.search,{headers:ghHeaders(session.token)});
     return response(await r.text(),r.status,'application/json; charset=utf-8');
