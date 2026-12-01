@@ -476,6 +476,13 @@ header.top #nav-links .submenu a{font-size:.95rem}
  .seminar-content .weekly-schedule thead tr:first-child>.weekly-journal-head{width:24%}
 }
 
+/* Archive records: symmetric padding and consistent spacing between metadata lines.
+   Override the generic paragraph margin, which otherwise adds extra bottom space. */
+.detail-content .news-year .archive-entry{padding:18px 0}
+.detail-content .archive-entry .archive-body p{max-width:none;margin:4px 0;line-height:1.5}
+.detail-content .archive-entry .archive-body>:last-child,
+.detail-content .archive-entry .patent-meta>p:last-child{margin-bottom:0}
+.detail-content .archive-entry .patent-meta .archive-details{margin:0;line-height:1.5}
 /* Conference metadata: use the full record width and compact consecutive lines. */
 .detail-content .conference-entry .archive-body p{max-width:none;width:auto;margin:4px 0;line-height:1.5}
 .detail-content .conference-entry .conference-name{margin-top:6px;margin-bottom:2px;word-break:normal;overflow-wrap:break-word}
