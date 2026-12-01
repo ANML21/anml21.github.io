@@ -14,10 +14,10 @@
 .anml-back-top svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 /* Align the floating control just outside the shared desktop content edge. */
 @media(min-width:901px){
- .anml-back-top{right:max(4px,calc((100% - var(--max,1360px))/2 - 58px))}
+ .anml-back-top{right:max(4px,calc((100% - var(--max,1360px))/2 - 68px))}
 }
 @media(min-width:901px) and (max-width:1484px){
- .anml-back-top{right:max(4px,calc((100% - var(--max,1360px))/2 - 44px));width:36px;height:36px}
+ .anml-back-top{right:max(4px,calc((100% - var(--max,1360px))/2 - 54px));width:36px;height:36px}
  .anml-back-top svg{width:19px;height:19px}
 }
 @media(max-width:600px){.anml-back-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:44px;height:44px}}
