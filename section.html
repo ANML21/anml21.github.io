@@ -295,6 +295,29 @@ html[lang="ko"] .hero h1{line-height:1.18;letter-spacing:-.045em}
 .seminar-content .weekly-history-body{padding:0 8px 12px}
 .seminar-content .weekly-next,.seminar-content .weekly-history,.seminar-content .weekly-upcoming{min-width:0;max-width:100%}
 }
+/* Consistent public search and filter controls across browsers. */
+.paper-control input:not([type="checkbox"]):not([type="radio"]),
+.paper-control select,
+.news-controls input:not([type="checkbox"]):not([type="radio"]),
+.news-controls select{
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  min-width:0;
+  height:44px;
+  min-height:44px;
+  margin:0;
+  padding:0 10px;
+  font-family:inherit;
+  font-size:.88rem;
+  line-height:normal;
+  border-radius:4px;
+}
+.paper-control input[type="search"],.news-controls input[type="search"]{
+  -webkit-appearance:none;
+  appearance:none;
+}
+.paper-control select,.news-controls select{padding-right:28px}
 </style>
 </head>
 <body>
