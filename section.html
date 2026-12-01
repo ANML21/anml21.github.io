@@ -223,7 +223,7 @@ html[lang="ko"] .hero h1{line-height:1.18;letter-spacing:-.045em}
 .paper-page .detail-hero{padding:40px 0 42px}
 .paper-page .detail-hero h1{font-size:clamp(2rem,3.5vw,3rem);margin-top:9px}
 .paper-page .detail-layout{gap:44px;padding-top:42px}
-.paper-overview{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:12px;margin-bottom:24px}
+.paper-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:8px}.paper-metric-source{font-size:.76rem;color:var(--muted);text-align:right;margin:0 0 24px;line-height:1.5}.paper-metric-source a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .paper-metric{padding:17px 16px;border-top:2px solid #26717d;background:#f4f7f9;display:flex;flex-direction:column;gap:5px}
 .paper-metric strong{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:650;color:var(--navy);line-height:1.2}
 .paper-metric span{font-size:.82rem;color:var(--muted)}
@@ -272,8 +272,11 @@ const papers=window.ANMLContent.publications;
 const make=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;return e};
 const statuses={'published':['Published','출판 완료'],'in press':['In press','게재 예정'],'accepted':['Accepted','게재 승인'],'revised':['Revised','수정본 제출'],'submitted':['Submitted','투고']};
 const overview=make('div','paper-overview');
-[['published','Published','출판 완료'],['in press','In press','게재 예정']].forEach(([status,en,ko])=>{const item=make('div','paper-metric');const n=make('strong');n.textContent=papers.filter(x=>x.status===status).length;item.append(n,translated('span',en,ko));overview.append(item)});
-const years=Array.from(new Set(papers.map(x=>x.year))).sort((a,b)=>b-a);const span=make('div','paper-metric');const range=make('strong');range.textContent=years.at(-1)+'–'+years[0];span.append(range,translated('span','Publication years','연구 실적 기간'));overview.append(span);main.append(overview);
+const addMetric=(value,en,ko)=>{const item=make('div','paper-metric');const n=make('strong');n.textContent=value;item.append(n,translated('span',en,ko));overview.append(item);return n};
+addMetric(papers.filter(x=>x.status==='published').length.toLocaleString('en-US'),'Publications','출판 논문');const citationMetric=addMetric('—','Total citations','총 피인용 수');const hMetric=addMetric('—','h-index','h-index');
+const years=Array.from(new Set(papers.map(x=>x.year))).sort((a,b)=>b-a);main.append(overview);
+const metricSource=make('p','paper-metric-source');const scholarLink=translated('a','Google Scholar · Prof. S.-J. Hwang','Google Scholar · 황성주 교수');scholarLink.href='https://scholar.google.com/citations?user=W7ATlgIAAAAJ&hl=en';scholarLink.target='_blank';scholarLink.rel='noopener noreferrer';const metricDate=make('span');metricSource.append(translated('span','Citation metrics: ','인용 지표: '),scholarLink,metricDate);main.append(metricSource);
+fetch('https://raw.githubusercontent.com/ANML21/anml21.github.io/main/scholar-metrics.json',{cache:'no-cache',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Metrics unavailable');return r.json()}).then(d=>{if(d.author_id!=='W7ATlgIAAAAJ'||!Number.isSafeInteger(d.citations)||!Number.isSafeInteger(d.h_index)||d.h_index<=0||d.citations<d.h_index)throw Error('Invalid metrics');citationMetric.textContent=d.citations.toLocaleString('en-US');hMetric.textContent=d.h_index.toLocaleString('en-US');const date=new Date(d.updated_at);if(Number.isFinite(+date))metricDate.textContent=' · '+new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(date)}).catch(()=>{citationMetric.title=hMetric.title='Google Scholar metrics not yet available';});
 const bar=make('div','paper-controls');
 const searchGroup=make('div','paper-control');const searchLabel=translated('label','Search publications','논문 검색');searchLabel.htmlFor='paper-search';const input=make('input');input.id='paper-search';input.type='search';input.autocomplete='off';searchGroup.append(searchLabel,input);
 function selectField(id,en,ko,options){const wrap=make('div','paper-control');const label=translated('label',en,ko);label.htmlFor=id;const select=make('select');select.id=id;options.forEach(([value,en,ko])=>{const option=translated('option',en,ko);option.value=value;select.append(option)});wrap.append(label,select);bar.append(wrap);return select}
