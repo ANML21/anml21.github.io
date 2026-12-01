@@ -793,7 +793,7 @@ const records={
     {
       "num": 333,
       "year": 2025,
-      "title": "Synergetic defect and local structure engineering to boost photocatalytic activity of ZnIn₂-xCuxS₄ nanosheets for H₂O₂ production",
+      "title": "Synergetic defect and local structure engineering to boost photocatalytic activity of ZnIn₂₋ₓCuₓS₄ nanosheets for H₂O₂ production",
       "authors": "H. Jeon,† D. W. Lee,† R. Chang, S.-J. Hwang,* and X. Jin*",
       "journal": "J. Mater. Chem. A",
       "status": "published",
