@@ -13,14 +13,15 @@
   .detail-side h2 { font-size: 1.125rem; }
   .detail-side a { font-size: 1rem; }
   .detail-page .detail-layout { grid-template-columns: 220px minmax(0,1fr); gap: 48px; }
-  .introduction-page .detail-layout, .lecture-page .detail-layout { max-width: 1120px; }
-  .research-page .detail-layout, .facilities-page .detail-layout { max-width: 1240px; }
+  /* One outer content width across all public pages; sidebar pages keep their internal columns. */
+  .detail-page .detail-layout, .introduction-page .detail-layout, .lecture-page .detail-layout,
+  .research-page .detail-layout, .facilities-page .detail-layout { max-width: var(--max); }
   .detail-page .detail-content .intro-next .textlink { font-size: 1.125rem; }
-  .introduction-page .intro-lead h2 { max-width: 920px; }
-  .introduction-page .intro-section h3 { font-size: 1.55rem; }
-  .introduction-page .intro-section p { font-size: var(--desktop-body); }
-  .intro-application h4 { font-size: 1.1875rem; }
-  .introduction-page .intro-application p { font-size: 1.0625rem; }
+  .introduction-page .intro-lead h2 { font-size: clamp(1.8rem,2.8vw,2.25rem); max-width: none; }
+  .introduction-page .intro-section h3 { font-size: 1.65rem; }
+  .introduction-page .intro-section p { font-size: 1.1875rem; line-height: 1.85; }
+  .intro-application h4 { font-size: 1.3rem; }
+  .introduction-page .intro-application p { font-size: 1.125rem; line-height: 1.75; }
   /* Keep the approved 55:45 research layout and 5:4 image frames. */
   .research-page .research-field-copy p { font-size: 1.1875rem; }
   .research-page .research-field-heading h2 { font-size: clamp(1.6rem,2.8vw,2.1rem); }
