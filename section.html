@@ -275,7 +275,7 @@ const bar=make('div','paper-controls');
 const searchGroup=make('div','paper-control');const searchLabel=translated('label','Search publications','논문 검색');searchLabel.htmlFor='paper-search';const input=make('input');input.id='paper-search';input.type='search';input.autocomplete='off';searchGroup.append(searchLabel,input);
 function selectField(id,en,ko,options){const wrap=make('div','paper-control');const label=translated('label',en,ko);label.htmlFor=id;const select=make('select');select.id=id;options.forEach(([value,en,ko])=>{const option=translated('option',en,ko);option.value=value;select.append(option)});wrap.append(label,select);bar.append(wrap);return select}
 bar.append(searchGroup);const yearSelect=selectField('paper-year','Year','연도',[['','All years','전체 연도'],...years.map(y=>[String(y),String(y),String(y)])]);
-const statusSelect=selectField('paper-status','Status','출판 상태',[['published','Published','출판 완료'],['','All records','전체 기록'],...Object.entries(statuses).filter(([k])=>k!=='published'&&papers.some(p=>p.status===k)).map(([k,v])=>[k,...v])]);
+const statusSelect=selectField('paper-status','Status','출판 상태',[['','All records','전체 기록'],['published','Published','출판 완료'],...Object.entries(statuses).filter(([k])=>k!=='published'&&papers.some(p=>p.status===k)).map(([k,v])=>[k,...v])]);
 main.append(bar);
 const list=make('div','paper-list');main.append(list);
 const sections=new Map();const rendered=[];
