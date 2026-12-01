@@ -863,7 +863,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "http://doi.org/10.1002/cey2.70013"
-      ]
+      ],
+      "cover": "covers/paper-354.jpg"
     },
     {
       "num": 330,
@@ -1356,7 +1357,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "https://onlinelibrary.wiley.com/doi/10.1002/smll.202306781"
-      ]
+      ],
+      "cover": "covers/paper-335.jpg"
     },
     {
       "num": 310,
@@ -1432,7 +1434,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "https://pubs.rsc.org/en/content/articlelanding/2023/ta/d3ta05076a"
-      ]
+      ],
+      "cover": "covers/paper-337.jpg"
     },
     {
       "num": 307,
@@ -2615,7 +2618,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "https://pubs.rsc.org/en/content/articlelanding/2019/ta/c9ta01532a#!div…"
-      ]
+      ],
+      "cover": "covers/paper-287.jpg"
     },
     {
       "num": 260,
@@ -2742,7 +2746,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "https://onlinelibrary.wiley.com/doi/abs/10.1002/anie.201809205"
-      ]
+      ],
+      "cover": "covers/paper-280.jpg"
     },
     {
       "num": 255,
@@ -2993,7 +2998,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201707106/full"
-      ]
+      ],
+      "cover": "covers/paper-263.jpg"
     },
     {
       "num": 245,
@@ -3019,7 +3025,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "http://onlinelibrary.wiley.com/doi/10.1002/chem.201704284/abstract"
-      ]
+      ],
+      "cover": "covers/paper-251.jpg"
     },
     {
       "num": 244,
@@ -3321,7 +3328,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "http://onlinelibrary.wiley.com/doi/10.1002/chem.201605192/abstract"
-      ]
+      ],
+      "cover": "covers/paper-243.jpg"
     },
     {
       "num": 232,
@@ -3826,7 +3834,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "http://onlinelibrary.wiley.com/doi/10.1002/smll.201501806/abstract"
-      ]
+      ],
+      "cover": "covers/paper-221.jpg"
     },
     {
       "num": 211,
@@ -3923,7 +3932,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "http://onlinelibrary.wiley.com/doi/10.1002/smll.201500286/abstract;jse…"
-      ]
+      ],
+      "cover": "covers/paper-217.jpg"
     },
     {
       "num": 207,
@@ -3972,7 +3982,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201501478/abstract"
-      ]
+      ],
+      "cover": "covers/paper-215.jpg"
     },
     {
       "num": 205,
@@ -4309,7 +4320,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201303040/abstract"
-      ]
+      ],
+      "cover": "covers/paper-201.jpg"
     },
     {
       "num": 191,
@@ -4382,7 +4394,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "http://pubs.acs.org/doi/abs/10.1021/jp410626y"
-      ]
+      ],
+      "cover": "covers/paper-198.jpg"
     },
     {
       "num": 188,
