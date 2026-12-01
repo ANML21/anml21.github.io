@@ -449,10 +449,13 @@ function renderMaintenance(){
  summary.append(metrics);const bar=el('div','maintenance-bar'),fill=el('div');fill.style.width=Math.min(100,r.total/1000000000*100)+'%';bar.append(fill);summary.append(bar,el('p','hint','GitHub Pages 배포 한도 1GB 대비 '+(r.total/10000000).toFixed(1)+'% · 현재 main 파일 기준. Git 이력 및 실제 트래픽은 포함하지 않습니다.'));
  const largest=maintenanceSection($('systemLargest'),'큰 이미지 파일'),table=el('table','maintenance-table');
  for(const x of r.largest){const row=el('tr');row.append(el('td','',x.path),el('td','',storageSize(x.size)));table.append(row)}largest.append(table);
- const legacy=r.legacy||[],conversion=maintenanceSection($('systemFigures'),'기존 이미지 일괄 WebP 변환');
- conversion.append(el('p','hint','홈페이지 데이터에 실제 참조된 기존 JPG·PNG를 용도에 맞는 해상도·압축률로 WebP 변환합니다. 30장씩 저장하고 참조 경로를 자동 변경합니다. 원본은 유지하므로 아래 미사용 목록에서 확인 후 삭제하세요.'));
- if(legacy.length){conversion.append(el('p','','변환 대상 '+legacy.length+'개 · '+storageSize(legacy.reduce((n,x)=>n+x.size,0))));maintenanceButton(conversion,'기존 이미지 전체 WebP 변환',convertLegacyImages,'primary')}
- else conversion.append(el('p','hint','변환 대상이 없습니다.'));
+ const legacy=r.legacy||[];
+ if(legacy.length){
+  const conversion=maintenanceSection($('systemFigures'),'기존 이미지 일괄 WebP 변환');
+  conversion.append(el('p','hint','홈페이지 데이터에 실제 참조된 기존 JPG·PNG를 용도에 맞는 해상도·압축률로 WebP 변환합니다. 30장씩 저장하고 참조 경로를 자동 변경합니다. 원본은 유지하므로 아래 미사용 목록에서 확인 후 삭제하세요.'));
+  conversion.append(el('p','','변환 대상 '+legacy.length+'개 · '+storageSize(legacy.reduce((n,x)=>n+x.size,0))));
+  maintenanceButton(conversion,'기존 이미지 전체 WebP 변환',convertLegacyImages,'primary')
+ }
  const unused=maintenanceSection($('systemUnused'),'미사용 이미지 후보');
  unused.append(el('p','hint','현재 HTML·JS·JSON 등에서 경로 또는 파일명이 확인되지 않는 이미지입니다. 사진을 클릭하면 원본을 새 탭에서 볼 수 있습니다. 외부 직접 링크가 있다면 삭제하지 마세요. Git 이력은 유지됩니다.'));
  if(!r.unused.length){unused.append(el('p','hint','삭제 후보가 없습니다.'));return}
