@@ -15,7 +15,7 @@
   }
 
   /* Shared geometry: unchanged from the previous width adjustment. */
-  /* Every page has one full-width content column; group navigation sits above it. */
+  /* Shared outer width; grouped pages use a fixed left sidebar. */
   .wrap, .detail-page .detail-hero .wrap,
   .detail-page .detail-layout {
     width: min(var(--max),calc(100% - 88px));
@@ -36,27 +36,31 @@
     min-width: 0;
     margin: 0;
   }
+  /* All visible group menus use the same left sidebar on desktop.
+     Standalone pages with a hidden menu retain the full content width. */
+  .detail-page .detail-layout:has(> .detail-side:not([hidden])) {
+    display: grid;
+    grid-template-columns: 220px minmax(0,1fr);
+    gap: 48px;
+    align-items: stretch;
+  }
   .detail-page .detail-side:not([hidden]) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 12px;
+    display: block;
     width: 100%;
     border: 0;
-    border-bottom: 1px solid var(--line);
-    padding: 0 0 18px;
-    margin: 0 0 32px;
+    border-right: 1px solid var(--line);
+    padding: 0 22px 0 0;
+    margin: 0;
   }
   .detail-page .detail-side[hidden] { display: none; }
-  .detail-page .detail-side h2 { display: none; }
+  .detail-page .detail-side h2 { display: block; margin-bottom: 15px; }
   .detail-page .detail-side a {
-    padding: 9px 16px;
-    border: 1px solid var(--line);
-    border-radius: 3px;
+    display: block;
+    padding: 11px 9px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
     line-height: 1.5;
-  }
-  .detail-page .detail-side a[aria-current="page"] {
-    border-color: #9bc8ca;
   }
   /* No separate width cap on paragraphs or teaching content. */
   .detail-page .detail-content p,
