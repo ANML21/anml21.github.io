@@ -492,6 +492,12 @@ header.top #nav-links .submenu a{font-size:.95rem}
 @media(min-width:901px){
  .detail-content .conference-entry .archive-body p{font-size:var(--type-secondary,1.0625rem)}
 }
+
+/* Research figures stay compact as the desktop content container grows. */
+@media(min-width:901px){
+ .research-page .research-field-block{grid-template-columns:minmax(0,1fr) min(38%,440px)}
+ .research-page .research-field-image{max-width:440px;justify-self:end}
+}
 </style>
 <link rel="stylesheet" href="desktop-layout.css?v=6">
 </head>
