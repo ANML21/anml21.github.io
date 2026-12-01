@@ -774,7 +774,7 @@ const records={
       "status": "published",
       "date": "2025-12-01",
       "dateLabel": "2025.12.01",
-      "citation": "658, 238306",
+      "citation": "658, 238306 (rev)",
       "publisher": "Elsevier",
       "url": "https://www.sciencedirect.com/science/article/pii/S0378775325021421",
       "impact": "7.9",
@@ -788,7 +788,8 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "https://www.sciencedirect.com/science/article/pii/S0378775325021421"
-      ]
+      ],
+      "note": ""
     },
     {
       "num": 333,
