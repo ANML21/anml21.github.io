@@ -479,21 +479,21 @@
         {
           "en": "Functional Nanomaterials",
           "ko": "기능성 나노소재",
-          "img": "Figure1.png",
+          "img": "covers/research-admin-4d5e3dbd-6a7d-4862-a318-e4dd8c7f5769.webp",
           "enText": "We design and synthesize low-dimensional inorganic nanostructures, including 0D quantum dots, 1D nanowires and nanotubes, and 2D nanosheets. Soft-chemical approaches such as exfoliation, hydrothermal reactions, crystal growth and templating enable control of composition, crystal structure and morphology. These nanostructures serve as versatile building blocks for functional nanohybrids.",
           "koText": "0차원 양자점, 1차원 나노와이어·나노튜브 및 2차원 나노시트 등 저차원 무기 나노소재를 설계하고 합성합니다. 박리, 수열합성, 결정 성장 및 주형법 등 연화학적 합성법을 통해 조성, 결정구조 및 형태를 제어하며, 이를 빌딩블록으로 활용하여 기능성 나노혼성체를 개발합니다."
         },
         {
           "en": "Energy Storage",
           "ko": "에너지 저장 소재",
-          "img": "Figure2.png",
+          "img": "covers/research-admin-98dfb379-dea1-4a90-8fbe-ce7959e2c980.webp",
           "enText": "We develop electrode materials for metal-ion (Li⁺, Na⁺, Mg²⁺), metal–sulfur and metal–air batteries, as well as supercapacitors. Nanostructure and porosity control can shorten ion diffusion pathways, increase accessible surface area and facilitate ion insertion, adsorption and electrochemical reactions.",
           "koText": "리튬·나트륨·마그네슘 이온전지, 금속–황 및 금속–공기 전지와 슈퍼커패시터용 전극 소재를 개발합니다. 나노구조 및 기공 제어를 통해 이온 확산 경로를 단축하고 유효 표면적을 확대하여 이온 삽입·흡착과 전기화학 반응을 촉진하는 소재를 연구합니다."
         },
         {
           "en": "Photocatalysis",
           "ko": "광촉매 소재",
-          "img": "Figure3.png",
+          "img": "covers/research-admin-0771f0c3-312e-4fb3-b890-9ea872a9dc44.webp",
           "enText": "We develop photocatalytic nanohybrids for water splitting, artificial photosynthesis and photocatalytic removal of volatile organic compounds (VOCs). Hybridization of inorganic nanostructures with semiconductors is used to extend light absorption, suppress electron–hole recombination and facilitate charge transfer to surface reaction sites.",
           "koText": "물분해, 인공광합성 및 휘발성 유기화합물(VOCs)의 광촉매 제거를 위한 나노혼성체를 개발합니다. 무기 나노구조체와 반도체의 혼성화를 통해 광흡수 영역을 확장하고 전자–정공 재결합을 억제하며 표면 반응 활성점으로의 전하 전달을 촉진합니다."
         },
@@ -507,7 +507,7 @@
         {
           "en": "Advanced Characterization",
           "ko": "첨단 소재 분석",
-          "img": "Figure5.png",
+          "img": "covers/research-admin-fec113e3-958a-40e6-a27f-c0c8cbb56674.webp",
           "enText": "We investigate the electronic structure, local atomic arrangements and chemical bonding of nanostructured materials using X-ray absorption spectroscopy (XANES and EXAFS), X-ray diffraction–pair distribution function (XRD–PDF) analysis, Rietveld refinement and complementary vibrational spectroscopy. These insights help establish structure–property relationships for rational materials design.",
           "koText": "X선 흡수분광법(XANES 및 EXAFS), X선 회절–원자쌍 분포함수(XRD–PDF) 분석, 리트벨트 구조분석 및 진동분광법 등을 활용하여 나노구조 소재의 전자구조, 국소 원자 배열 및 화학결합 특성을 규명합니다. 이를 통해 구조–물성 상관관계를 이해하고 합리적인 소재 설계의 기반을 마련합니다."
         }
