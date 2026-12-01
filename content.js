@@ -1921,7 +1921,7 @@ const records={
     {
       "num": 288,
       "year": 2021,
-      "title": "Atomically dispersed Co₂-N₆ and Fe-N₄ costructures boost oxygen reduction reaction in both alkaline and acidic media",
+      "title": "Atomically dispersed Co2-N6 and Fe-N4 costructures boost oxygen reduction reaction in both alkaline and acidic media",
       "authors": "Z. Wang, X. Jin, C. Zhu, Y. Liu, H. Tan, R. Xi, Y. Zhang, L. Zhou, Z. Liu, S.-J. Hwang,* and H. J. Fan*",
       "journal": "Adv. Mater.",
       "status": "published",
@@ -1941,6 +1941,43 @@ const records={
       "directLink": true,
       "originalDetailUrls": [
         "https://onlinelibrary.wiley.com/doi/10.1002/adma.202104718"
+      ],
+      "note": "",
+      "titleRuns": [
+        {
+          "text": "Atomically dispersed Co",
+          "tags": []
+        },
+        {
+          "text": "2",
+          "tags": [
+            "sub"
+          ]
+        },
+        {
+          "text": "-N",
+          "tags": []
+        },
+        {
+          "text": "6",
+          "tags": [
+            "sub"
+          ]
+        },
+        {
+          "text": " and Fe-N",
+          "tags": []
+        },
+        {
+          "text": "4",
+          "tags": [
+            "sub"
+          ]
+        },
+        {
+          "text": " costructures boost oxygen reduction reaction in both alkaline and acidic media",
+          "tags": []
+        }
       ]
     },
     {
