@@ -1,3 +1,4 @@
+/* Temporary compatibility snapshot for auth Worker v5; remove after v6 deployment. */
 /* Add verified, publicly available journal articles and bilingual news here.
  * Dates use ISO YYYY-MM-DD or YYYY-MM. Prefer issue publication date when available,
  * otherwise the online publication date. Only published articles appear on the homepage.
@@ -5,7 +6,7 @@
  * not an automated synchronization with the legacy website.
  */
 (()=>{'use strict';
-const records={
+const legacyRecords={
 "publications":[
 {"num":371,"year":2026,"title":"Stabilizing single-atom alloys via CNTs-integrated hollow carbon fibers","authors":"Z. Li, K. Kong, H. Jie, Y. Zhang, L. Zhong, Q. Zhang, X. Jin, Z. Pan, H. Tan,* Y. Liu,* S.-J. Hwang,* and Z. Wang*","journal":"","status":"submitted","date":"","dateLabel":"","citation":"","publisher":"","url":"","legacyId":"400"},
 {"num":370,"year":2026,"title":"Dual-scale photon management in mixed-metal halide glass scintillator enables high-resolution low-lag X-ray imaging","authors":"T. He, L. Wang, X. Ou, M. Zhang, W. Wu, S. Thomas, S. Y. Yun, Y. Wen, S. Tsarev, S. Wang, J.-X. Wang, S.-J. Hwang, A. Vinu, Y. Wan, H. N. Alshareef, O. M. Bakr, and O. F. Mohammed*","journal":"","status":"submitted","date":"","dateLabel":"","citation":"","publisher":"","url":"","legacyId":"399"},
@@ -1837,8 +1838,15 @@ const records={
 {"id":"legacy-44","num":3,"title":"Relations entre la nature de la liaison chimique et les propriétes electrochimiques d’oxydes doubles de lithium et manganèse","authors":"S. J. Hwang","year":"2001","details":"Ph. D. Thesis, Université Bordeaux I, 2001"},
 {"id":"legacy-43","num":2,"title":"Development of new high-Tc superconducting nanohybrids with various crystal structures and electronic configurations","authors":"S. J. Hwang","year":"1998","details":"Ph. D. Thesis, Seoul National University, 1998"},
 {"id":"legacy-42","num":1,"title":"Studies on iodine intercalated Bi-Sr-Ca-Cu-O high-Tc superconductors","authors":"S. J. Hwang","year":"1994","details":"M. S. Dissertation, Seoul National University, 1994"}
+],
+"gallery":[
+
+],
+"seminars":[
+
 ]
 };
+const records=legacyRecords;
 function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.date))}
 function node(tag,text,ko){const e=document.createElement(tag);e.textContent=text;if(ko)e.dataset.ko=ko;return e}
 function renderTitle(target,p){target.replaceChildren();const plain=String(p.title||'');const runs=p.titleRuns;if(!Array.isArray(runs)||!runs.every(r=>r&&typeof r.text==='string'&&Array.isArray(r.tags))||runs.map(r=>r.text).join('')!==plain){target.textContent=plain;return}for(const r of runs){let parent=target;for(const tag of ['sub','sup','i']){if(r.tags.includes(tag)){const n=document.createElement(tag);parent.append(n);parent=n}}parent.append(document.createTextNode(r.text))}}

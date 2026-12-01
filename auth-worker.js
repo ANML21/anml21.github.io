@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v5';
+const BUILD = 'anml-auth-v6';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.yonsei.ac.kr';
 const REPO = 'ANML21/anml21.github.io';
@@ -68,7 +68,7 @@ function permitted(method,path,query){
  if(method==='GET'){
   if(path==='/git/ref/heads/main')return !query;
   if(/^\/git\/commits\/[a-f0-9]{40}$/.test(path))return !query;
-  if(path==='/contents/content.js')return /^\?ref=[a-f0-9]{40}$/.test(query);
+  if(path==='/contents/content.js'||["/contents/data/papers.json","/contents/data/patents.json","/contents/data/international-conferences.json","/contents/data/local-conferences.json","/contents/data/books.json","/contents/data/members.json","/contents/data/professor.json","/contents/data/news.json","/contents/data/gallery.json","/contents/data/seminars.json"].includes(path))return /^\?ref=[a-f0-9]{40}$/.test(query);
  }
  if(query)return false;
  if(method==='POST')return ['/git/blobs','/git/trees','/git/commits'].includes(path);
