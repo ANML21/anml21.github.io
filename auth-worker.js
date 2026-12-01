@@ -1,7 +1,7 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v6';
+const BUILD = 'anml-auth-v7';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
-const SITE = 'https://anml21.yonsei.ac.kr';
+const SITE = 'https://anml21.github.io';
 const REPO = 'ANML21/anml21.github.io';
 const API = 'https://api.github.com/repos/' + REPO;
 const RAW = 'https://raw.githubusercontent.com/' + REPO + '/main/';
@@ -22,10 +22,10 @@ function redirect(to,cookies=[]){
 }
 function json(data,status=200){return response(JSON.stringify(data),status,'application/json; charset=utf-8')}
 function loginPage(){
- return response('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANML21 관리자 로그인</title><style>body{font:16px/1.6 system-ui;color:#102946;background:#f3f6f9;margin:0}main{max-width:540px;margin:70px auto;padding:30px;background:white;border:1px solid #dce4eb;border-radius:8px}a{display:inline-block;background:#102946;color:white;text-decoration:none;border-radius:5px;padding:12px 20px}small{color:#647789}</style><main><h1>ANML21 관리자 로그인</h1><p>연구실 저장소에 쓰기 권한이 있는 GitHub 계정으로 로그인하세요.</p><p><a href="/login">GitHub 계정으로 로그인</a></p><small>ANML21 · Publication management</small></main></html>',200,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",'X-Robots-Tag':'noindex, nofollow'});
+ return response('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANML21 관리자 로그인</title><style>body{font:16px/1.6 system-ui;color:#102946;background:#f3f6f9;margin:0}main{max-width:540px;margin:70px auto;padding:30px;background:white;border:1px solid #dce4eb;border-radius:8px}a{display:inline-block;background:#102946;color:white;text-decoration:none;border-radius:5px;padding:12px 20px}small{color:#647789}</style><main><h1>ANML21 관리자 로그인</h1><p>등록된 홈페이지 관리자 또는 저장소 관리 권한이 있는 GitHub 계정으로 로그인하세요.</p><p><a href="/login">GitHub 계정으로 로그인</a></p><small>ANML21 · Publication management</small></main></html>',200,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",'X-Robots-Tag':'noindex, nofollow'});
 }
 function errorPage(message,status=400){
- return response('<!doctype html><meta charset="utf-8"><title>ANML21 Admin</title><main style="font:16px system-ui;max-width:600px;margin:80px auto;padding:20px"><h2>ANML21 관리자 로그인</h2><p>'+message+'</p><p><a href="/login">다시 로그인</a> · <a href="'+SITE+'/admin.html">기존 토큰 방식</a></p></main>',status,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"});
+ return response('<!doctype html><meta charset="utf-8"><title>ANML21 Admin</title><main style="font:16px system-ui;max-width:600px;margin:80px auto;padding:20px"><h2>ANML21 관리자 로그인</h2><p>'+message+'</p><p><a href="/login">다시 로그인</a></p></main>',status,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"});
 }
 async function key(env){return crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',enc.encode(env.SESSION_SECRET)),{name:'AES-GCM'},false,['encrypt','decrypt'])}
 async function seal(data,env){
@@ -55,25 +55,148 @@ async function githubFetch(target,options={}){
  }
  throw new GitHubRequestError('redirect_limit');
 }
-async function canWrite(token){
- // Use stable numeric repository ID, which is independent of repository renames.
- const r=await githubFetch('https://api.github.com/repositories/1474254861',{headers:ghHeaders(token)});
- if(r.status===401||r.status===403||r.status===404)return false;
- if(!r.ok)throw new GitHubRequestError('repo_http_'+r.status);
- let d;try{d=await r.json()}catch{throw new GitHubRequestError('repo_invalid_json')}
- if(!d||typeof d!=='object'||typeof d.full_name!=='string')throw new GitHubRequestError('repo_unexpected_response');
- return String(d.id)==='1474254861'&&d.full_name.toLowerCase()===REPO.toLowerCase()&&d.permissions?.push===true;
+
+const DATA_PATHS=new Set(['data/papers.json','data/patents.json','data/international-conferences.json','data/local-conferences.json','data/books.json','data/members.json','data/professor.json','data/news.json','data/gallery.json','data/seminars.json']);
+const SHA=/^[0-9a-f]{40}$/;
+const REPO_ID=1474254861;
+const IMAGE_PATH=/^covers\/(?:paper-admin-\d+|(?:pi-admin|member-admin|research-admin|facility-admin|gallery)-[a-f0-9-]{36}|thumb-[A-Za-z0-9_.-]{1,180})\.(?:jpg|jpeg|png|webp)$/;
+class RequestError extends Error{constructor(message,status=400){super(message);this.status=status}}
+function requireOK(test,message,status=400){if(!test)throw new RequestError(message,status)}
+async function identity(token,env){
+ const ur=await githubFetch('https://api.github.com/user',{headers:ghHeaders(token)});
+ if([401,403].includes(ur.status))return null;
+ if(!ur.ok)throw new GitHubRequestError('user_http_'+ur.status);
+ const u=await ur.json();
+ if(!Number.isSafeInteger(u.id)||typeof u.login!=='string'||!/^[A-Za-z0-9-]{1,39}$/.test(u.login))return null;
+ const rr=await githubFetch('https://api.github.com/repositories/'+REPO_ID,{headers:ghHeaders(token)});
+ if([401,403,404].includes(rr.status))return null;
+ if(!rr.ok)throw new GitHubRequestError('repo_http_'+rr.status);
+ const r=await rr.json();
+ if(r.id!==REPO_ID||r.full_name?.toLowerCase()!==REPO.toLowerCase())return null;
+ const editors=new Set(String(env.EDITOR_GITHUB_IDS||'').split(/[\s,]+/).filter(x=>/^\d+$/.test(x)));
+ if(r.permissions?.admin===true)return {id:u.id,login:u.login,role:'owner'};
+ if(editors.has(String(u.id)))return {id:u.id,login:u.login,role:'editor'};
+ return null;
 }
-function permitted(method,path,query){
- if(method==='GET'){
-  if(path==='/git/ref/heads/main')return !query;
-  if(/^\/git\/commits\/[a-f0-9]{40}$/.test(path))return !query;
-  if(path==='/contents/content.js'||["/contents/data/papers.json","/contents/data/patents.json","/contents/data/international-conferences.json","/contents/data/local-conferences.json","/contents/data/books.json","/contents/data/members.json","/contents/data/professor.json","/contents/data/news.json","/contents/data/gallery.json","/contents/data/seminars.json"].includes(path))return /^\?ref=[a-f0-9]{40}$/.test(query);
+function concatBytes(...arrays){const out=new Uint8Array(arrays.reduce((n,a)=>n+a.length,0));let pos=0;for(const a of arrays){out.set(a,pos);pos+=a.length}return out}
+function der(tag,bytes){let n=bytes.length;const len=[];if(n<128)len.push(n);else{while(n){len.unshift(n&255);n=Math.floor(n/256)}len.unshift(128|len.length)}return concatBytes(Uint8Array.of(tag,...len),bytes)}
+function privateKeyBytes(pem){
+ const value=String(pem||'').trim().replace(/\\n/g,'\n');
+ const m=value.match(/^-----BEGIN (RSA PRIVATE KEY|PRIVATE KEY)-----\s*([A-Za-z0-9+/=\s]+?)\s*-----END \1-----$/);
+ if(!m)throw new GitHubRequestError('invalid_app_pem');
+ const raw=Uint8Array.from(atob(m[2].replace(/\s/g,'')),c=>c.charCodeAt(0));
+ if(m[1]==='PRIVATE KEY')return raw;
+ return der(0x30,concatBytes(Uint8Array.of(0x02,0x01,0x00,0x30,0x0d,0x06,0x09,0x2a,0x86,0x48,0x86,0xf7,0x0d,0x01,0x01,0x01,0x05,0x00),der(0x04,raw)));
+}
+let appCache=null;
+async function installationToken(env){
+ const app=String(env.GITHUB_APP_ID||'').trim(),inst=String(env.GITHUB_INSTALLATION_ID||'').trim();
+ if(!/^\d+$/.test(app)||!/^\d+$/.test(inst)||!env.GITHUB_PRIVATE_KEY)throw new GitHubRequestError('missing_app_config');
+ if(appCache?.app===app&&appCache?.inst===inst&&appCache?.pem===env.GITHUB_PRIVATE_KEY&&appCache.exp>Date.now()+120000)return appCache.token;
+ const now=Math.floor(Date.now()/1000);
+ const key=await crypto.subtle.importKey('pkcs8',privateKeyBytes(env.GITHUB_PRIVATE_KEY),{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign']);
+ const claims=b64(enc.encode(JSON.stringify({alg:'RS256',typ:'JWT'})))+'.'+b64(enc.encode(JSON.stringify({iat:now-60,exp:now+540,iss:app})));
+ const jwt=claims+'.'+b64(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key,enc.encode(claims)));
+ const r=await githubFetch('https://api.github.com/app/installations/'+inst+'/access_tokens',{method:'POST',headers:{...ghHeaders(jwt),'Content-Type':'application/json'},body:JSON.stringify({repository_ids:[REPO_ID],permissions:{contents:'write',metadata:'read'}})});
+ if(!r.ok)throw new GitHubRequestError('installation_token_http_'+r.status);
+ const t=await r.json();if(typeof t.token!=='string'||t.permissions?.contents!=='write')throw new GitHubRequestError('installation_missing_write');
+ appCache={app,inst,pem:env.GITHUB_PRIVATE_KEY,token:t.token,exp:Date.parse(t.expires_at)};return t.token;
+}
+async function apiJSON(token,path,method='GET',body){
+ const r=await githubFetch(API+path,{method,headers:{...ghHeaders(token),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+ if(!r.ok){if(r.status===409||r.status===422)throw new RequestError('GitHub 저장 충돌 또는 변경 제한이 발생했습니다. 최신 데이터를 다시 불러오세요.',409);throw new GitHubRequestError('app_api_http_'+r.status)}
+ return r.json();
+}
+function readPermitted(path,query){
+ if(path==='/git/ref/heads/main')return !query;
+ if(/^\/git\/commits\/[a-f0-9]{40}$/.test(path))return !query;
+ if(path==='/contents/content.js'||(path.startsWith('/contents/')&&DATA_PATHS.has(path.slice(10))))return /^\?ref=[a-f0-9]{40}$/.test(query);
+ return false;
+}
+function plain(v){return !!v&&typeof v==='object'&&!Array.isArray(v)}
+function safeUrl(s){if(typeof s!=='string')return false;if(!s)return true;return /^https?:\/\/[^/\s?#@]+(?:[/?#]|$)/i.test(s)&&!/[\x00-\x20\x7f\\]/.test(s)}
+function safeImage(s,allowExternal=false){return typeof s==='string'&&(!s||/^(?:covers\/)?[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp)$/i.test(s)||(allowExternal&&safeUrl(s)&&s.startsWith('https://')))}
+function validateJSON(path,content){
+ requireOK(DATA_PATHS.has(path),'허용되지 않은 데이터 파일입니다.',403);
+ requireOK(typeof content==='string'&&enc.encode(content).length<990000,'데이터 파일 용량 또는 형식 오류');
+ let d;try{d=JSON.parse(content)}catch{throw new RequestError('유효한 JSON 파일만 저장할 수 있습니다.')}
+ const rows=(r)=>Array.isArray(r)&&r.every(plain);
+ if(path==='data/members.json')requireOK(plain(d)&&['research-professor','postdoc','student','researcher','alumni'].every(k=>rows(d[k])),'구성원 데이터 형식 오류');
+ else if(path==='data/professor.json'){
+  requireOK(plain(d)&&['name','position','affiliation'].every(k=>plain(d[k])&&typeof d[k].en==='string'&&typeof d[k].ko==='string')&&plain(d.cv)&&['education','career','awards'].every(k=>rows(d.cv[k]))&&rows(d.personal)&&rows(d.lectures)&&plain(d.sitePages),'교수·연구실 데이터 형식 오류');
+  const p=d.sitePages,f=p.facilities;requireOK(plain(p.introduction?.lead)&&rows(p.introduction?.sections)&&plain(p.research?.overview)&&rows(p.research?.fields)&&rows(f?.equipment)&&rows(f?.categories)&&f.categories.length===5,'연구실 페이지 데이터 형식 오류');
+  const ids=f.equipment.map(r=>r.id);requireOK(ids.every(x=>Number.isSafeInteger(x)&&x>0)&&new Set(ids).size===ids.length&&f.categories.every(c=>Array.isArray(c.ids)),'장비 번호·분류 오류');
+  const ordered=f.categories.flatMap(c=>c.ids);requireOK(ordered.length===ids.length&&new Set(ordered).size===ordered.length&&ordered.every(x=>ids.includes(x)),'장비 분류 중복 또는 누락');
+ }else requireOK(rows(d),'목록 데이터 형식 오류');
+ if(path==='data/papers.json')requireOK(d.every(r=>Number.isSafeInteger(r.num)&&typeof r.title==='string'&&typeof r.authors==='string')&&new Set(d.map(r=>r.num)).size===d.length,'논문 번호 또는 필수 항목 오류');
+ if(path==='data/gallery.json')requireOK(d.every(r=>typeof r.id==='string'&&typeof r.date==='string'&&Array.isArray(r.images)&&r.images.length>0&&r.images.every(s=>typeof s==='string'&&s.startsWith('covers/')&&safeImage(s))),'갤러리 데이터 형식 오류');
+ if(path==='data/seminars.json')requireOK(d.every(r=>typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)),'세미나 날짜 오류');
+ let count=0;
+ function walk(v,depth=0){
+  requireOK(++count<200000&&depth<24,'데이터 구조가 너무 큽니다.');
+  if(Array.isArray(v)){for(const x of v)walk(x,depth+1);return}
+  if(!plain(v))return;
+  for(const [k,x] of Object.entries(v)){
+   requireOK(!['__proto__','constructor','prototype'].includes(k),'허용되지 않은 필드');
+   if(['url','scholar'].includes(k))requireOK(safeUrl(x),'허용되지 않은 링크 주소');
+   if(['img','cover','thumbnail','photo'].includes(k))requireOK(safeImage(x,k==='photo'),'허용되지 않은 이미지 주소');
+   walk(x,depth+1)
+  }
  }
- if(query)return false;
- if(method==='POST')return ['/git/blobs','/git/trees','/git/commits'].includes(path);
- return method==='PATCH'&&path==='/git/refs/heads/main';
+ walk(d);return d;
 }
+async function readBody(request,max){
+ requireOK(/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||''),'JSON required',415);
+ requireOK(!(Number(request.headers.get('Content-Length'))>max),'Request too large',413);
+ const reader=request.body?.getReader();requireOK(reader,'JSON required');
+ const chunks=[];let total=0;
+ try{for(;;){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>max){await reader.cancel();throw new RequestError('Request too large',413)}chunks.push(value)}}finally{reader.releaseLock()}
+ let data;try{data=JSON.parse(dec.decode(concatBytes(...chunks)))}catch{throw new RequestError('Invalid JSON')}
+ requireOK(plain(data),'Invalid request');return data;
+}
+function validateImage(path,data){
+ requireOK(typeof path==='string'&&IMAGE_PATH.test(path),'허용되지 않은 이미지 경로',403);
+ requireOK(typeof data==='string'&&data.length<=12*1024*1024,'이미지 용량 초과',413);
+ const m=data.match(/^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/]+={0,2})$/);
+ requireOK(m&&m[2].length%4===0,'이미지 데이터 형식 오류');
+ const ext=path.split('.').pop();requireOK((m[1]==='jpeg'&&['jpg','jpeg'].includes(ext))||m[1]===ext,'이미지 확장자 불일치');
+ let raw;try{raw=atob(m[2])}catch{throw new RequestError('이미지 인코딩 오류')}
+ const n=raw.length;let valid=false;
+ if(m[1]==='jpeg')valid=n>4&&raw.charCodeAt(0)===255&&raw.charCodeAt(1)===216&&raw.charCodeAt(n-2)===255&&raw.charCodeAt(n-1)===217;
+ if(m[1]==='png')valid=n>=45&&raw.slice(0,8)==='\x89PNG\r\n\x1a\n'&&raw.slice(12,16)==='IHDR'&&raw.slice(n-8,n-4)==='IEND';
+ if(m[1]==='webp')valid=n>=20&&raw.slice(0,4)==='RIFF'&&raw.slice(8,12)==='WEBP'&&((raw.charCodeAt(4)|raw.charCodeAt(5)<<8|raw.charCodeAt(6)<<16|raw.charCodeAt(7)<<24)>>>0)===n-8;
+ requireOK(valid,'실제 JPG, PNG, WebP 파일만 저장할 수 있습니다.');return m[2];
+}
+async function readReceipt(value,env,user){
+ try{const [iv,cipher]=String(value||'').split('.');const x=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(iv),additionalData:enc.encode(HOST)},await key(env),unb64(cipher))));
+ if(x.kind==='upload-v7'&&x.user===user.id&&x.exp>Date.now()&&IMAGE_PATH.test(x.path)&&SHA.test(x.sha))return x;
+ }catch{}throw new RequestError('이미지 저장 확인 정보가 만료되었거나 올바르지 않습니다.');
+}
+async function uploadImage(request,env,user){
+ const body=await readBody(request,13*1024*1024),content=validateImage(body.path,body.data);
+ const token=await installationToken(env),blob=await apiJSON(token,'/git/blobs','POST',{content,encoding:'base64'});
+ requireOK(SHA.test(blob.sha),'이미지 저장 응답 오류',502);
+ return json({receipt:await seal({kind:'upload-v7',user:user.id,path:body.path,sha:blob.sha,exp:Date.now()+3600000},env)});
+}
+async function saveContent(request,env,user){
+ const b=await readBody(request,5*1024*1024);
+ requireOK(typeof b.head==='string'&&SHA.test(b.head)&&Array.isArray(b.files)&&b.files.length<=DATA_PATHS.size&&Array.isArray(b.images)&&b.images.length<=160&&(b.files.length+b.images.length)>0,'저장 요청 형식 오류');
+ const tree=[],seen=new Set();
+ for(const f of b.files){requireOK(plain(f)&&!seen.has(f.path),'중복 데이터 파일');validateJSON(f.path,f.content);seen.add(f.path);tree.push({path:f.path,mode:'100644',type:'blob',content:f.content})}
+ for(const receipt of b.images){const x=await readReceipt(receipt,env,user);requireOK(!seen.has(x.path),'중복 이미지 파일');seen.add(x.path);tree.push({path:x.path,mode:'100644',type:'blob',sha:x.sha})}
+ const token=await installationToken(env);
+ const ref=await apiJSON(token,'/git/ref/heads/main');
+ requireOK(ref.object?.sha===b.head,'다른 관리자가 변경했습니다. 최신 데이터를 다시 불러오세요.',409);
+ const commitBase=await apiJSON(token,'/git/commits/'+b.head);
+ requireOK(SHA.test(commitBase.tree?.sha),'저장 기준 오류',502);
+ const tr=await apiJSON(token,'/git/trees','POST',{base_tree:commitBase.tree.sha,tree});
+ requireOK(SHA.test(tr.sha),'GitHub 트리 응답 오류',502);
+ const title=typeof b.message==='string'?b.message.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,180):'Update website content';
+ const commit=await apiJSON(token,'/git/commits','POST',{message:title+'\n\nEditor: '+user.login+' (GitHub ID '+user.id+')',tree:tr.sha,parents:[b.head]});
+ requireOK(SHA.test(commit.sha),'GitHub 커밋 응답 오류',502);
+ await apiJSON(token,'/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});return json({sha:commit.sha});
+}
+
 export default {async fetch(request,env){
  const url=new URL(request.url), path=url.pathname, method=request.method;
  if(url.origin!==HOST)return response('Unknown host',404);
@@ -105,13 +228,8 @@ export default {async fetch(request,env){
    if(typeof d.access_token!=='string'){const allowed=['incorrect_client_credentials','redirect_uri_mismatch','bad_verification_code','incorrect_code_verifier','access_denied','unverified_user_email','application_suspended'];return errorPage('GitHub 인증에 실패했습니다. (C3'+(allowed.includes(d.error)?': '+d.error:'')+')');}
    const token=d.access_token;
    stage='C4';
-   let allowed;try{allowed=await canWrite(token)}catch(e){if(e instanceof GitHubRequestError)throw e;const m=String(e?.message||'').toLowerCase();throw new GitHubRequestError(m.includes('url')?'invalid_url':m.includes('header')?'invalid_header':m.includes('null')?'null_response':m.includes('not a function')?'invalid_response_type':'permission_check_exception')}
-   if(!allowed)return errorPage('ANML21 저장소 쓰기 권한이 없습니다. 앱 설치 및 개인 권한을 확인하세요. ('+BUILD+')',403);
-   stage='C5';
-   const ur=await githubFetch('https://api.github.com/user',{headers:ghHeaders(token)});
-   if(!ur.ok)return errorPage('GitHub 사용자 정보를 확인하지 못했습니다.',403);
-   const user=await ur.json();
-   if(typeof user.login!=='string')return errorPage('GitHub 사용자 정보를 확인하지 못했습니다.',403);
+   const user=await identity(token,env);
+   if(!user)return errorPage('홈페이지 관리자 권한이 없습니다. 등록된 관리자 또는 저장소 관리자 계정을 확인하세요. ('+BUILD+')',403);
    const age=Math.min(8*3600,Number(d.expires_in)||8*3600)-60;
    if(age<=0)return errorPage('로그인 토큰이 만료되었습니다.');
    stage='C6';
@@ -131,6 +249,7 @@ export default {async fetch(request,env){
   if(method==='GET'&&(path==='/'||path==='/admin.html')){
    if(!session)return loginPage();
    stage='A1';
+   if(!await identity(session.token,env))return errorPage('홈페이지 관리자 권한이 없습니다.',403);
    const ref=await githubFetch(API+'/git/ref/heads/main',{headers:ghHeaders(session.token)});
    if(!ref.ok)return errorPage('관리자 화면의 최신 버전을 확인하지 못했습니다.',502);
    const sha=(await ref.json())?.object?.sha;
@@ -140,11 +259,12 @@ export default {async fetch(request,env){
    return response(await r.text(),200,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.crossref.org https://api.github.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",'X-Robots-Tag':'noindex, nofollow'});
   }
   if(method==='GET'&&path==='/session'){
-   if(!session||!await canWrite(session.token))return json({message:'로그인이 만료되었거나 쓰기 권한이 없습니다.'},401);
-   return json({login:session.login});
+   const user=session?await identity(session.token,env):null;
+   if(!user)return json({message:'로그인이 만료되었거나 관리자 권한이 없습니다.'},401);
+   return json(user);
   }
   if(method==='GET'&&/^\/covers\/[A-Za-z0-9_.-]+\.(jpg|jpeg|png|webp)$/i.test(path)){
-   if(!session)return response('Unauthorized',401);
+   if(!session||!await identity(session.token,env))return response('Unauthorized',401);
    const r=await fetch(RAW+path.slice(1),{redirect:'manual'});
    if(!r.ok)return response('Not found',404);
    const type=r.headers.get('Content-Type')||'application/octet-stream';
@@ -152,20 +272,24 @@ export default {async fetch(request,env){
    return response(r.body,200,type);
   }
   if(path.startsWith('/api/')){
-   if(!session)return json({message:'로그인이 만료되었습니다. 다시 로그인하세요.'},401);
+   const user=session?await identity(session.token,env):null;
+   if(!user)return json({message:'로그인이 만료되었거나 관리자 권한이 없습니다.'},401);
    const endpoint=path.slice(4);
-   if(!permitted(method,endpoint,url.search))return json({message:'Unsupported endpoint'},403);
-   if(method!=='GET'&&request.headers.get('Origin')!==HOST)return json({message:'Invalid origin'},403);
-   if(!await canWrite(session.token))return json({message:'저장소 쓰기 권한이 없습니다.'},403);
-   let body;
-   if(method!=='GET'){
-    if(!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||''))return json({message:'JSON required'},415);
-    if(Number(request.headers.get('Content-Length'))>5*1024*1024)return json({message:'Request too large'},413);
-    body=await request.text();if(body.length>5*1024*1024)return json({message:'Request too large'},413);
+   if(method==='GET'&&readPermitted(endpoint,url.search)){
+    const r=await githubFetch(API+endpoint+url.search,{headers:ghHeaders(session.token)});
+    return response(await r.text(),r.status,'application/json; charset=utf-8');
    }
-   const r=await githubFetch(API+endpoint+url.search,{method,headers:{...ghHeaders(session.token),...(body?{'Content-Type':'application/json'}:{})},...(body?{body}:{})});
-   return response([204,205,304].includes(r.status)?null:await r.text(),r.status,'application/json; charset=utf-8');
+   if(method!=='POST'||url.search||!['/upload','/save','/check-installation'].includes(endpoint))return json({message:'허용되지 않은 API입니다.'},403);
+   if(request.headers.get('Origin')!==HOST)return json({message:'Invalid origin'},403);
+   if(endpoint==='/check-installation'){
+    if(user.role!=='owner')return json({message:'관리자 전용 확인 기능입니다.'},403);
+    const appToken=await installationToken(env);
+    const ref=await apiJSON(appToken,'/git/ref/heads/main');
+    return json({ok:SHA.test(ref.object?.sha),role:user.role,login:user.login,id:user.id});
+   }
+   if(endpoint==='/upload')return await uploadImage(request,env,user);
+   return await saveContent(request,env,user);
   }
   return response('Not found',404);
- }catch(e){const kind=e instanceof GitHubRequestError?e.code:['TypeError','OperationError','DataError','InvalidAccessError','SyntaxError','NetworkError','NotSupportedError'].includes(e?.name)?e.name:'Error';console.error('ANML21 auth failure',stage,kind);const msg='인증 서버 요청에 실패했습니다. ('+BUILD+' / '+stage+' / '+kind+')';return path.startsWith('/api/')||path==='/session'?json({message:msg},502):errorPage(msg,502)}
+ }catch(e){if(e instanceof RequestError)return json({message:e.message},e.status);const kind=e instanceof GitHubRequestError?e.code:['TypeError','OperationError','DataError','InvalidAccessError','SyntaxError','NetworkError','NotSupportedError'].includes(e?.name)?e.name:'Error';console.error('ANML21 auth failure',stage,kind);const msg='인증 서버 요청에 실패했습니다. ('+BUILD+' / '+stage+' / '+kind+')';return path.startsWith('/api/')||path==='/session'?json({message:msg},502):errorPage(msg,502)}
 }};
