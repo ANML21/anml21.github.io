@@ -1,4 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
+const BUILD = 'anml-auth-v4';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.yonsei.ac.kr';
 const REPO = 'ANML21/anml21.github.io';
@@ -12,7 +13,7 @@ const random = n => b64(crypto.getRandomValues(new Uint8Array(n)));
 const cookie = (name,value,age) => name+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+age;
 const getCookie = (request,name) => (request.headers.get('Cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='))?.slice(name.length+1)||'';
 function response(body,status=200,type='text/plain; charset=utf-8',extra={}){
- return new Response(body,{status,headers:{'Content-Type':type,'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY',...extra}});
+ return new Response(body,{status,headers:{'Content-Type':type,'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','X-ANML-Auth-Version':BUILD,...extra}});
 }
 function redirect(to,cookies=[]){
  const h=new Headers({'Location':to,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'});
@@ -57,7 +58,8 @@ async function canWrite(token){
  if(r.status===401||r.status===403||r.status===404)return false;
  if(!r.ok)throw new GitHubRequestError('repo_http_'+r.status);
  let d;try{d=await r.json()}catch{throw new GitHubRequestError('repo_invalid_json')}
- return String(d.id)==='1474254861'&&d.full_name?.toLowerCase()===REPO.toLowerCase()&&d.permissions?.push===true;
+ if(!d||typeof d!=='object'||typeof d.full_name!=='string')throw new GitHubRequestError('repo_unexpected_response');
+ return String(d.id)==='1474254861'&&d.full_name.toLowerCase()===REPO.toLowerCase()&&d.permissions?.push===true;
 }
 function permitted(method,path,query){
  if(method==='GET'){
@@ -72,6 +74,7 @@ function permitted(method,path,query){
 export default {async fetch(request,env){
  const url=new URL(request.url), path=url.pathname, method=request.method;
  if(url.origin!==HOST)return response('Unknown host',404);
+ if(method==='GET'&&path==='/version')return json({version:BUILD});
  if(!env.GITHUB_CLIENT_ID||!env.GITHUB_CLIENT_SECRET||!env.SESSION_SECRET||env.SESSION_SECRET.length<32)return errorPage('인증 서버 설정이 완료되지 않았습니다.',503);
  let stage='request';
  try{
@@ -99,7 +102,8 @@ export default {async fetch(request,env){
    if(typeof d.access_token!=='string'){const allowed=['incorrect_client_credentials','redirect_uri_mismatch','bad_verification_code','incorrect_code_verifier','access_denied','unverified_user_email','application_suspended'];return errorPage('GitHub 인증에 실패했습니다. (C3'+(allowed.includes(d.error)?': '+d.error:'')+')');}
    const token=d.access_token;
    stage='C4';
-   if(!await canWrite(token))return errorPage('ANML21 저장소 쓰기 권한이 없습니다. 앱 설치 및 개인 권한을 확인하세요.',403);
+   let allowed;try{allowed=await canWrite(token)}catch(e){if(e instanceof GitHubRequestError)throw e;const m=String(e?.message||'').toLowerCase();throw new GitHubRequestError(m.includes('url')?'invalid_url':m.includes('header')?'invalid_header':m.includes('null')?'null_response':m.includes('not a function')?'invalid_response_type':'permission_check_exception')}
+   if(!allowed)return errorPage('ANML21 저장소 쓰기 권한이 없습니다. 앱 설치 및 개인 권한을 확인하세요. ('+BUILD+')',403);
    stage='C5';
    const ur=await githubFetch('https://api.github.com/user',{headers:ghHeaders(token)});
    if(!ur.ok)return errorPage('GitHub 사용자 정보를 확인하지 못했습니다.',403);
@@ -155,5 +159,5 @@ export default {async fetch(request,env){
    return response([204,205,304].includes(r.status)?null:await r.text(),r.status,'application/json; charset=utf-8');
   }
   return response('Not found',404);
- }catch(e){const kind=e instanceof GitHubRequestError?e.code:['TypeError','OperationError','DataError','InvalidAccessError','SyntaxError','NetworkError','NotSupportedError'].includes(e?.name)?e.name:'Error';console.error('ANML21 auth failure',stage,kind);const msg='인증 서버 요청에 실패했습니다. ('+stage+' / '+kind+')';return path.startsWith('/api/')||path==='/session'?json({message:msg},502):errorPage(msg,502)}
+ }catch(e){const kind=e instanceof GitHubRequestError?e.code:['TypeError','OperationError','DataError','InvalidAccessError','SyntaxError','NetworkError','NotSupportedError'].includes(e?.name)?e.name:'Error';console.error('ANML21 auth failure',stage,kind);const msg='인증 서버 요청에 실패했습니다. ('+BUILD+' / '+stage+' / '+kind+')';return path.startsWith('/api/')||path==='/session'?json({message:msg},502):errorPage(msg,502)}
 }};
