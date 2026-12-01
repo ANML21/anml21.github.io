@@ -1,0 +1,66 @@
+/* Desktop public-site typography and content width. Mobile and tablet styles remain unchanged. */
+@media (min-width: 901px) {
+  :root {
+    --max: 1360px;
+    --desktop-body: 1.125rem;
+    --desktop-secondary: 1rem;
+    --desktop-card-title: 1.1875rem;
+  }
+  /* Preserve existing navigation, hero and responsive breakpoints. */
+  .detail-content { font-size: var(--desktop-body); min-width: 0; }
+  .detail-content p { font-size: var(--desktop-body); }
+  .detail-content .detail-card h3 { font-size: 1.3rem; }
+  .detail-side h2 { font-size: 1.125rem; }
+  .detail-side a { font-size: 1rem; }
+  .detail-page .detail-layout { grid-template-columns: 220px minmax(0,1fr); gap: 48px; }
+  .introduction-page .detail-layout, .lecture-page .detail-layout { max-width: 1120px; }
+  .research-page .detail-layout, .facilities-page .detail-layout { max-width: 1240px; }
+  .detail-page .detail-content .intro-next .textlink { font-size: 1.125rem; }
+  .introduction-page .intro-lead h2 { max-width: 920px; }
+  .introduction-page .intro-section h3 { font-size: 1.55rem; }
+  .introduction-page .intro-section p { font-size: var(--desktop-body); }
+  .intro-application h4 { font-size: 1.1875rem; }
+  .introduction-page .intro-application p { font-size: 1.0625rem; }
+  /* Keep the approved 55:45 research layout and 5:4 image frames. */
+  .research-page .research-field-copy p { font-size: 1.1875rem; }
+  .research-page .research-field-heading h2 { font-size: clamp(1.6rem,2.8vw,2.1rem); }
+  .professor-profile { grid-template-columns: 230px minmax(0,1fr); }
+  .professor-contacts, .professor-jump { font-size: 1.0625rem; }
+  .professor-page .professor-section h2 { font-size: clamp(1.5rem,2.5vw,1.9rem); }
+  .professor-cv-row { font-size: 1.0625rem; grid-template-columns: 205px minmax(0,1fr); }
+  .professor-page .professor-thesis { font-size: 1rem; }
+  .professor-stat span { font-size: 1rem; }
+  .professor-stat small, .professor-page .professor-source-note { font-size: .9rem; }
+  .member-card { grid-template-columns: 145px minmax(0,1fr); gap: 20px; padding: 20px; }
+  .members-page .member-info h2 { font-size: 1.4rem; }
+  .members-page .member-degree, .member-detail, .member-filters button, .members-page .members-note { font-size: 1rem; }
+  .facility-jump { font-size: 1.0625rem; }
+  .facility-info h3 { font-size: var(--desktop-card-title); }
+  .facility-spec { font-size: 1rem; }
+  .facilities-page .facility-heading h2 { font-size: clamp(1.5rem,2.5vw,1.9rem); }
+  .facility-grid { gap: 20px; }
+  /* Keep publication lists and schedules a little denser than prose. */
+  .paper-details h3 { font-size: var(--desktop-card-title); }
+  .paper-page .paper-authors, .paper-citation { font-size: 1.0625rem; }
+  .paper-control input, .paper-control select, .news-controls input, .news-controls select { font-size: 1rem; }
+  .paper-metric span, .paper-year-count, .paper-page .paper-results, .paper-page .paper-note { font-size: 1rem; }
+  .paper-item.has-cover { grid-template-columns: 44px minmax(0,1fr) 144px; }
+  .news-year .item h3, .archive-body h3, .album-card summary h3 { font-size: var(--desktop-card-title); }
+  .archive-authors, .archive-details { font-size: 1.0625rem; }
+  .archive-type { font-size: .875rem; }
+  .alumni-table, .weekly-schedule { font-size: 1.0625rem; }
+  .alumni-table th { font-size: 1rem; }
+  .album-card summary small { font-size: 1rem; }
+  .lecture-page .lecture-section p { font-size: var(--desktop-body); max-width: 920px; }
+  .lecture-list li { font-size: 1.0625rem; }
+  .lecture-code, .lecture-page .lecture-section .textlink { font-size: 1rem; }
+  /* Home page. */
+  #home .hero .hero-description { font-size: var(--desktop-body); max-width: 580px; }
+  #home .hero .hero-fullname { font-size: clamp(1.3rem,2vw,1.7rem); }
+  #home .section-head h2 { font-size: clamp(1.8rem,2.5vw,2.25rem); }
+  #home .card-body h3 { font-size: 1.35rem; }
+  #home .card-body p { font-size: 1.0625rem; }
+  #home .home-updates .item h3 { font-size: var(--desktop-card-title); }
+  #home .people-summary .pi-info p { font-size: 1.0625rem; }
+  .foot p, .footer-related-links a { font-size: 1rem; }
+}
