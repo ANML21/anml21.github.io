@@ -11839,38 +11839,37 @@ const records={
     },
     "stats": [
       {
-        "value": "321",
         "en": "Papers",
         "ko": "논문",
         "sub": "",
-        "subko": ""
+        "subko": "",
+        "key": "paper"
       },
       {
         "value": "113",
         "en": "Patents",
         "ko": "특허",
         "sub": "",
-        "subko": ""
+        "subko": "",
+        "key": "patent"
       },
       {
         "value": "393",
         "en": "International conference presentations",
         "ko": "국제학회 발표",
         "sub": "124 invited talks",
-        "subko": "초청 발표 124건"
+        "subko": "초청 발표 124건",
+        "key": "international"
       },
       {
         "value": "611",
         "en": "Local conference presentations",
         "ko": "국내학회 발표",
         "sub": "114 invited talks",
-        "subko": "초청 발표 114건"
+        "subko": "초청 발표 114건",
+        "key": "local"
       }
     ],
-    "statsNote": {
-      "en": "Figures as recorded on the previous laboratory website.",
-      "ko": "기존 연구실 홈페이지에 기재된 실적 기준."
-    },
     "personal": [
       {
         "en": "Listening to classical music and collecting discs (favorite composers: Bach, Beethoven, Mahler, Bruckner, Prokofiev, Shostakovich, etc.).",
@@ -11887,5 +11886,6 @@ function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.
 function node(tag,text,ko){const e=document.createElement(tag);e.textContent=text;if(ko)e.dataset.ko=ko;return e}
 function renderTitle(target,p){target.replaceChildren();const plain=String(p.title||'');const runs=p.titleRuns;if(!Array.isArray(runs)||!runs.every(r=>r&&typeof r.text==='string'&&Array.isArray(r.tags))||runs.map(r=>r.text).join('')!==plain){target.textContent=plain;return}for(const r of runs){let parent=target;for(const tag of ['sub','sup','i']){if(r.tags.includes(tag)){const n=document.createElement(tag);parent.append(n);parent=n}}parent.append(document.createTextNode(r.text))}}
 function render(target,type,limit){if(!target)return;let list=type==='publications'?records.publications.filter(r=>r.status==='published'):ordered(records[type]);if(limit)list=list.slice(0,limit);const fragment=document.createDocumentFragment();for(const r of list){const item=document.createElement('article');item.className='item';const h=node('h3','');if(type==='publications'){const a=node('a','');renderTitle(a,r);a.href=r.url||('section.html?view=paper#paper-'+r.num);h.append(a);item.append(h,node('small',[r.journal,r.citation,r.dateLabel||String(r.year)].filter(Boolean).join(' · ')));}else{item.append(node('small',r.date.replace(/-/g,'.')+(r.endDate?'–'+r.endDate.replace(/-/g,'.'):'')));h.textContent=r.title;h.dataset.ko=r.ko;item.append(h);}fragment.append(item)}target.replaceChildren(fragment)}
-window.ANMLContent={render,renderTitle,publications:records.publications,members:records.members,news:records.news,professor:records.professor};
+function professorMetrics(){return records.professor.stats.map(r=>{if(r.key==='paper')return {...r,value:String(records.publications.filter(p=>p.status==='published').length)};const entries=records[r.key];if(!Array.isArray(entries))return r;const count=entries.length;if(r.key==='international'||r.key==='local'){const invited=entries.filter(p=>p.invited===true).length;return {...r,value:String(count),sub:invited+' invited talks',subko:'초청 발표 '+invited+'건'}}return {...r,value:String(count)}})}
+window.ANMLContent={professorMetrics,render,renderTitle,publications:records.publications,members:records.members,news:records.news,professor:records.professor};
 })();
