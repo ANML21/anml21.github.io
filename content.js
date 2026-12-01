@@ -8932,11 +8932,229 @@ const records={
       "title": "Professor Seong-Ju Hwang was selected for the Ministry of Science and ICT Leading Researcher Program.",
       "ko": "황성주 교수님, 과학기술정보통신부 기초연구사업 리더연구자 선정."
     }
-  ]
+  ],
+  "members": {
+    "postdoc": [
+      {
+        "en": "Dr. Yulin Wang",
+        "ko": "Dr. Yulin Wang",
+        "role": "",
+        "details": [
+          [
+            "Nation",
+            "China"
+          ],
+          [
+            "E-mail",
+            "yulin0600@163.com"
+          ]
+        ],
+        "img": "member-postdoc-29.png"
+      },
+      {
+        "en": "Dr. Manman Ren",
+        "ko": "Dr. Manman Ren",
+        "role": "",
+        "details": [
+          [
+            "Nation",
+            "China"
+          ],
+          [
+            "E-mail",
+            "manmanrenchem@outlook.com"
+          ]
+        ],
+        "img": "member-postdoc-28.jpg"
+      }
+    ],
+    "student": [
+      {
+        "en": "So Yeon Yun",
+        "ko": "윤소연",
+        "role": "PH.D",
+        "details": [
+          [
+            "E-mail",
+            "sy.yun9683@gmail.com"
+          ]
+        ],
+        "img": "member-student-35.jpg"
+      },
+      {
+        "en": "Taehoon Kim",
+        "ko": "김태훈",
+        "role": "Combined M.S & PH.D",
+        "details": [
+          [
+            "E-mail",
+            "kthn219@gmail.com"
+          ]
+        ],
+        "img": "member-student-33.jpg"
+      },
+      {
+        "en": "Yeon Hu Park",
+        "ko": "박연후",
+        "role": "Combined M.S & PH.D",
+        "details": [
+          [
+            "E-mail",
+            "hoo2985@gmail.com"
+          ]
+        ],
+        "img": "member-student-34.png"
+      },
+      {
+        "en": "Jihyeong Lee",
+        "ko": "이지형",
+        "role": "Combined M.S & PH.D",
+        "details": [
+          [
+            "E-mail",
+            "jihyeonglee21@gmail.com"
+          ]
+        ],
+        "img": "member-student-36.jpg"
+      },
+      {
+        "en": "Dong Wook Lee",
+        "ko": "이동욱",
+        "role": "Combined M.S & PH.D",
+        "details": [
+          [
+            "E-mail",
+            "idllee13@gmail.com"
+          ]
+        ],
+        "img": "member-student-48.jpg"
+      },
+      {
+        "en": "Jin Young Lee",
+        "ko": "이진영",
+        "role": "Combined M.S & PH.D",
+        "details": [
+          [
+            "E-mail",
+            "jin0lee@yonsei.ac.kr"
+          ]
+        ],
+        "img": "member-student-49.jpg"
+      },
+      {
+        "en": "Keong Min Kwon",
+        "ko": "권경민",
+        "role": "M.S.",
+        "details": [
+          [
+            "E-mail",
+            "ggm0425@naver.com"
+          ]
+        ],
+        "img": "member-student-51.jpg"
+      },
+      {
+        "en": "Khayeun Sung",
+        "ko": "성가연",
+        "role": "Combined M.S & PH.D",
+        "details": [
+          [
+            "E-mail",
+            "khayeun@yonsei.ac.kr"
+          ]
+        ],
+        "img": "member-student-54.jpg"
+      },
+      {
+        "en": "Soyeon Kim",
+        "ko": "김소연",
+        "role": "Combined M.S & PH.D",
+        "details": [
+          [
+            "E-mail",
+            "soyeon0513@yonsei.ac.kr"
+          ]
+        ],
+        "img": "member-student-55.jpg"
+      },
+      {
+        "en": "Geon Yu",
+        "ko": "유건",
+        "role": "M.S.",
+        "details": [
+          [
+            "E-mail",
+            "dbrjsyg1234@gmail.com"
+          ]
+        ],
+        "img": "member-student-56.jpg"
+      },
+      {
+        "en": "Sangki Lee",
+        "ko": "이상기",
+        "role": "Combined M.S & PH.D",
+        "details": [
+          [
+            "E-mail",
+            "sangkilee@yonsei.ac.kr"
+          ]
+        ],
+        "img": "member-student-74.jpg"
+      },
+      {
+        "en": "Jieun Kang - KRICT Joint program student",
+        "ko": "강지은 - KRICT 학연생",
+        "role": "PH.D",
+        "details": [
+          [
+            "Grade",
+            "4th term"
+          ]
+        ],
+        "img": "member-student-65.jpg"
+      },
+      {
+        "en": "Jiyeon Kim - KICET Joint program student",
+        "ko": "김지연 - KICET 학연생",
+        "role": "M.S.",
+        "details": [
+          [
+            "Grade",
+            "4th term"
+          ]
+        ],
+        "img": "member-student-70.jpg"
+      },
+      {
+        "en": "GaEun Lee - KICET Joint program student",
+        "ko": "이가은 - KICET 학연생",
+        "role": "M.S.",
+        "details": [
+          [
+            "Grade",
+            "3rd term"
+          ]
+        ],
+        "img": "member-student-72.jpg"
+      },
+      {
+        "en": "Min Gyeong Lee - KICET Joint program student",
+        "ko": "이민경 - KICET 학연생",
+        "role": "M.S.",
+        "details": [
+          [
+            "Grade",
+            "3rd term"
+          ]
+        ],
+        "img": "member-student-73.jpg"
+      }
+    ]
+  }
 };
 function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.date))}
 function node(tag,text,ko){const e=document.createElement(tag);e.textContent=text;if(ko)e.dataset.ko=ko;return e}
 function renderTitle(target,p){target.replaceChildren();const plain=String(p.title||'');const runs=p.titleRuns;if(!Array.isArray(runs)||!runs.every(r=>r&&typeof r.text==='string'&&Array.isArray(r.tags))||runs.map(r=>r.text).join('')!==plain){target.textContent=plain;return}for(const r of runs){let parent=target;for(const tag of ['sub','sup','i']){if(r.tags.includes(tag)){const n=document.createElement(tag);parent.append(n);parent=n}}parent.append(document.createTextNode(r.text))}}
 function render(target,type,limit){if(!target)return;let list=type==='publications'?records.publications.filter(r=>r.status==='published'):ordered(records[type]);if(limit)list=list.slice(0,limit);const fragment=document.createDocumentFragment();for(const r of list){const item=document.createElement('article');item.className='item';const h=node('h3','');if(type==='publications'){const a=node('a','');renderTitle(a,r);a.href=r.url||('section.html?view=paper#paper-'+r.num);h.append(a);item.append(h,node('small',[r.journal,r.citation,r.dateLabel||String(r.year)].filter(Boolean).join(' · ')));}else{item.append(node('small',r.date.replace(/-/g,'.')));h.textContent=r.title;h.dataset.ko=r.ko;item.append(h);}fragment.append(item)}target.replaceChildren(fragment)}
-window.ANMLContent={render,renderTitle,publications:records.publications};
+window.ANMLContent={render,renderTitle,publications:records.publications,members:records.members};
 })();
