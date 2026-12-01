@@ -145,6 +145,12 @@ html[lang="ko"] .hero-lang-pair>.hero-lang-ko{visibility:visible}
 .people-summary .pi-info p{line-height:1.65}
 @media(max-width:690px){.hero .eyebrow{font-size:.88rem}.pi-profile{gap:30px}.pi-photo{flex-basis:85px;width:85px}.people-summary .pi-info p{font-size:.85rem}}
 
+/* Enlarge homepage PI profile on desktop only. */
+@media(min-width:1024px){
+  #home .home-people{padding-top:64px;padding-bottom:64px}
+  .home-people .people-summary{min-height:220px}
+  .home-people .pi-photo{flex-basis:156px;width:156px}
+}
 /* Preserve requested Korean sentence breaks while allowing responsive wrapping. */
 html[lang="ko"] .localized-linebreak{white-space:pre-line}
 </style>
