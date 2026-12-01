@@ -524,7 +524,7 @@
             "GC-2014",
             "(Shimadzu)"
           ],
-          "img": "facility-01.jpg"
+          "img": "covers/facility-admin-eeb79458-6636-4edf-955a-483f9979c201.webp"
         },
         {
           "id": 2,
@@ -545,7 +545,7 @@
           "spec": [
             "Aldrich"
           ],
-          "img": "facility-03.jpg"
+          "img": "covers/facility-admin-041a092a-8fc0-4c04-be4f-0916356f17a7.webp"
         },
         {
           "id": 4,
@@ -578,7 +578,7 @@
             "SH-45S(2) (X2)",
             "(Bio Free)"
           ],
-          "img": "facility-06.jpg"
+          "img": "covers/facility-admin-39638c48-08a0-4499-a51e-0b49409d4540.webp"
         },
         {
           "id": 7,
@@ -589,7 +589,7 @@
             "OF-02GW (X3)/(X1)",
             "(JEDO TECH/ VISION)"
           ],
-          "img": "facility-07.jpg"
+          "img": "covers/facility-admin-72371140-7913-497a-ad34-e73c24823d39.webp"
         },
         {
           "id": 8,
@@ -600,7 +600,7 @@
             "Ma BF-50W",
             "(Bio Free)"
           ],
-          "img": "facility-08.jpg"
+          "img": "covers/facility-admin-7f055218-aea1-480a-a0d9-95beece320d0.webp"
         },
         {
           "id": 9,
@@ -611,7 +611,7 @@
             "Max Temp. :",
             "1200℃ (X2) and 1545℃ (X1)"
           ],
-          "img": "facility-09.jpg"
+          "img": "covers/facility-admin-819eed10-2e06-46ea-8559-a6e1f7821aac.webp"
         },
         {
           "id": 10,
@@ -621,7 +621,7 @@
           "spec": [
             "Max Temp. : 1500℃"
           ],
-          "img": "facility-10.jpg"
+          "img": "covers/facility-admin-8e80e107-2dd4-4a13-830c-b9cd999ebda4.webp"
         },
         {
           "id": 11,
@@ -652,7 +652,7 @@
           "spec": [
             "Full set"
           ],
-          "img": "facility-13.jpg"
+          "img": "covers/facility-admin-3eba785a-5f90-4619-b2a4-4cc9dd108dd3.webp"
         },
         {
           "id": 14,
@@ -663,7 +663,7 @@
             "Mega 17R, 17,000 rpm Max.",
             "(Hanil Science)"
           ],
-          "img": "facility-14.jpg"
+          "img": "covers/facility-admin-f7a844e4-3bde-428b-a82e-d21bbd50f217.webp"
         },
         {
           "id": 15,
@@ -674,7 +674,7 @@
             "Max temp. :",
             "200℃ including 360° rotation func."
           ],
-          "img": "facility-15.jpg"
+          "img": "covers/facility-admin-b44a5132-c687-43bf-812f-b2d7150b4fcd.webp"
         },
         {
           "id": 16,
@@ -685,7 +685,7 @@
             "Max temp. :",
             "200℃ including stirrer"
           ],
-          "img": "facility-16.jpg"
+          "img": "covers/facility-admin-3107a772-00fc-49a1-b53b-5c309321fc62.webp"
         },
         {
           "id": 17,
@@ -695,7 +695,7 @@
           "spec": [
             "100ml(X10), 50ml(X3), 25ml(X2)"
           ],
-          "img": "facility-17.jpg"
+          "img": "covers/facility-admin-1058b1e1-944a-4b3e-94a8-e6b3fa8b43e2.webp"
         },
         {
           "id": 18,
@@ -706,7 +706,7 @@
             "5510",
             "(Branson)"
           ],
-          "img": "facility-18.jpg"
+          "img": "covers/facility-admin-b3d0101d-a029-4c16-8266-2001a69f2930.webp"
         },
         {
           "id": 19,
@@ -717,7 +717,7 @@
             "AB204-S",
             "(TOLEDO)"
           ],
-          "img": "facility-19.jpg"
+          "img": "covers/facility-admin-fa8244ec-3cc6-4073-bf5f-c4b173a2a9de.webp"
         },
         {
           "id": 20,
@@ -727,7 +727,7 @@
           "spec": [
             "including pelletizer"
           ],
-          "img": "facility-20.jpg"
+          "img": "covers/facility-admin-aa8ad499-ff9b-493a-b2f1-4921d6c3a2d3.webp"
         },
         {
           "id": 21,
@@ -748,7 +748,7 @@
             "pH-200L(X2)",
             "(NeoMet)"
           ],
-          "img": "facility-22.jpg"
+          "img": "covers/facility-admin-f07dbc8a-cc85-471e-a4ab-6b4fe1247359.webp"
         },
         {
           "id": 23,
@@ -756,7 +756,7 @@
           "ko": "진공·질소 라인",
           "original": "[Vacuum and Nitrogen Line]",
           "spec": [],
-          "img": "facility-23.jpg"
+          "img": "covers/facility-admin-c2f3652f-b562-4b9e-8f02-e97573ee13a7.webp"
         },
         {
           "id": 24,
@@ -767,7 +767,7 @@
             "Including Si reference cell",
             "(Newport)"
           ],
-          "img": "facility-24.jpg"
+          "img": "covers/facility-admin-a81b4ec1-539d-492f-ab10-93b9766e11fb.webp"
         },
         {
           "id": 25,
@@ -778,7 +778,7 @@
             "Full setting for D or Q-SSC",
             "(Dremel)"
           ],
-          "img": "facility-25.jpg"
+          "img": "covers/facility-admin-61ed01c1-bfc9-4d90-9576-e76be9b82cd5.webp"
         },
         {
           "id": 26,
@@ -789,7 +789,7 @@
             "Photon-source",
             "450W & 300W(x2) (Oriel)"
           ],
-          "img": "facility-26.jpg"
+          "img": "covers/facility-admin-4b11dd8b-8f81-4a9e-9ea4-b983440d21c3.webp"
         },
         {
           "id": 27,
@@ -800,7 +800,7 @@
             "Max voltage : 150V",
             "Max current : 0.5A"
           ],
-          "img": "facility-27.jpg"
+          "img": "covers/facility-admin-c74701bb-5250-4102-8e5d-6d85752b3af4.webp"
         },
         {
           "id": 28,
@@ -811,7 +811,7 @@
             "IVIUMSTAT",
             "(HS Tech.)"
           ],
-          "img": "facility-28.jpg"
+          "img": "covers/facility-admin-e8f69a72-6096-4fe0-a99d-323bfbebded6.webp"
         },
         {
           "id": 29,
@@ -822,7 +822,7 @@
             "Model : Spin-1200d",
             "(Midas)"
           ],
-          "img": "facility-29.jpg"
+          "img": "covers/facility-admin-b7f520bb-aaf8-436a-8c78-f36283dd087f.webp"
         },
         {
           "id": 30,
@@ -833,7 +833,7 @@
             "Model : ksb-201",
             "(Sunil)"
           ],
-          "img": "facility-30.jpg"
+          "img": "covers/facility-admin-2ffe213a-60e5-4c92-8459-432569d0ce3a.webp"
         },
         {
           "id": 31,
@@ -853,7 +853,7 @@
           "spec": [
             "Cooler (X2)"
           ],
-          "img": "facility-32.jpg"
+          "img": "covers/facility-admin-0fb6d607-7fd3-4834-96a1-7d0272019f86.webp"
         },
         {
           "id": 33,
@@ -960,7 +960,7 @@
             "Aquapuri (Young In Scientific)",
             "2nd, 3rd water"
           ],
-          "img": "facility-42.jpg"
+          "img": "covers/facility-admin-9f228e9a-8e7d-4dbb-8bb7-fa9d31fb9ffd.webp"
         },
         {
           "id": 43,
@@ -971,7 +971,7 @@
             "Electrochemical Workstation",
             "(CH Instruments)"
           ],
-          "img": "facility-43.jpg"
+          "img": "covers/facility-admin-11d0f127-d4c8-48db-991c-d4604489bcc4.webp"
         },
         {
           "id": 44,
@@ -982,7 +982,7 @@
             "Agilent 7890B valve system",
             "(Agilent)"
           ],
-          "img": "facility-44.jpg"
+          "img": "covers/facility-admin-71b431fa-02c5-4648-8148-b16839b12935.webp"
         },
         {
           "id": 45,
@@ -993,7 +993,7 @@
             "Pyris Diamond",
             "(PerkinElmer)"
           ],
-          "img": "facility-45.jpg"
+          "img": "covers/facility-admin-089e6b3b-0eb0-4eb1-8ba3-0f0447bb02d5.webp"
         },
         {
           "id": 46,
@@ -1077,7 +1077,7 @@
             "Pulverisette 7 micro mill",
             "(FRITSCH)"
           ],
-          "img": "facility-53.jpg"
+          "img": "covers/facility-admin-bd065b80-89d0-422b-b7ec-06915f7df8ab.webp"
         },
         {
           "id": 54,
