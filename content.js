@@ -500,7 +500,7 @@ const records={
       "dateLabel": "2026.07",
       "citation": "59, 102278",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=373&no=1&page=2",
+      "url": "https://doi.org/10.1016/j.mtener.2026.102278",
       "impact": "8.1",
       "sourceLinks": [
         {
@@ -511,7 +511,8 @@ const records={
       "legacyId": "373",
       "originalDetailUrls": [
         "https://www.sciencedirect.com/science/article/abs/pii/S246860692600091…"
-      ]
+      ],
+      "directLink": true
     },
     {
       "num": 344,
@@ -927,8 +928,9 @@ const records={
       "dateLabel": "2025.09.01",
       "citation": "26, 672-679",
       "publisher": "Clean Energy Research Institute-Hanyang University",
-      "url": "",
-      "legacyId": "382"
+      "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12518135",
+      "legacyId": "382",
+      "directLink": true
     },
     {
       "num": 327,
@@ -2232,7 +2234,7 @@ const records={
       "dateLabel": "2020.07.15",
       "citation": "415, 213280",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=293&no=1&page=7",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0010854519304278",
       "impact": "22.315",
       "sourceLinks": [
         {
@@ -2243,7 +2245,8 @@ const records={
       "legacyId": "293",
       "originalDetailUrls": [
         "https://www.sciencedirect.com/science/article/abs/pii/S001085451930427…"
-      ]
+      ],
+      "directLink": true
     },
     {
       "num": 275,
@@ -4936,7 +4939,7 @@ const records={
       "dateLabel": "2012.06.01",
       "citation": "95 (6), 1811-1813",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=175&no=1&page=14",
+      "url": "https://doi.org/10.1111/j.1551-2916.2012.05222.x",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -4946,7 +4949,8 @@ const records={
       "legacyId": "175",
       "originalDetailUrls": [
         "http://onlinelibrary.wiley.com/doi/10.1111/j.1551-2916.2012.05222.x/ab…"
-      ]
+      ],
+      "directLink": true
     },
     {
       "num": 165,
@@ -5199,7 +5203,7 @@ const records={
       "dateLabel": "2011.07.01",
       "citation": "11, 6518-6522",
       "publisher": "American scientific Publishers",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=164&no=1&page=15",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22121748/",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -5209,7 +5213,8 @@ const records={
       "legacyId": "164",
       "originalDetailUrls": [
         "http://www.ingentaconnect.com/content/asp/jnn/2011/00000011/00000007/a…"
-      ]
+      ],
+      "directLink": true
     },
     {
       "num": 154,
@@ -5246,7 +5251,7 @@ const records={
       "dateLabel": "2011.06.01",
       "citation": "2, 1-7",
       "publisher": "Korean Electrochemical Society",
-      "url": "http://citeseerx.ist.psu.edu/viewdoc/download",
+      "url": "https://doi.org/10.5229/JECST.2011.2.1.001",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -5414,7 +5419,7 @@ const records={
       "dateLabel": "2011.02.01",
       "citation": "11, 1726-1729",
       "publisher": "American Scientific Publishers",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=155&no=1&page=16",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21456277/",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -5424,7 +5429,8 @@ const records={
       "legacyId": "155",
       "originalDetailUrls": [
         "http://www.ingentaconnect.com/contentone/asp/jnn/2011/00000011/0000000…"
-      ]
+      ],
+      "directLink": true
     },
     {
       "num": 145,
@@ -5749,7 +5755,7 @@ const records={
       "dateLabel": "2009.11.11",
       "citation": "30, 2559-2562",
       "publisher": "Korean Chemical Society",
-      "url": "http://journal.kcsnet.or.kr/main/j_search/j_abstract_view.htm",
+      "url": "https://doi.org/10.5012/bkcs.2009.30.11.2559",
       "note": "Selected as COVER paper",
       "sourceLinks": [
         {
@@ -5919,7 +5925,7 @@ const records={
       "dateLabel": "2009.02.20",
       "citation": "30, 449-453",
       "publisher": "Korean Chemical Society",
-      "url": "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp",
+      "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001524515",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -6015,7 +6021,7 @@ const records={
       "dateLabel": "2008.10.30",
       "citation": "8, 5489-5493",
       "publisher": "American Scientific Publishers",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=130&no=1&page=17",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19198483/",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -6025,7 +6031,8 @@ const records={
       "legacyId": "130",
       "originalDetailUrls": [
         "http://www.ingentaconnect.com/content/asp/jnn/2008/00000008/00000010/a…"
-      ]
+      ],
+      "directLink": true
     },
     {
       "num": 120,
@@ -6038,7 +6045,7 @@ const records={
       "dateLabel": "2008.10.30",
       "citation": "8, 5293-5296",
       "publisher": "American Scientific Publishers",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=129&no=1&page=17",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19198441/",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -6048,7 +6055,8 @@ const records={
       "legacyId": "129",
       "originalDetailUrls": [
         "http://www.ingentaconnect.com/contentone/asp/jnn/2008/00000008/0000001…"
-      ]
+      ],
+      "directLink": true
     },
     {
       "num": 119,
@@ -6061,7 +6069,7 @@ const records={
       "dateLabel": "2008.10.30",
       "citation": "8 (10), 5172-5175",
       "publisher": "J. Nanosci. Nanotech.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=128&no=1&page=17",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19198414/",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -6071,7 +6079,8 @@ const records={
       "legacyId": "128",
       "originalDetailUrls": [
         "http://www.ingentaconnect.com/contentone/asp/jnn/2008/00000008/0000001…"
-      ]
+      ],
+      "directLink": true
     },
     {
       "num": 118,
@@ -6252,7 +6261,7 @@ const records={
       "dateLabel": "2008.04.25",
       "citation": "29, 817-821",
       "publisher": "Korean Chemical Society",
-      "url": "http://journal.kcsnet.or.kr/main/j_search/j_abstract_view.htm",
+      "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001237164",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -6468,9 +6477,10 @@ const records={
       "dateLabel": "2007.10.20",
       "citation": "7",
       "publisher": "American Scientific Publishers",
-      "url": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18047134/",
       "note": "Ask us for this article",
-      "legacyId": "111"
+      "legacyId": "111",
+      "directLink": true
     },
     {
       "num": 101,
@@ -6483,9 +6493,10 @@ const records={
       "dateLabel": "2007.10.20",
       "citation": "7",
       "publisher": "American Scientific Publishers",
-      "url": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18047111/",
       "note": "Ask us for this article",
-      "legacyId": "110"
+      "legacyId": "110",
+      "directLink": true
     },
     {
       "num": 100,
@@ -6498,9 +6509,10 @@ const records={
       "dateLabel": "2007.10.20",
       "citation": "7",
       "publisher": "American Scientific Publishers",
-      "url": "",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18047074/",
       "note": "Ask us for this article",
-      "legacyId": "109"
+      "legacyId": "109",
+      "directLink": true
     },
     {
       "num": 99,
@@ -6849,7 +6861,7 @@ const records={
       "dateLabel": "2006.09.21",
       "citation": "27 (9), 1323-1328.",
       "publisher": "Korean Chemical Society.",
-      "url": "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp",
+      "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001023559",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -6873,7 +6885,7 @@ const records={
       "dateLabel": "2006.09.20",
       "citation": "27 (9), 1310–1314.",
       "publisher": "Korean Chemical Society.",
-      "url": "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp",
+      "url": "https://doi.org/10.5012/bkcs.2006.27.9.1310",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -7377,7 +7389,7 @@ const records={
       "dateLabel": "2005.02",
       "citation": "49 (1), 78-82.",
       "publisher": "Korean Chemical Society.",
-      "url": "http://www.kpubs.org/article/articleMain.kpubs",
+      "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART000914240",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -7641,7 +7653,7 @@ const records={
       "dateLabel": "2004.02.01",
       "citation": "48 (1), 46-52.",
       "publisher": "Korean Chemical Society.",
-      "url": "http://www.kpubs.org/article/articleMain.kpubs",
+      "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART000926285",
       "legacyId": "60",
       "directLink": true,
       "originalDetailUrls": [
@@ -8034,7 +8046,7 @@ const records={
       "dateLabel": "2000.09",
       "citation": "25, 32-39",
       "publisher": "Material Research Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=42&no=1&page=23",
+      "url": "https://www.cambridge.org/core/journals/mrs-bulletin/article/abs/soft-chemical-routes-to-heterostructured-hightc-superconducting-materials/E5483D2E0C8F4E8D4266F26AC6441062",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -8044,7 +8056,8 @@ const records={
       "legacyId": "42",
       "originalDetailUrls": [
         "https://www.cambridge.org/core/services/aop-cambridge-core/content/vie…"
-      ]
+      ],
+      "directLink": true
     },
     {
       "num": 34,
@@ -8249,7 +8262,7 @@ const records={
       "dateLabel": "1999.08.20",
       "citation": "20, 885-892",
       "publisher": "대한화학회",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=33&no=1&page=24",
+      "url": "https://doi.org/10.1155/1999/62095",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -8259,7 +8272,8 @@ const records={
       "legacyId": "33",
       "originalDetailUrls": [
         "http://pdf.easechem.com/pdf/32/29d46f6f-3e83-42b7-80cf-35b8f6f30684.pd…"
-      ]
+      ],
+      "directLink": true
     },
     {
       "num": 25,
@@ -8487,7 +8501,7 @@ const records={
       "dateLabel": "1998.02",
       "citation": "4, 95-98",
       "publisher": "한국세라믹학회",
-      "url": "http://www.dbpia.co.kr/Journal/PDFViewNew",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=23&no=1&page=24",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -8495,7 +8509,6 @@ const records={
         }
       ],
       "legacyId": "23",
-      "directLink": true,
       "originalDetailUrls": [
         "http://www.dbpia.co.kr/Journal/PDFViewNew?id=NODE00726439&prevPathCode…"
       ]
@@ -8535,7 +8548,7 @@ const records={
       "dateLabel": "1998.01",
       "citation": "11, 133-137",
       "publisher": "IOP Publishing",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=21&no=1&page=24",
+      "url": "https://pure.korea.ac.kr/en/publications/metallization-and-250-k-anomaly-of-hgbrsub2sub-intercalated-bi-22/",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -8545,7 +8558,8 @@ const records={
       "legacyId": "21",
       "originalDetailUrls": [
         "https://www.researchgate.net/profile/Jin-Ho_Choy/publication/230953468…"
-      ]
+      ],
+      "directLink": true
     },
     {
       "num": 13,
@@ -8596,7 +8610,7 @@ const records={
       "dateLabel": "1997.04",
       "citation": "7, C2-953-954",
       "publisher": "EDP Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=18&no=1&page=25",
+      "url": "https://yonsei.elsevierpure.com/en/publications/pt-lsubiiisub-edge-exafs-studies-on-pt-cu-fe-alloy-electrocatalys/",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -8606,7 +8620,8 @@ const records={
       "legacyId": "18",
       "originalDetailUrls": [
         "https://jp4.journaldephysique.org/articles/jp4/pdf/1997/02/jp4199707C2…"
-      ]
+      ],
+      "directLink": true
     },
     {
       "num": 10,
@@ -8739,7 +8754,7 @@ const records={
       "dateLabel": "1995.04",
       "citation": "71, 1589-1590",
       "publisher": "Elsevier Science",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=12&no=1&page=25",
+      "url": "https://www.sciencedirect.com/science/article/pii/037967799402963Y",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -8749,7 +8764,8 @@ const records={
       "legacyId": "12",
       "originalDetailUrls": [
         "https://ac.els-cdn.com/037967799402963Y/1-s2.0-037967799402963Y-main.p…"
-      ]
+      ],
+      "directLink": true
     },
     {
       "num": 4,
