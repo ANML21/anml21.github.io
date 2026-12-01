@@ -15,10 +15,52 @@
   }
 
   /* Shared geometry: unchanged from the previous width adjustment. */
-  .detail-content { min-width: 0; }
-  .detail-page .detail-layout { grid-template-columns: 220px minmax(0,1fr); gap: 48px; }
-  .detail-page .detail-layout, .introduction-page .detail-layout, .lecture-page .detail-layout,
-  .research-page .detail-layout, .facilities-page .detail-layout { max-width: var(--max); }
+  /* Every page has one full-width content column; group navigation sits above it. */
+  .wrap, .detail-page .detail-hero .wrap,
+  .detail-page .detail-layout {
+    width: min(var(--max),calc(100% - 88px));
+    max-width: var(--max);
+    margin-inline: auto;
+  }
+  .detail-page .detail-layout,
+  .introduction-page .detail-layout, .lecture-page .detail-layout,
+  .research-page .detail-layout, .facilities-page .detail-layout {
+    display: block;
+    max-width: var(--max);
+    padding-top: 45px;
+  }
+  .detail-page .detail-content {
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+  }
+  .detail-page .detail-side:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0 0 18px;
+    margin: 0 0 32px;
+  }
+  .detail-page .detail-side[hidden] { display: none; }
+  .detail-page .detail-side h2 { display: none; }
+  .detail-page .detail-side a {
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    line-height: 1.5;
+  }
+  .detail-page .detail-side a[aria-current="page"] {
+    border-color: #9bc8ca;
+  }
+  /* No separate width cap on paragraphs or teaching content. */
+  .detail-page .detail-content p,
+  .lecture-page .lecture-section p { max-width: none; }
   .introduction-page .intro-lead h2 { max-width: none; }
   .professor-profile { grid-template-columns: 230px minmax(0,1fr); }
   .professor-cv-row { grid-template-columns: 205px minmax(0,1fr); }
@@ -26,7 +68,6 @@
   .facility-grid { gap: 20px; }
   .paper-item.has-cover { grid-template-columns: 44px minmax(0,1fr) 144px; }
   .paper-cover { width: 144px; }
-  .lecture-page .lecture-section p { max-width: 920px; }
   #home .hero .hero-description { max-width: 580px; }
 
   /* Navigation and recurring labels. */
