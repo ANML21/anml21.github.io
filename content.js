@@ -8934,6 +8934,7 @@ const records={
     }
   ],
   "members": {
+    "research-professor": [],
     "postdoc": [
       {
         "en": "Dr. Yulin Wang",
@@ -9148,6 +9149,1072 @@ const records={
           ]
         ],
         "img": "member-student-73.jpg"
+      }
+    ],
+    "researcher": [],
+    "alumni": [
+      {
+        "en": "Yiyang Sun",
+        "ko": "Yiyang Sun",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Postdoctoral fellowship, Suzhou Institute of Nano-tech and Nano-bionics",
+        "legacyId": "69",
+        "history": [
+          {
+            "date": "2026.08",
+            "role": "doctor",
+            "label": "doctor",
+            "legacyId": "69"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "선동훈",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Hyundai Motors",
+        "legacyId": "68",
+        "history": [
+          {
+            "date": "2026.02",
+            "role": "master",
+            "label": "master",
+            "legacyId": "68"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "유동현",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Samsung Corning",
+        "legacyId": "67",
+        "history": [
+          {
+            "date": "2025.08",
+            "role": "master",
+            "label": "master",
+            "legacyId": "67"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "이윤선",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "ABR company",
+        "legacyId": "66",
+        "history": [
+          {
+            "date": "2025.02",
+            "role": "master",
+            "label": "master",
+            "legacyId": "66"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "윤우식",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Venture institute",
+        "legacyId": "65",
+        "history": [
+          {
+            "date": "2024.08",
+            "role": "master",
+            "label": "master",
+            "legacyId": "65"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "권남희",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Samsung Electronics",
+        "legacyId": "64",
+        "history": [
+          {
+            "date": "2017.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "35"
+          },
+          {
+            "date": "2024.08",
+            "role": "doctor",
+            "label": "doctor",
+            "legacyId": "64"
+          }
+        ]
+      },
+      {
+        "en": "Xiaoyan Jin",
+        "ko": "Xiaoyan Jin",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Associate Professor, University of Seoul",
+        "legacyId": "63",
+        "history": [
+          {
+            "date": "2018.08",
+            "role": "doctor",
+            "label": "doctor",
+            "legacyId": "41"
+          },
+          {
+            "date": "2024.02",
+            "role": "research professor",
+            "label": "research professor",
+            "legacyId": "63"
+          }
+        ]
+      },
+      {
+        "en": "Xiang Ao",
+        "ko": "Xiang Ao",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Professor, Xi'an Jiaotong University",
+        "legacyId": "62",
+        "history": [
+          {
+            "date": "2023.01",
+            "role": "postdoc",
+            "label": "postdoctoral fellowship",
+            "legacyId": "62"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "홍윤창",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Samsung SDI",
+        "legacyId": "61",
+        "history": [
+          {
+            "date": "2022.08",
+            "role": "master",
+            "label": "master",
+            "legacyId": "61"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "김현규",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Samsung SDI",
+        "legacyId": "60",
+        "history": [
+          {
+            "date": "2022.02",
+            "role": "master",
+            "label": "master",
+            "legacyId": "60"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "구태하",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Merck",
+        "legacyId": "59",
+        "history": [
+          {
+            "date": "2015.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "26"
+          },
+          {
+            "date": "2022.02",
+            "role": "doctor",
+            "label": "doctor",
+            "legacyId": "59"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "심요섭",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "LG Display",
+        "legacyId": "58",
+        "history": [
+          {
+            "date": "2022.02",
+            "role": "master",
+            "label": "master",
+            "legacyId": "58"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "이강규",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Samsung Electronics",
+        "legacyId": "57",
+        "history": [
+          {
+            "date": "2021.01",
+            "role": "researcher",
+            "label": "researcher",
+            "legacyId": "57"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "김나진",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Samsung Electronics",
+        "legacyId": "56",
+        "history": [
+          {
+            "date": "2020.02",
+            "role": "master",
+            "label": "master",
+            "legacyId": "56"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "김유선",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Umicore",
+        "legacyId": "55",
+        "history": [
+          {
+            "date": "2020.02",
+            "role": "master",
+            "label": "master",
+            "legacyId": "55"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "김연화",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Samsung Electronics",
+        "legacyId": "54",
+        "history": [
+          {
+            "date": "2020.02",
+            "role": "master",
+            "label": "master",
+            "legacyId": "54"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "김새영",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Samsung Electronics",
+        "legacyId": "53",
+        "history": [
+          {
+            "date": "2020.02",
+            "role": "master",
+            "label": "master",
+            "legacyId": "53"
+          }
+        ]
+      },
+      {
+        "en": "Haslinda binti Mohd Sidek",
+        "ko": "Haslinda binti Mohd Sidek",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Senior Lecturer (permanent staff), Universiti Malaysia Sabah (UMS)",
+        "legacyId": "52",
+        "history": [
+          {
+            "date": "2020.02",
+            "role": "doctor",
+            "label": "doctor",
+            "legacyId": "52"
+          }
+        ]
+      },
+      {
+        "en": "Sharad Bandu Patil",
+        "ko": "Sharad Bandu Patil",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Assistant Professor, D. Y. Patil Education Society",
+        "legacyId": "51",
+        "history": [
+          {
+            "date": "2019.08",
+            "role": "research professor",
+            "label": "research professor",
+            "legacyId": "51"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "손서연",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Samsung Electronics",
+        "legacyId": "50",
+        "history": [
+          {
+            "date": "2019.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "50"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "오승미",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "​Korea Atomic Energy Research Institute",
+        "legacyId": "49",
+        "history": [
+          {
+            "date": "2019.02",
+            "role": "doctor",
+            "label": "Doctor",
+            "legacyId": "47"
+          },
+          {
+            "date": "2019.06",
+            "role": "postdoc",
+            "label": "postdoctoral fellowship",
+            "legacyId": "49"
+          }
+        ]
+      },
+      {
+        "en": "Md. Shahinul Islam",
+        "ko": "Md. Shahinul Islam",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Assistant Professor, Primeasia University",
+        "legacyId": "48",
+        "history": [
+          {
+            "date": "2019.03",
+            "role": "postdoc",
+            "label": "postdoctoral fellowship",
+            "legacyId": "48"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "김정은",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "LG Chemistry",
+        "legacyId": "46",
+        "history": [
+          {
+            "date": "2019.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "46"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "손수지",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Doosan Electronics",
+        "legacyId": "45",
+        "history": [
+          {
+            "date": "2019.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "45"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "조윤경",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "LG Chemistry",
+        "legacyId": "44",
+        "history": [
+          {
+            "date": "2013.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "20"
+          },
+          {
+            "date": "2018.02",
+            "role": "doctor",
+            "label": "doctor",
+            "legacyId": "39"
+          },
+          {
+            "date": "2019.02",
+            "role": "postdoc",
+            "label": "postdoctoral fellowship",
+            "legacyId": "44"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "이장미",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "University of Newcastle, Australia",
+        "legacyId": "43",
+        "history": [
+          {
+            "date": "2013.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "21"
+          },
+          {
+            "date": "2018.02",
+            "role": "doctor",
+            "label": "doctor",
+            "legacyId": "38"
+          },
+          {
+            "date": "2018.11",
+            "role": "postdoc",
+            "label": "postdoctoral fellowship",
+            "legacyId": "43"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "김성철",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Korea Institute of Science and Technology",
+        "legacyId": "42",
+        "history": [
+          {
+            "date": "2018.10",
+            "role": "postdoc",
+            "label": "postdoctoral fellowship",
+            "legacyId": "42"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "강보현",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "LG Chemistry",
+        "legacyId": "40",
+        "history": [
+          {
+            "date": "2018.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "40"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "서지윤",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "",
+        "legacyId": "37",
+        "history": [
+          {
+            "date": "2018.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "37"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "조유진",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Solvay",
+        "legacyId": "36",
+        "history": [
+          {
+            "date": "2017.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "36"
+          }
+        ]
+      },
+      {
+        "en": "Meina Piao",
+        "ko": "Meina Piao",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "PhD candidate, The Chinese University of Hongkong",
+        "legacyId": "34",
+        "history": [
+          {
+            "date": "2017.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "34"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "임주현",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Associate Professor, Kangwon National University",
+        "legacyId": "33",
+        "history": [
+          {
+            "date": "2017.05",
+            "role": "postdoc",
+            "label": "Postdoctoral Fellow",
+            "legacyId": "33"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "박보연",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Samsung SDI",
+        "legacyId": "32",
+        "history": [
+          {
+            "date": "2017.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "32"
+          }
+        ]
+      },
+      {
+        "en": "Kanyaporn Adpakpang",
+        "ko": "Kanyaporn Adpakpang",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Vidyasirimedhi Institute of Science and Technology",
+        "legacyId": "31",
+        "history": [
+          {
+            "date": "2017.02",
+            "role": "doctor",
+            "label": "Doctor",
+            "legacyId": "31"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "김인영",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Associate Professor, Ewha Womans University",
+        "legacyId": "30",
+        "history": [
+          {
+            "date": "2014.02",
+            "role": "doctor",
+            "label": "Doctor",
+            "legacyId": "22"
+          },
+          {
+            "date": "2016.03",
+            "role": "postdoc",
+            "label": "Postdoctoral Fellow",
+            "legacyId": "30"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "이슬",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Center for Research Facitilities, Dongguk University-Gyeongju",
+        "legacyId": "29",
+        "history": [
+          {
+            "date": "2016.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "29"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "목은경",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "LG Chemistry",
+        "legacyId": "28",
+        "history": [
+          {
+            "date": "2016.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "28"
+          }
+        ]
+      },
+      {
+        "en": "Jayavant L. Gunjakar",
+        "ko": "Jayavant L. Gunjakar",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Assistant Professor, D. Y. Patil Education Society",
+        "legacyId": "27",
+        "history": [
+          {
+            "date": "2015.12",
+            "role": "research professor",
+            "label": "Research Professor",
+            "legacyId": "27"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "박수혜",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "특허사무소",
+        "legacyId": "25",
+        "history": [
+          {
+            "date": "2014.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "25"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "조경연",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "LG Chemistry",
+        "legacyId": "24",
+        "history": [
+          {
+            "date": "2014.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "24"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "김수정",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "LG",
+        "legacyId": "23",
+        "history": [
+          {
+            "date": "2014.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "23"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "신수인",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Lotte Aluminium",
+        "legacyId": "19",
+        "history": [
+          {
+            "date": "2013.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "19"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "성다영",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "LG Chemistry",
+        "legacyId": "18",
+        "history": [
+          {
+            "date": "2012.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "18"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "한송이",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Umicore",
+        "legacyId": "17",
+        "history": [
+          {
+            "date": "2012.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "17"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "김태우",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Korea Institute of Energy Research",
+        "legacyId": "16",
+        "history": [
+          {
+            "date": "2011.02",
+            "role": "doctor",
+            "label": "Doctor",
+            "legacyId": "10"
+          },
+          {
+            "date": "2012.08",
+            "role": "postdoc",
+            "label": "Postdoctoral Fellow",
+            "legacyId": "16"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "이유리",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Umicore",
+        "legacyId": "15",
+        "history": [
+          {
+            "date": "2012.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "15"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "이경민",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "LG Chemistry",
+        "legacyId": "14",
+        "history": [
+          {
+            "date": "2011.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "14"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "김효나",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Assistant Professor, Gachon University",
+        "legacyId": "13",
+        "history": [
+          {
+            "date": "2011.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "13"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "송민선",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "LG Chemistry",
+        "legacyId": "12",
+        "history": [
+          {
+            "date": "2011.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "12"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "우명아",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Samsung SDI",
+        "legacyId": "11",
+        "history": [
+          {
+            "date": "2011.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "11"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "하형욱",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Samsung",
+        "legacyId": "9",
+        "history": [
+          {
+            "date": "2009.10",
+            "role": "postdoc",
+            "label": "Postdoctoral Fellow",
+            "legacyId": "9"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "백미정",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "",
+        "legacyId": "8",
+        "history": [
+          {
+            "date": "2009.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "8"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "유하나",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "Samsung SDI",
+        "legacyId": "7",
+        "history": [
+          {
+            "date": "2009.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "7"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "오은진",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "LG",
+        "legacyId": "6",
+        "history": [
+          {
+            "date": "2009.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "6"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "한아름",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "",
+        "legacyId": "5",
+        "history": [
+          {
+            "date": "2008.08",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "5"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "이선희",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "",
+        "legacyId": "4",
+        "history": [
+          {
+            "date": "2008.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "4"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "임승태",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "",
+        "legacyId": "3",
+        "history": [
+          {
+            "date": "2007.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "3"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "허수길",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "한국산업기술시험원",
+        "legacyId": "2",
+        "history": [
+          {
+            "date": "2006.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "2"
+          }
+        ]
+      },
+      {
+        "en": "",
+        "ko": "박대훈",
+        "role": "",
+        "details": [],
+        "img": "",
+        "destination": "개인사업",
+        "legacyId": "1",
+        "history": [
+          {
+            "date": "2006.02",
+            "role": "master",
+            "label": "Master",
+            "legacyId": "1"
+          }
+        ]
       }
     ]
   }
