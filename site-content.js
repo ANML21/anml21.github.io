@@ -1,7 +1,21 @@
 /* ANML21 public data loader */
 (()=>{const files={"publications":"data/papers.json","patent":"data/patents.json","international":"data/international-conferences.json","local":"data/local-conferences.json","book":"data/books.json","members":"data/members.json","professor":"data/professor.json","news":"data/news.json","gallery":"data/gallery.json","seminars":"data/seminars.json"};
 const isHome=document.currentScript?.dataset.page==='home';const view=new URLSearchParams(location.search).get('view')||'introduction';const pageKeys={'paper':['publications'],'patent':['patent'],'international-conference':['international'],'local-conference':['local'],'book':['book'],'professor':['professor','publications','patent','international','local'],'news':['news'],'gallery':['gallery'],'seminar':['seminars'],'lecture':['professor'],'introduction':['professor'],'research':['professor'],'facilities':['professor'],'research-professor':['members'],'postdoc':['members'],'student':['members'],'researcher':['members'],'alumni':['members']};const keys=isHome?['publications','news']:(pageKeys[view]||[]);const records={};
-window.ANMLContentReady=Promise.all(keys.map(async k=>{const r=await fetch(files[k],{cache:'no-cache'});if(!r.ok)throw Error('Unable to load '+files[k]);const value=await r.json();if(['members','professor'].includes(k)?!value||typeof value!=='object'||Array.isArray(value):!Array.isArray(value))throw Error('Invalid data: '+files[k]);records[k]=value})).then(()=>{function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.date))}
+/* GitHub Actions commits made with GITHUB_TOKEN do not initiate a branch Pages build.
+   Publication records are therefore read from main, with a local deployed fallback. */
+async function readPublicData(k){
+ if(k==='publications'){
+  try{
+   const r=await fetch('https://raw.githubusercontent.com/ANML21/anml21.github.io/main/'+files[k],{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(5000)});
+   if(!r.ok)throw Error('HTTP '+r.status);
+   const data=await r.json();
+   if(!Array.isArray(data)||!data.every(p=>p&&Number.isInteger(p.num)))throw Error('Invalid publications');
+   return data;
+  }catch(e){console.warn('Latest publication data unavailable; using deployed copy.',e)}
+ }
+ const r=await fetch(files[k],{cache:'no-cache'});if(!r.ok)throw Error('Unable to load '+files[k]);return r.json();
+}
+window.ANMLContentReady=Promise.all(keys.map(async k=>{const value=await readPublicData(k);if(['members','professor'].includes(k)?!value||typeof value!=='object'||Array.isArray(value):!Array.isArray(value))throw Error('Invalid data: '+files[k]);records[k]=value})).then(()=>{function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.date))}
 function node(tag,text,ko){const e=document.createElement(tag);e.textContent=text;if(ko)e.dataset.ko=ko;return e}
 const titleScriptChars=new Map();
 for(const [tag,chars,plain] of [['sub','₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₔₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ','0123456789+-=()aeoxəhklmnpstijruv'],['sup','⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁱⁿ','0123456789+-=()in']]){Array.from(chars).forEach((ch,i)=>titleScriptChars.set(ch,{tag,text:Array.from(plain)[i]}))}
