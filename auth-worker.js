@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v8';
+const BUILD = 'anml-auth-v9';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const REPO = 'ANML21/anml21.github.io';
@@ -59,7 +59,7 @@ async function githubFetch(target,options={}){
 const DATA_PATHS=new Set(['data/papers.json','data/patents.json','data/international-conferences.json','data/local-conferences.json','data/books.json','data/members.json','data/professor.json','data/news.json','data/gallery.json','data/seminars.json']);
 const SHA=/^[0-9a-f]{40}$/;
 const REPO_ID=1474254861;
-const IMAGE_PATH=/^covers\/(?:paper-admin-\d+|(?:pi-admin|member-admin|research-admin|facility-admin|gallery)-[a-f0-9-]{36}|thumb-[A-Za-z0-9_.-]{1,180})\.(?:jpg|jpeg|png|webp)$/;
+const IMAGE_PATH=/^covers\/(?:paper-admin-(?:\d+|[a-f0-9-]{36})|(?:pi-admin|member-admin|research-admin|facility-admin|gallery)-[a-f0-9-]{36}|thumb-[A-Za-z0-9_.-]{1,180})\.(?:jpg|jpeg|png|webp)$/;
 class RequestError extends Error{constructor(message,status=400){super(message);this.status=status}}
 function requireOK(test,message,status=400){if(!test)throw new RequestError(message,status)}
 async function identity(token,env){
@@ -103,8 +103,15 @@ async function installationToken(env){
  appCache={app,inst,pem:env.GITHUB_PRIVATE_KEY,token:t.token,exp:Date.parse(t.expires_at)};return t.token;
 }
 async function apiJSON(token,path,method='GET',body){
- const r=await githubFetch(API+path,{method,headers:{...ghHeaders(token),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
- if(!r.ok){if(r.status===409||r.status===422)throw new RequestError('GitHub 저장 충돌 또는 변경 제한이 발생했습니다. 최신 데이터를 다시 불러오세요.',409);throw new GitHubRequestError('app_api_http_'+r.status)}
+ const opts={method,headers:{...ghHeaders(token),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})};
+ const stage=path.startsWith('/git/ref')?'ref':path.startsWith('/git/commits')?'commit':path.startsWith('/git/trees')?'tree':path.startsWith('/git/blobs')?'blob':'other';
+ let r;
+ for(let attempt=0;attempt<3;attempt++){
+  r=await githubFetch(API+path,opts);
+  if(method!=='GET'||![500,502,503,504].includes(r.status)||attempt===2)break;
+  await r.body?.cancel();await new Promise(resolve=>setTimeout(resolve,200*(attempt+1)));
+ }
+ if(!r.ok){if(r.status===409||r.status===422)throw new RequestError('GitHub 저장 충돌 또는 변경 제한이 발생했습니다. 최신 데이터를 다시 불러오세요.',409);throw new GitHubRequestError('app_api_'+method.toLowerCase()+'_'+stage+'_http_'+r.status)}
  return r.json();
 }
 function readPermitted(path,query){
@@ -198,7 +205,7 @@ async function saveContent(request,env,user){
 }
 
 
-const LARGE_FIGURES=new Set(['Figure1.png','Figure2.png','Figure3.png','Figure5.png']);
+const ROOT_IMAGE=/^(?:Figure[1-5]|facility-\d+|member-(?:postdoc|student|researcher|research-professor)-\d+)\.(?:jpe?g|png|webp)$/i;
 const IMAGE_EXT=/\.(?:jpe?g|png|webp|gif|svg|ico)$/i;
 const COVER_FILE=/^covers\/[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp)$/i;
 async function maintenanceScan(token){
@@ -217,12 +224,15 @@ async function maintenanceScan(token){
  }));
  const groups={images:0,data:0,other:0,thumbnails:0};
  for(const b of blobs){const size=b.size||0;if(/^covers\/thumb-/.test(b.path))groups.thumbnails+=size;else if(IMAGE_EXT.test(b.path))groups.images+=size;else if(b.path.startsWith('data/'))groups.data+=size;else groups.other+=size}
- const candidates=blobs.filter(b=>COVER_FILE.test(b.path)||LARGE_FIGURES.has(b.path));
- const unused=candidates.filter(b=>!contents.some(c=>{if(LARGE_FIGURES.has(b.path)&&['admin.html','auth-worker.js'].includes(c.path))return false;return c.text.includes(b.path)||c.text.includes(b.path.split('/').pop())})).map(b=>({path:b.path,size:b.size,sha:b.sha})).sort((a,b)=>b.size-a.size);
- const figureData=JSON.parse(contents.find(x=>x.path==='data/professor.json')?.text||'{}');
- const figures=blobs.filter(b=>LARGE_FIGURES.has(b.path)&&figureData.sitePages?.research?.fields?.some(r=>r.img===b.path)).map(b=>({path:b.path,size:b.size}));
+ const candidates=blobs.filter(b=>COVER_FILE.test(b.path)||ROOT_IMAGE.test(b.path));
+ const unused=candidates.filter(b=>!contents.some(c=>{return c.text.includes(b.path)||c.text.includes(b.path.split('/').pop())})).map(b=>({path:b.path,size:b.size,sha:b.sha})).sort((a,b)=>b.size-a.size);
+ const usedData=new Map();
+ const category=(path)=>/^covers\/gallery-/.test(path)?'gallery':/^covers\/paper-/.test(path)?'cover':/^covers\/thumb-/.test(path)?'gallery':/^Figure[1-5]\./i.test(path)||/^covers\/research-/.test(path)?'research':/^facility-/.test(path)||/^covers\/facility-/.test(path)?'facility':'portrait';
+ function collect(v){if(typeof v==='string'){if(/^(?:covers\/)?[A-Za-z0-9_.-]+\.(?:jpe?g|png)$/i.test(v))usedData.set(v,category(v));}else if(Array.isArray(v))v.forEach(collect);else if(v&&typeof v==='object')Object.values(v).forEach(collect)}
+ for(const c of contents)if(DATA_PATHS.has(c.path))collect(JSON.parse(c.text));
+ const legacy=candidates.filter(b=>usedData.has(b.path)).map(b=>({path:b.path,size:b.size,kind:usedData.get(b.path)})).sort((a,b)=>b.size-a.size);
  const largest=blobs.filter(b=>IMAGE_EXT.test(b.path)).sort((a,b)=>b.size-a.size).slice(0,12).map(b=>({path:b.path,size:b.size}));
- return {head,groups,total:blobs.reduce((sum,b)=>sum+(b.size||0),0),count:blobs.length,unused,figures,largest};
+ return {head,groups,total:blobs.reduce((sum,b)=>sum+(b.size||0),0),count:blobs.length,unused,legacy,largest};
 }
 async function maintenanceDelete(request,env,user){
  const b=await readBody(request,128000);
@@ -312,13 +322,14 @@ export default {async fetch(request,env){
    if(!/^image\/(jpeg|png|webp)(;|$)/i.test(type))return response('Invalid image',415);
    return response(r.body,200,type);
   }
-  if(method==='GET'&&LARGE_FIGURES.has(path.slice(1))){
+  if(method==='GET'&&ROOT_IMAGE.test(path.slice(1))){
    const user=session?await identity(session.token,env):null;
    if(user?.role!=='owner')return response('Forbidden',403);
    const r=await fetch(RAW+path.slice(1),{redirect:'manual',cf:{cacheTtl:0}});
    if(!r.ok)return response('Not found',404);
-   if(!/^image\/png(?:;|$)/i.test(r.headers.get('Content-Type')||''))return response('Invalid image',415);
-   return response(r.body,200,'image/png');
+   const type=r.headers.get('Content-Type')||'application/octet-stream';
+   if(!/^image\/(?:jpeg|png|webp)(?:;|$)/i.test(type))return response('Invalid image',415);
+   return response(r.body,200,type);
   }
   if(path.startsWith('/api/')){
    const user=session?await identity(session.token,env):null;
