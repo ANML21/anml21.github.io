@@ -169,6 +169,15 @@ sup{top:-.43em}
  .top .links{font-size:1rem}
  .top .links .submenu a{font-size:.96rem}
 }
+/* Keep shared navigation type sizing independent of page contents. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header.top #nav-links{font-size:.98rem}
+header.top #nav-links .nav-single,header.top #nav-links .nav-parent{font-size:inherit}
+header.top #nav-links .submenu a{font-size:.95rem}
+@media(max-width:820px){
+ header.top #nav-links{font-size:1rem}
+ header.top #nav-links .submenu a{font-size:.96rem}
+}
 </style>
 </head>
 <body>
