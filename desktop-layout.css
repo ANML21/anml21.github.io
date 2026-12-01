@@ -1,67 +1,146 @@
-/* Desktop public-site typography and content width. Mobile and tablet styles remain unchanged. */
+/* Shared desktop design tokens for all public pages.
+   Every role uses the same type size regardless of the page.
+   Existing mobile/tablet rules are preserved. */
 @media (min-width: 901px) {
   :root {
     --max: 1360px;
-    --desktop-body: 1.125rem;
-    --desktop-secondary: 1rem;
-    --desktop-card-title: 1.1875rem;
+    --type-page: 3rem;         /* 48px */
+    --type-section: 2rem;      /* 32px */
+    --type-subsection: 1.5rem; /* 24px */
+    --type-item: 1.25rem;      /* 20px */
+    --type-body: 1.1875rem;    /* 19px */
+    --type-secondary: 1.0625rem; /* 17px */
+    --type-label: 1rem;        /* 16px */
+    --type-caption: .875rem;   /* 14px */
   }
-  /* Preserve existing navigation, hero and responsive breakpoints. */
-  .detail-content { font-size: var(--desktop-body); min-width: 0; }
-  .detail-content p { font-size: var(--desktop-body); }
-  .detail-content .detail-card h3 { font-size: 1.3rem; }
-  .detail-side h2 { font-size: 1.125rem; }
-  .detail-side a { font-size: 1rem; }
+
+  /* Shared geometry: unchanged from the previous width adjustment. */
+  .detail-content { min-width: 0; }
   .detail-page .detail-layout { grid-template-columns: 220px minmax(0,1fr); gap: 48px; }
-  /* One outer content width across all public pages; sidebar pages keep their internal columns. */
   .detail-page .detail-layout, .introduction-page .detail-layout, .lecture-page .detail-layout,
   .research-page .detail-layout, .facilities-page .detail-layout { max-width: var(--max); }
-  .detail-page .detail-content .intro-next .textlink { font-size: 1.125rem; }
-  .introduction-page .intro-lead h2 { font-size: clamp(1.8rem,2.8vw,2.25rem); max-width: none; }
-  .introduction-page .intro-section h3 { font-size: 1.65rem; }
-  .introduction-page .intro-section p { font-size: 1.1875rem; line-height: 1.85; }
-  .intro-application h4 { font-size: 1.3rem; }
-  .introduction-page .intro-application p { font-size: 1.125rem; line-height: 1.75; }
-  /* Keep the approved 55:45 research layout and 5:4 image frames. */
-  .research-page .research-field-copy p { font-size: 1.1875rem; }
-  .research-page .research-field-heading h2 { font-size: clamp(1.6rem,2.8vw,2.1rem); }
+  .introduction-page .intro-lead h2 { max-width: none; }
   .professor-profile { grid-template-columns: 230px minmax(0,1fr); }
-  .professor-contacts, .professor-jump { font-size: 1.0625rem; }
-  .professor-page .professor-section h2 { font-size: clamp(1.5rem,2.5vw,1.9rem); }
-  .professor-cv-row { font-size: 1.0625rem; grid-template-columns: 205px minmax(0,1fr); }
-  .professor-page .professor-thesis { font-size: 1rem; }
-  .professor-stat span { font-size: 1rem; }
-  .professor-stat small, .professor-page .professor-source-note { font-size: .9rem; }
+  .professor-cv-row { grid-template-columns: 205px minmax(0,1fr); }
   .member-card { grid-template-columns: 145px minmax(0,1fr); gap: 20px; padding: 20px; }
-  .members-page .member-info h2 { font-size: 1.4rem; }
-  .members-page .member-degree, .member-detail, .member-filters button, .members-page .members-note { font-size: 1rem; }
-  .facility-jump { font-size: 1.0625rem; }
-  .facility-info h3 { font-size: var(--desktop-card-title); }
-  .facility-spec { font-size: 1rem; }
-  .facilities-page .facility-heading h2 { font-size: clamp(1.5rem,2.5vw,1.9rem); }
   .facility-grid { gap: 20px; }
-  /* Keep publication lists and schedules a little denser than prose. */
-  .paper-details h3 { font-size: var(--desktop-card-title); }
-  .paper-page .paper-authors, .paper-citation { font-size: 1.0625rem; }
-  .paper-control input, .paper-control select, .news-controls input, .news-controls select { font-size: 1rem; }
-  .paper-metric span, .paper-year-count, .paper-page .paper-results, .paper-page .paper-note { font-size: 1rem; }
   .paper-item.has-cover { grid-template-columns: 44px minmax(0,1fr) 144px; }
-  .news-year .item h3, .archive-body h3, .album-card summary h3 { font-size: var(--desktop-card-title); }
-  .archive-authors, .archive-details { font-size: 1.0625rem; }
-  .archive-type { font-size: .875rem; }
-  .alumni-table, .weekly-schedule { font-size: 1.0625rem; }
-  .alumni-table th { font-size: 1rem; }
-  .album-card summary small { font-size: 1rem; }
-  .lecture-page .lecture-section p { font-size: var(--desktop-body); max-width: 920px; }
-  .lecture-list li { font-size: 1.0625rem; }
-  .lecture-code, .lecture-page .lecture-section .textlink { font-size: 1rem; }
-  /* Home page. */
-  #home .hero .hero-description { font-size: var(--desktop-body); max-width: 580px; }
-  #home .hero .hero-fullname { font-size: clamp(1.3rem,2vw,1.7rem); }
-  #home .section-head h2 { font-size: clamp(1.8rem,2.5vw,2.25rem); }
-  #home .card-body h3 { font-size: 1.35rem; }
-  #home .card-body p { font-size: 1.0625rem; }
-  #home .home-updates .item h3 { font-size: var(--desktop-card-title); }
-  #home .people-summary .pi-info p { font-size: 1.0625rem; }
-  .foot p, .footer-related-links a { font-size: 1rem; }
+  .paper-cover { width: 144px; }
+  .lecture-page .lecture-section p { max-width: 920px; }
+  #home .hero .hero-description { max-width: 580px; }
+
+  /* Navigation and recurring labels. */
+  header.top #nav-links, header.top #nav-links .submenu a,
+  .detail-side a { font-size: var(--type-label); }
+  .detail-side h2, .detail-hero #detail-group { font-size: var(--type-item); }
+
+  /* Page heading: all detail pages. Homepage wordmark remains a display exception. */
+  .detail-page .detail-hero #detail-title { font-size: var(--type-page); }
+
+  /* Primary section headings and profile names. */
+  .detail-content h2,
+  .introduction-page .intro-lead h2,
+  .research-page .research-field-heading h2,
+  .professor-page .professor-section h2,
+  .professor-page .professor-name,
+  .facilities-page .facility-heading h2,
+  .paper-page .paper-year-heading,
+  .lecture-page .lecture-section h2,
+  .lecture-page .detail-content .lecture-level-title,
+  #home .section-head h2,
+  #home .people-summary .pi-info h3 { font-size: var(--type-section); }
+
+  /* Subsections and larger card headings. */
+  .introduction-page .intro-section h3,
+  .members-page .member-info h2,
+  #home .hero .hero-fullname,
+  #home .card-body h3 { font-size: var(--type-subsection); }
+
+  /* Individual records and card titles. */
+  .detail-content .detail-card h3,
+  .intro-application h4,
+  .facility-info h3,
+  .paper-details h3,
+  .news-year .item h3,
+  .archive-body h3,
+  .album-card summary h3,
+  .seminar-card h3,
+  .lecture-page .detail-content .lecture-card h3,
+  .weekly-role-group .weekly-speaker>span:last-child,
+  #home .home-updates .item h3,
+  .foot h3 { font-size: var(--type-item); }
+  .research-field-number, .research-page .research-field-number, .facility-number {
+    font-size: var(--type-item);
+  }
+
+  /* Main descriptive prose: one size and line height for every page. */
+  .detail-content,
+  .detail-content p,
+  .introduction-page .intro-section p,
+  .introduction-page .intro-application p,
+  .research-page .research-field-copy p,
+  .research-page .research-overview,
+  .professor-page .professor-section p,
+  .lecture-page .lecture-section p,
+  .detail-content .weekly-next>p,
+  #home .hero .hero-description,
+  #home .card-body p,
+  #home .people-summary .pi-info p { font-size: var(--type-body); }
+  .introduction-page .intro-section p,
+  .introduction-page .intro-application p,
+  .research-page .research-field-copy p,
+  .research-page .research-overview,
+  .professor-page .professor-section p,
+  .lecture-page .lecture-section p,
+  #home .hero .hero-description,
+  #home .card-body p { line-height: 1.8; }
+
+  /* Secondary content, lists, tables and text links. */
+  .professor-contacts, .professor-jump, .professor-cv-row,
+  .professor-date, .professor-page .professor-thesis,
+  .professor-stat span,
+  .members-page .member-degree, .member-detail,
+  .facility-jump, .facility-spec,
+  .research-page .research-jump,
+  .detail-page .detail-content .intro-next .textlink,
+  .paper-page .paper-authors, .paper-citation,
+  .archive-authors, .archive-details,
+  .alumni-table, .weekly-schedule,
+  .lecture-list li, .lecture-code,
+  .lecture-page .lecture-section .textlink,
+  .weekly-role-group h3,
+  #home .hero-links, #home .hero-links .cta,
+  #home .section-head .section-more,
+  #home .people-links,
+  #home .people-summary .pi-info .people-role {
+    font-size: var(--type-secondary);
+  }
+
+  /* Form controls, dates, record indices and metadata. */
+  .detail-content :is(.paper-controls,.news-controls)>div:not(.archive-invited-filter)>label,
+  .detail-content :is(.paper-controls,.news-controls) :is(input[type="search"],select),
+  .paper-control input, .paper-control select,
+  .news-controls input, .news-controls select,
+  .member-filters button, .members-page .members-note,
+  .paper-metric span, .paper-year-count, .paper-index, .archive-num,
+  .paper-page .paper-results, .paper-page .paper-note,
+  .record-range, .news-year .item small, .album-card summary small,
+  .weekly-next>small, .weekly-role-group .weekly-slot-index,
+  .weekly-schedule thead th, .weekly-schedule thead .weekly-research-subhead,
+  .alumni-table th, .lecture-page .detail-content .lecture-empty,
+  #home .home-updates .item small, #home .hero .eyebrow,
+  .foot p, .footer-related h3, .footer-related-links a {
+    font-size: var(--type-label);
+  }
+
+  /* Compact auxiliary labels only. */
+  .paper-status, .archive-type, .paper-search-hint,
+  .professor-stat small, .professor-page .professor-source-note,
+  .research-page .research-image-unavailable,
+  .facility-photo-fallback, .copyright {
+    font-size: var(--type-caption);
+  }
+  .professor-stat strong, .paper-metric strong, .archive-summary strong {
+    font-size: var(--type-section);
+  }
 }
