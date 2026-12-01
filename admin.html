@@ -440,7 +440,7 @@ function renderMaintenance(){
  const largest=maintenanceSection($('systemLargest'),'큰 이미지 파일'),table=el('table','maintenance-table');
  for(const x of r.largest){const row=el('tr');row.append(el('td','',x.path),el('td','',storageSize(x.size)));table.append(row)}largest.append(table);
  const legacy=r.legacy||[],conversion=maintenanceSection($('systemFigures'),'기존 이미지 일괄 WebP 변환');
- conversion.append(el('p','hint','홈페이지 데이터에 실제 참조된 기존 JPG·PNG를 용도에 맞는 해상도·압축률로 WebP 변환합니다. 15장씩 저장하고 참조 경로를 자동 변경합니다. 원본은 유지하므로 아래 미사용 목록에서 확인 후 삭제하세요.'));
+ conversion.append(el('p','hint','홈페이지 데이터에 실제 참조된 기존 JPG·PNG를 용도에 맞는 해상도·압축률로 WebP 변환합니다. 30장씩 저장하고 참조 경로를 자동 변경합니다. 원본은 유지하므로 아래 미사용 목록에서 확인 후 삭제하세요.'));
  if(legacy.length){conversion.append(el('p','','변환 대상 '+legacy.length+'개 · '+storageSize(legacy.reduce((n,x)=>n+x.size,0))));maintenanceButton(conversion,'기존 이미지 전체 WebP 변환',convertLegacyImages,'primary')}
  else conversion.append(el('p','hint','변환 대상이 없습니다.'));
  const unused=maintenanceSection($('systemUnused'),'미사용 이미지 후보');
@@ -456,7 +456,7 @@ function renderMaintenance(){
   check.type='checkbox';check.addEventListener('change',()=>{if(check.checked)selected.add(x.path);else selected.delete(x.path);sync()});
   const label=el('span');label.append(el('strong','',storageSize(x.size)),el('small','maintenance-file-name',x.path));row.append(check,label);card.append(link,row);list.append(card)
  }
- maintenanceButton(actions,'전체 선택 해제',()=>{selected.clear();list.querySelectorAll('input').forEach(c=>c.checked=false);sync()});unused.append(actions,list);
+ maintenanceButton(actions,'최대 100개 선택',()=>{selected.clear();const checks=[...list.querySelectorAll('input')];checks.forEach((c,i)=>{c.checked=i<100;if(i<100)selected.add(r.unused[i].path)});sync()});maintenanceButton(actions,'전체 선택 해제',()=>{selected.clear();list.querySelectorAll('input').forEach(c=>c.checked=false);sync()});unused.append(actions,list);
 }
 async function scanMaintenance(){
  if(busy||module!=='system'||sessionRole!=='owner'||workerVersion<9)return;
@@ -473,13 +473,13 @@ function replaceLegacyPaths(value,mapping){
 async function convertLegacyImages(){
  const queue=maintenanceResult?.legacy||[];
  if(busy||sessionRole!=='owner'||workerVersion<9||!queue.length)return;
- if(!confirm('기존 이미지 '+queue.length+'개를 WebP로 변환하고 홈페이지 참조를 갱신할까요? 15장씩 저장하며, 원본은 삭제하지 않습니다. 작업 중 탭을 닫지 마세요.'))return;
+ if(!confirm('기존 이미지 '+queue.length+'개를 WebP로 변환하고 홈페이지 참조를 갱신할까요? 30장씩 저장하며, 원본은 삭제하지 않습니다. 작업 중 탭을 닫지 마세요.'))return;
  setBusy(true);let expected=maintenanceResult.head,done=0,oldBytes=0,newBytes=0,lastCommit='',error='';
  try{
-  for(let i=0;i<queue.length;i+=15){
+  for(let i=0;i<queue.length;i+=30){
    const latest=await readLatest();if(latest.head!==expected)throw Error('다른 관리자가 데이터를 변경했습니다. 다시 검사하세요.');
    const next=latest.data,mapping=new Map(),images=[];let prev=0,after=0;
-   for(const f of queue.slice(i,i+15)){
+   for(const f of queue.slice(i,i+30)){
     $('systemStatus').textContent='WebP 변환 중 '+(done+images.length+1)+' / '+queue.length+' · '+f.path;
     const response=await fetch('/'+f.path,{cache:'no-store'});if(!response.ok)throw Error('원본 이미지 불러오기 실패: '+f.path);
     const blob=await response.blob(),data=await optimizeUpload(new File([blob],f.path,{type:blob.type}),f.kind);
