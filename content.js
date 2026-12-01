@@ -18,7 +18,8 @@ const records={
       "dateLabel": "",
       "citation": "",
       "publisher": "",
-      "url": ""
+      "url": "",
+      "legacyId": "400"
     },
     {
       "num": 370,
@@ -31,7 +32,8 @@ const records={
       "dateLabel": "",
       "citation": "",
       "publisher": "",
-      "url": ""
+      "url": "",
+      "legacyId": "399"
     },
     {
       "num": 369,
@@ -44,7 +46,8 @@ const records={
       "dateLabel": "",
       "citation": "",
       "publisher": "",
-      "url": ""
+      "url": "",
+      "legacyId": "398"
     },
     {
       "num": 368,
@@ -57,7 +60,8 @@ const records={
       "dateLabel": "",
       "citation": "",
       "publisher": "",
-      "url": ""
+      "url": "",
+      "legacyId": "397"
     },
     {
       "num": 367,
@@ -70,7 +74,8 @@ const records={
       "dateLabel": "",
       "citation": "",
       "publisher": "",
-      "url": ""
+      "url": "",
+      "legacyId": "396"
     },
     {
       "num": 366,
@@ -83,7 +88,8 @@ const records={
       "dateLabel": "",
       "citation": "",
       "publisher": "",
-      "url": ""
+      "url": "",
+      "legacyId": "365"
     },
     {
       "num": 365,
@@ -96,7 +102,8 @@ const records={
       "dateLabel": "",
       "citation": "",
       "publisher": "",
-      "url": ""
+      "url": "",
+      "legacyId": "374"
     },
     {
       "num": 364,
@@ -109,7 +116,8 @@ const records={
       "dateLabel": "",
       "citation": "",
       "publisher": "",
-      "url": ""
+      "url": "",
+      "legacyId": "394"
     },
     {
       "num": 363,
@@ -122,7 +130,8 @@ const records={
       "dateLabel": "",
       "citation": "",
       "publisher": "",
-      "url": ""
+      "url": "",
+      "legacyId": "385"
     },
     {
       "num": 362,
@@ -135,7 +144,8 @@ const records={
       "dateLabel": "",
       "citation": "",
       "publisher": "",
-      "url": ""
+      "url": "",
+      "legacyId": "384"
     },
     {
       "num": 361,
@@ -149,7 +159,8 @@ const records={
       "citation": "",
       "publisher": "Wiley-VCH",
       "url": "",
-      "impact": "17.6"
+      "impact": "17.6",
+      "legacyId": "381"
     },
     {
       "num": 360,
@@ -163,7 +174,8 @@ const records={
       "citation": "",
       "publisher": "American Chemical Society",
       "url": "",
-      "impact": "4.7"
+      "impact": "4.7",
+      "legacyId": "391"
     },
     {
       "num": 359,
@@ -177,7 +189,8 @@ const records={
       "citation": "",
       "publisher": "Wiley-VCH",
       "url": "",
-      "impact": "21.4"
+      "impact": "21.4",
+      "legacyId": "395"
     },
     {
       "num": 358,
@@ -191,7 +204,8 @@ const records={
       "citation": "",
       "publisher": "Wiley VCH",
       "url": "",
-      "impact": "27.4"
+      "impact": "27.4",
+      "legacyId": "390"
     },
     {
       "num": 357,
@@ -205,7 +219,8 @@ const records={
       "citation": "",
       "publisher": "Royal Society of Chemistry",
       "url": "",
-      "impact": "4.3"
+      "impact": "4.3",
+      "legacyId": "393"
     },
     {
       "num": 356,
@@ -219,7 +234,8 @@ const records={
       "citation": "",
       "publisher": "Wiley-VCH",
       "url": "",
-      "impact": "12.1"
+      "impact": "12.1",
+      "legacyId": "387"
     },
     {
       "num": 355,
@@ -232,13 +248,18 @@ const records={
       "dateLabel": "",
       "citation": "",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=379&no=1&page=2",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2772834X26000941",
       "impact": "26.8",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=379&no=1&page=2"
         }
+      ],
+      "legacyId": "379",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S2772834X26000941"
       ]
     },
     {
@@ -252,13 +273,18 @@ const records={
       "dateLabel": "",
       "citation": "",
       "publisher": "Wiley-VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=392&no=1&page=2",
+      "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79557",
       "impact": "19.9",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=392&no=1&page=2"
         }
+      ],
+      "legacyId": "392",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.79557"
       ]
     },
     {
@@ -280,7 +306,11 @@ const records={
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=371&no=1&page=2"
         }
       ],
-      "directLink": true
+      "directLink": true,
+      "legacyId": "371",
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S209592732600943…"
+      ]
     },
     {
       "num": 352,
@@ -293,7 +323,7 @@ const records={
       "dateLabel": "2026.10.23",
       "citation": "13(59), e76890",
       "publisher": "Wiley-VCH",
-      "url": "https://doi.org/10.1002/advs.76890",
+      "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.76890",
       "impact": "14.1",
       "sourceLinks": [
         {
@@ -301,7 +331,11 @@ const records={
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=380&no=1&page=2"
         }
       ],
-      "directLink": true
+      "directLink": true,
+      "legacyId": "380",
+      "originalDetailUrls": [
+        "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.76890"
+      ]
     },
     {
       "num": 351,
@@ -314,7 +348,7 @@ const records={
       "dateLabel": "2026.10",
       "citation": "47(10), 1213-1220",
       "publisher": "Wiley-VCH",
-      "url": "https://doi.org/10.1002/bkcs.70220",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/bkcs.70220",
       "impact": "3.1",
       "note": "Invited for the special issue \"Commemorating the 80th Anniversary of Korean Chemical Society\"",
       "sourceLinks": [
@@ -323,7 +357,11 @@ const records={
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=388&no=1&page=2"
         }
       ],
-      "directLink": true
+      "directLink": true,
+      "legacyId": "388",
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/bkcs.70220"
+      ]
     },
     {
       "num": 350,
@@ -344,7 +382,11 @@ const records={
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=364&no=1&page=2"
         }
       ],
-      "directLink": true
+      "directLink": true,
+      "legacyId": "364",
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S1385894726065381"
+      ]
     },
     {
       "num": 349,
@@ -357,7 +399,7 @@ const records={
       "dateLabel": "2026.08.25",
       "citation": "38(16), 8645-8656",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=389&no=1&page=2",
+      "url": "https://doi.org/10.1021/acs.chemmater.6c01683",
       "impact": "7.1",
       "note": "Invited for the special issue \"Celebrating Myung-Hwan Whangbo on the Occasion of His 80th Birthday\"",
       "sourceLinks": [
@@ -365,6 +407,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=389&no=1&page=2"
         }
+      ],
+      "legacyId": "389",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/cmatex/article/doi/10.1021/acs.chemmater.6c01683/…"
       ]
     },
     {
@@ -378,13 +425,18 @@ const records={
       "dateLabel": "2026.07.16",
       "citation": "18(27), 14627-14634",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=368&no=1&page=2",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2026/nr/d6nr00179c",
       "impact": "5.2",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=368&no=1&page=2"
         }
+      ],
+      "legacyId": "368",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/content/articlelanding/2026/nr/d6nr00179c"
       ]
     },
     {
@@ -398,13 +450,18 @@ const records={
       "dateLabel": "2026.07.02",
       "citation": "36(53), e76420",
       "publisher": "Wiley-VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=376&no=1&page=2",
+      "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.76420",
       "impact": "19.9",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=376&no=1&page=2"
         }
+      ],
+      "legacyId": "376",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.76420?utm_me…"
       ]
     },
     {
@@ -418,13 +475,18 @@ const records={
       "dateLabel": "2026.07",
       "citation": "8(4), 100201",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=375&no=1&page=2",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2589778026000205",
       "impact": "20.4",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=375&no=1&page=2"
         }
+      ],
+      "legacyId": "375",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S2589778026000205"
       ]
     },
     {
@@ -445,6 +507,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=373&no=1&page=2"
         }
+      ],
+      "legacyId": "373",
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S246860692600091…"
       ]
     },
     {
@@ -458,13 +524,18 @@ const records={
       "dateLabel": "2026.06.18",
       "citation": "18, 404",
       "publisher": "Springer",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=378&no=1&page=2",
+      "url": "https://link.springer.com/article/10.1007/s40820-026-02211-x",
       "impact": "38.5",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=378&no=1&page=2"
         }
+      ],
+      "legacyId": "378",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://link.springer.com/article/10.1007/s40820-026-02211-x"
       ]
     },
     {
@@ -478,13 +549,18 @@ const records={
       "dateLabel": "2026.05.15",
       "citation": "385, 126327",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=362&no=1&page=2",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0926337325013104",
       "impact": "19.7",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=362&no=1&page=2"
         }
+      ],
+      "legacyId": "362",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0926337325013104"
       ]
     },
     {
@@ -498,13 +574,18 @@ const records={
       "dateLabel": "2026.05.04",
       "citation": "13(25), e74524",
       "publisher": "Wiley-VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=372&no=1&page=2",
+      "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.74524",
       "impact": "14.1",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=372&no=1&page=2"
         }
+      ],
+      "legacyId": "372",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.74524"
       ]
     },
     {
@@ -518,13 +599,18 @@ const records={
       "dateLabel": "2026.05",
       "citation": "88, 105169",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=377&no=1&page=3",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2405829726003028",
       "impact": "19.3",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=377&no=1&page=3"
         }
+      ],
+      "legacyId": "377",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S2405829726003028"
       ]
     },
     {
@@ -538,7 +624,7 @@ const records={
       "dateLabel": "2026.04.14",
       "citation": "38(7), 3317-3325",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=370&no=1&page=3",
+      "url": "https://pubs.acs.org/doi/10.1021/acs.chemmater.5c03021",
       "impact": "7.1",
       "note": "Invited for the special issue \"Honoring the Outstanding Contributions of Mercouri Kanatzidis to Chemistry of Materials\"",
       "sourceLinks": [
@@ -546,6 +632,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=370&no=1&page=3"
         }
+      ],
+      "legacyId": "370",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/10.1021/acs.chemmater.5c03021"
       ]
     },
     {
@@ -559,13 +650,18 @@ const records={
       "dateLabel": "2026.02.17",
       "citation": "20(6), 4625-5332",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=366&no=1&page=3",
+      "url": "https://pubs.acs.org/doi/10.1021/acsnano.5c18441",
       "impact": "17.3",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=366&no=1&page=3"
         }
+      ],
+      "legacyId": "366",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/10.1021/acsnano.5c18441"
       ]
     },
     {
@@ -579,13 +675,18 @@ const records={
       "dateLabel": "2026.02",
       "citation": "381, 25828",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=359&no=1&page=3",
+      "url": "https://doi.org/10.1016/j.apcatb.2025.125828",
       "impact": "19.7",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=359&no=1&page=3"
         }
+      ],
+      "legacyId": "359",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://doi.org/10.1016/j.apcatb.2025.125828"
       ]
     },
     {
@@ -599,13 +700,18 @@ const records={
       "dateLabel": "2026.01.21",
       "citation": "17, 672",
       "publisher": "Nature Portfolio",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=349&no=1&page=3",
+      "url": "https://www.nature.com/articles/s41467-025-67318-y",
       "impact": "18.1",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=349&no=1&page=3"
         }
+      ],
+      "legacyId": "349",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.nature.com/articles/s41467-025-67318-y"
       ]
     },
     {
@@ -619,13 +725,18 @@ const records={
       "dateLabel": "2025.12.17",
       "citation": "21(50), e06555",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=363&no=1&page=3",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/smll.202506555",
       "impact": "12.1",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=363&no=1&page=3"
         }
+      ],
+      "legacyId": "363",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/smll.202506555"
       ]
     },
     {
@@ -639,13 +750,18 @@ const records={
       "dateLabel": "2025.12.04",
       "citation": "12(45), e10594",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=358&no=1&page=3",
+      "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202510594",
       "impact": "15.1",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=358&no=1&page=3"
         }
+      ],
+      "legacyId": "358",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202510594"
       ]
     },
     {
@@ -659,13 +775,18 @@ const records={
       "dateLabel": "2025.12.01",
       "citation": "658, 238306",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=353&no=1&page=3",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0378775325021421",
       "impact": "7.9",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=353&no=1&page=3"
         }
+      ],
+      "legacyId": "353",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0378775325021421"
       ]
     },
     {
@@ -679,13 +800,18 @@ const records={
       "dateLabel": "2025.11.21",
       "citation": "13, 37277-37285",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=367&no=1&page=3",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2025/ta/d5ta06161j",
       "impact": "9.5",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=367&no=1&page=3"
         }
+      ],
+      "legacyId": "367",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/content/articlelanding/2025/ta/d5ta06161j"
       ]
     },
     {
@@ -699,13 +825,18 @@ const records={
       "dateLabel": "2025.11.07",
       "citation": "11, 208",
       "publisher": "Springer Nature",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=361&no=1&page=3",
+      "url": "https://www.nature.com/articles/s41378-025-01055-6",
       "impact": "9.9",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=361&no=1&page=3"
         }
+      ],
+      "legacyId": "361",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.nature.com/articles/s41378-025-01055-6"
       ]
     },
     {
@@ -719,7 +850,7 @@ const records={
       "dateLabel": "2025.09.29",
       "citation": "7(9), e70013",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=354&no=1&page=3",
+      "url": "http://doi.org/10.1002/cey2.70013",
       "impact": "19.5",
       "note": "Selected as a Back Cover paper",
       "sourceLinks": [
@@ -727,6 +858,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=354&no=1&page=3"
         }
+      ],
+      "legacyId": "354",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://doi.org/10.1002/cey2.70013"
       ]
     },
     {
@@ -740,13 +876,18 @@ const records={
       "dateLabel": "2025.09.25",
       "citation": "37(38), 2507831",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=355&no=1&page=3",
+      "url": "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202507831",
       "impact": "27.4",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=355&no=1&page=3"
         }
+      ],
+      "legacyId": "355",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202507831"
       ]
     },
     {
@@ -760,13 +901,18 @@ const records={
       "dateLabel": "2025.09.01",
       "citation": "693, 137620",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=356&no=1&page=3",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0021979725010112",
       "impact": "9.4",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=356&no=1&page=3"
         }
+      ],
+      "legacyId": "356",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0021979725010112"
       ]
     },
     {
@@ -780,7 +926,8 @@ const records={
       "dateLabel": "2025.09.01",
       "citation": "26, 672-679",
       "publisher": "Clean Energy Research Institute-Hanyang University",
-      "url": ""
+      "url": "",
+      "legacyId": "382"
     },
     {
       "num": 327,
@@ -793,13 +940,18 @@ const records={
       "dateLabel": "2025.08.19",
       "citation": "19(32), 29798–29812",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=344&no=1&page=3",
+      "url": "https://pubs.acs.org/doi/10.1021/acsnano.5c11160",
       "impact": "15.8",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=344&no=1&page=3"
         }
+      ],
+      "legacyId": "344",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/10.1021/acsnano.5c11160"
       ]
     },
     {
@@ -813,13 +965,18 @@ const records={
       "dateLabel": "2025.08.13",
       "citation": "147(32), 28820-28830",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=360&no=1&page=4",
+      "url": "https://pubs.acs.org/doi/10.1021/jacs.5c05786",
       "impact": "15.4",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=360&no=1&page=4"
         }
+      ],
+      "legacyId": "360",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/10.1021/jacs.5c05786"
       ]
     },
     {
@@ -833,13 +990,18 @@ const records={
       "dateLabel": "2025.06",
       "citation": "4(2), e9120163",
       "publisher": "SciOpen",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=357&no=1&page=4",
+      "url": "https://www.sciopen.com/article/10.26599/NRE.2025.9120163",
       "impact": "22.6",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=357&no=1&page=4"
         }
+      ],
+      "legacyId": "357",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciopen.com/article/10.26599/NRE.2025.9120163"
       ]
     },
     {
@@ -853,13 +1015,18 @@ const records={
       "dateLabel": "2025.04.18",
       "citation": "35(16), 2418489",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=352&no=1&page=4",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/adfm.202418489",
       "impact": "19.0",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=352&no=1&page=4"
         }
+      ],
+      "legacyId": "352",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/adfm.202418489"
       ]
     },
     {
@@ -873,13 +1040,18 @@ const records={
       "dateLabel": "2025.02.07",
       "citation": "17, 2438-2443",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=351&no=1&page=4",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2025/nr/d4nr03639e",
       "impact": "5.8",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=351&no=1&page=4"
         }
+      ],
+      "legacyId": "351",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/content/articlelanding/2025/nr/d4nr03639e"
       ]
     },
     {
@@ -893,13 +1065,18 @@ const records={
       "dateLabel": "2025.01",
       "citation": "7(1), 100139",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=350&no=1&page=4",
+      "url": "https://www.sciencedirect.com/science/article/pii/S258977802400023X",
       "impact": "22.2",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=350&no=1&page=4"
         }
+      ],
+      "legacyId": "350",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S258977802400023X"
       ]
     },
     {
@@ -913,13 +1090,18 @@ const records={
       "dateLabel": "2024.11.26",
       "citation": "11(44), 2408948",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=347&no=1&page=4",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/advs.202408948",
       "impact": "15.1",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=347&no=1&page=4"
         }
+      ],
+      "legacyId": "347",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/advs.202408948"
       ]
     },
     {
@@ -933,13 +1115,18 @@ const records={
       "dateLabel": "2024.11",
       "citation": "7(6), e12776",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=341&no=1&page=4",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/eem2.12776",
       "impact": "15.0",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=341&no=1&page=4"
         }
+      ],
+      "legacyId": "341",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/eem2.12776"
       ]
     },
     {
@@ -953,7 +1140,7 @@ const records={
       "dateLabel": "2024.09.21",
       "citation": "53, 14551-14581",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=346&no=1&page=4",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2024/dt/d4dt00757c",
       "impact": "4.569",
       "note": "Invited for the essay of \"ISIC2023 conference\"",
       "sourceLinks": [
@@ -961,6 +1148,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=346&no=1&page=4"
         }
+      ],
+      "legacyId": "346",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/content/articlelanding/2024/dt/d4dt00757c"
       ]
     },
     {
@@ -974,7 +1166,7 @@ const records={
       "dateLabel": "2024.09.21",
       "citation": "53, 14525-14550",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=345&no=1&page=4",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2024/dt/d4dt00755g",
       "impact": "4.569",
       "note": "Invited for the essay of \"ISIC2023 conference\"",
       "sourceLinks": [
@@ -982,6 +1174,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=345&no=1&page=4"
         }
+      ],
+      "legacyId": "345",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/content/articlelanding/2024/dt/d4dt00755g"
       ]
     },
     {
@@ -995,13 +1192,18 @@ const records={
       "dateLabel": "2024.09.04",
       "citation": "34(36), 2316446",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=332&no=1&page=4",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/adfm.202316446",
       "impact": "19.0",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=332&no=1&page=4"
         }
+      ],
+      "legacyId": "332",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/adfm.202316446"
       ]
     },
     {
@@ -1015,7 +1217,7 @@ const records={
       "dateLabel": "2024.08.28",
       "citation": "12, 21016-21024",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=348&no=1&page=4",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2024/ta/d4ta02886d",
       "impact": "11.9",
       "note": "Invited for the special issue \"Frontiers in electrocatalysis for clean energy\"",
       "sourceLinks": [
@@ -1023,6 +1225,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=348&no=1&page=4"
         }
+      ],
+      "legacyId": "348",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/content/articlelanding/2024/ta/d4ta02886d/unau…"
       ]
     },
     {
@@ -1036,13 +1243,18 @@ const records={
       "dateLabel": "2024.07.10",
       "citation": "34(28), 2315376",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=339&no=1&page=4",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/adfm.202315376",
       "impact": "19.0",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=339&no=1&page=4"
         }
+      ],
+      "legacyId": "339",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/adfm.202315376"
       ]
     },
     {
@@ -1056,13 +1268,18 @@ const records={
       "dateLabel": "2024.06.26",
       "citation": "11(24), 2309819",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=342&no=1&page=4",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/advs.202309819",
       "impact": "15.1",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=342&no=1&page=4"
         }
+      ],
+      "legacyId": "342",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/advs.202309819"
       ]
     },
     {
@@ -1076,13 +1293,18 @@ const records={
       "dateLabel": "2024.06.11",
       "citation": "18(23), 15194-15203",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=343&no=1&page=4",
+      "url": "https://pubs.acs.org/doi/10.1021/acsnano.4c03316",
       "impact": "17.1",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=343&no=1&page=4"
         }
+      ],
+      "legacyId": "343",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/10.1021/acsnano.4c03316"
       ]
     },
     {
@@ -1096,13 +1318,18 @@ const records={
       "dateLabel": "2024.04",
       "citation": "122, 109315",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=340&no=1&page=4",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2211285524000636",
       "impact": "17.60",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=340&no=1&page=4"
         }
+      ],
+      "legacyId": "340",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S2211285524000636#fi…"
       ]
     },
     {
@@ -1116,7 +1343,7 @@ const records={
       "dateLabel": "2024.03.01",
       "citation": "20(9), 2306781",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=335&no=1&page=5",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/smll.202306781",
       "impact": "13.3",
       "note": "Selected as a Frontispiece paper",
       "sourceLinks": [
@@ -1124,6 +1351,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=335&no=1&page=5"
         }
+      ],
+      "legacyId": "335",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/smll.202306781"
       ]
     },
     {
@@ -1137,13 +1369,18 @@ const records={
       "dateLabel": "2024.02.27",
       "citation": "18(8), 6243-6255",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=338&no=1&page=5",
+      "url": "https://pubs.acs.org/doi/10.1021/acsnano.3c09640",
       "impact": "17.1",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=338&no=1&page=5"
         }
+      ],
+      "legacyId": "338",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/10.1021/acsnano.3c09640"
       ]
     },
     {
@@ -1157,13 +1394,18 @@ const records={
       "dateLabel": "2023.12.15",
       "citation": "118, 108952",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=334&no=1&page=5",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2211285523007899",
       "impact": "17.60",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=334&no=1&page=5"
         }
+      ],
+      "legacyId": "334",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S2211285523007899"
       ]
     },
     {
@@ -1177,7 +1419,7 @@ const records={
       "dateLabel": "2023.12.14",
       "citation": "11, 25308-25315",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=337&no=1&page=5",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2023/ta/d3ta05076a",
       "impact": "11.9",
       "note": "Invited for the special issue \"Celebrating the scientific accomplishments of RSC Fellows\"Selected as a Back Cover paper",
       "sourceLinks": [
@@ -1185,6 +1427,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=337&no=1&page=5"
         }
+      ],
+      "legacyId": "337",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/content/articlelanding/2023/ta/d3ta05076a"
       ]
     },
     {
@@ -1198,13 +1445,18 @@ const records={
       "dateLabel": "2023.12.12",
       "citation": "17(23), 23732-23745",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=333&no=1&page=5",
+      "url": "https://pubs.acs.org/doi/10.1021/acsnano.3c07566",
       "impact": "17.1",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=333&no=1&page=5"
         }
+      ],
+      "legacyId": "333",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/10.1021/acsnano.3c07566"
       ]
     },
     {
@@ -1218,7 +1470,7 @@ const records={
       "dateLabel": "2023.12",
       "citation": "44, 959-1055",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=336&no=1&page=5",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/bkcs.12790",
       "impact": "1.71",
       "note": "Invited for the special issue \"Recent Advancement in Materials Chemistry: Structure, Property, and Function\"",
       "sourceLinks": [
@@ -1226,6 +1478,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=336&no=1&page=5"
         }
+      ],
+      "legacyId": "336",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/bkcs.12790"
       ]
     },
     {
@@ -1239,13 +1496,18 @@ const records={
       "dateLabel": "2023.08",
       "citation": "36, 106689",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=331&no=1&page=5",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2352492823013806",
       "impact": "3.662",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=331&no=1&page=5"
         }
+      ],
+      "legacyId": "331",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S2352492823013806"
       ]
     },
     {
@@ -1259,13 +1521,18 @@ const records={
       "dateLabel": "2023.08",
       "citation": "113, 108566",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=329&no=1&page=5",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2211285523004032",
       "impact": "17.60",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=329&no=1&page=5"
         }
+      ],
+      "legacyId": "329",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S2211285523004032"
       ]
     },
     {
@@ -1279,7 +1546,7 @@ const records={
       "dateLabel": "2023.05.09",
       "citation": "17, 8622-8633",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=330&no=1&page=5",
+      "url": "https://pubs.acs.org/doi/10.1021/acsnano.3c01287",
       "impact": "18.027",
       "note": ".We",
       "sourceLinks": [
@@ -1287,6 +1554,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=330&no=1&page=5"
         }
+      ],
+      "legacyId": "330",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/10.1021/acsnano.3c01287"
       ]
     },
     {
@@ -1300,13 +1572,18 @@ const records={
       "dateLabel": "2023.05",
       "citation": "208, 290-302",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=328&no=1&page=5",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0008622323001926",
       "impact": "11.307",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=328&no=1&page=5"
         }
+      ],
+      "legacyId": "328",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0008622323001926"
       ]
     },
     {
@@ -1320,13 +1597,18 @@ const records={
       "dateLabel": "2022.12.05",
       "citation": "925, 166606",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=326&no=1&page=5",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0925838822029978",
       "impact": "5.316",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=326&no=1&page=5"
         }
+      ],
+      "legacyId": "326",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0925838822029978?dg…"
       ]
     },
     {
@@ -1340,13 +1622,18 @@ const records={
       "dateLabel": "2022.12",
       "citation": "14, 55",
       "publisher": "Springer",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=312&no=1&page=5",
+      "url": "https://link.springer.com/article/10.1007/s40820-022-00794-9",
       "impact": "23.655",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=312&no=1&page=5"
         }
+      ],
+      "legacyId": "312",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://link.springer.com/article/10.1007/s40820-022-00794-9"
       ]
     },
     {
@@ -1360,13 +1647,18 @@ const records={
       "dateLabel": "2022.11.01",
       "citation": "15, 4725-4737",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=317&no=1&page=5",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2022/ee/d1ee02940a",
       "impact": "39.714",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=317&no=1&page=5"
         }
+      ],
+      "legacyId": "317",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/content/articlelanding/2022/ee/d1ee02940a"
       ]
     },
     {
@@ -1380,13 +1672,18 @@ const records={
       "dateLabel": "2022.10.25",
       "citation": "16(10), 16452-16461",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=324&no=1&page=5",
+      "url": "https://pubs.acs.org/doi/10.1021/acsnano.2c05691",
       "impact": "18.027",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=324&no=1&page=5"
         }
+      ],
+      "legacyId": "324",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/10.1021/acsnano.2c05691"
       ]
     },
     {
@@ -1400,13 +1697,18 @@ const records={
       "dateLabel": "2022.10.15",
       "citation": "446, 136816",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=321&no=1&page=5",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1385894722023117",
       "impact": "16.744",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=321&no=1&page=5"
         }
+      ],
+      "legacyId": "321",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S1385894722023117"
       ]
     },
     {
@@ -1420,7 +1722,7 @@ const records={
       "dateLabel": "2022.10.06",
       "citation": "36(19), 11609-11618",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=322&no=1&page=6",
+      "url": "https://pubs.acs.org/doi/10.1021/acs.energyfuels.2c00894",
       "impact": "4.654",
       "note": "Invited for the special issue \"2022 Pioneers in Energy Research\"",
       "sourceLinks": [
@@ -1428,6 +1730,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=322&no=1&page=6"
         }
+      ],
+      "legacyId": "322",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/10.1021/acs.energyfuels.2c00894"
       ]
     },
     {
@@ -1441,7 +1748,7 @@ const records={
       "dateLabel": "2022.09.26",
       "citation": "9(4), 044005",
       "publisher": "IOP science",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=325&no=1&page=6",
+      "url": "https://iopscience.iop.org/article/10.1088/2053-1583/ac9241",
       "impact": "6.861",
       "note": "Invited for the special issue \"Focus on MXenes\"",
       "sourceLinks": [
@@ -1449,6 +1756,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=325&no=1&page=6"
         }
+      ],
+      "legacyId": "325",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://iopscience.iop.org/article/10.1088/2053-1583/ac9241"
       ]
     },
     {
@@ -1462,13 +1774,18 @@ const records={
       "dateLabel": "2022.09.05",
       "citation": "312, 121391",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=320&no=1&page=6",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0926337322003320",
       "impact": "24.319",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=320&no=1&page=6"
         }
+      ],
+      "legacyId": "320",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0926337322003320"
       ]
     },
     {
@@ -1482,13 +1799,18 @@ const records={
       "dateLabel": "2022.08.07",
       "citation": "10, 15508-15519",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=323&no=1&page=6",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2022/ta/d2ta02622h",
       "impact": "14.511",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=323&no=1&page=6"
         }
+      ],
+      "legacyId": "323",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/content/articlelanding/2022/ta/d2ta02622h"
       ]
     },
     {
@@ -1502,13 +1824,18 @@ const records={
       "dateLabel": "2022.08.05",
       "citation": "310, 121313",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=319&no=1&page=6",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0926337322002533",
       "impact": "24.319",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=319&no=1&page=6"
         }
+      ],
+      "legacyId": "319",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0926337322002533"
       ]
     },
     {
@@ -1522,13 +1849,18 @@ const records={
       "dateLabel": "2022.06.01",
       "citation": "437, 135415",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=315&no=1&page=6",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1385894722009184",
       "impact": "16.744",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=315&no=1&page=6"
         }
+      ],
+      "legacyId": "315",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S1385894722009184"
       ]
     },
     {
@@ -1542,13 +1874,18 @@ const records={
       "dateLabel": "2022.01.14",
       "citation": "9(2), 2103042",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=314&no=1&page=6",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/advs.202103042",
       "impact": "17.521",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=314&no=1&page=6"
         }
+      ],
+      "legacyId": "314",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/advs.202103042"
       ]
     },
     {
@@ -1562,13 +1899,18 @@ const records={
       "dateLabel": "2022.01.05",
       "citation": "9(1), 2103368",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=310&no=1&page=6",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/advs.202103368",
       "impact": "17.521",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=310&no=1&page=6"
         }
+      ],
+      "legacyId": "310",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/advs.202103368"
       ]
     },
     {
@@ -1582,13 +1924,18 @@ const records={
       "dateLabel": "2021.12.09",
       "citation": "33(49), 2104718",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=313&no=1&page=6",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/adma.202104718",
       "impact": "30.849",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=313&no=1&page=6"
         }
+      ],
+      "legacyId": "313",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/adma.202104718"
       ]
     },
     {
@@ -1602,7 +1949,7 @@ const records={
       "dateLabel": "2021.12.01",
       "citation": "16(2), 3937-3943",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=316&no=1&page=6",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/asia.202101013",
       "impact": "4.568",
       "note": "Invited for the special collection celebrating the 75th anniversary of the Korean Chemical Society",
       "sourceLinks": [
@@ -1610,6 +1957,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=316&no=1&page=6"
         }
+      ],
+      "legacyId": "316",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/asia.202101013"
       ]
     },
     {
@@ -1623,13 +1975,18 @@ const records={
       "dateLabel": "2021.11.25",
       "citation": "33(47), 2005922",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=308&no=1&page=6",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/adma.202005922",
       "impact": "30.849",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=308&no=1&page=6"
         }
+      ],
+      "legacyId": "308",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/adma.202005922"
       ]
     },
     {
@@ -1643,7 +2000,7 @@ const records={
       "dateLabel": "2021.05.25",
       "citation": "15(5), 8306-8318",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=306&no=1&page=6",
+      "url": "https://pubs.acs.org/doi/abs/10.1021/acsnano.0c09217",
       "impact": "15.881",
       "note": "Selected as a Supplementary Cover paper",
       "sourceLinks": [
@@ -1651,6 +2008,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=306&no=1&page=6"
         }
+      ],
+      "legacyId": "306",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/abs/10.1021/acsnano.0c09217"
       ]
     },
     {
@@ -1664,13 +2026,18 @@ const records={
       "dateLabel": "2021.05.12",
       "citation": "7(20), eabf2543",
       "publisher": "AAAS",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=296&no=1&page=6",
+      "url": "https://advances.sciencemag.org/content/7/20/eabf2543",
       "impact": "14.136",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=296&no=1&page=6"
         }
+      ],
+      "legacyId": "296",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://advances.sciencemag.org/content/7/20/eabf2543"
       ]
     },
     {
@@ -1684,7 +2051,7 @@ const records={
       "dateLabel": "2021.05.07",
       "citation": "5, 3549-5375",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=311&no=1&page=6",
+      "url": "https://pubs.rsc.org/en/Content/ArticleLanding/2021/QM/D1QM00128K",
       "impact": "6.482",
       "note": "Invited for the special issue \"Functional materials for sustainable future-vision from Korea scientists\"",
       "sourceLinks": [
@@ -1692,6 +2059,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=311&no=1&page=6"
         }
+      ],
+      "legacyId": "311",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/Content/ArticleLanding/2021/QM/D1QM00128K#!div…"
       ]
     },
     {
@@ -1705,7 +2077,7 @@ const records={
       "dateLabel": "2021.04.07",
       "citation": "8(7), 2004530",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=309&no=1&page=6",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/advs.202004530",
       "impact": "16.806",
       "note": "Selected as a Frontispiece paper",
       "sourceLinks": [
@@ -1713,6 +2085,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=309&no=1&page=6"
         }
+      ],
+      "legacyId": "309",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/advs.202004530"
       ]
     },
     {
@@ -1726,7 +2103,7 @@ const records={
       "dateLabel": "2021.02",
       "citation": "5 (2), 2000411",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=307&no=1&page=7",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/solr.202000411",
       "impact": "8.582",
       "note": "Selected as a Back Cover paper Invited for the special issue \"Solar Photocatalysis\"",
       "sourceLinks": [
@@ -1734,6 +2111,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=307&no=1&page=7"
         }
+      ],
+      "legacyId": "307",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/solr.202000411"
       ]
     },
     {
@@ -1747,13 +2129,18 @@ const records={
       "dateLabel": "2020.12",
       "citation": "78, 105255",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=301&no=1&page=7",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2211285520308338",
       "impact": "17.881",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=301&no=1&page=7"
         }
+      ],
+      "legacyId": "301",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S2211285520308338"
       ]
     },
     {
@@ -1767,13 +2154,18 @@ const records={
       "dateLabel": "2020.11.15",
       "citation": "277, 119191",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=297&no=1&page=7",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0926337320306068",
       "impact": "19.503",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=297&no=1&page=7"
         }
+      ],
+      "legacyId": "297",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0926337320306068"
       ]
     },
     {
@@ -1787,13 +2179,18 @@ const records={
       "dateLabel": "2020.10.15",
       "citation": "421, 213439",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=303&no=1&page=7",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0010854520301867",
       "impact": "22.315",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=303&no=1&page=7"
         }
+      ],
+      "legacyId": "303",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0010854520301867"
       ]
     },
     {
@@ -1807,13 +2204,18 @@ const records={
       "dateLabel": "2020.09.03",
       "citation": "30 (36), 2003849",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=304&no=1&page=7",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/adfm.202003849",
       "impact": "18.808",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=304&no=1&page=7"
         }
+      ],
+      "legacyId": "304",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/adfm.202003849"
       ]
     },
     {
@@ -1834,6 +2236,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=293&no=1&page=7"
         }
+      ],
+      "legacyId": "293",
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/abs/pii/S001085451930427…"
       ]
     },
     {
@@ -1847,13 +2253,18 @@ const records={
       "dateLabel": "2020.06.07",
       "citation": "12(21), 11759-11766",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=305&no=1&page=7",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2020/nr/d0nr02569k",
       "impact": "7.790",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=305&no=1&page=7"
         }
+      ],
+      "legacyId": "305",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/content/articlelanding/2020/nr/d0nr02569k#!div…"
       ]
     },
     {
@@ -1867,13 +2278,18 @@ const records={
       "dateLabel": "2020.05.18",
       "citation": "5, 1939-1966",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=302&no=1&page=7",
+      "url": "https://pubs.acs.org/doi/abs/10.1021/acsenergylett.0c00973",
       "impact": "23.101",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=302&no=1&page=7"
         }
+      ],
+      "legacyId": "302",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/abs/10.1021/acsenergylett.0c00973"
       ]
     },
     {
@@ -1887,13 +2303,18 @@ const records={
       "dateLabel": "2020.04.16",
       "citation": "3(5), 4812-4820",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=300&no=1&page=7",
+      "url": "https://pubs.acs.org/doi/abs/10.1021/acsaem.0c00419#",
       "impact": "6.024",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=300&no=1&page=7"
         }
+      ],
+      "legacyId": "300",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/abs/10.1021/acsaem.0c00419#"
       ]
     },
     {
@@ -1907,7 +2328,7 @@ const records={
       "dateLabel": "2020.03.26",
       "citation": "16(12), 1903265",
       "publisher": "Wiley",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=285&no=1&page=7",
+      "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/smll.201903265",
       "impact": "13.281",
       "note": "Selected as an Inside Front Cover paper",
       "sourceLinks": [
@@ -1915,6 +2336,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=285&no=1&page=7"
         }
+      ],
+      "legacyId": "285",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/abs/10.1002/smll.201903265"
       ]
     },
     {
@@ -1928,12 +2354,17 @@ const records={
       "dateLabel": "2020.02.12",
       "citation": "57, 119-134",
       "publisher": "The Korean Ceramic Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=295&no=1&page=7",
+      "url": "https://link.springer.com/article/10.1007/s43207-020-00023-2",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=295&no=1&page=7"
         }
+      ],
+      "legacyId": "295",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://link.springer.com/article/10.1007/s43207-020-00023-2"
       ]
     },
     {
@@ -1947,13 +2378,18 @@ const records={
       "dateLabel": "2020.01",
       "citation": "67, 104192",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=291&no=1&page=7",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2211285519308997",
       "impact": "17.881",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=291&no=1&page=7"
         }
+      ],
+      "legacyId": "291",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S2211285519308997"
       ]
     },
     {
@@ -1967,13 +2403,18 @@ const records={
       "dateLabel": "2019.12.18",
       "citation": "11 (24), 6099-6104",
       "publisher": "Wiley",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=294&no=1&page=7",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/cctc.201901386",
       "impact": "4.853",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=294&no=1&page=7"
         }
+      ],
+      "legacyId": "294",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/cctc.201901386"
       ]
     },
     {
@@ -1987,13 +2428,18 @@ const records={
       "dateLabel": "2019.12",
       "citation": "5(12), 1488-1497",
       "publisher": "Wiley",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=292&no=1&page=7",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/cnma.201900526",
       "impact": "3.384",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=292&no=1&page=7"
         }
+      ],
+      "legacyId": "292",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/cnma.201900526"
       ]
     },
     {
@@ -2007,12 +2453,17 @@ const records={
       "dateLabel": "2019.12",
       "citation": "2(4), 487-494",
       "publisher": "Springer",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=289&no=1&page=7",
+      "url": "https://link.springer.com/article/10.1007/s42247-019-00058-0",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=289&no=1&page=7"
         }
+      ],
+      "legacyId": "289",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://link.springer.com/article/10.1007/s42247-019-00058-0"
       ]
     },
     {
@@ -2026,13 +2477,18 @@ const records={
       "dateLabel": "2019.11.25",
       "citation": "257, 117875",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=286&no=1&page=8",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0926337319306216",
       "impact": "16.683",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=286&no=1&page=8"
         }
+      ],
+      "legacyId": "286",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0926337319306216"
       ]
     },
     {
@@ -2046,13 +2502,18 @@ const records={
       "dateLabel": "2019.10.05",
       "citation": "254, 523-530",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=284&no=1&page=8",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0926337319304552",
       "impact": "16.683",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=284&no=1&page=8"
         }
+      ],
+      "legacyId": "284",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0926337319304552"
       ]
     },
     {
@@ -2066,13 +2527,18 @@ const records={
       "dateLabel": "2019.09",
       "citation": "40, 150-190",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=268&no=1&page=8",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1389556717301508",
       "impact": "11.952",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=268&no=1&page=8"
         }
+      ],
+      "legacyId": "268",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S1389556717301508"
       ]
     },
     {
@@ -2086,13 +2552,18 @@ const records={
       "dateLabel": "2019.08.19",
       "citation": "58, 11860-11867",
       "publisher": "Wiley",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=288&no=1&page=8",
+      "url": "https://onlinelibrary.wiley.com/doi/epdf/10.1002/anie.201904246",
       "impact": "12.959",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=288&no=1&page=8"
         }
+      ],
+      "legacyId": "288",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/epdf/10.1002/anie.201904246"
       ]
     },
     {
@@ -2106,13 +2577,18 @@ const records={
       "dateLabel": "2019.07.01",
       "citation": "6, 2084-2093",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=290&no=1&page=8",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2019/en/c9en00500e",
       "impact": "7.683",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=290&no=1&page=8"
         }
+      ],
+      "legacyId": "290",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/content/articlelanding/2019/en/c9en00500e#!div…"
       ]
     },
     {
@@ -2126,7 +2602,7 @@ const records={
       "dateLabel": "2019.05.14",
       "citation": "7 (18), 10971-10979",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=287&no=1&page=8",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2019/ta/c9ta01532a",
       "impact": "11.301",
       "note": "Selected as an Inside Back Cover paper",
       "sourceLinks": [
@@ -2134,6 +2610,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=287&no=1&page=8"
         }
+      ],
+      "legacyId": "287",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/content/articlelanding/2019/ta/c9ta01532a#!div…"
       ]
     },
     {
@@ -2147,13 +2628,18 @@ const records={
       "dateLabel": "2019.03.27",
       "citation": "11 (12), 12121-12132",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=283&no=1&page=8",
+      "url": "https://pubs.acs.org/doi/10.1021/acsami.9b00566",
       "impact": "8.758",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=283&no=1&page=8"
         }
+      ],
+      "legacyId": "283",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/10.1021/acsami.9b00566"
       ]
     },
     {
@@ -2167,7 +2653,7 @@ const records={
       "dateLabel": "2019.01",
       "citation": "269, 354-360",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=279&no=1&page=8",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0022459618304420",
       "impact": "2.726",
       "note": "Dedicated to the occasion of the 70th birthday of Prof. Jin-Ho Choy",
       "sourceLinks": [
@@ -2175,6 +2661,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=279&no=1&page=8"
         }
+      ],
+      "legacyId": "279",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0022459618304420?dg…"
       ]
     },
     {
@@ -2188,13 +2679,18 @@ const records={
       "dateLabel": "2018.12.21",
       "citation": "57, 17135-17140",
       "publisher": "Wiley",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=277&no=1&page=8",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/anie.201811061",
       "impact": "12.257",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=277&no=1&page=8"
         }
+      ],
+      "legacyId": "277",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/10.1002/anie.201811061"
       ]
     },
     {
@@ -2208,13 +2704,18 @@ const records={
       "dateLabel": "2018.12.06",
       "citation": "14 (49), 1703481",
       "publisher": "Wiley",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=281&no=1&page=8",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/smll.201703481",
       "impact": "10.856",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=281&no=1&page=8"
         }
+      ],
+      "legacyId": "281",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/smll.201703481"
       ]
     },
     {
@@ -2228,7 +2729,7 @@ const records={
       "dateLabel": "2018.12.03",
       "citation": "57, 15984-15989",
       "publisher": "Wiley",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=280&no=1&page=8",
+      "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/anie.201809205",
       "impact": "12.257",
       "note": "Selected as a Frontispiece paper",
       "sourceLinks": [
@@ -2236,6 +2737,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=280&no=1&page=8"
         }
+      ],
+      "legacyId": "280",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/abs/10.1002/anie.201809205"
       ]
     },
     {
@@ -2249,13 +2755,18 @@ const records={
       "dateLabel": "2018.11.15",
       "citation": "236, 107-116",
       "publisher": "ELSEVIER",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=267&no=1&page=8",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0926337318304284",
       "impact": "14.229",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=267&no=1&page=8"
         }
+      ],
+      "legacyId": "267",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0926337318304284"
       ]
     },
     {
@@ -2269,13 +2780,18 @@ const records={
       "dateLabel": "2018.11.14",
       "citation": "18 (11), 7350–735",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=278&no=1&page=8",
+      "url": "https://pubs.acs.org/doi/10.1021/acs.nanolett.8b03627",
       "impact": "12.279",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=278&no=1&page=8"
         }
+      ],
+      "legacyId": "278",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/10.1021/acs.nanolett.8b03627"
       ]
     },
     {
@@ -2289,13 +2805,18 @@ const records={
       "dateLabel": "2018.11",
       "citation": "53, 841-848",
       "publisher": "Elsevier",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=271&no=1&page=8",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2211285518306992",
       "impact": "15.548",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=271&no=1&page=8"
         }
+      ],
+      "legacyId": "271",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S2211285518306992?vi…"
       ]
     },
     {
@@ -2309,13 +2830,18 @@ const records={
       "dateLabel": "2018.10.03",
       "citation": "10 (39), 33112–33123",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=262&no=1&page=8",
+      "url": "https://pubs.acs.org/doi/10.1021/acsami.8b07031",
       "impact": "8.456",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=262&no=1&page=8"
         }
+      ],
+      "legacyId": "262",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/10.1021/acsami.8b07031"
       ]
     },
     {
@@ -2329,12 +2855,17 @@ const records={
       "dateLabel": "2018.09",
       "citation": "2, 1800092",
       "publisher": "Wiley",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=272&no=1&page=9",
+      "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/solr.201800092",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=272&no=1&page=9"
         }
+      ],
+      "legacyId": "272",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://onlinelibrary.wiley.com/doi/abs/10.1002/solr.201800092"
       ]
     },
     {
@@ -2348,13 +2879,18 @@ const records={
       "dateLabel": "2018.08.21",
       "citation": "6 (31), 15237-15244",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=273&no=1&page=9",
+      "url": "https://pubs.rsc.org/en/content/articlelanding/2018/ta/c8ta04167a",
       "impact": "10.733",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=273&no=1&page=9"
         }
+      ],
+      "legacyId": "273",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.rsc.org/en/content/articlelanding/2018/ta/c8ta04167a#!div…"
       ]
     },
     {
@@ -2368,7 +2904,7 @@ const records={
       "dateLabel": "2018.07.23",
       "citation": "10, 659-669",
       "publisher": "Nature Publishing Group",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=258&no=1&page=9",
+      "url": "https://www.nature.com/articles/s41427-018-0060-3",
       "impact": "8.052",
       "note": "Selected as a Featured Article",
       "sourceLinks": [
@@ -2376,6 +2912,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=258&no=1&page=9"
         }
+      ],
+      "legacyId": "258",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.nature.com/articles/s41427-018-0060-3"
       ]
     },
     {
@@ -2389,13 +2930,18 @@ const records={
       "dateLabel": "2018.07.14",
       "citation": "6 (26), 12565-12573",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=270&no=1&page=9",
+      "url": "http://pubs.rsc.org/en/content/articlelanding/2018/ta/c8ta00502h",
       "impact": "10.733",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=270&no=1&page=9"
         }
+      ],
+      "legacyId": "270",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/content/articlelanding/2018/ta/c8ta00502h#!divA…"
       ]
     },
     {
@@ -2409,13 +2955,18 @@ const records={
       "dateLabel": "2018.06",
       "citation": "201, p 676-686",
       "publisher": "ELSEVIER",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=266&no=1&page=9",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0045653518304545",
       "impact": "5.108",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=266&no=1&page=9"
         }
+      ],
+      "legacyId": "266",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.sciencedirect.com/science/article/pii/S0045653518304545"
       ]
     },
     {
@@ -2429,7 +2980,7 @@ const records={
       "dateLabel": "2018.04.25",
       "citation": "28, 1707106",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=263&no=1&page=9",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201707106/full",
       "impact": "15.621",
       "note": "Selected as an Inside Back Cover paper",
       "sourceLinks": [
@@ -2437,6 +2988,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=263&no=1&page=9"
         }
+      ],
+      "legacyId": "263",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201707106/full"
       ]
     },
     {
@@ -2450,7 +3006,7 @@ const records={
       "dateLabel": "2018.04.03",
       "citation": "24, 4757-4773",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=251&no=1&page=9",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/chem.201704284/abstract",
       "impact": "5.160",
       "note": "Selected as a Frontispiece paper",
       "sourceLinks": [
@@ -2458,6 +3014,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=251&no=1&page=9"
         }
+      ],
+      "legacyId": "251",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/chem.201704284/abstract"
       ]
     },
     {
@@ -2471,13 +3032,18 @@ const records={
       "dateLabel": "2018.04.13",
       "citation": "3, p 952–960",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=265&no=1&page=9",
+      "url": "https://pubs.acs.org/doi/abs/10.1021/acsenergylett.8b00134",
       "impact": "16.331",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=265&no=1&page=9"
         }
+      ],
+      "legacyId": "265",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://pubs.acs.org/doi/abs/10.1021/acsenergylett.8b00134?mi=aayia761…"
       ]
     },
     {
@@ -2491,13 +3057,18 @@ const records={
       "dateLabel": "2018.03.15",
       "citation": "8, 1702037",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=252&no=1&page=9",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/aenm.201702037/full",
       "impact": "24.884",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=252&no=1&page=9"
         }
+      ],
+      "legacyId": "252",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/aenm.201702037/full"
       ]
     },
     {
@@ -2511,7 +3082,7 @@ const records={
       "dateLabel": "2018.03.07",
       "citation": "47, p 2949-2955",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=253&no=1&page=9",
+      "url": "http://pubs.rsc.org/en/Content/ArticleLanding/2018/DT/C7DT03466K",
       "impact": "4.052",
       "note": "Selected as a Back Cover paper",
       "sourceLinks": [
@@ -2519,6 +3090,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=253&no=1&page=9"
         }
+      ],
+      "legacyId": "253",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/Content/ArticleLanding/2018/DT/C7DT03466K#!divA…"
       ]
     },
     {
@@ -2532,13 +3108,18 @@ const records={
       "dateLabel": "2018.02.09",
       "citation": "3 (2), 412-419",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=255&no=1&page=9",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/acsenergylett.7b01202",
       "impact": "16.331",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=255&no=1&page=9"
         }
+      ],
+      "legacyId": "255",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/acsenergylett.7b01202"
       ]
     },
     {
@@ -2552,13 +3133,18 @@ const records={
       "dateLabel": "2018.01.24",
       "citation": "10 (3), p 2688–2700",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=254&no=1&page=9",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/acsami.7b13224",
       "impact": "8.456",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=254&no=1&page=9"
         }
+      ],
+      "legacyId": "254",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/acsami.7b13224"
       ]
     },
     {
@@ -2572,13 +3158,18 @@ const records={
       "dateLabel": "2017.12",
       "citation": "28 (24), 8994–19002",
       "publisher": "Springer US",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=250&no=1&page=9",
+      "url": "https://link.springer.com/article/10.1007/s10854-017-7853-y",
       "impact": "2.195",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=250&no=1&page=9"
         }
+      ],
+      "legacyId": "250",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://link.springer.com/article/10.1007/s10854-017-7853-y"
       ]
     },
     {
@@ -2592,13 +3183,18 @@ const records={
       "dateLabel": "2017.12.05",
       "citation": "218, 349-358",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=249&no=1&page=9",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0926337317306100",
       "impact": "14.229",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=249&no=1&page=9"
         }
+      ],
+      "legacyId": "249",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0926337317306100"
       ]
     },
     {
@@ -2612,13 +3208,18 @@ const records={
       "dateLabel": "2017.09.14",
       "citation": "",
       "publisher": "(19), 5028-5037. · Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=248&no=1&page=9",
+      "url": "http://pubs.rsc.org/en/content/articlelanding/2017/ce/c7ce00781g",
       "impact": "3.382",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=248&no=1&page=9"
         }
+      ],
+      "legacyId": "248",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/content/articlelanding/2017/ce/c7ce00781g#!divA…"
       ]
     },
     {
@@ -2632,13 +3233,18 @@ const records={
       "dateLabel": "2017.09.14",
       "citation": "",
       "publisher": "(9), 12416-12424. · Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=247&no=1&page=10",
+      "url": "http://pubs.rsc.org/en/content/articlelanding/2017/nr/c7nr03598e",
       "impact": "6.970",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=247&no=1&page=10"
         }
+      ],
+      "legacyId": "247",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/content/articlelanding/2017/nr/c7nr03598e#!divA…"
       ]
     },
     {
@@ -2652,13 +3258,18 @@ const records={
       "dateLabel": "2017.06.29",
       "citation": "121 (28), 15008-15016.",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=246&no=1&page=10",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/acs.jpcc.7b02560",
       "impact": "4.309",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=246&no=1&page=10"
         }
+      ],
+      "legacyId": "246",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/acs.jpcc.7b02560"
       ]
     },
     {
@@ -2672,13 +3283,18 @@ const records={
       "dateLabel": "2017.06.12",
       "citation": "56 (25), 7093-7096.",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=244&no=1&page=10",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/anie.201701738/abstract",
       "impact": "12.257",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=244&no=1&page=10"
         }
+      ],
+      "legacyId": "244",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/anie.201701738/abstract"
       ]
     },
     {
@@ -2692,7 +3308,7 @@ const records={
       "dateLabel": "2017.05.11",
       "citation": "23 (27), 6544-6551.",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=243&no=1&page=10",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/chem.201605192/abstract",
       "impact": "5.160",
       "note": "Selected as a Cover & VIP paper",
       "sourceLinks": [
@@ -2700,6 +3316,11 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=243&no=1&page=10"
         }
+      ],
+      "legacyId": "243",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/chem.201605192/abstract"
       ]
     },
     {
@@ -2713,13 +3334,18 @@ const records={
       "dateLabel": "2017.05.01",
       "citation": "235, 720-729",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=241&no=1&page=10",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0013468617306175",
       "impact": "5.383",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=241&no=1&page=10"
         }
+      ],
+      "legacyId": "241",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0013468617306175"
       ]
     },
     {
@@ -2733,8 +3359,13 @@ const records={
       "dateLabel": "2017.03",
       "citation": "100 (3), 1098-1107",
       "publisher": "Willy VCH",
-      "url": "",
-      "impact": "3.094"
+      "url": "http://onlinelibrary.wiley.com/doi/10.1111/jace.14685/abstract",
+      "impact": "3.094",
+      "legacyId": "240",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1111/jace.14685/abstract"
+      ]
     },
     {
       "num": 230,
@@ -2747,13 +3378,18 @@ const records={
       "dateLabel": "2017.03.01",
       "citation": "",
       "publisher": "(4), 521-529. · Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=239&no=1&page=10",
+      "url": "http://pubs.rsc.org/en/Content/ArticleLanding/2016/QI/C6QI00446F",
       "impact": "5.934",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=239&no=1&page=10"
         }
+      ],
+      "legacyId": "239",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/Content/ArticleLanding/2016/QI/C6QI00446F#!divA…"
       ]
     },
     {
@@ -2767,13 +3403,18 @@ const records={
       "dateLabel": "2017.02.14",
       "citation": "29 (3), 1028-1035.",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=238&no=1&page=10",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/acs.chemmater.6b03788",
       "impact": "10.159",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=238&no=1&page=10"
         }
+      ],
+      "legacyId": "238",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/acs.chemmater.6b03788"
       ]
     },
     {
@@ -2787,13 +3428,18 @@ const records={
       "dateLabel": "2017.01.25",
       "citation": "9 (3), 2249–2260.",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=237&no=1&page=10",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/acsami.6b11220",
       "impact": "8.456",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=237&no=1&page=10"
         }
+      ],
+      "legacyId": "237",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/acsami.6b11220"
       ]
     },
     {
@@ -2807,13 +3453,18 @@ const records={
       "dateLabel": "2017.01.14",
       "citation": "",
       "publisher": "(9), 792-801. · Royal Society of Chemistry.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=236&no=1&page=10",
+      "url": "http://pubs.rsc.org/en/Content/ArticleLanding/2016/NR/C6NR08614D",
       "impact": "6.970",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=236&no=1&page=10"
         }
+      ],
+      "legacyId": "236",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/Content/ArticleLanding/2016/NR/C6NR08614D#!divA…"
       ]
     },
     {
@@ -2827,12 +3478,17 @@ const records={
       "dateLabel": "2016.10.10",
       "citation": "6 (100), 98528-98535",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=235&no=1&page=10",
+      "url": "http://pubs.rsc.org/en/content/articlelanding/2016/ra/c6ra24140a",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=235&no=1&page=10"
         }
+      ],
+      "legacyId": "235",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/content/articlelanding/2016/ra/c6ra24140a#!divA…"
       ]
     },
     {
@@ -2846,12 +3502,17 @@ const records={
       "dateLabel": "2016.09.30",
       "citation": "120(41), 23421-23429",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=234&no=1&page=10",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/acs.jpcc.6b08065",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=234&no=1&page=10"
         }
+      ],
+      "legacyId": "234",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/acs.jpcc.6b08065"
       ]
     },
     {
@@ -2865,12 +3526,17 @@ const records={
       "dateLabel": "2016.09.15",
       "citation": "179, 217-221",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=233&no=1&page=10",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0167577X1630742X",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=233&no=1&page=10"
         }
+      ],
+      "legacyId": "233",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0167577X1630742X"
       ]
     },
     {
@@ -2884,12 +3550,17 @@ const records={
       "dateLabel": "2016.09.07",
       "citation": "3 (20), 1600661-1600670",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=232&no=1&page=10",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/admi.201600661/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=232&no=1&page=10"
         }
+      ],
+      "legacyId": "232",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/admi.201600661/abstract"
       ]
     },
     {
@@ -2903,12 +3574,17 @@ const records={
       "dateLabel": "2016.09.01",
       "citation": "178, 79-82",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=231&no=1&page=10",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0167577X16306589",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=231&no=1&page=10"
         }
+      ],
+      "legacyId": "231",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0167577X16306589"
       ]
     },
     {
@@ -2922,12 +3598,17 @@ const records={
       "dateLabel": "2016.08",
       "citation": "240, 115-121",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=230&no=1&page=11",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0022459616302080",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=230&no=1&page=11"
         }
+      ],
+      "legacyId": "230",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0022459616302080"
       ]
     },
     {
@@ -2941,12 +3622,17 @@ const records={
       "dateLabel": "2016.07.18",
       "citation": "55(30), 8546-8550",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=229&no=1&page=11",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/anie.201601494/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=229&no=1&page=11"
         }
+      ],
+      "legacyId": "229",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/anie.201601494/abstract;jse…"
       ]
     },
     {
@@ -2960,12 +3646,17 @@ const records={
       "dateLabel": "2016.06.20",
       "citation": "204, 60-68",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=228&no=1&page=11",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0013468616308428",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=228&no=1&page=11"
         }
+      ],
+      "legacyId": "228",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0013468616308428"
       ]
     },
     {
@@ -2979,12 +3670,17 @@ const records={
       "dateLabel": "2016.05.23",
       "citation": "120(22), 11786-11796",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=227&no=1&page=11",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/acs.jpcc.6b02257",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=227&no=1&page=11"
         }
+      ],
+      "legacyId": "227",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/acs.jpcc.6b02257"
       ]
     },
     {
@@ -2998,12 +3694,17 @@ const records={
       "dateLabel": "2016.04.27",
       "citation": "8(21), 13360-13372",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=226&no=1&page=11",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/acsami.6b00208",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=226&no=1&page=11"
         }
+      ],
+      "legacyId": "226",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/acsami.6b00208"
       ]
     },
     {
@@ -3017,12 +3718,17 @@ const records={
       "dateLabel": "2016.04.08",
       "citation": "120(16), 8451-8460",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=225&no=1&page=11",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/acs.jpcc.6b00841",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=225&no=1&page=11"
         }
+      ],
+      "legacyId": "225",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/acs.jpcc.6b00841"
       ]
     },
     {
@@ -3036,12 +3742,17 @@ const records={
       "dateLabel": "2016.02.24",
       "citation": "6, 21993-22004",
       "publisher": "Nature Publishing Group",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=224&no=1&page=11",
+      "url": "https://www.nature.com/articles/srep21993",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=224&no=1&page=11"
         }
+      ],
+      "legacyId": "224",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.nature.com/articles/srep21993"
       ]
     },
     {
@@ -3055,12 +3766,17 @@ const records={
       "dateLabel": "2016.01",
       "citation": "4 (1), 178-184",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=223&no=1&page=11",
+      "url": "http://pubs.rsc.org/en/Content/ArticleLanding/2015/TC/C5TC03815D",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=223&no=1&page=11"
         }
+      ],
+      "legacyId": "223",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/Content/ArticleLanding/2015/TC/C5TC03815D#!divA…"
       ]
     },
     {
@@ -3074,12 +3790,17 @@ const records={
       "dateLabel": "2016.01",
       "citation": "143, 64-70",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=222&no=1&page=11",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0045653515002921",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=222&no=1&page=11"
         }
+      ],
+      "legacyId": "222",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0045653515002921"
       ]
     },
     {
@@ -3093,13 +3814,18 @@ const records={
       "dateLabel": "2015.11.18",
       "citation": "11(43), 5771-5780",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=221&no=1&page=11",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/smll.201501806/abstract",
       "note": "Selected as a Cover paper",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=221&no=1&page=11"
         }
+      ],
+      "legacyId": "221",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/smll.201501806/abstract"
       ]
     },
     {
@@ -3113,12 +3839,17 @@ const records={
       "dateLabel": "2015.10.02",
       "citation": "137(40), 12776-12779",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=220&no=1&page=11",
+      "url": "http://pubs.acs.org/doi/full/10.1021/jacs.5b07888",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=220&no=1&page=11"
         }
+      ],
+      "legacyId": "220",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/full/10.1021/jacs.5b07888"
       ]
     },
     {
@@ -3132,12 +3863,17 @@ const records={
       "dateLabel": "2015.10",
       "citation": "230, 175-181",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=219&no=1&page=11",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0022459615300578",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=219&no=1&page=11"
         }
+      ],
+      "legacyId": "219",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0022459615300578"
       ]
     },
     {
@@ -3151,12 +3887,17 @@ const records={
       "dateLabel": "2015.09.10",
       "citation": "176, 188-196",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=218&no=1&page=11",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0013468615300360",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=218&no=1&page=11"
         }
+      ],
+      "legacyId": "218",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0013468615300360"
       ]
     },
     {
@@ -3170,13 +3911,18 @@ const records={
       "dateLabel": "2015.08.26",
       "citation": "11(32), 3921-3931",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=217&no=1&page=11",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/smll.201500286/abstract",
       "note": "Selected as a Cover paper",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=217&no=1&page=11"
         }
+      ],
+      "legacyId": "217",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/smll.201500286/abstract;jse…"
       ]
     },
     {
@@ -3190,12 +3936,17 @@ const records={
       "dateLabel": "2015.08.20",
       "citation": "174, 391-399",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=216&no=1&page=11",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0013468615013717",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=216&no=1&page=11"
         }
+      ],
+      "legacyId": "216",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0013468615013717"
       ]
     },
     {
@@ -3209,13 +3960,18 @@ const records={
       "dateLabel": "2015.08.19",
       "citation": "25(31), 4948-4955",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=215&no=1&page=12",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201501478/abstract",
       "note": "Selected as a Cover paper",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=215&no=1&page=12"
         }
+      ],
+      "legacyId": "215",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201501478/abstract"
       ]
     },
     {
@@ -3229,12 +3985,17 @@ const records={
       "dateLabel": "2015.08.10",
       "citation": "7(33), 18679-18688",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=214&no=1&page=12",
+      "url": "http://pubs.acs.org/doi/10.1021/acsami.5b05154",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=214&no=1&page=12"
         }
+      ],
+      "legacyId": "214",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/10.1021/acsami.5b05154"
       ]
     },
     {
@@ -3248,12 +4009,17 @@ const records={
       "dateLabel": "2015.07.10",
       "citation": "170, 48-56",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=213&no=1&page=12",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0013468615010142",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=213&no=1&page=12"
         }
+      ],
+      "legacyId": "213",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0013468615010142"
       ]
     },
     {
@@ -3267,12 +4033,17 @@ const records={
       "dateLabel": "2015.06.08",
       "citation": "5, 11057-11069",
       "publisher": "Nature Publishing Group",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=212&no=1&page=12",
+      "url": "https://www.nature.com/articles/srep11057",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=212&no=1&page=12"
         }
+      ],
+      "legacyId": "212",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.nature.com/articles/srep11057"
       ]
     },
     {
@@ -3286,12 +4057,17 @@ const records={
       "dateLabel": "2015.05.06",
       "citation": "25 (17), 2573-2582",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=211&no=1&page=12",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201500299/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=211&no=1&page=12"
         }
+      ],
+      "legacyId": "211",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201500299/abstract"
       ]
     },
     {
@@ -3305,12 +4081,17 @@ const records={
       "dateLabel": "2015.03",
       "citation": "2015 (7), 1198-1202",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=210&no=1&page=12",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/ejic.201402480/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=210&no=1&page=12"
         }
+      ],
+      "legacyId": "210",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/ejic.201402480/abstract"
       ]
     },
     {
@@ -3324,12 +4105,17 @@ const records={
       "dateLabel": "2015.02.10",
       "citation": "5 (25), 19259-19263",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=209&no=1&page=12",
+      "url": "http://pubs.rsc.org/en/Content/ArticleLanding/2015/RA/c5ra00309a",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=209&no=1&page=12"
         }
+      ],
+      "legacyId": "209",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/Content/ArticleLanding/2015/RA/c5ra00309a#!divA…"
       ]
     },
     {
@@ -3343,12 +4129,17 @@ const records={
       "dateLabel": "2014.12.15",
       "citation": "20 (51), 17004-17010",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=208&no=1&page=12",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/chem.201404472/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=208&no=1&page=12"
         }
+      ],
+      "legacyId": "208",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/chem.201404472/abstract;jse…"
       ]
     },
     {
@@ -3362,12 +4153,17 @@ const records={
       "dateLabel": "2014.11.17",
       "citation": "20 (47), 15459-15466",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=207&no=1&page=12",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/chem.201403871/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=207&no=1&page=12"
         }
+      ],
+      "legacyId": "207",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/chem.201403871/abstract"
       ]
     },
     {
@@ -3381,12 +4177,17 @@ const records={
       "dateLabel": "2014.11.13",
       "citation": "5 (23), 4149-4161",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=206&no=1&page=12",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jz502038g",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=206&no=1&page=12"
         }
+      ],
+      "legacyId": "206",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jz502038g"
       ]
     },
     {
@@ -3400,12 +4201,17 @@ const records={
       "dateLabel": "2014.08.04",
       "citation": "20 (32), 10011-10019",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=205&no=1&page=12",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/chem.201402726/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=205&no=1&page=12"
         }
+      ],
+      "legacyId": "205",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/chem.201402726/abstract"
       ]
     },
     {
@@ -3419,12 +4225,17 @@ const records={
       "dateLabel": "2014.08.01",
       "citation": "136, 483-492",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=204&no=1&page=12",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0013468614011232",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=204&no=1&page=12"
         }
+      ],
+      "legacyId": "204",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0013468614011232"
       ]
     },
     {
@@ -3438,12 +4249,17 @@ const records={
       "dateLabel": "2014.07.11",
       "citation": "836, 53-60",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=203&no=1&page=12",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0003267014006631",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=203&no=1&page=12"
         }
+      ],
+      "legacyId": "203",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0003267014006631"
       ]
     },
     {
@@ -3457,12 +4273,17 @@ const records={
       "dateLabel": "2014.05.01",
       "citation": "40 (4), 5861-5867",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=202&no=1&page=12",
+      "url": "http://www.sciencedirect.com/science/article/pii/S027288421301482X",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=202&no=1&page=12"
         }
+      ],
+      "legacyId": "202",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S027288421301482X"
       ]
     },
     {
@@ -3476,13 +4297,18 @@ const records={
       "dateLabel": "2014.04.23",
       "citation": "24 (16), 2288-2294",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=201&no=1&page=12",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201303040/abstract",
       "note": "Selected as a Cover paper",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=201&no=1&page=12"
         }
+      ],
+      "legacyId": "201",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201303040/abstract"
       ]
     },
     {
@@ -3496,12 +4322,17 @@ const records={
       "dateLabel": "2014.04.22",
       "citation": "20 (17), 5132-5140",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=200&no=1&page=13",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/chem.201304009/full",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=200&no=1&page=13"
         }
+      ],
+      "legacyId": "200",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/chem.201304009/full"
       ]
     },
     {
@@ -3515,12 +4346,17 @@ const records={
       "dateLabel": "2014.03.24",
       "citation": "43 (27), 10566-10573",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=199&no=1&page=13",
+      "url": "http://pubs.rsc.org/en/Content/ArticleLanding/2014/DT/c4dt00018h",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=199&no=1&page=13"
         }
+      ],
+      "legacyId": "199",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/Content/ArticleLanding/2014/DT/c4dt00018h#!divA…"
       ]
     },
     {
@@ -3534,13 +4370,18 @@ const records={
       "dateLabel": "2014.01.09",
       "citation": "118(8), 3847-3863",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=198&no=1&page=13",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp410626y",
       "note": "Selected as a Cover paper",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=198&no=1&page=13"
         }
+      ],
+      "legacyId": "198",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp410626y"
       ]
     },
     {
@@ -3554,12 +4395,17 @@ const records={
       "dateLabel": "2014.01.01",
       "citation": "114, 152-155",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=197&no=1&page=13",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0167577X13013359",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=197&no=1&page=13"
         }
+      ],
+      "legacyId": "197",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0167577X13013359"
       ]
     },
     {
@@ -3573,12 +4419,17 @@ const records={
       "dateLabel": "2013.12.02",
       "citation": "117 (50), 26509-26516",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=196&no=1&page=13",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp4101784",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=196&no=1&page=13"
         }
+      ],
+      "legacyId": "196",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp4101784"
       ]
     },
     {
@@ -3592,12 +4443,17 @@ const records={
       "dateLabel": "2013.10.01",
       "citation": "38 (10-11), 1442-1486",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=195&no=1&page=13",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0079670013000488",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=195&no=1&page=13"
         }
+      ],
+      "legacyId": "195",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0079670013000488"
       ]
     },
     {
@@ -3611,12 +4467,17 @@ const records={
       "dateLabel": "2013.09.20",
       "citation": "23 (35), 4377-4385",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=194&no=1&page=13",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201300071/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=194&no=1&page=13"
         }
+      ],
+      "legacyId": "194",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201300071/abstract"
       ]
     },
     {
@@ -3630,12 +4491,17 @@ const records={
       "dateLabel": "2013.09.15",
       "citation": "114, 221-224",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=193&no=1&page=13",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0167577X13006988",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=193&no=1&page=13"
         }
+      ],
+      "legacyId": "193",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0167577X13006988"
       ]
     },
     {
@@ -3649,12 +4515,17 @@ const records={
       "dateLabel": "2013.07.01",
       "citation": "96 (7), 2225-2229",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=192&no=1&page=13",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1111/jace.12323/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=192&no=1&page=13"
         }
+      ],
+      "legacyId": "192",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1111/jace.12323/abstract"
       ]
     },
     {
@@ -3668,12 +4539,17 @@ const records={
       "dateLabel": "2013.06.26",
       "citation": "3, 2080-2087",
       "publisher": "Nature Publishing Group",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=191&no=1&page=13",
+      "url": "https://www.nature.com/articles/srep02080",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=191&no=1&page=13"
         }
+      ],
+      "legacyId": "191",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.nature.com/articles/srep02080"
       ]
     },
     {
@@ -3687,12 +4563,17 @@ const records={
       "dateLabel": "2013.05.27",
       "citation": "19 (22), 7109-7117",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=190&no=1&page=13",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/chem.201300001/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=190&no=1&page=13"
         }
+      ],
+      "legacyId": "190",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/chem.201300001/abstract"
       ]
     },
     {
@@ -3706,12 +4587,17 @@ const records={
       "dateLabel": "2013.05.01",
       "citation": "39, S611-S614",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=189&no=1&page=13",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0272884212011091",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=189&no=1&page=13"
         }
+      ],
+      "legacyId": "189",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0272884212011091"
       ]
     },
     {
@@ -3725,12 +4611,17 @@ const records={
       "dateLabel": "2013.05.01",
       "citation": "33 (5), 907-911",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=188&no=1&page=13",
+      "url": "http://www.sciencedirect.com/science/article/pii/S095522191200670X",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=188&no=1&page=13"
         }
+      ],
+      "legacyId": "188",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S095522191200670X"
       ]
     },
     {
@@ -3744,12 +4635,17 @@ const records={
       "dateLabel": "2013.03.01",
       "citation": "6 (3), 1008-1017",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=187&no=1&page=13",
+      "url": "http://pubs.rsc.org/en/Content/ArticleLanding/2013/EE/c3ee23989f",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=187&no=1&page=13"
         }
+      ],
+      "legacyId": "187",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/Content/ArticleLanding/2013/EE/c3ee23989f#!divA…"
       ]
     },
     {
@@ -3763,12 +4659,17 @@ const records={
       "dateLabel": "2013.03.01",
       "citation": "92, 188-196",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=186&no=1&page=13",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0013468613000418",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=186&no=1&page=13"
         }
+      ],
+      "legacyId": "186",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0013468613000418"
       ]
     },
     {
@@ -3782,12 +4683,17 @@ const records={
       "dateLabel": "2013.02.01",
       "citation": "96 (2), 491-495",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=185&no=1&page=14",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1111/jace.12052/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=185&no=1&page=14"
         }
+      ],
+      "legacyId": "185",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1111/jace.12052/abstract"
       ]
     },
     {
@@ -3801,12 +4707,17 @@ const records={
       "dateLabel": "2013.02.01",
       "citation": "6 (2), 608-617",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=184&no=1&page=14",
+      "url": "http://pubs.rsc.org/en/Content/ArticleLanding/2013/EE/c2ee22739h",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=184&no=1&page=14"
         }
+      ],
+      "legacyId": "184",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/Content/ArticleLanding/2013/EE/c2ee22739h#!divA…"
       ]
     },
     {
@@ -3820,12 +4731,17 @@ const records={
       "dateLabel": "2013.01.10",
       "citation": "3, 1050",
       "publisher": "Nature Publishing Group",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=183&no=1&page=14",
+      "url": "https://www.nature.com/articles/srep01050",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=183&no=1&page=14"
         }
+      ],
+      "legacyId": "183",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.nature.com/articles/srep01050"
       ]
     },
     {
@@ -3839,12 +4755,17 @@ const records={
       "dateLabel": "2013.01.04",
       "citation": "1 (5), 1646-1650",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=182&no=1&page=14",
+      "url": "http://pubs.rsc.org/en/Content/ArticleLanding/2013/TA/c2ta00466f",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=182&no=1&page=14"
         }
+      ],
+      "legacyId": "182",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/Content/ArticleLanding/2013/TA/c2ta00466f#!divA…"
       ]
     },
     {
@@ -3858,12 +4779,17 @@ const records={
       "dateLabel": "2012.12.01",
       "citation": "47 (12), 4510-4513",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=181&no=1&page=14",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0025540812006563",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=181&no=1&page=14"
         }
+      ],
+      "legacyId": "181",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0025540812006563"
       ]
     },
     {
@@ -3877,12 +4803,17 @@ const records={
       "dateLabel": "2012.12.01",
       "citation": "73 (12), 1492-1495",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=180&no=1&page=14",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0022369712000388",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=180&no=1&page=14"
         }
+      ],
+      "legacyId": "180",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0022369712000388"
       ]
     },
     {
@@ -3896,12 +4827,17 @@ const records={
       "dateLabel": "2012.12.01",
       "citation": "73 (12), 1444-1447",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=179&no=1&page=14",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0022369711003611",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=179&no=1&page=14"
         }
+      ],
+      "legacyId": "179",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0022369711003611"
       ]
     },
     {
@@ -3915,12 +4851,17 @@ const records={
       "dateLabel": "2012.10.22",
       "citation": "18 (43), 13800-13809",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=178&no=1&page=14",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/chem.201200551/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=178&no=1&page=14"
         }
+      ],
+      "legacyId": "178",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/chem.201200551/abstract"
       ]
     },
     {
@@ -3934,12 +4875,17 @@ const records={
       "dateLabel": "2012.07.15",
       "citation": "74, 59-64",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=177&no=1&page=14",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0013468612005701",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=177&no=1&page=14"
         }
+      ],
+      "legacyId": "177",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0013468612005701"
       ]
     },
     {
@@ -3953,12 +4899,17 @@ const records={
       "dateLabel": "2012.07.15",
       "citation": "74, 46-52",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=176&no=1&page=14",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0013468612004756",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=176&no=1&page=14"
         }
+      ],
+      "legacyId": "176",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0013468612004756"
       ]
     },
     {
@@ -3978,6 +4929,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=175&no=1&page=14"
         }
+      ],
+      "legacyId": "175",
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1111/j.1551-2916.2012.05222.x/ab…"
       ]
     },
     {
@@ -3991,12 +4946,17 @@ const records={
       "dateLabel": "2012.04.10",
       "citation": "8 (7), 1038-1048",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=174&no=1&page=14",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/smll.201101703/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=174&no=1&page=14"
         }
+      ],
+      "legacyId": "174",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/smll.201101703/abstract"
       ]
     },
     {
@@ -4010,12 +4970,17 @@ const records={
       "dateLabel": "2012.04.05",
       "citation": "116 (13), 7269–7279",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=173&no=1&page=14",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp301508k",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=173&no=1&page=14"
         }
+      ],
+      "legacyId": "173",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp301508k"
       ]
     },
     {
@@ -4029,12 +4994,17 @@ const records={
       "dateLabel": "2012.02.20",
       "citation": "18 (8), 2263-2271",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=172&no=1&page=14",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/chem.201102646/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=172&no=1&page=14"
         }
+      ],
+      "legacyId": "172",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/chem.201102646/abstract"
       ]
     },
     {
@@ -4048,12 +5018,17 @@ const records={
       "dateLabel": "2012.02.09",
       "citation": "116 (5), 3311–3319",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=171&no=1&page=14",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp210063c",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=171&no=1&page=14"
         }
+      ],
+      "legacyId": "171",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp210063c"
       ]
     },
     {
@@ -4067,12 +5042,17 @@ const records={
       "dateLabel": "2011.12.01",
       "citation": "4, 4947-4953",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=170&no=1&page=15",
+      "url": "http://pubs.rsc.org/en/Content/ArticleLanding/2011/EE/c1ee01825f",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=170&no=1&page=15"
         }
+      ],
+      "legacyId": "170",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/Content/ArticleLanding/2011/EE/c1ee01825f#!divA…"
       ]
     },
     {
@@ -4086,12 +5066,17 @@ const records={
       "dateLabel": "2011.09.28",
       "citation": "133, 14998-15007",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=169&no=1&page=15",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/ja203388r",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=169&no=1&page=15"
         }
+      ],
+      "legacyId": "169",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/ja203388r"
       ]
     },
     {
@@ -4105,12 +5090,17 @@ const records={
       "dateLabel": "2011.08.23",
       "citation": "21, 3111-3118",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=168&no=1&page=15",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201100453/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=168&no=1&page=15"
         }
+      ],
+      "legacyId": "168",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201100453/abstract"
       ]
     },
     {
@@ -4124,12 +5114,17 @@ const records={
       "dateLabel": "2011.08.22",
       "citation": "17, 9626-9633",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=167&no=1&page=15",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/chem.201100583/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=167&no=1&page=15"
         }
+      ],
+      "legacyId": "167",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/chem.201100583/abstract"
       ]
     },
     {
@@ -4143,12 +5138,17 @@ const records={
       "dateLabel": "2011.08.01",
       "citation": "216, 2123-2129",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=166&no=1&page=15",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/asia.201000763/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=166&no=1&page=15"
         }
+      ],
+      "legacyId": "166",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/asia.201000763/abstract"
       ]
     },
     {
@@ -4162,12 +5162,17 @@ const records={
       "dateLabel": "2011.07.14",
       "citation": "115, 13171-13179",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=165&no=1&page=15",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp202041g",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=165&no=1&page=15"
         }
+      ],
+      "legacyId": "165",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp202041g"
       ]
     },
     {
@@ -4187,6 +5192,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=164&no=1&page=15"
         }
+      ],
+      "legacyId": "164",
+      "originalDetailUrls": [
+        "http://www.ingentaconnect.com/content/asp/jnn/2011/00000011/00000007/a…"
       ]
     },
     {
@@ -4200,12 +5209,17 @@ const records={
       "dateLabel": "2011.06.21",
       "citation": "21, 2301-2310",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=163&no=1&page=15",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201100218/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=163&no=1&page=15"
         }
+      ],
+      "legacyId": "163",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/adfm.201100218/abstract"
       ]
     },
     {
@@ -4219,12 +5233,17 @@ const records={
       "dateLabel": "2011.06.01",
       "citation": "2, 1-7",
       "publisher": "Korean Electrochemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=162&no=1&page=15",
+      "url": "http://citeseerx.ist.psu.edu/viewdoc/download",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=162&no=1&page=15"
         }
+      ],
+      "legacyId": "162",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.909.3182&rep=…"
       ]
     },
     {
@@ -4238,12 +5257,17 @@ const records={
       "dateLabel": "2011.06.01",
       "citation": "52, 2823-2825",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=161&no=1&page=15",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0040403911004424",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=161&no=1&page=15"
         }
+      ],
+      "legacyId": "161",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0040403911004424"
       ]
     },
     {
@@ -4257,12 +5281,17 @@ const records={
       "dateLabel": "2011.04.27",
       "citation": "14, B70-B73",
       "publisher": "The Electrochemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=160&no=1&page=15",
+      "url": "http://esl.ecsdl.org/content/14/7/B70.abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=160&no=1&page=15"
         }
+      ],
+      "legacyId": "160",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://esl.ecsdl.org/content/14/7/B70.abstract"
       ]
     },
     {
@@ -4276,12 +5305,17 @@ const records={
       "dateLabel": "2011.03.14",
       "citation": "127, 271-277",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=159&no=1&page=15",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0254058411000903",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=159&no=1&page=15"
         }
+      ],
+      "legacyId": "159",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0254058411000903"
       ]
     },
     {
@@ -4295,12 +5329,17 @@ const records={
       "dateLabel": "2011.03.11",
       "citation": "21, 4286-4292",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=158&no=1&page=15",
+      "url": "http://pubs.rsc.org/en/Content/ArticleLanding/2011/JM/c0jm03430d",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=158&no=1&page=15"
         }
+      ],
+      "legacyId": "158",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/Content/ArticleLanding/2011/JM/c0jm03430d#!divA…"
       ]
     },
     {
@@ -4314,12 +5353,17 @@ const records={
       "dateLabel": "2011.03.15",
       "citation": "182, 91-97",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=157&no=1&page=15",
+      "url": "http://www.sciencedirect.com/science/article/pii/S016727381000620X",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=157&no=1&page=15"
         }
+      ],
+      "legacyId": "157",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S016727381000620X"
       ]
     },
     {
@@ -4333,12 +5377,17 @@ const records={
       "dateLabel": "2011.03.15",
       "citation": "65, 894-896",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=156&no=1&page=15",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0167577X10010475",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=156&no=1&page=15"
         }
+      ],
+      "legacyId": "156",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0167577X10010475"
       ]
     },
     {
@@ -4358,6 +5407,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=155&no=1&page=16"
         }
+      ],
+      "legacyId": "155",
+      "originalDetailUrls": [
+        "http://www.ingentaconnect.com/contentone/asp/jnn/2011/00000011/0000000…"
       ]
     },
     {
@@ -4371,12 +5424,17 @@ const records={
       "dateLabel": "2011.01.01",
       "citation": "184, 171-176",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=154&no=1&page=16",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0022459610005098",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=154&no=1&page=16"
         }
+      ],
+      "legacyId": "154",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0022459610005098"
       ]
     },
     {
@@ -4390,12 +5448,17 @@ const records={
       "dateLabel": "2011.01.01",
       "citation": "11, 413-416",
       "publisher": "American Scientific Publishers",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=153&no=1&page=16",
+      "url": "https://www.ncbi.nlm.nih.gov/pubmed/21446466",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=153&no=1&page=16"
         }
+      ],
+      "legacyId": "153",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.ncbi.nlm.nih.gov/pubmed/21446466"
       ]
     },
     {
@@ -4409,12 +5472,17 @@ const records={
       "dateLabel": "2010.12.23",
       "citation": "114, 22134-22140",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=152&no=1&page=16",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp108969s",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=152&no=1&page=16"
         }
+      ],
+      "legacyId": "152",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp108969s"
       ]
     },
     {
@@ -4428,12 +5496,17 @@ const records={
       "dateLabel": "2010.08.24",
       "citation": "4, 4437-4444",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=151&no=1&page=16",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/nn100286u",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=151&no=1&page=16"
         }
+      ],
+      "legacyId": "151",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/nn100286u"
       ]
     },
     {
@@ -4447,12 +5520,17 @@ const records={
       "dateLabel": "2010.05.24",
       "citation": "195, 6101-6107",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=150&no=1&page=16",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0378775309020618",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=150&no=1&page=16"
         }
+      ],
+      "legacyId": "150",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S0378775309020618/1-s2.0-S0378775309020618-main…"
       ]
     },
     {
@@ -4466,12 +5544,17 @@ const records={
       "dateLabel": "2010.04.13",
       "citation": "20, 3238-3245",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=149&no=1&page=16",
+      "url": "http://pubs.rsc.org/en/content/articlepdf/2010/jm/b922510b",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=149&no=1&page=16"
         }
+      ],
+      "legacyId": "149",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/content/articlepdf/2010/jm/b922510b"
       ]
     },
     {
@@ -4485,12 +5568,17 @@ const records={
       "dateLabel": "2010.03.03",
       "citation": "20, 2033-2038",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=148&no=1&page=16",
+      "url": "http://pubs.rsc.org/en/content/articlepdf/2010/jm/b918363a",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=148&no=1&page=16"
         }
+      ],
+      "legacyId": "148",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/content/articlepdf/2010/jm/b918363a"
       ]
     },
     {
@@ -4504,12 +5592,17 @@ const records={
       "dateLabel": "2010.02.22",
       "citation": "55, 2841-2847",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=147&no=1&page=16",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0013468610000071",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=147&no=1&page=16"
         }
+      ],
+      "legacyId": "147",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S0013468610000071/1-s2.0-S0013468610000071-main…"
       ]
     },
     {
@@ -4523,12 +5616,17 @@ const records={
       "dateLabel": "2010.01.14",
       "citation": "64, 565-568",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=146&no=1&page=16",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0167577X09009203",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=146&no=1&page=16"
         }
+      ],
+      "legacyId": "146",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S0167577X09009203/1-s2.0-S0167577X09009203-main…"
       ]
     },
     {
@@ -4542,12 +5640,17 @@ const records={
       "dateLabel": "2010.01.01",
       "citation": "10, 233-239",
       "publisher": "American Scientific Publishers",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=145&no=1&page=16",
+      "url": "https://www.ncbi.nlm.nih.gov/pubmed/20352840",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=145&no=1&page=16"
         }
+      ],
+      "legacyId": "145",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.ncbi.nlm.nih.gov/pubmed/20352840"
       ]
     },
     {
@@ -4561,12 +5664,17 @@ const records={
       "dateLabel": "2009.12.31",
       "citation": "113, 21941-21948",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=144&no=1&page=16",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp910091y",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=144&no=1&page=16"
         }
+      ],
+      "legacyId": "144",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp910091y"
       ]
     },
     {
@@ -4580,12 +5688,17 @@ const records={
       "dateLabel": "2009.12.17",
       "citation": "113, 21274-21282",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=143&no=1&page=16",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp908556h",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=143&no=1&page=16"
         }
+      ],
+      "legacyId": "143",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp908556h"
       ]
     },
     {
@@ -4599,12 +5712,17 @@ const records={
       "dateLabel": "2009.12.01",
       "citation": "0, 7536-7538",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=142&no=1&page=16",
+      "url": "http://pubs.rsc.org/en/content/articlelanding/2009/cc/b918858d",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=142&no=1&page=16"
         }
+      ],
+      "legacyId": "142",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/content/articlelanding/2009/cc/b918858d#!divAbs…"
       ]
     },
     {
@@ -4618,13 +5736,18 @@ const records={
       "dateLabel": "2009.11.11",
       "citation": "30, 2559-2562",
       "publisher": "Korean Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=141&no=1&page=16",
+      "url": "http://journal.kcsnet.or.kr/main/j_search/j_abstract_view.htm",
       "note": "Selected as COVER paper",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=141&no=1&page=16"
         }
+      ],
+      "legacyId": "141",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://journal.kcsnet.or.kr/main/j_search/j_abstract_view.htm?code=B09…"
       ]
     },
     {
@@ -4638,13 +5761,18 @@ const records={
       "dateLabel": "2009.09.24",
       "citation": "15, 10752-10761",
       "publisher": "Wiley-VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=140&no=1&page=17",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/chem.200901590/full",
       "note": "Selected as FRONTISPIECE paper & VIP paper",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=140&no=1&page=17"
         }
+      ],
+      "legacyId": "140",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/chem.200901590/full"
       ]
     },
     {
@@ -4658,12 +5786,17 @@ const records={
       "dateLabel": "2009.09.04",
       "citation": "93, 2040-2044",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=139&no=1&page=17",
+      "url": "http://www.sciencedirect.com/science/article/pii/S092702480900292X",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=139&no=1&page=17"
         }
+      ],
+      "legacyId": "139",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S092702480900292X"
       ]
     },
     {
@@ -4677,12 +5810,17 @@ const records={
       "dateLabel": "2009.10.01",
       "citation": "113, 17392-17398",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=138&no=1&page=17",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp904072r",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=138&no=1&page=17"
         }
+      ],
+      "legacyId": "138",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp904072r"
       ]
     },
     {
@@ -4696,12 +5834,17 @@ const records={
       "dateLabel": "2009.06.12",
       "citation": "205, 173-178",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=137&no=1&page=17",
+      "url": "http://www.sciencedirect.com/science/article/pii/S1010603009001890",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=137&no=1&page=17"
         }
+      ],
+      "legacyId": "137",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S1010603009001890"
       ]
     },
     {
@@ -4715,12 +5858,17 @@ const records={
       "dateLabel": "2009.05.09",
       "citation": "5 (10), 1123-1127",
       "publisher": "Wiley-VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=136&no=1&page=17",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/smll.200801677/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=136&no=1&page=17"
         }
+      ],
+      "legacyId": "136",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/smll.200801677/abstract"
       ]
     },
     {
@@ -4734,12 +5882,17 @@ const records={
       "dateLabel": "2009.04.16",
       "citation": "113 (15), 6303-6309",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=135&no=1&page=17",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp811407q",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=135&no=1&page=17"
         }
+      ],
+      "legacyId": "135",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp811407q"
       ]
     },
     {
@@ -4753,12 +5906,17 @@ const records={
       "dateLabel": "2009.02.20",
       "citation": "30, 449-453",
       "publisher": "Korean Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=134&no=1&page=17",
+      "url": "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=134&no=1&page=17"
         }
+      ],
+      "legacyId": "134",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp?cn=JCGMCS_…"
       ]
     },
     {
@@ -4772,12 +5930,17 @@ const records={
       "dateLabel": "2008.12.01",
       "citation": "5, 706-711",
       "publisher": "Iranian Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=133&no=1&page=17",
+      "url": "https://link.springer.com/article/10.1007/BF03246153",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=133&no=1&page=17"
         }
+      ],
+      "legacyId": "133",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://link.springer.com/article/10.1007/BF03246153"
       ]
     },
     {
@@ -4791,12 +5954,17 @@ const records={
       "dateLabel": "2008.11.17",
       "citation": "185, 1374-1379",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=132&no=1&page=17",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0378775308017771",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=132&no=1&page=17"
         }
+      ],
+      "legacyId": "132",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0378775308017771"
       ]
     },
     {
@@ -4810,12 +5978,17 @@ const records={
       "dateLabel": "2008.10.30",
       "citation": "8, 5494-5498",
       "publisher": "American Scientific Publishers",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=131&no=1&page=17",
+      "url": "https://www.ncbi.nlm.nih.gov/pubmed/19198484",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=131&no=1&page=17"
         }
+      ],
+      "legacyId": "131",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.ncbi.nlm.nih.gov/pubmed/19198484"
       ]
     },
     {
@@ -4835,6 +6008,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=130&no=1&page=17"
         }
+      ],
+      "legacyId": "130",
+      "originalDetailUrls": [
+        "http://www.ingentaconnect.com/content/asp/jnn/2008/00000008/00000010/a…"
       ]
     },
     {
@@ -4854,6 +6031,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=129&no=1&page=17"
         }
+      ],
+      "legacyId": "129",
+      "originalDetailUrls": [
+        "http://www.ingentaconnect.com/contentone/asp/jnn/2008/00000008/0000001…"
       ]
     },
     {
@@ -4873,6 +6054,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=128&no=1&page=17"
         }
+      ],
+      "legacyId": "128",
+      "originalDetailUrls": [
+        "http://www.ingentaconnect.com/contentone/asp/jnn/2008/00000008/0000001…"
       ]
     },
     {
@@ -4886,12 +6071,17 @@ const records={
       "dateLabel": "2008.11.01",
       "citation": "10, 1785-1787",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=127&no=1&page=17",
+      "url": "http://www.sciencedirect.com/science/article/pii/S1388248108004219",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=127&no=1&page=17"
         }
+      ],
+      "legacyId": "127",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S1388248108004219"
       ]
     },
     {
@@ -4905,12 +6095,17 @@ const records={
       "dateLabel": "2008.10.17",
       "citation": "112, 15969-15972",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=126&no=1&page=17",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp804436q",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=126&no=1&page=17"
         }
+      ],
+      "legacyId": "126",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp804436q"
       ]
     },
     {
@@ -4924,12 +6119,17 @@ const records={
       "dateLabel": "2008.09.25",
       "citation": "112(38), 14853-14862",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=125&no=1&page=18",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp805488h",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=125&no=1&page=18"
         }
+      ],
+      "legacyId": "125",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp805488h"
       ]
     },
     {
@@ -4943,12 +6143,17 @@ const records={
       "dateLabel": "2008.07.01",
       "citation": "359(1-2), 198-204",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=124&no=1&page=18",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0378517308002743",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=124&no=1&page=18"
         }
+      ],
+      "legacyId": "124",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0378517308002743?via…"
       ]
     },
     {
@@ -4962,12 +6167,17 @@ const records={
       "dateLabel": "2008.06.01",
       "citation": "40, 99-107",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=123&no=1&page=18",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0169131707001573",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=123&no=1&page=18"
         }
+      ],
+      "legacyId": "123",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0169131707001573"
       ]
     },
     {
@@ -4981,12 +6191,17 @@ const records={
       "dateLabel": "2008.05.16",
       "citation": "69(5-6), 1547-1551",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=122&no=1&page=18",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0022369707007238",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=122&no=1&page=18"
         }
+      ],
+      "legacyId": "122",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0022369707007238"
       ]
     },
     {
@@ -5000,12 +6215,17 @@ const records={
       "dateLabel": "2008.05.16",
       "citation": "69(5-6), 1444-1446",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=121&no=1&page=18",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0022369707005458",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=121&no=1&page=18"
         }
+      ],
+      "legacyId": "121",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0022369707005458"
       ]
     },
     {
@@ -5019,12 +6239,17 @@ const records={
       "dateLabel": "2008.04.25",
       "citation": "29, 817-821",
       "publisher": "Korean Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=120&no=1&page=18",
+      "url": "http://journal.kcsnet.or.kr/main/j_search/j_abstract_view.htm",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=120&no=1&page=18"
         }
+      ],
+      "legacyId": "120",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://journal.kcsnet.or.kr/main/j_search/j_abstract_view.htm?code=B08…"
       ]
     },
     {
@@ -5038,12 +6263,17 @@ const records={
       "dateLabel": "2008.04.01",
       "citation": "4(4), 507-514",
       "publisher": "Wiley-VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=119&no=1&page=18",
+      "url": "https://www.ncbi.nlm.nih.gov/pubmed/18383575",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=119&no=1&page=18"
         }
+      ],
+      "legacyId": "119",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.ncbi.nlm.nih.gov/pubmed/18383575"
       ]
     },
     {
@@ -5057,12 +6287,17 @@ const records={
       "dateLabel": "2008.04.01",
       "citation": "62, 2297-2300",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=118&no=1&page=18",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0167577X07011895",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=118&no=1&page=18"
         }
+      ],
+      "legacyId": "118",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0167577X07011895"
       ]
     },
     {
@@ -5076,12 +6311,17 @@ const records={
       "dateLabel": "2008.04.03",
       "citation": "112, 5160-5164",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=117&no=1&page=18",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp710579y",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=117&no=1&page=18"
         }
+      ],
+      "legacyId": "117",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp710579y"
       ]
     },
     {
@@ -5095,12 +6335,17 @@ const records={
       "dateLabel": "2008.04.01",
       "citation": "320, 1591-1596",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=116&no=1&page=18",
+      "url": "http://www.sciencedirect.com/science/article/pii/S030488530800019X",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=116&no=1&page=18"
         }
+      ],
+      "legacyId": "116",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S030488530800019X"
       ]
     },
     {
@@ -5114,12 +6359,17 @@ const records={
       "dateLabel": "2008.03.06",
       "citation": "112, 3434-3438",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=115&no=1&page=18",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp711283s",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=115&no=1&page=18"
         }
+      ],
+      "legacyId": "115",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp711283s"
       ]
     },
     {
@@ -5133,12 +6383,17 @@ const records={
       "dateLabel": "2008.02.12",
       "citation": "349, 283-290",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=114&no=1&page=18",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0378517307006862",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=114&no=1&page=18"
         }
+      ],
+      "legacyId": "114",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0378517307006862"
       ]
     },
     {
@@ -5152,12 +6407,17 @@ const records={
       "dateLabel": "2008.02",
       "citation": "20(3), 539-542",
       "publisher": "Wiley-VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=113&no=1&page=18",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/adma.200701677/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=113&no=1&page=18"
         }
+      ],
+      "legacyId": "113",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/adma.200701677/abstract"
       ]
     },
     {
@@ -5171,12 +6431,17 @@ const records={
       "dateLabel": "2007.11.15",
       "citation": "111(45), 16774-16780",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=112&no=1&page=18",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp075858q",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=112&no=1&page=18"
         }
+      ],
+      "legacyId": "112",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp075858q"
       ]
     },
     {
@@ -5191,7 +6456,8 @@ const records={
       "citation": "7",
       "publisher": "American Scientific Publishers",
       "url": "",
-      "note": "Ask us for this article"
+      "note": "Ask us for this article",
+      "legacyId": "111"
     },
     {
       "num": 101,
@@ -5205,7 +6471,8 @@ const records={
       "citation": "7",
       "publisher": "American Scientific Publishers",
       "url": "",
-      "note": "Ask us for this article"
+      "note": "Ask us for this article",
+      "legacyId": "110"
     },
     {
       "num": 100,
@@ -5219,7 +6486,8 @@ const records={
       "citation": "7",
       "publisher": "American Scientific Publishers",
       "url": "",
-      "note": "Ask us for this article"
+      "note": "Ask us for this article",
+      "legacyId": "109"
     },
     {
       "num": 99,
@@ -5232,12 +6500,17 @@ const records={
       "dateLabel": "2007.10.12",
       "citation": "17, 2949-2956",
       "publisher": "Wiley VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=108&no=1&page=19",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/adfm.200601126/full",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=108&no=1&page=19"
         }
+      ],
+      "legacyId": "108",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/adfm.200601126/full"
       ]
     },
     {
@@ -5251,12 +6524,17 @@ const records={
       "dateLabel": "2007.10.02",
       "citation": "19, 5010-5017",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=107&no=1&page=19",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/cm070633d",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=107&no=1&page=19"
         }
+      ],
+      "legacyId": "107",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/cm070633d"
       ]
     },
     {
@@ -5270,12 +6548,17 @@ const records={
       "dateLabel": "2007.09.07",
       "citation": "42, 1914-1920",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=106&no=1&page=19",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0025540806005046",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=106&no=1&page=19"
         }
+      ],
+      "legacyId": "106",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0025540806005046"
       ]
     },
     {
@@ -5289,12 +6572,17 @@ const records={
       "dateLabel": "2007.08.02",
       "citation": "111, 11347-11352",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=105&no=1&page=19",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp0725230",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=105&no=1&page=19"
         }
+      ],
+      "legacyId": "105",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp0725230"
       ]
     },
     {
@@ -5308,12 +6596,17 @@ const records={
       "dateLabel": "2007.07.24",
       "citation": "19, 3840-3844",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=104&no=1&page=19",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/cm070656s",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=104&no=1&page=19"
         }
+      ],
+      "legacyId": "104",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/cm070656s"
       ]
     },
     {
@@ -5327,12 +6620,17 @@ const records={
       "dateLabel": "2007.07.19",
       "citation": "111, 10181-10184",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=103&no=1&page=19",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp068629x",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=103&no=1&page=19"
         }
+      ],
+      "legacyId": "103",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp068629x"
       ]
     },
     {
@@ -5346,12 +6644,17 @@ const records={
       "dateLabel": "2007.05.15",
       "citation": "19, 2679-2685",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=102&no=1&page=19",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/cm070259h",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=102&no=1&page=19"
         }
+      ],
+      "legacyId": "102",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/cm070259h"
       ]
     },
     {
@@ -5365,12 +6668,17 @@ const records={
       "dateLabel": "2007.02.01",
       "citation": "111, 1658-1664",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=101&no=1&page=19",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp0662552",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=101&no=1&page=19"
         }
+      ],
+      "legacyId": "101",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp0662552"
       ]
     },
     {
@@ -5384,12 +6692,17 @@ const records={
       "dateLabel": "2007.02.01",
       "citation": "434, 251-255",
       "publisher": "Elsevier Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=100&no=1&page=19",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0009261406018367",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=100&no=1&page=19"
         }
+      ],
+      "legacyId": "100",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0009261406018367"
       ]
     },
     {
@@ -5403,12 +6716,17 @@ const records={
       "dateLabel": "2007.01.17",
       "citation": "17, 307-314",
       "publisher": "Willy VCH",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=99&no=1&page=19",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/adfm.200600022/epdf",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=99&no=1&page=19"
         }
+      ],
+      "legacyId": "99",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/adfm.200600022/epdf"
       ]
     },
     {
@@ -5422,12 +6740,17 @@ const records={
       "dateLabel": "2006.12",
       "citation": "18 (24), 3309-3312",
       "publisher": "Wiley VCH.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=98&no=1&page=19",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/adma.200601455/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=98&no=1&page=19"
         }
+      ],
+      "legacyId": "98",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/adma.200601455/abstract"
       ]
     },
     {
@@ -5441,12 +6764,17 @@ const records={
       "dateLabel": "2006.12.01",
       "citation": "52 (4), 1462-1466",
       "publisher": "Elsevier Sciences.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=97&no=1&page=19",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0013468606003951",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=97&no=1&page=19"
         }
+      ],
+      "legacyId": "97",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0013468606003951"
       ]
     },
     {
@@ -5460,12 +6788,17 @@ const records={
       "dateLabel": "2006.09.30",
       "citation": "183 (1-2), 176–181",
       "publisher": "Elsevier Sciences.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=96&no=1&page=19",
+      "url": "http://www.sciencedirect.com/science/article/pii/S1010603006001481",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=96&no=1&page=19"
         }
+      ],
+      "legacyId": "96",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S1010603006001481"
       ]
     },
     {
@@ -5479,12 +6812,17 @@ const records={
       "dateLabel": "2006.09.22",
       "citation": "159 (2), 1346-1352",
       "publisher": "Elsevier Sciences.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=95&no=1&page=20",
+      "url": "http://www.sciencedirect.com/science/article/pii/S037877530501685X",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=95&no=1&page=20"
         }
+      ],
+      "legacyId": "95",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S037877530501685X"
       ]
     },
     {
@@ -5498,12 +6836,17 @@ const records={
       "dateLabel": "2006.09.21",
       "citation": "27 (9), 1323-1328.",
       "publisher": "Korean Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=94&no=1&page=20",
+      "url": "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=94&no=1&page=20"
         }
+      ],
+      "legacyId": "94",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp?cn=JCGMCS_…"
       ]
     },
     {
@@ -5517,12 +6860,17 @@ const records={
       "dateLabel": "2006.09.20",
       "citation": "27 (9), 1310–1314.",
       "publisher": "Korean Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=93&no=1&page=20",
+      "url": "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=93&no=1&page=20"
         }
+      ],
+      "legacyId": "93",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.koreascience.or.kr/article/ArticleFullRecord.jsp?cn=JCGMCS_…"
       ]
     },
     {
@@ -5536,12 +6884,17 @@ const records={
       "dateLabel": "2006.08.24",
       "citation": "110 (33), 16197–16200.",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=92&no=1&page=20",
+      "url": "http://pubs.acs.org/doi/full/10.1021/jp0632945",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=92&no=1&page=20"
         }
+      ],
+      "legacyId": "92",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/full/10.1021/jp0632945"
       ]
     },
     {
@@ -5555,12 +6908,17 @@ const records={
       "dateLabel": "2006.08.20",
       "citation": "50 (4), 315-320",
       "publisher": "Korean Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=91&no=1&page=20",
+      "url": "https://inis.iaea.org/search/search.aspx?orig_q=RN:46084425",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=91&no=1&page=20"
         }
+      ],
+      "legacyId": "91",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://inis.iaea.org/search/search.aspx?orig_q=RN:46084425"
       ]
     },
     {
@@ -5574,12 +6932,17 @@ const records={
       "dateLabel": "2006.05.01",
       "citation": "69 (5–6), 1248-1251",
       "publisher": "Elsevier Sciences.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=90&no=1&page=20",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0022369706000801",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=90&no=1&page=20"
         }
+      ],
+      "legacyId": "90",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0022369706000801"
       ]
     },
     {
@@ -5593,12 +6956,17 @@ const records={
       "dateLabel": "2006.05.01",
       "citation": "68 (5–6), 1071-1074",
       "publisher": "Elsevier Sciences.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=89&no=1&page=20",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0022369706000412",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=89&no=1&page=20"
         }
+      ],
+      "legacyId": "89",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0022369706000412"
       ]
     },
     {
@@ -5612,12 +6980,17 @@ const records={
       "dateLabel": "2006.05.01",
       "citation": "68 (5–6), 1020-1023",
       "publisher": "Elsevier Sciences.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=88&no=1&page=20",
+      "url": "http://www.sciencedirect.com/science/article/pii/S002236970600031X",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=88&no=1&page=20"
         }
+      ],
+      "legacyId": "88",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S002236970600031X"
       ]
     },
     {
@@ -5631,12 +7004,17 @@ const records={
       "dateLabel": "2006.05.01",
       "citation": "67 (5–6), 1308-1311",
       "publisher": "Elsevier Sciences.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=87&no=1&page=20",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0022369706000928",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=87&no=1&page=20"
         }
+      ],
+      "legacyId": "87",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0022369706000928"
       ]
     },
     {
@@ -5650,12 +7028,17 @@ const records={
       "dateLabel": "2006.03.07",
       "citation": "18 (5), 1134–1140",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=86&no=1&page=20",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/cm052201d",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=86&no=1&page=20"
         }
+      ],
+      "legacyId": "86",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/cm052201d"
       ]
     },
     {
@@ -5669,12 +7052,17 @@ const records={
       "dateLabel": "2006.02.02",
       "citation": "110 (4), 1592–1598",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=85&no=1&page=20",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp055601x",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=85&no=1&page=20"
         }
+      ],
+      "legacyId": "85",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp055601x"
       ]
     },
     {
@@ -5688,12 +7076,17 @@ const records={
       "dateLabel": "2006.02.02",
       "citation": "110 (4), 1599–1604",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=84&no=1&page=20",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp0543633",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=84&no=1&page=20"
         }
+      ],
+      "legacyId": "84",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp0543633"
       ]
     },
     {
@@ -5707,12 +7100,17 @@ const records={
       "dateLabel": "2006.01",
       "citation": "495 (1–2), 78-81",
       "publisher": "Elsevier Sciences.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=83&no=1&page=20",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0040609005014690",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=83&no=1&page=20"
         }
+      ],
+      "legacyId": "83",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0040609005014690"
       ]
     },
     {
@@ -5726,12 +7124,17 @@ const records={
       "dateLabel": "2006.01.01",
       "citation": "",
       "publisher": "(2), 220-222. · Royal Society of Chemistry.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=82&no=1&page=20",
+      "url": "http://pubs.rsc.org/en/content/articlehtml/2006/cc/b511471c",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=82&no=1&page=20"
         }
+      ],
+      "legacyId": "82",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/content/articlehtml/2006/cc/b511471c"
       ]
     },
     {
@@ -5745,12 +7148,17 @@ const records={
       "dateLabel": "2005.12.29",
       "citation": "109 (51), 24260–24267.",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=81&no=1&page=20",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp055278y",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=81&no=1&page=20"
         }
+      ],
+      "legacyId": "81",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp055278y"
       ]
     },
     {
@@ -5764,12 +7172,17 @@ const records={
       "dateLabel": "2005.12.01",
       "citation": "11 (6), 902-910.",
       "publisher": "The Korean Society of Industrial and Engineering Chemistry.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=80&no=1&page=21",
+      "url": "https://www.cheric.org/research/tech/periodicals/view.php?seq=502406",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=80&no=1&page=21"
         }
+      ],
+      "legacyId": "80",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.cheric.org/research/tech/periodicals/view.php?seq=502406"
       ]
     },
     {
@@ -5783,12 +7196,17 @@ const records={
       "dateLabel": "2005.12",
       "citation": "17 (23), 2834-2837.",
       "publisher": "Wiley VCH.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=79&no=1&page=21",
+      "url": "http://onlinelibrary.wiley.com/doi/10.1002/adma.200500638/abstract",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=79&no=1&page=21"
         }
+      ],
+      "legacyId": "79",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://onlinelibrary.wiley.com/doi/10.1002/adma.200500638/abstract"
       ]
     },
     {
@@ -5802,12 +7220,17 @@ const records={
       "dateLabel": "2005.11.24",
       "citation": "109 (46), 21694–21699.",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=78&no=1&page=21",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp054770e",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=78&no=1&page=21"
         }
+      ],
+      "legacyId": "78",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp054770e"
       ]
     },
     {
@@ -5821,12 +7244,17 @@ const records={
       "dateLabel": "2005.11",
       "citation": "32 (3-4), 207-217.",
       "publisher": "Elsevier Sciences.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=77&no=1&page=21",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0079678605000038",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=77&no=1&page=21"
         }
+      ],
+      "legacyId": "77",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0079678605000038"
       ]
     },
     {
@@ -5840,12 +7268,17 @@ const records={
       "dateLabel": "2005.07.19",
       "citation": "109 (36), 17346–17346.",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=76&no=1&page=21",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp0582235",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=76&no=1&page=21"
         }
+      ],
+      "legacyId": "76",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp0582235"
       ]
     },
     {
@@ -5859,12 +7292,17 @@ const records={
       "dateLabel": "2005.05.19",
       "citation": "109 (19), 9239–9244.",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=75&no=1&page=21",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp044611f",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=75&no=1&page=21"
         }
+      ],
+      "legacyId": "75",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp044611f"
       ]
     },
     {
@@ -5878,12 +7316,17 @@ const records={
       "dateLabel": "2005.04.21",
       "citation": "109 (15), 7589–7590.",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=74&no=1&page=21",
+      "url": "http://pubs.acs.org/doi/full/10.1021/jp044412w",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=74&no=1&page=21"
         }
+      ],
+      "legacyId": "74",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/full/10.1021/jp044412w"
       ]
     },
     {
@@ -5897,12 +7340,17 @@ const records={
       "dateLabel": "2005.03.01",
       "citation": "26 (1), 23-29.",
       "publisher": "Taylor & Francis.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=73&no=1&page=21",
+      "url": "https://www.hindawi.com/journals/apec/2003/829062/abs/",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=73&no=1&page=21"
         }
+      ],
+      "legacyId": "73",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.hindawi.com/journals/apec/2003/829062/abs/"
       ]
     },
     {
@@ -5916,12 +7364,17 @@ const records={
       "dateLabel": "2005.02",
       "citation": "49 (1), 78-82.",
       "publisher": "Korean Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=72&no=1&page=21",
+      "url": "http://www.kpubs.org/article/articleMain.kpubs",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=72&no=1&page=21"
         }
+      ],
+      "legacyId": "72",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.kpubs.org/article/articleMain.kpubs?articleANo=JCGMDC_2005_…"
       ]
     },
     {
@@ -5935,12 +7388,17 @@ const records={
       "dateLabel": "2004.12.02",
       "citation": "108 (48), 18455–18459.",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=70&no=1&page=21",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp046111s",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=70&no=1&page=21"
         }
+      ],
+      "legacyId": "70",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp046111s"
       ]
     },
     {
@@ -5954,12 +7412,17 @@ const records={
       "dateLabel": "2004.12.01",
       "citation": "16 (24), 5153-5157.",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=69&no=1&page=21",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/cm0488884",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=69&no=1&page=21"
         }
+      ],
+      "legacyId": "69",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/cm0488884"
       ]
     },
     {
@@ -5973,12 +7436,17 @@ const records={
       "dateLabel": "2004.12.01",
       "citation": "27 (4), 229-236.",
       "publisher": "Taylor & Francis.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=68&no=1&page=21",
+      "url": "https://www.hindawi.com/journals/apec/2004/980424/abs/",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=68&no=1&page=21"
         }
+      ],
+      "legacyId": "68",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://www.hindawi.com/journals/apec/2004/980424/abs/"
       ]
     },
     {
@@ -5992,12 +7460,17 @@ const records={
       "dateLabel": "2004.10.01",
       "citation": "85 (18), 4130-4132.",
       "publisher": "American Institute of Physics.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=67&no=1&page=21",
+      "url": "http://aip.scitation.org/doi/abs/10.1063/1.1814818",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=67&no=1&page=21"
         }
+      ],
+      "legacyId": "67",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://aip.scitation.org/doi/abs/10.1063/1.1814818"
       ]
     },
     {
@@ -6011,12 +7484,17 @@ const records={
       "dateLabel": "2004.10.01",
       "citation": "177, 3640-3649.",
       "publisher": "Elsevier Sciences.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=66&no=1&page=21",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0022459604003147",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=66&no=1&page=21"
         }
+      ],
+      "legacyId": "66",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0022459604003147"
       ]
     },
     {
@@ -6030,12 +7508,17 @@ const records={
       "dateLabel": "2004.09.30",
       "citation": "108 (39), 14956-14963.",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=65&no=1&page=21",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp048340k",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=65&no=1&page=21"
         }
+      ],
+      "legacyId": "65",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp048340k"
       ]
     },
     {
@@ -6049,12 +7532,17 @@ const records={
       "dateLabel": "2004.08.26",
       "citation": "108 (34), 12713–12717.",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=64&no=1&page=22",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp036683x",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=64&no=1&page=22"
         }
+      ],
+      "legacyId": "64",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp036683x"
       ]
     },
     {
@@ -6068,12 +7556,17 @@ const records={
       "dateLabel": "2004.04.05",
       "citation": "108 (32), 12044–12048.",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=63&no=1&page=22",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/jp047908m",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=63&no=1&page=22"
         }
+      ],
+      "legacyId": "63",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/jp047908m"
       ]
     },
     {
@@ -6087,12 +7580,17 @@ const records={
       "dateLabel": "2004.04.05",
       "citation": "43 (7), 2237-2239.",
       "publisher": "American Chemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=62&no=1&page=22",
+      "url": "http://pubs.acs.org/doi/abs/10.1021/ic0351545",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=62&no=1&page=22"
         }
+      ],
+      "legacyId": "62",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/abs/10.1021/ic0351545"
       ]
     },
     {
@@ -6106,12 +7604,17 @@ const records={
       "dateLabel": "2004.03.01",
       "citation": "7 (3), A49-A52.",
       "publisher": "The Electrochemical Society.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=61&no=1&page=22",
+      "url": "http://esl.ecsdl.org/content/7/3/A49.full",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=61&no=1&page=22"
         }
+      ],
+      "legacyId": "61",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://esl.ecsdl.org/content/7/3/A49.full"
       ]
     },
     {
@@ -6125,7 +7628,12 @@ const records={
       "dateLabel": "2004.02.01",
       "citation": "48 (1), 46-52.",
       "publisher": "Korean Chemical Society.",
-      "url": ""
+      "url": "http://www.kpubs.org/article/articleMain.kpubs",
+      "legacyId": "60",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.kpubs.org/article/articleMain.kpubs?articleANo=JCGMDC_2004_…"
+      ]
     },
     {
       "num": 51,
@@ -6138,12 +7646,17 @@ const records={
       "dateLabel": "2004.01.02",
       "citation": "125 (1), 119-123.",
       "publisher": "Elsevier Sciences.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=58&no=1&page=22",
+      "url": "http://www.sciencedirect.com/science/article/pii/S0378775303008474",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=58&no=1&page=22"
         }
+      ],
+      "legacyId": "58",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.sciencedirect.com/science/article/pii/S0378775303008474"
       ]
     },
     {
@@ -6157,7 +7670,8 @@ const records={
       "dateLabel": "2003.12.01",
       "citation": "10권 4호, 17-19",
       "publisher": "한국방사광이용자협회",
-      "url": ""
+      "url": "",
+      "legacyId": "57"
     },
     {
       "num": 49,
@@ -6170,12 +7684,17 @@ const records={
       "dateLabel": "2003.06.19",
       "citation": "107, 5791-5796",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=56&no=1&page=22",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp034049d",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=56&no=1&page=22"
         }
+      ],
+      "legacyId": "56",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp034049d"
       ]
     },
     {
@@ -6189,12 +7708,17 @@ const records={
       "dateLabel": "2003.03",
       "citation": "26, 23-29",
       "publisher": "Taylor & Francis",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=55&no=1&page=22",
+      "url": "http://downloads.hindawi.com/journals/apec/2003/829062.pdf",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=55&no=1&page=22"
         }
+      ],
+      "legacyId": "55",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://downloads.hindawi.com/journals/apec/2003/829062.pdf"
       ]
     },
     {
@@ -6208,12 +7732,17 @@ const records={
       "dateLabel": "2002.12.05",
       "citation": "106, 12453-12458",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=54&no=1&page=22",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp0263469",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=54&no=1&page=22"
         }
+      ],
+      "legacyId": "54",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp0263469"
       ]
     },
     {
@@ -6227,12 +7756,17 @@ const records={
       "dateLabel": "2002.11",
       "citation": "151, 275-283",
       "publisher": "Elsevier Science",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=53&no=1&page=22",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0167273802007245",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=53&no=1&page=22"
         }
+      ],
+      "legacyId": "53",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S0167273802007245/1-s2.0-S0167273802007245-main…"
       ]
     },
     {
@@ -6246,12 +7780,17 @@ const records={
       "dateLabel": "2002.04.25",
       "citation": "106, 4053-4060",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=52&no=1&page=22",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp012704g",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=52&no=1&page=22"
         }
+      ],
+      "legacyId": "52",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp012704g"
       ]
     },
     {
@@ -6265,12 +7804,17 @@ const records={
       "dateLabel": "2001.12",
       "citation": "4, A213-A216",
       "publisher": "The Electrochemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=51&no=1&page=22",
+      "url": "http://esl.ecsdl.org/content/4/12/A213.full.pdf+html",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=51&no=1&page=22"
         }
+      ],
+      "legacyId": "51",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://esl.ecsdl.org/content/4/12/A213.full.pdf+html"
       ]
     },
     {
@@ -6284,12 +7828,17 @@ const records={
       "dateLabel": "2001.09.04",
       "citation": "11, 2232-2234",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=50&no=1&page=22",
+      "url": "http://pubs.rsc.org/en/content/articlepdf/2001/jm/b104551m",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=50&no=1&page=22"
         }
+      ],
+      "legacyId": "50",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/content/articlepdf/2001/jm/b104551m"
       ]
     },
     {
@@ -6303,12 +7852,17 @@ const records={
       "dateLabel": "2001.09",
       "citation": "362, 286-289",
       "publisher": "Elsevier Science",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=49&no=1&page=22",
+      "url": "https://www.sciencedirect.com/science/article/pii/S092145340100689X",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=49&no=1&page=22"
         }
+      ],
+      "legacyId": "49",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S092145340100689X/1-s2.0-S092145340100689X-main…"
       ]
     },
     {
@@ -6322,12 +7876,17 @@ const records={
       "dateLabel": "2001.08",
       "citation": "160, 39-44",
       "publisher": "Academic Press",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=48&no=1&page=23",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0022459600991801",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=48&no=1&page=23"
         }
+      ],
+      "legacyId": "48",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S0022459600991801/1-s2.0-S0022459600991801-main…"
       ]
     },
     {
@@ -6341,12 +7900,17 @@ const records={
       "dateLabel": "2001.06.07",
       "citation": "105, 5174-5177",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=47&no=1&page=23",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp010501m",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=47&no=1&page=23"
         }
+      ],
+      "legacyId": "47",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp010501m"
       ]
     },
     {
@@ -6360,12 +7924,17 @@ const records={
       "dateLabel": "2001.06",
       "citation": "3, 253-263",
       "publisher": "Elsevier Science",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=46&no=1&page=23",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1466604901000101",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=46&no=1&page=23"
         }
+      ],
+      "legacyId": "46",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S1466604901000101/1-s2.0-S1466604901000101-main…"
       ]
     },
     {
@@ -6379,12 +7948,17 @@ const records={
       "dateLabel": "2001.03.31",
       "citation": "105, 4860-4866",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=45&no=1&page=23",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp010079%2B",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=45&no=1&page=23"
         }
+      ],
+      "legacyId": "45",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp010079%2B"
       ]
     },
     {
@@ -6398,13 +7972,18 @@ const records={
       "dateLabel": "2001.01.11",
       "citation": "105, 335-342",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=44&no=1&page=23",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp002673%2B",
       "note": "aa",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=44&no=1&page=23"
         }
+      ],
+      "legacyId": "44",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp002673%2B"
       ]
     },
     {
@@ -6418,12 +7997,17 @@ const records={
       "dateLabel": "2000.10.05",
       "citation": "104, 9086-9090",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=43&no=1&page=23",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp993096w",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=43&no=1&page=23"
         }
+      ],
+      "legacyId": "43",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp993096w"
       ]
     },
     {
@@ -6443,6 +8027,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=42&no=1&page=23"
         }
+      ],
+      "legacyId": "42",
+      "originalDetailUrls": [
+        "https://www.cambridge.org/core/services/aop-cambridge-core/content/vie…"
       ]
     },
     {
@@ -6456,12 +8044,17 @@ const records={
       "dateLabel": "2000.08.17",
       "citation": "104, 7612-7618",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=41&no=1&page=23",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp0016176",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=41&no=1&page=23"
         }
+      ],
+      "legacyId": "41",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp0016176"
       ]
     },
     {
@@ -6475,12 +8068,17 @@ const records={
       "dateLabel": "2000.08.10",
       "citation": "104, 7273-7277",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=40&no=1&page=23",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp000490h",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=40&no=1&page=23"
         }
+      ],
+      "legacyId": "40",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp000490h"
       ]
     },
     {
@@ -6494,12 +8092,17 @@ const records={
       "dateLabel": "2000.07.14",
       "citation": "10, 1679-1684",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=39&no=1&page=23",
+      "url": "http://pubs.rsc.org/en/content/articlepdf/2000/jm/b001195i?page=search",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=39&no=1&page=23"
         }
+      ],
+      "legacyId": "39",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/content/articlepdf/2000/jm/b001195i?page=search"
       ]
     },
     {
@@ -6513,12 +8116,17 @@ const records={
       "dateLabel": "2000.07",
       "citation": "12, 1818-1826",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=38&no=1&page=23",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/cm9905491",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=38&no=1&page=23"
         }
+      ],
+      "legacyId": "38",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/cm9905491"
       ]
     },
     {
@@ -6532,12 +8140,17 @@ const records={
       "dateLabel": "2000.04",
       "citation": "341, 479-484",
       "publisher": "Gordon & Breach Science Publisher",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=37&no=1&page=23",
+      "url": "http://www.tandfonline.com/doi/pdf/10.1080/10587250008026185",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=37&no=1&page=23"
         }
+      ],
+      "legacyId": "37",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.tandfonline.com/doi/pdf/10.1080/10587250008026185"
       ]
     },
     {
@@ -6551,12 +8164,17 @@ const records={
       "dateLabel": "1999.12.20",
       "citation": "13, 3758-3763",
       "publisher": "World Scientific",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=36&no=1&page=23",
+      "url": "http://www.worldscientific.com/doi/pdf/10.1142/S0217979299003878",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=36&no=1&page=23"
         }
+      ],
+      "legacyId": "36",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.worldscientific.com/doi/pdf/10.1142/S0217979299003878"
       ]
     },
     {
@@ -6570,12 +8188,17 @@ const records={
       "dateLabel": "1999.10",
       "citation": "147, 328-335",
       "publisher": "Academic Press",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=35&no=1&page=23",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0022459699983019",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=35&no=1&page=23"
         }
+      ],
+      "legacyId": "35",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S0022459699983019/1-s2.0-S0022459699983019-main…"
       ]
     },
     {
@@ -6589,12 +8212,17 @@ const records={
       "dateLabel": "1999.09",
       "citation": "322, 93-99",
       "publisher": "Elsevier Science",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=34&no=1&page=23",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0921453499004372",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=34&no=1&page=23"
         }
+      ],
+      "legacyId": "34",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S0921453499004372/1-s2.0-S0921453499004372-main…"
       ]
     },
     {
@@ -6614,6 +8242,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=33&no=1&page=24"
         }
+      ],
+      "legacyId": "33",
+      "originalDetailUrls": [
+        "http://pdf.easechem.com/pdf/32/29d46f6f-3e83-42b7-80cf-35b8f6f30684.pd…"
       ]
     },
     {
@@ -6627,12 +8259,17 @@ const records={
       "dateLabel": "1999.03.25",
       "citation": "103, 2100-2106",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=32&no=1&page=24",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp984316t",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=32&no=1&page=24"
         }
+      ],
+      "legacyId": "32",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp984316t"
       ]
     },
     {
@@ -6646,12 +8283,17 @@ const records={
       "dateLabel": "1999.01.01",
       "citation": "77, 1-11",
       "publisher": "Elsevier Science",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=31&no=1&page=24",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0378775398001578",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=31&no=1&page=24"
         }
+      ],
+      "legacyId": "31",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S0378775398001578/1-s2.0-S0378775398001578-main…"
       ]
     },
     {
@@ -6665,12 +8307,17 @@ const records={
       "dateLabel": "1999.01",
       "citation": "142, 199-205",
       "publisher": "Academic Press",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=30&no=1&page=24",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0022459698980355",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=30&no=1&page=24"
         }
+      ],
+      "legacyId": "30",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S0022459698980355/1-s2.0-S0022459698980355-main…"
       ]
     },
     {
@@ -6684,12 +8331,17 @@ const records={
       "dateLabel": "1999.01",
       "citation": "9, 129-135",
       "publisher": "Royal Society of Chemistry",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=29&no=1&page=24",
+      "url": "http://pubs.rsc.org/en/content/articlepdf/1999/jm/a805869e",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=29&no=1&page=24"
         }
+      ],
+      "legacyId": "29",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.rsc.org/en/content/articlepdf/1999/jm/a805869e"
       ]
     },
     {
@@ -6703,12 +8355,17 @@ const records={
       "dateLabel": "1998.11.12",
       "citation": "102, 9191-9202",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=28&no=1&page=24",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp982402n",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=28&no=1&page=24"
         }
+      ],
+      "legacyId": "28",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp982402n"
       ]
     },
     {
@@ -6728,6 +8385,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=27&no=1&page=24"
         }
+      ],
+      "legacyId": "27",
+      "originalDetailUrls": [
+        "https://www.researchgate.net/publication/239735831_Intercalation_Route…"
       ]
     },
     {
@@ -6741,12 +8402,17 @@ const records={
       "dateLabel": "1998.06",
       "citation": "138, 66-73",
       "publisher": "Academic Press",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=26&no=1&page=24",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0022459698977556",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=26&no=1&page=24"
         }
+      ],
+      "legacyId": "26",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S0022459698977556/1-s2.0-S0022459698977556-main…"
       ]
     },
     {
@@ -6760,12 +8426,17 @@ const records={
       "dateLabel": "1998.05.01",
       "citation": "108, 17-22",
       "publisher": "Elsevier Science.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=25&no=1&page=24",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0167273898000137",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=25&no=1&page=24"
         }
+      ],
+      "legacyId": "25",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S0167273898000137/1-s2.0-S0167273898000137-main…"
       ]
     },
     {
@@ -6779,12 +8450,17 @@ const records={
       "dateLabel": "1998.04",
       "citation": "36, 316-323",
       "publisher": "The Physical Society of Republic of China",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=24&no=1&page=24",
+      "url": "http://psroc.org/cjp/download.php?type=paper&vol=36&num=2-II&page=316",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=24&no=1&page=24"
         }
+      ],
+      "legacyId": "24",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://psroc.org/cjp/download.php?type=paper&vol=36&num=2-II&page=316"
       ]
     },
     {
@@ -6798,12 +8474,17 @@ const records={
       "dateLabel": "1998.02",
       "citation": "4, 95-98",
       "publisher": "한국세라믹학회",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=23&no=1&page=24",
+      "url": "http://www.dbpia.co.kr/Journal/PDFViewNew",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=23&no=1&page=24"
         }
+      ],
+      "legacyId": "23",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://www.dbpia.co.kr/Journal/PDFViewNew?id=NODE00726439&prevPathCode…"
       ]
     },
     {
@@ -6817,12 +8498,17 @@ const records={
       "dateLabel": "1998.02.01",
       "citation": "57, 3156-3163",
       "publisher": "American Physical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=22&no=1&page=24",
+      "url": "https://journals.aps.org/prb/pdf/10.1103/PhysRevB.57.3156",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=22&no=1&page=24"
         }
+      ],
+      "legacyId": "22",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://journals.aps.org/prb/pdf/10.1103/PhysRevB.57.3156"
       ]
     },
     {
@@ -6842,6 +8528,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=21&no=1&page=24"
         }
+      ],
+      "legacyId": "21",
+      "originalDetailUrls": [
+        "https://www.researchgate.net/profile/Jin-Ho_Choy/publication/230953468…"
       ]
     },
     {
@@ -6855,12 +8545,17 @@ const records={
       "dateLabel": "1998.01.01",
       "citation": "57, 1259-1265",
       "publisher": "American Physical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=20&no=1&page=24",
+      "url": "https://journals.aps.org/prb/pdf/10.1103/PhysRevB.57.1259",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=20&no=1&page=24"
         }
+      ],
+      "legacyId": "20",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://journals.aps.org/prb/pdf/10.1103/PhysRevB.57.1259"
       ]
     },
     {
@@ -6874,7 +8569,8 @@ const records={
       "dateLabel": "1997.04",
       "citation": "12, 234-241",
       "publisher": "한국요업학회",
-      "url": ""
+      "url": "",
+      "legacyId": "19"
     },
     {
       "num": 11,
@@ -6893,6 +8589,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=18&no=1&page=25"
         }
+      ],
+      "legacyId": "18",
+      "originalDetailUrls": [
+        "https://jp4.journaldephysique.org/articles/jp4/pdf/1997/02/jp4199707C2…"
       ]
     },
     {
@@ -6906,12 +8606,17 @@ const records={
       "dateLabel": "1997.04",
       "citation": "7, C2-1233-1234",
       "publisher": "EDP Sciences",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=17&no=1&page=25",
+      "url": "https://inis.iaea.org/search/search.aspx?orig_q=RN:29012888",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=17&no=1&page=25"
         }
+      ],
+      "legacyId": "17",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://inis.iaea.org/search/search.aspx?orig_q=RN:29012888"
       ]
     },
     {
@@ -6925,12 +8630,17 @@ const records={
       "dateLabel": "1997.03.01",
       "citation": "55, 5674-5677",
       "publisher": "American Physical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=16&no=1&page=25",
+      "url": "https://journals.aps.org/prb/pdf/10.1103/PhysRevB.55.5674",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=16&no=1&page=25"
         }
+      ],
+      "legacyId": "16",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://journals.aps.org/prb/pdf/10.1103/PhysRevB.55.5674"
       ]
     },
     {
@@ -6944,12 +8654,17 @@ const records={
       "dateLabel": "1997.02.19",
       "citation": "119, 1624-1633",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=15&no=1&page=25",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/ja961993x",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=15&no=1&page=25"
         }
+      ],
+      "legacyId": "15",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/ja961993x"
       ]
     },
     {
@@ -6963,12 +8678,17 @@ const records={
       "dateLabel": "1996.05.01",
       "citation": "53, 12416-12421",
       "publisher": "American Physical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=14&no=1&page=25",
+      "url": "https://journals.aps.org/prb/pdf/10.1103/PhysRevB.53.12416",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=14&no=1&page=25"
         }
+      ],
+      "legacyId": "14",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://journals.aps.org/prb/pdf/10.1103/PhysRevB.53.12416"
       ]
     },
     {
@@ -6982,12 +8702,17 @@ const records={
       "dateLabel": "1996.02.29",
       "citation": "100, 3783-3787",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=13&no=1&page=25",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/jp952748n",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=13&no=1&page=25"
         }
+      ],
+      "legacyId": "13",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/jp952748n"
       ]
     },
     {
@@ -7007,6 +8732,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=12&no=1&page=25"
         }
+      ],
+      "legacyId": "12",
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/037967799402963Y/1-s2.0-037967799402963Y-main.p…"
       ]
     },
     {
@@ -7026,6 +8755,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=11&no=1&page=25"
         }
+      ],
+      "legacyId": "11",
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/037967799402948X/1-s2.0-037967799402948X-main.p…"
       ]
     },
     {
@@ -7039,12 +8772,17 @@ const records={
       "dateLabel": "1994.12.14",
       "citation": "116, 11564-11565",
       "publisher": "American Chemical Society",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=10&no=1&page=25",
+      "url": "http://pubs.acs.org/doi/pdf/10.1021/ja00104a045",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=10&no=1&page=25"
         }
+      ],
+      "legacyId": "10",
+      "directLink": true,
+      "originalDetailUrls": [
+        "http://pubs.acs.org/doi/pdf/10.1021/ja00104a045"
       ]
     },
     {
@@ -7064,6 +8802,10 @@ const records={
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=9&no=1&page=25"
         }
+      ],
+      "legacyId": "9",
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/0921453494917361/1-s2.0-0921453494917361-main.p…"
       ]
     },
     {
@@ -7077,12 +8819,17 @@ const records={
       "dateLabel": "1993.01",
       "citation": "102, 284-287",
       "publisher": "Academic Press",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=8&no=1&page=25",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0022459683710364",
       "sourceLinks": [
         {
           "label": "LINK",
           "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=8&no=1&page=25"
         }
+      ],
+      "legacyId": "8",
+      "directLink": true,
+      "originalDetailUrls": [
+        "https://ac.els-cdn.com/S0022459683710364/1-s2.0-S0022459683710364-main…"
       ]
     }
   ],
