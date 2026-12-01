@@ -148,6 +148,7 @@ html[lang="ko"] .hero h1{line-height:1.18;letter-spacing:-.045em}
 .professor-contacts a{color:#26717d}
 .professor-jump{display:flex;gap:6px 18px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;font-size:.86rem;font-weight:600;color:#26717d}
 .professor-jump a{padding:4px 0}
+@media(min-width:901px){html[lang=en] .professor-page .professor-jump{flex-wrap:nowrap;gap:clamp(10px,1.2vw,18px);overflow-x:auto;font-size:var(--type-secondary,1.0625rem)}html[lang=en] .professor-page .professor-jump a{flex:none;white-space:nowrap}}
 .professor-section{padding:32px 0;border-bottom:1px solid var(--line);scroll-margin-top:95px}
 .professor-page .professor-section h2{font-size:clamp(1.35rem,2.3vw,1.7rem);margin:0 0 20px;font-weight:650}
 .professor-cv{border-top:1px solid var(--line)}
@@ -729,7 +730,7 @@ const contacts=make('dl','professor-contacts');function contact(en,ko,value,href
 if(p.tel)contact('Tel.','전화',p.tel,'tel:'+p.tel.replace(/[^+0-9]/g,''));if(p.fax)contact('Fax','팩스',p.fax);if(p.email)contact('E-mail','이메일',p.email,'mailto:'+p.email);if(p.scholar)contact('Google Scholar','Google Scholar','View profile ↗',p.scholar);
 bio.append(contacts);profile.append(photo,bio);main.append(profile);
 const headings=[['Education','학력'],['Professional and Academic Careers','주요 경력'],['Honors and Awards','수상 및 영예'],['Research Interests','연구 관심 분야'],['Publications','연구 실적'],['Nonacademic Topics of Interest','기타 관심사']];
-const jump=make('nav','professor-jump');jump.setAttribute('aria-label','Profile sections');headings.forEach(([en,ko],i)=>{const a=translated('a',en,ko);a.href='#professor-section-'+(i+1);jump.append(a)});main.append(jump);
+const jump=make('nav','professor-jump');jump.setAttribute('aria-label','Profile sections');const shortProfileLabels=['Education','Career','Honors & Awards','Research Interests','Publications','Other Interests'];headings.forEach(([en,ko],i)=>{const a=translated('a',shortProfileLabels[i],ko);a.href='#professor-section-'+(i+1);jump.append(a)});main.append(jump);
 function section(i){const el=make('section','professor-section');el.id='professor-section-'+(i+1);el.append(translated('h2',...headings[i]));main.append(el);return el}
 const dateKo=d=>d.replace(/Mar\. /g,'').replace(/Feb\. /g,'').replace(/Aug\. /g,'').replace(/Oct\. /g,'').replace(/Jun\. /g,'').replace('Present','현재');
 cv.forEach((entries,i)=>{const parent=section(i),list=make('div','professor-cv');entries.forEach(row=>{const item=make('div','professor-cv-row');const date=translated('span',row.date,row.date.includes('Present')?row.date.replace('Present','현재'):row.date);date.className='professor-date';const content=make('div','professor-cv-content');content.append(translated('div',row.en,row.ko));if(row.thesis){const thesis=make('p','professor-thesis');thesis.append(translated('span','Thesis: ','학위논문: '),document.createTextNode(row.thesis));content.append(thesis)}item.append(date,content);list.append(item)});parent.append(list)});
