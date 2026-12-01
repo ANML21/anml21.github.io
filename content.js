@@ -7695,8 +7695,9 @@ const records={
       "dateLabel": "2003.12.01",
       "citation": "10권 4호, 17-19",
       "publisher": "한국방사광이용자협회",
-      "url": "",
-      "legacyId": "57"
+      "url": "https://scholar.google.com/scholar?q=%22%EB%B0%A9%EC%82%AC%EA%B4%91%20X%EC%84%A0%EC%9D%84%20%EC%9D%B4%EC%9A%A9%ED%95%9C%20%EB%82%98%EB%85%B8%EA%B2%B0%EC%A0%95%20%ED%99%94%ED%95%A9%EB%AC%BC%EC%97%90%20%EB%8C%80%ED%95%9C%20%EA%B5%AC%EC%A1%B0%EB%B6%84%EC%84%9D%EB%B2%95%22%202003",
+      "legacyId": "57",
+      "linkKind": "scholar-search"
     },
     {
       "num": 49,
@@ -8406,7 +8407,7 @@ const records={
       "dateLabel": "1998.10",
       "citation": "311, 383-388",
       "publisher": "Gordon & Breach Science Publisher",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=27&no=1&page=24",
+      "url": "https://www.researchgate.net/publication/239735831",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -8416,7 +8417,9 @@ const records={
       "legacyId": "27",
       "originalDetailUrls": [
         "https://www.researchgate.net/publication/239735831_Intercalation_Route…"
-      ]
+      ],
+      "directLink": true,
+      "linkKind": "identifier-recovered"
     },
     {
       "num": 19,
@@ -8501,7 +8504,7 @@ const records={
       "dateLabel": "1998.02",
       "citation": "4, 95-98",
       "publisher": "한국세라믹학회",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=23&no=1&page=24",
+      "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE00726439",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -8511,7 +8514,9 @@ const records={
       "legacyId": "23",
       "originalDetailUrls": [
         "http://www.dbpia.co.kr/Journal/PDFViewNew?id=NODE00726439&prevPathCode…"
-      ]
+      ],
+      "directLink": true,
+      "linkKind": "identifier-recovered"
     },
     {
       "num": 15,
@@ -8596,8 +8601,9 @@ const records={
       "dateLabel": "1997.04",
       "citation": "12, 234-241",
       "publisher": "한국요업학회",
-      "url": "",
-      "legacyId": "19"
+      "url": "https://scholar.google.com/scholar?q=%22Two-dimensional%20hybrid%20superconductor%22%201997",
+      "legacyId": "19",
+      "linkKind": "scholar-search"
     },
     {
       "num": 11,
@@ -8778,7 +8784,7 @@ const records={
       "dateLabel": "1995.04",
       "citation": "71, 1551-1553",
       "publisher": "Elsevier Science",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=11&no=1&page=25",
+      "url": "https://www.sciencedirect.com/science/article/pii/037967799402948X",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -8788,7 +8794,9 @@ const records={
       "legacyId": "11",
       "originalDetailUrls": [
         "https://ac.els-cdn.com/037967799402948X/1-s2.0-037967799402948X-main.p…"
-      ]
+      ],
+      "directLink": true,
+      "linkKind": "identifier-recovered"
     },
     {
       "num": 3,
@@ -8825,7 +8833,7 @@ const records={
       "dateLabel": "1994.12",
       "citation": "235-240, 1023-1024",
       "publisher": "Elsevier Science.",
-      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=9&no=1&page=25",
+      "url": "https://www.sciencedirect.com/science/article/pii/0921453494917361",
       "sourceLinks": [
         {
           "label": "LINK",
@@ -8835,7 +8843,9 @@ const records={
       "legacyId": "9",
       "originalDetailUrls": [
         "https://ac.els-cdn.com/0921453494917361/1-s2.0-0921453494917361-main.p…"
-      ]
+      ],
+      "directLink": true,
+      "linkKind": "identifier-recovered"
     },
     {
       "num": 1,
