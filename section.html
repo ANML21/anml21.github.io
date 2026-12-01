@@ -251,6 +251,13 @@ html[lang="ko"] .hero h1{line-height:1.18;letter-spacing:-.045em}
 @media(max-width:820px){.paper-page .detail-layout{padding-top:28px;gap:25px}.paper-page .detail-hero{padding:30px 0 33px}}
 @media(max-width:600px){.paper-overview{gap:8px}.paper-metric{padding:12px 9px}.paper-metric span{font-size:.73rem}.paper-controls{grid-template-columns:1fr 1fr}.paper-control:first-child{grid-column:1/-1}.paper-item{grid-template-columns:29px minmax(0,1fr);gap:8px}.paper-details h3{font-size:1rem}}
 
+
+/* Journal cover thumbnails */
+.paper-item.has-cover{grid-template-columns:40px minmax(0,1fr) 84px;align-items:start}
+.paper-cover{display:block;width:84px;align-self:start;margin-top:3px}
+.paper-cover img{display:block;width:100%;height:auto;max-height:118px;object-fit:contain;border:1px solid var(--line);background:white}
+@media(max-width:600px){.paper-item.has-cover{grid-template-columns:29px minmax(0,1fr) 58px;gap:8px}.paper-cover{width:58px}.paper-cover img{max-height:82px}}
+
 </style>
 </head>
 <body>
@@ -283,7 +290,7 @@ const status=translated('span',...(statuses[p.status]||[p.status,p.status]));sta
 citation.append(status);details.append(title,authors,citation);
 if(p.note){const note=make('p','paper-note');note.textContent=p.note;details.append(note)}
 if(p.url){const a=translated('a','Article link ↗','논문 링크 ↗');a.className='paper-link';a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';details.append(a)}
-item.append(num,details);sections.get(p.year).sec.append(item);rendered.push({item,p,search:[p.title,p.authors,p.journal,p.year,p.note,p.citation].join(' ').normalize('NFKC').toLowerCase()})});
+item.append(num,details);if(p.cover){const cover=make('a','paper-cover');cover.href=p.cover;cover.target='_blank';cover.rel='noopener noreferrer';const img=make('img');img.src=p.cover;img.alt='Journal cover: '+p.journal;img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>{cover.remove();item.classList.remove('has-cover')});cover.append(img);item.classList.add('has-cover');item.append(cover)}sections.get(p.year).sec.append(item);rendered.push({item,p,search:[p.title,p.authors,p.journal,p.year,p.note,p.citation].join(' ').normalize('NFKC').toLowerCase()})});
 const empty=translated('p','No matching publications.','검색 조건에 맞는 논문이 없습니다.');empty.className='paper-empty';main.append(empty);
 const summary=make('p','paper-results');const resultNum=make('strong');const resultLabel=translated('span',' records','건');summary.append(resultNum,resultLabel);main.insertBefore(summary,list);
 function update(){const query=input.value.trim().normalize('NFKC').toLowerCase();let n=0;sections.forEach(x=>x.count=0);rendered.forEach(({item,p,search})=>{const visible=(!yearSelect.value||String(p.year)===yearSelect.value)&&(!statusSelect.value||p.status===statusSelect.value)&&query.split(/\s+/).every(t=>search.includes(t));item.hidden=!visible;if(visible){n++;sections.get(p.year).count++}});sections.forEach(x=>{x.sec.hidden=!x.count;x.total.textContent=x.count});resultNum.textContent=n;empty.hidden=n!==0}
