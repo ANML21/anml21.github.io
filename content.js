@@ -2780,15 +2780,15 @@ const records={
     {
       "num": 254,
       "year": 2018,
-      "title": "Co²⁺-doping of magic-sized CdSe clusters: structural insights via ligand field transitions",
-      "authors": "J. Yang, F. Muckel, B. K. Choi, S. Lorenz, I. Y. Kim, J. Ackermann, H. Chang, T, Priesner, V. Kale, S.-J. Hwang, G. Bacher, and T. Hyeon*",
+      "title": "Co²⁺-Doping of Magic-Sized CdSe Clusters: Structural Insights via Ligand Field Transitions",
+      "authors": "J. Yang, F. Münzer, B. K. Choi, S. Lorenz, I. Y. Kim, J. Ackermann, H. Chang, T. Czerney, V. S. Kale, S.-J. Hwang, G. Bacher, T. Hyeon",
       "journal": "Nano Lett.",
       "status": "published",
       "date": "2018-11-14",
       "dateLabel": "2018.11.14",
-      "citation": "18 (11), 7350–735",
-      "publisher": "American Chemical Society",
-      "url": "https://pubs.acs.org/doi/10.1021/acs.nanolett.8b03627",
+      "citation": "18(11), 7350-7357",
+      "publisher": "American Chemical Society (ACS)",
+      "url": "https://doi.org/10.1021/acs.nanolett.8b03627",
       "impact": "12.279",
       "sourceLinks": [
         {
@@ -2797,10 +2797,11 @@ const records={
         }
       ],
       "legacyId": "278",
-      "directLink": true,
       "originalDetailUrls": [
         "https://pubs.acs.org/doi/10.1021/acs.nanolett.8b03627"
-      ]
+      ],
+      "note": "",
+      "directLink": true
     },
     {
       "num": 253,
