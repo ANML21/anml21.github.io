@@ -36,11 +36,28 @@ async function openSession(request,env){
  }catch{return null}
 }
 function ghHeaders(token){return {'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'ANML21-Website-Admin'}}
+// Never forward authorization outside api.github.com. Manual redirect handling
+// also avoids Workers runtime differences around redirect:"error".
+class GitHubRequestError extends Error{constructor(code){super(code);this.name='GitHubRequestError';this.code=code}}
+async function githubFetch(target,options={}){
+ let next=new URL(target);const method=options.method||'GET';
+ for(let i=0;i<4;i++){
+  if(next.origin!=='https://api.github.com'||next.username||next.password)throw new GitHubRequestError('unsafe_redirect');
+  let r;try{r=await fetch(next.toString(),{...options,redirect:'manual'});}catch(e){const m=String(e?.message||'').toLowerCase();throw new GitHubRequestError(m.includes('redirect')?'redirect_runtime':m.includes('header')?'header_error':m.includes('dns')?'dns_error':m.includes('ssl')||m.includes('tls')?'tls_error':'network_error')}
+  if(![301,302,303,307,308].includes(r.status))return r;
+  if(method!=='GET')throw new GitHubRequestError('write_redirect_'+r.status);
+  const loc=r.headers.get('Location');if(!loc)throw new GitHubRequestError('redirect_missing_location');
+  next=new URL(loc,next);
+ }
+ throw new GitHubRequestError('redirect_limit');
+}
 async function canWrite(token){
- const r=await fetch(API,{headers:ghHeaders(token),redirect:'error'});
- if(!r.ok)return false;
- const d=await r.json();
- return d.full_name?.toLowerCase()===REPO.toLowerCase()&&d.permissions?.push===true;
+ // Use stable numeric repository ID, which is independent of repository renames.
+ const r=await githubFetch('https://api.github.com/repositories/1474254861',{headers:ghHeaders(token)});
+ if(r.status===401||r.status===403||r.status===404)return false;
+ if(!r.ok)throw new GitHubRequestError('repo_http_'+r.status);
+ let d;try{d=await r.json()}catch{throw new GitHubRequestError('repo_invalid_json')}
+ return String(d.id)==='1474254861'&&d.full_name?.toLowerCase()===REPO.toLowerCase()&&d.permissions?.push===true;
 }
 function permitted(method,path,query){
  if(method==='GET'){
@@ -84,7 +101,7 @@ export default {async fetch(request,env){
    stage='C4';
    if(!await canWrite(token))return errorPage('ANML21 저장소 쓰기 권한이 없습니다. 앱 설치 및 개인 권한을 확인하세요.',403);
    stage='C5';
-   const ur=await fetch('https://api.github.com/user',{headers:ghHeaders(token),redirect:'error'});
+   const ur=await githubFetch('https://api.github.com/user',{headers:ghHeaders(token)});
    if(!ur.ok)return errorPage('GitHub 사용자 정보를 확인하지 못했습니다.',403);
    const user=await ur.json();
    if(typeof user.login!=='string')return errorPage('GitHub 사용자 정보를 확인하지 못했습니다.',403);
@@ -106,7 +123,7 @@ export default {async fetch(request,env){
   if(method==='GET'&&(path==='/'||path==='/admin.html')){
    if(!session)return redirect(HOST+'/login');
    stage='A1';
-   const r=await fetch(RAW+'admin.html',{redirect:'error',cf:{cacheTtl:0}});
+   const r=await fetch(RAW+'admin.html',{redirect:'manual',cf:{cacheTtl:0}});
    if(!r.ok)return errorPage('관리자 화면을 불러오지 못했습니다.',502);
    return response(await r.text(),200,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.crossref.org https://api.github.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",'X-Robots-Tag':'noindex, nofollow'});
   }
@@ -116,7 +133,7 @@ export default {async fetch(request,env){
   }
   if(method==='GET'&&/^\/covers\/[A-Za-z0-9_.-]+\.(jpg|jpeg|png|webp)$/i.test(path)){
    if(!session)return response('Unauthorized',401);
-   const r=await fetch(RAW+path.slice(1),{redirect:'error'});
+   const r=await fetch(RAW+path.slice(1),{redirect:'manual'});
    if(!r.ok)return response('Not found',404);
    const type=r.headers.get('Content-Type')||'application/octet-stream';
    if(!/^image\/(jpeg|png|webp)(;|$)/i.test(type))return response('Invalid image',415);
@@ -134,9 +151,9 @@ export default {async fetch(request,env){
     if(Number(request.headers.get('Content-Length'))>5*1024*1024)return json({message:'Request too large'},413);
     body=await request.text();if(body.length>5*1024*1024)return json({message:'Request too large'},413);
    }
-   const r=await fetch(API+endpoint+url.search,{method,headers:{...ghHeaders(session.token),...(body?{'Content-Type':'application/json'}:{})},...(body?{body}:{}),redirect:'error'});
+   const r=await githubFetch(API+endpoint+url.search,{method,headers:{...ghHeaders(session.token),...(body?{'Content-Type':'application/json'}:{})},...(body?{body}:{})});
    return response([204,205,304].includes(r.status)?null:await r.text(),r.status,'application/json; charset=utf-8');
   }
   return response('Not found',404);
- }catch(e){const kind=['TypeError','OperationError','DataError','InvalidAccessError','SyntaxError','NetworkError','NotSupportedError'].includes(e?.name)?e.name:'Error';console.error('ANML21 auth failure',stage,kind);const msg='인증 서버 요청에 실패했습니다. ('+stage+' / '+kind+')';return path.startsWith('/api/')||path==='/session'?json({message:msg},502):errorPage(msg,502)}
+ }catch(e){const kind=e instanceof GitHubRequestError?e.code:['TypeError','OperationError','DataError','InvalidAccessError','SyntaxError','NetworkError','NotSupportedError'].includes(e?.name)?e.name:'Error';console.error('ANML21 auth failure',stage,kind);const msg='인증 서버 요청에 실패했습니다. ('+stage+' / '+kind+')';return path.startsWith('/api/')||path==='/session'?json({message:msg},502):errorPage(msg,502)}
 }};
