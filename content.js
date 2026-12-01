@@ -8,40 +8,7082 @@
 const records={
   "publications": [
     {
-      "title": "Bond-Competition-Driven Enhancement of Surface Basicity and Interfacial Interaction to Boost Photocatalytic Syngas Production",
-      "journal": "Advanced Science",
+      "num": 371,
+      "year": 2026,
+      "title": "Stabilizing single-atom alloys via CNTs-integrated hollow carbon fibers",
+      "authors": "Z. Li, K. Kong, H. Jie, Y. Zhang, L. Zhong, Q. Zhang, X. Jin, Z. Pan, H. Tan,* Y. Liu,* S.-J. Hwang,* and Z. Wang*",
+      "journal": "",
+      "status": "submitted",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "",
+      "url": ""
+    },
+    {
+      "num": 370,
+      "year": 2026,
+      "title": "Dual-scale photon management in mixed-metal halide glass scintillator enables high-resolution low-lag X-ray imaging",
+      "authors": "T. He, L. Wang, X. Ou, M. Zhang, W. Wu, S. Thomas, S. Y. Yun, Y. Wen, S. Tsarev, S. Wang, J.-X. Wang, S.-J. Hwang, A. Vinu, Y. Wan, H. N. Alshareef, O. M. Bakr, and O. F. Mohammed*",
+      "journal": "",
+      "status": "submitted",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "",
+      "url": ""
+    },
+    {
+      "num": 369,
+      "year": 2026,
+      "title": "Defective photocatalysts for nitrogen cycle reactions",
+      "authors": "W. J. Noh,† C. Jeon,† D. W. Lee, H. Jeon, J. Lee, S.-J. Hwang,* and X. Jin*",
+      "journal": "",
+      "status": "submitted",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "",
+      "url": ""
+    },
+    {
+      "num": 368,
+      "year": 2026,
+      "title": "Fluoro–nitrile–ether molecular orchestration for interfacially stable sulfide composite cathodes in all-solid-state batteries",
+      "authors": "J. Kim, H. W. Bae, J. Cho, J. Choi, J. Suk, S. Moon,* S.-J. Hwang,* and D. W. Kim*",
+      "journal": "",
+      "status": "submitted",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "",
+      "url": ""
+    },
+    {
+      "num": 367,
+      "year": 2026,
+      "title": "Mixed conducting nanosheets enable uniform Na plating",
+      "authors": "J. Lee, S. Y. Kim, J. H. Park,* and S.-J. Hwang*",
+      "journal": "",
+      "status": "submitted",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "",
+      "url": ""
+    },
+    {
+      "num": 366,
+      "year": 2026,
+      "title": "Synergistic cooperation of substituent ion contributions in boosting the electrocatalytic functionality",
+      "authors": "Y. Sun, X. Jin, J. Y. Kang, J.-S. Lee, M. G. Kim,* S.-J. Kim,* M. Kim,* and S.-J. Hwang*",
+      "journal": "",
+      "status": "submitted",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "",
+      "url": ""
+    },
+    {
+      "num": 365,
+      "year": 2026,
+      "title": "Surface modulation approach to enhance the electrocatalyst performance of Ni-Fe hydroxide toward oxygen evolution reaction",
+      "authors": "C. Jeon, Y. H. Park, D. H. Lee, J. E. Park,* S.-J. Hwang,* and X. Jin*",
+      "journal": "",
+      "status": "submitted",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "",
+      "url": ""
+    },
+    {
+      "num": 364,
+      "year": 2026,
+      "title": "Construction of pair‑enriched dual‑atom sites via a ligand mediated strategy for boosting bifunctional oxygen electrocatalysis",
+      "authors": "Z. Yang, H. Liu, Z. Lu, H. Jie, X. Jin, Yipu Liu*, S.-J. Hwang,* Z. Pan,* and Z. Wang*",
+      "journal": "",
+      "status": "submitted",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "",
+      "url": ""
+    },
+    {
+      "num": 363,
+      "year": 2026,
+      "title": "Preparation, characterization and application of a needle-like MgO filler",
+      "authors": "J. Kim, S.-J. Hwang, and Y. Kim*",
+      "journal": "",
+      "status": "submitted",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "",
+      "url": ""
+    },
+    {
+      "num": 362,
+      "year": 2026,
+      "title": "Phosphite-stabilized molybdenum single-atom catalysts for efficient hydrogen evolution",
+      "authors": "S. Ravi, S. K. Arumugasamy, Y. H. Park, M. K. Choi, C. Shin, Y. Choi, K. C. Kim, S.-J. Hwang, D. Kim, and Y.-S. Bae*",
+      "journal": "",
+      "status": "submitted",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "",
+      "url": ""
+    },
+    {
+      "num": 361,
+      "year": 2026,
+      "title": "Exsolution-driven charge redistribution of metal sulfide to boost hydrogen evolution activity",
+      "authors": "S. Y. Yun,† S. Lee,† M. G. Cho, X. Jin, J. Lim, C. Scheu, A. Soon,* and S.-J. Hwang*",
+      "journal": "Angew. Chem. Int. Ed.",
+      "status": "revised",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "Wiley-VCH",
+      "url": "",
+      "impact": "17.6"
+    },
+    {
+      "num": 360,
+      "year": 2026,
+      "title": "Protonated layered gallium arsenide crystals with ion migration-driven memristive switching",
+      "authors": "J. Won, S. Jeon, G. Lee, Y. Choi, S. J. An, S.-J. Hwang, W. Shim, and J.-Y. Kim,*",
+      "journal": "ACS Appl. Electron. Mater.",
+      "status": "revised",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "American Chemical Society",
+      "url": "",
+      "impact": "4.7"
+    },
+    {
+      "num": 359,
+      "year": 2026,
+      "title": "Synergistic combination of defect engineering and hybridization strategies in optimizing energy functionalities of inorganic nanosheets: From fundamentals to energy applications",
+      "authors": "S. Y. Yun,† J. Lee,† X. Jin,* and S.-J. Hwang*",
+      "journal": "Carbon Energy",
+      "status": "revised",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "Wiley-VCH",
+      "url": "",
+      "impact": "21.4"
+    },
+    {
+      "num": 358,
+      "year": 2026,
+      "title": "Unassisted nitrate-to-ammonia electrosynthesis coupled with hydrazine oxidation enabled by HCP phase-engineered CoNi catalyst",
+      "authors": "J. Lim, J. H. Kim, S. Y. Yun, J. Lee, S. Moon, S. Lee, D. H. Kim, J. Park, S.-J. Hwang, S. Kim,* and J. Moon*",
+      "journal": "Adv. Mater.",
+      "status": "revised",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "Wiley VCH",
+      "url": "",
+      "impact": "27.4"
+    },
+    {
+      "num": 357,
+      "year": 2026,
+      "title": "TiO₂-graphene oxide nanohybrids with controlled intersheet distance for laser desorption/ionization mass spectrometry",
+      "authors": "M.-J. Kim, T. G. Yun, M.-J. Kang, S.-J. Hwang, and J.-C. Pyun*",
+      "journal": "Chem. Commun.",
+      "status": "revised",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "Royal Society of Chemistry",
+      "url": "",
+      "impact": "4.3"
+    },
+    {
+      "num": 356,
+      "year": 2026,
+      "title": "Local structure and defect control in MXene-based materials",
+      "authors": "Y. Sun,† D. W. Lee,† J. Y. Lee, S. Kim, and S.-J. Hwang*",
+      "journal": "Rare Metals",
+      "status": "in press",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "Wiley-VCH",
+      "url": "",
+      "impact": "12.1"
+    },
+    {
+      "num": 355,
+      "year": 2026,
+      "title": "Advanced functional powder by chemical design: Coordination-driven symmetry breaking enables intrinsic piezoelectricity in centrosymmetric 2D hybrids",
+      "authors": "S. Eom, S. Reijinold, S.-J. Shin, X. Jin, J.-H. Eom, H. Kim, S.-J. Hwang, S.-G. Yoon, G. Choi, and J.-H. Choy*",
+      "journal": "Adv. Powder Mater.",
+      "status": "published",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=379&no=1&page=2",
+      "impact": "26.8",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=379&no=1&page=2"
+        }
+      ]
+    },
+    {
+      "num": 354,
+      "year": 2026,
+      "title": "Synergistic defect-disorder engineering in RuO₂ nanosheets for enhanced hydrogen evolution electrocatalysis",
+      "authors": "G. Yu, Y. Sun, X. Jin*, and S.-J. Hwang*",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "",
+      "dateLabel": "",
+      "citation": "",
+      "publisher": "Wiley-VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=392&no=1&page=2",
+      "impact": "19.9",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=392&no=1&page=2"
+        }
+      ]
+    },
+    {
+      "num": 353,
+      "year": 2026,
+      "title": "Precise engineering of bimetallic sites via molecular coordination strategy for enhanced bifunctional oxygen electrocatalysis",
+      "authors": "Z. Yang, Z. Wang,* H. Liu, X. Jin, Q. Ye, Z. Lu, R. Xu, B. Yu, Y. Zhang, K. Kong, Y. Liu, S.-J. Hwang,* Z. Pan,* and L. Li*",
+      "journal": "Sci. Bull.",
+      "status": "published",
+      "date": "2026-10-30",
+      "dateLabel": "2026.10.30",
+      "citation": "71(20), 5226-5237",
+      "publisher": "Elsevier",
+      "url": "https://doi.org/10.1016/j.scib.2026.08.053",
+      "impact": "20.7",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=371&no=1&page=2"
+        }
+      ],
+      "directLink": true
+    },
+    {
+      "num": 352,
+      "year": 2026,
+      "title": "Bond-competition-driven enhancement of surface basicity and interfacial interaction to boost photocatalytic syngas production",
+      "authors": "D. W. Lee,† W. Dong,† N. H. Kwon, T. Kim, I. Y. Kim, Y. K. Jo, X. Jin,* A. Vinu,* Y. Zhao,* and S.-J. Hwang*",
+      "journal": "Adv. Sci.",
+      "status": "published",
       "date": "2026-10-23",
       "dateLabel": "2026.10.23",
       "citation": "13(59), e76890",
-      "status": "published",
-      "url": "https://doi.org/10.1002/advs.76890"
+      "publisher": "Wiley-VCH",
+      "url": "https://doi.org/10.1002/advs.76890",
+      "impact": "14.1",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=380&no=1&page=2"
+        }
+      ],
+      "directLink": true
     },
     {
+      "num": 351,
+      "year": 2026,
       "title": "Hybridization of cobalt oxide with holey 2D niobium nitride nanosheets to promote oxygen evolution reaction",
-      "journal": "Bulletin of the Korean Chemical Society",
+      "authors": "Y. Lee, Y. H. Park, Y. Sim, X. Jin, and S.-J. Hwang*",
+      "journal": "Bull. Korean Chem. Soc.",
+      "status": "published",
       "date": "2026-10",
       "dateLabel": "2026.10",
-      "citation": "47(10), 1213–1220",
-      "status": "published",
-      "url": "https://doi.org/10.1002/bkcs.70220"
+      "citation": "47(10), 1213-1220",
+      "publisher": "Wiley-VCH",
+      "url": "https://doi.org/10.1002/bkcs.70220",
+      "impact": "3.1",
+      "note": "Invited for the special issue \"Commemorating the 80th Anniversary of Korean Chemical Society\"",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=388&no=1&page=2"
+        }
+      ],
+      "directLink": true
     },
     {
+      "num": 350,
+      "year": 2026,
       "title": "Defect-assisted modulation of electrocatalytic operation mechanism and interfacial coupling in TiN-LDH nanohybrid",
-      "journal": "Chemical Engineering Journal",
+      "authors": "Y. Sun,† S. J. Kwon,† J. Kim, J. Lee, D. W. Kim,* X. Jin,* M. Kim,* and S.-J. Hwang*",
+      "journal": "Chem. Eng. J.",
+      "status": "published",
       "date": "2026-09-15",
       "dateLabel": "2026.09.15",
       "citation": "544, 179077",
-      "status": "published",
-      "url": "https://www.sciencedirect.com/science/article/pii/S1385894726065381"
+      "publisher": "Elsevier",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1385894726065381",
+      "impact": "12.5",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=364&no=1&page=2"
+        }
+      ],
+      "directLink": true
     },
     {
-      "title": "Precise engineering of bimetallic sites via molecular coordination strategy for enhanced bifunctional oxygen electrocatalysis",
-      "journal": "Science Bulletin",
-      "date": "2026-08-24",
-      "dateLabel": "2026.08.24",
-      "citation": "Online publication",
+      "num": 349,
+      "year": 2026,
+      "title": "Combined surface modification-hybridization approach using exfoliated TiO₂ and graphene nanosheets for enhanced silicon nanoparticle electrode performance",
+      "authors": "J. Y. Lee and S.-J. Hwang*",
+      "journal": "Chem. Mater.",
       "status": "published",
-      "url": "https://doi.org/10.1016/j.scib.2026.08.053"
+      "date": "2026-08-25",
+      "dateLabel": "2026.08.25",
+      "citation": "38(16), 8645-8656",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=389&no=1&page=2",
+      "impact": "7.1",
+      "note": "Invited for the special issue \"Celebrating Myung-Hwan Whangbo on the Occasion of His 80th Birthday\"",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=389&no=1&page=2"
+        }
+      ]
+    },
+    {
+      "num": 348,
+      "year": 2026,
+      "title": "Bottom-up sol-gel synthesis of 2D lead glycolate and oxide nanostructures towards electrochemical ozone production",
+      "authors": "S. Kwon, W. Lee, R. A. Armengol, Y. M. Jung, S.-J. Hwang, C. Scheu, and J. Lim*",
+      "journal": "Nanoscale",
+      "status": "published",
+      "date": "2026-07-16",
+      "dateLabel": "2026.07.16",
+      "citation": "18(27), 14627-14634",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=368&no=1&page=2",
+      "impact": "5.2",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=368&no=1&page=2"
+        }
+      ]
+    },
+    {
+      "num": 347,
+      "year": 2026,
+      "title": "Engineering first coordination shell of dual-atom sites via nitrogen vacancy for enhanced bifunctional oxygen electrocatalysis",
+      "authors": "B. Yu, Z. Yang, Z. Lu, Z. Wang,* Q. Ye, J. Lee, Q. Zhang, W. Zeng, J. Hong, B. He, Z. Pan, Y. Liu*, S.-J. Hwang,* and L. Li*",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2026-07-02",
+      "dateLabel": "2026.07.02",
+      "citation": "36(53), e76420",
+      "publisher": "Wiley-VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=376&no=1&page=2",
+      "impact": "19.9",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=376&no=1&page=2"
+        }
+      ]
+    },
+    {
+      "num": 346,
+      "year": 2026,
+      "title": "Phase-tunable exsolution routes to energy-functional nanostructured metal-based hybrid materials: synthesis, application, and perspective",
+      "authors": "T. Kim,† Y. H. Park,† J. Lee, A. Vinu,* and S.-J. Hwang*",
+      "journal": "EnergyChem",
+      "status": "published",
+      "date": "2026-07",
+      "dateLabel": "2026.07",
+      "citation": "8(4), 100201",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=375&no=1&page=2",
+      "impact": "20.4",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=375&no=1&page=2"
+        }
+      ]
+    },
+    {
+      "num": 345,
+      "year": 2026,
+      "title": "A hybrid organic/inorganic coating for cathode/electrolyte interface stabilization in sulfide-based all-solid-state batteries",
+      "authors": "M. S. Jeong, J. Kim, S.-J. Hwang,* H. S. Park,* and D. W. Kim*",
+      "journal": "Mater. Today Energy",
+      "status": "published",
+      "date": "2026-07",
+      "dateLabel": "2026.07",
+      "citation": "59, 102278",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=373&no=1&page=2",
+      "impact": "8.1",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=373&no=1&page=2"
+        }
+      ]
+    },
+    {
+      "num": 344,
+      "year": 2026,
+      "title": "Engineering Fe-Ni dual-atoms via Ru nanoclusters on 3D carbon aerogel for enhanced bifunctional oxygen electrocatalysis",
+      "authors": "Y. Zhang, K. Kong, H. Jie, X. Jin, L. Tian, Y. Liu, Z. Pan, S.-J. Hwang,* L. Li,* and Z. Wang*",
+      "journal": "Nano-Micro Lett.",
+      "status": "published",
+      "date": "2026-06-18",
+      "dateLabel": "2026.06.18",
+      "citation": "18, 404",
+      "publisher": "Springer",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=378&no=1&page=2",
+      "impact": "38.5",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=378&no=1&page=2"
+        }
+      ]
+    },
+    {
+      "num": 343,
+      "year": 2026,
+      "title": "Chiral anion intercalated NiFe layered double hydroxides for boosting lattice oxygen activation and spin polarization in efficient water oxidation",
+      "authors": "J. H. Kim, H. Lee, Y. S. Park, J. Lee, J. Yun, S. Moon, S. Lee, C.-S. Jeong, J. Lee, D. Kim, S.-J. Hwang, S. Kim,* and J. Moon*",
+      "journal": "Appl. Catal. B: Environ.",
+      "status": "published",
+      "date": "2026-05-15",
+      "dateLabel": "2026.05.15",
+      "citation": "385, 126327",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=362&no=1&page=2",
+      "impact": "19.7",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=362&no=1&page=2"
+        }
+      ]
+    },
+    {
+      "num": 342,
+      "year": 2026,
+      "title": "A proton-intercalation pathway realizes long-life manganese-ion hybrid batteries with layered KV₃O₈",
+      "authors": "S. Lee, H. Lee, J. Pyun, H. Lee, K.-M. Roh, K. T. Lee, S.-T. Hong, X. Jin,* I. Jeong,* S.-J. Hwang,* and M. S. Chae*",
+      "journal": "Adv. Sci.",
+      "status": "published",
+      "date": "2026-05-04",
+      "dateLabel": "2026.05.04",
+      "citation": "13(25), e74524",
+      "publisher": "Wiley-VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=372&no=1&page=2",
+      "impact": "14.1",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=372&no=1&page=2"
+        }
+      ]
+    },
+    {
+      "num": 341,
+      "year": 2026,
+      "title": "Chemo-mechanical interfacial stabilization using elastic ion-conductive polymers in sulfide-based all-solid-state batteries",
+      "authors": "J. Kim, H. W. Bae, J. Suk, H. S. Park,* S.-J. Hwang,* and D. W. Kim*",
+      "journal": "Energy Storage Mater.",
+      "status": "published",
+      "date": "2026-05",
+      "dateLabel": "2026.05",
+      "citation": "88, 105169",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=377&no=1&page=3",
+      "impact": "19.3",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=377&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 340,
+      "year": 2026,
+      "title": "Soft-chemical tuning of structural, defect, and morphological properties of MoS₂: elucidating the governing factors of electrocatalytic activity",
+      "authors": "X. Jin, S. Y. Yun, and S.-J. Hwang*",
+      "journal": "Chem. Mater.",
+      "status": "published",
+      "date": "2026-04-14",
+      "dateLabel": "2026.04.14",
+      "citation": "38(7), 3317-3325",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=370&no=1&page=3",
+      "impact": "7.1",
+      "note": "Invited for the special issue \"Honoring the Outstanding Contributions of Mercouri Kanatzidis to Chemistry of Materials\"",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=370&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 339,
+      "year": 2026,
+      "title": "High-entropy single atom catalysts anchored on flexible carbon fibers for enhanced bifunctional oxygen catalysis activity and stability",
+      "authors": "Z. Lu, Z. Wang,* Q. Ye, X. Jin, R. Xu, Z. Yang, Y. Liu,* L. Meng, Z. Pan, S.-J. Hwang,* and L. Li*",
+      "journal": "ACS Nano",
+      "status": "published",
+      "date": "2026-02-17",
+      "dateLabel": "2026.02.17",
+      "citation": "20(6), 4625-5332",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=366&no=1&page=3",
+      "impact": "17.3",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=366&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 338,
+      "year": 2026,
+      "title": "Mechanistic insights into biomass-derived dual hydrogen generation via vacancy-engineered NiO catalyst",
+      "authors": "S. Moon, H. Lee, S. Y. Yun, S. Son, W. Jeong, C.-S. Jeong, Y. S. Park, J. Yun, S. Lee, J. H. Kim, D. H. Kim, H.-i. Kim, S.-J. Hwang,* S. Kim,* and J. Moon*",
+      "journal": "Appl. Catal. B: Environ.",
+      "status": "published",
+      "date": "2026-02",
+      "dateLabel": "2026.02",
+      "citation": "381, 25828",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=359&no=1&page=3",
+      "impact": "19.7",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=359&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 337,
+      "year": 2026,
+      "title": "pH-dependent mechanism of oxygen evolution in highly disordered RuO₂ nanosheets",
+      "authors": "X. Jin,† T. Lee,† J. Park, J. Kim, S.B. Park, S. Y. Yun, Y.-E. Sung,* D. W. Kim,* M. G. Kim,* A. Soon,* and S.-J. Hwang*",
+      "journal": "Nat. Commun.",
+      "status": "published",
+      "date": "2026-01-21",
+      "dateLabel": "2026.01.21",
+      "citation": "17, 672",
+      "publisher": "Nature Portfolio",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=349&no=1&page=3",
+      "impact": "18.1",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=349&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 336,
+      "year": 2025,
+      "title": "Optimization of interfacial interaction and defect structure of metal nitride matrices to boost supercapacitor electrode activity of metal-organic frameworks",
+      "authors": "Y. H. Park, X. Jin, and S.-J. Hwang*",
+      "journal": "Small",
+      "status": "published",
+      "date": "2025-12-17",
+      "dateLabel": "2025.12.17",
+      "citation": "21(50), e06555",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=363&no=1&page=3",
+      "impact": "12.1",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=363&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 335,
+      "year": 2025,
+      "title": "Establishing design rule for efficient high-entropy metal oxide electrocatalysts: Complementary roles of 3d transition metal ions",
+      "authors": "N. H. Kwon, W. J. Noh, S.-J. Hwang,* and X. Jin*",
+      "journal": "Adv. Sci.",
+      "status": "published",
+      "date": "2025-12-04",
+      "dateLabel": "2025.12.04",
+      "citation": "12(45), e10594",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=358&no=1&page=3",
+      "impact": "15.1",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=358&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 334,
+      "year": 2025,
+      "title": "Importance of crystallinity in conductive additives for improving electrochemical performance of sulfide-based solid-state batteries",
+      "authors": "J. Kim, W. Choi, Y.-P. Jeon, S.-J. Hwang,* and D. W. Kim*",
+      "journal": "J. Power Sources",
+      "status": "published",
+      "date": "2025-12-01",
+      "dateLabel": "2025.12.01",
+      "citation": "658, 238306",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=353&no=1&page=3",
+      "impact": "7.9",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=353&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 333,
+      "year": 2025,
+      "title": "Synergetic defect and local structure engineering to boost photocatalytic activity of ZnIn₂-xCuxS₄ nanosheets for H₂O₂ production",
+      "authors": "H. Jeon,† D. W. Lee,† R. Chang, S.-J. Hwang,* and X. Jin*",
+      "journal": "J. Mater. Chem. A",
+      "status": "published",
+      "date": "2025-11-21",
+      "dateLabel": "2025.11.21",
+      "citation": "13, 37277-37285",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=367&no=1&page=3",
+      "impact": "9.5",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=367&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 332,
+      "year": 2025,
+      "title": "Ultra-sensitive ethanol detection using a chemiresistive SnO₂ thin-film gas sensor functionalized with RuO₂ nanosheets",
+      "authors": "W. Park,† Y, Kang,† X. Jin,† D. Lee, S.-J. Hwang,* and J. B. Kim*",
+      "journal": "Microsyst. Nanoeng.",
+      "status": "published",
+      "date": "2025-11-07",
+      "dateLabel": "2025.11.07",
+      "citation": "11, 208",
+      "publisher": "Springer Nature",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=361&no=1&page=3",
+      "impact": "9.9",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=361&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 331,
+      "year": 2025,
+      "title": "Pnictogenation-driven exsolution of size-tunable Ru electrocatalysts in conductive matrices to reinforce inner-sphere-mechanism-assisted electronic coupling",
+      "authors": "D. H. Sun, S. Y. Yun, X. Jin,* and S.-J. Hwang*",
+      "journal": "Carbon Energy",
+      "status": "published",
+      "date": "2025-09-29",
+      "dateLabel": "2025.09.29",
+      "citation": "7(9), e70013",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=354&no=1&page=3",
+      "impact": "19.5",
+      "note": "Selected as a Back Cover paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=354&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 330,
+      "year": 2025,
+      "title": "Metal single-atom materials: unlocking the future of sustainable energy and environment in automobiles",
+      "authors": "Y. Yu, Z. Zhu, T. Ma, S.-J. Hwang, and H. Huang*",
+      "journal": "Adv. Mater.",
+      "status": "published",
+      "date": "2025-09-25",
+      "dateLabel": "2025.09.25",
+      "citation": "37(38), 2507831",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=355&no=1&page=3",
+      "impact": "27.4",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=355&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 329,
+      "year": 2025,
+      "title": "NiN₄/FeN₄ dual sites engineered by Fe₅ clusters on porous flexible carbon fibers for promoting oxygen reduction and evolution",
+      "authors": "R. Xu, Z. Wang,* X. Jin, Z. Lu, Q. Ye, Z. Yang, K. Kong, Y. Zhang, Y. Liu,* Z. Pan, S.-J. Hwang,* and L. Li*",
+      "journal": "J. Colloid Interface Sci.",
+      "status": "published",
+      "date": "2025-09-01",
+      "dateLabel": "2025.09.01",
+      "citation": "693, 137620",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=356&no=1&page=3",
+      "impact": "9.4",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=356&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 328,
+      "year": 2025,
+      "title": "Morphology and size control of 513 MHSH, Mg(OH)₂ from sea bittern using H₂SO₄ and NH₄OH",
+      "authors": "J. Kim, H. Shim, Y. Yun, S. -J. Hwang, and Y. Kim,*",
+      "journal": "J. Cer. Proc. Res.",
+      "status": "published",
+      "date": "2025-09-01",
+      "dateLabel": "2025.09.01",
+      "citation": "26, 672-679",
+      "publisher": "Clean Energy Research Institute-Hanyang University",
+      "url": ""
+    },
+    {
+      "num": 327,
+      "year": 2025,
+      "title": "Hybridization-driven introduction of anion vacancies to boost the photocatalytic nitrogen fixation functionality of low-lattice-energy nanosheets",
+      "authors": "T. Kim,† M. J. Kang,† N. H. Kwon, Y. Hong, X. Jin, M. Kim,* and S.-J. Hwang*",
+      "journal": "ACS Nano",
+      "status": "published",
+      "date": "2025-08-19",
+      "dateLabel": "2025.08.19",
+      "citation": "19(32), 29798–29812",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=344&no=1&page=3",
+      "impact": "15.8",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=344&no=1&page=3"
+        }
+      ]
+    },
+    {
+      "num": 326,
+      "year": 2025,
+      "title": "Balanced iodophilicity and solvophilicity unlocks fast iodine conversion chemistry",
+      "authors": "T. Xiao, J.-L. Yang, R. J. Xu, H. Xu, H. Liu, J. Li, H. Bao, X. Jin, S.-J. Hwang, Z. Wang,* and H. J. Fan*",
+      "journal": "J. Am. Chem. Soc.",
+      "status": "published",
+      "date": "2025-08-13",
+      "dateLabel": "2025.08.13",
+      "citation": "147(32), 28820-28830",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=360&no=1&page=4",
+      "impact": "15.4",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=360&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 325,
+      "year": 2025,
+      "title": "Recent trends in combinative defect engineering and hybridization approach to develop efficient energy-functional layered double hydroxide-based materials",
+      "authors": "Y. H. Park,† Y. Sun,† D. W. Lee, I. Y. Kim,* X. Jin,* and S.-J. Hwang*",
+      "journal": "Nano Res. Energy",
+      "status": "published",
+      "date": "2025-06",
+      "dateLabel": "2025.06",
+      "citation": "4(2), e9120163",
+      "publisher": "SciOpen",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=357&no=1&page=4",
+      "impact": "22.6",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=357&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 324,
+      "year": 2025,
+      "title": "Engineering CoN₄ and FeN₄ dual sites with adjacent nanoclusters on flexible porous carbon fibers for enhanced electrocatalytic oxygen reduction and evolution",
+      "authors": "Z. Lu, Z. Wang,* Z. Yang, X. Jin, L. Tong, R. Xu, K. Kong, Y. Zhang, Y. Wang, Y. Liu,* L. Meng, Z. Pan, S.-J. Hwang,* and L. Li*",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2025-04-18",
+      "dateLabel": "2025.04.18",
+      "citation": "35(16), 2418489",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=352&no=1&page=4",
+      "impact": "19.0",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=352&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 323,
+      "year": 2025,
+      "title": "Exfoliation of triazole-based C₃N₄.₈, C₃N₆, and C₃N₇ nanosheets for efficient photocatalytic ammonia production",
+      "authors": "A. Yoon,† T. Kim,† D. Kim, Y. J. Lee, S.-J. Hwang,* and I. Y. Kim*",
+      "journal": "Nanoscale",
+      "status": "published",
+      "date": "2025-02-07",
+      "dateLabel": "2025.02.07",
+      "citation": "17, 2438-2443",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=351&no=1&page=4",
+      "impact": "5.8",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=351&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 322,
+      "year": 2025,
+      "title": "Recent advances in two-dimensional metal pnictogenide nanosheets and their nanohybrids with diverse energy applications",
+      "authors": "J. Lee,† T. Kim,† D. H. Sun, X. Jin,* and S.-J. Hwang*",
+      "journal": "EnergyChem",
+      "status": "published",
+      "date": "2025-01",
+      "dateLabel": "2025.01",
+      "citation": "7(1), 100139",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=350&no=1&page=4",
+      "impact": "22.2",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=350&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 321,
+      "year": 2024,
+      "title": "Surface optimization of noble-metal-free conductive [Mn1/4Co1/2Ni1/4]O₂ nanosheets for boosting their efficacy as hybridization matrics",
+      "authors": "N. H. Kwon,† S.-J. Kim,† T.-H. Gu, J. M. Lee, M. H. Kim, D. Paik, X. Jin,* H. Kim,* and S.-J. Hwang*",
+      "journal": "Adv. Sci.",
+      "status": "published",
+      "date": "2024-11-26",
+      "dateLabel": "2024.11.26",
+      "citation": "11(44), 2408948",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=347&no=1&page=4",
+      "impact": "15.1",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=347&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 320,
+      "year": 2024,
+      "title": "Incorporation of ionic conductive polymers into sulfide electrolyte-based solid-state batteries to enhance electrochemical stability and cycle life",
+      "authors": "J. Kim,† W. Choi,† S.-J. Hwang,* and D. W. Kim*",
+      "journal": "Energy Environ. Mater.",
+      "status": "published",
+      "date": "2024-11",
+      "dateLabel": "2024.11",
+      "citation": "7(6), e12776",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=341&no=1&page=4",
+      "impact": "15.0",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=341&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 319,
+      "year": 2024,
+      "title": "Recent advances and perspectives for intercalation compounds part 2: applications in the field of catalysis, environment and health",
+      "authors": "C. Bisio,* J. Brendle,* S. Cahen, Y. Feng, S.-J. Hwang, M. Nocchetti, D. O'Hare, P. Rabu, K. Melanova, and F. Leroux*",
+      "journal": "Dalton Trans.",
+      "status": "published",
+      "date": "2024-09-21",
+      "dateLabel": "2024.09.21",
+      "citation": "53, 14551-14581",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=346&no=1&page=4",
+      "impact": "4.569",
+      "note": "Invited for the essay of \"ISIC2023 conference\"",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=346&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 318,
+      "year": 2024,
+      "title": "Recent advances and perspectives for intercalation compounds part 1: design and applications in the field of energy",
+      "authors": "C. Bisio,* J. Brendle,* S. Cahen, Y. Feng, S.-J. Hwang, M. Nocchetti, D. O'Hare, P. Rabu, K. Melanova, and F. Leroux*",
+      "journal": "Dalton Trans.",
+      "status": "published",
+      "date": "2024-09-21",
+      "dateLabel": "2024.09.21",
+      "citation": "53, 14525-14550",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=345&no=1&page=4",
+      "impact": "4.569",
+      "note": "Invited for the essay of \"ISIC2023 conference\"",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=345&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 317,
+      "year": 2024,
+      "title": "Vacancy-assisted transformation of MoS₂ nanosheets into defective MoSₓ nanoclusters to regulate sodium-ion electrode functionality",
+      "authors": "X. Jin,† T. Lee,† A. Soon,* and S.-J. Hwang*",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2024-09-04",
+      "dateLabel": "2024.09.04",
+      "citation": "34(36), 2316446",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=332&no=1&page=4",
+      "impact": "19.0",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=332&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 316,
+      "year": 2024,
+      "title": "Interface-engineered hybrid electrocatalysts of Ti@holey TiN/layered-double-hydroxides for efficient seawater electrolysis",
+      "authors": "W. Yoon,† Y. H. Park,† X. Jin,* and S.-J. Hwang*",
+      "journal": "J. Mater. Chem. A",
+      "status": "published",
+      "date": "2024-08-28",
+      "dateLabel": "2024.08.28",
+      "citation": "12, 21016-21024",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=348&no=1&page=4",
+      "impact": "11.9",
+      "note": "Invited for the special issue \"Frontiers in electrocatalysis for clean energy\"",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=348&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 315,
+      "year": 2024,
+      "title": "Tailoring first coordination sphere of dual-metal atom sites boosts oxygen reduction and evolution activities",
+      "authors": "Z. Wang,* R. Xu, Q. Ye, X. Jin, Z. Lu, Z. Yang, Y. Wang, T. Yan, Y. Liu,* Z. Pan,* S.-J. Hwang,* and H. J. Fan*",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2024-07-10",
+      "dateLabel": "2024.07.10",
+      "citation": "34(28), 2315376",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=339&no=1&page=4",
+      "impact": "19.0",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=339&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 314,
+      "year": 2024,
+      "title": "Ammonolysis-driven exsolution of Ru nanoparticle embedded in conductive metal nitride matrix to boost electrocatalyst activity",
+      "authors": "S. Y. Yun,† S. Lee,† X. Jin,* A. Soon,* and S.-J. Hwang*",
+      "journal": "Adv. Sci.",
+      "status": "published",
+      "date": "2024-06-26",
+      "dateLabel": "2024.06.26",
+      "citation": "11(24), 2309819",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=342&no=1&page=4",
+      "impact": "15.1",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=342&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 313,
+      "year": 2024,
+      "title": "Crucial role of metal coordination number in optimizing electrocatalyst activity of holey large-area 2D Ru nanosheets",
+      "authors": "X. Jin, S. J. Kwon, M. G. Kim,* M. Kim,* and S.-J. Hwang*",
+      "journal": "ACS Nano",
+      "status": "published",
+      "date": "2024-06-11",
+      "dateLabel": "2024.06.11",
+      "citation": "18(23), 15194-15203",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=343&no=1&page=4",
+      "impact": "17.1",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=343&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 312,
+      "year": 2024,
+      "title": "Recent advances in high-performance catalysts hybridized with two-dimensional conductive inorganic nanosheets",
+      "authors": "N. H. Kwon,† S. Y. Yun,† J. Lim,* and S.-J. Hwang*",
+      "journal": "Nano Energy",
+      "status": "published",
+      "date": "2024-04",
+      "dateLabel": "2024.04",
+      "citation": "122, 109315",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=340&no=1&page=4",
+      "impact": "17.60",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=340&no=1&page=4"
+        }
+      ]
+    },
+    {
+      "num": 311,
+      "year": 2024,
+      "title": "Atomically-thin holey 2D nanosheets of defect-engineered MoN–Mo₅N₆ composites as effective hybridization matrice",
+      "authors": "J. Lee,† J. Lee,† X. Jin, H. Kim,* and S.-J. Hwang*",
+      "journal": "Small",
+      "status": "published",
+      "date": "2024-03-01",
+      "dateLabel": "2024.03.01",
+      "citation": "20(9), 2306781",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=335&no=1&page=5",
+      "impact": "13.3",
+      "note": "Selected as a Frontispiece paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=335&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 310,
+      "year": 2024,
+      "title": "Enhancing hydrogen evolution reaction activity of palladium catalyst by immobilization on MXene nanosheets",
+      "authors": "Y. Sun, J. Lee, N. H. Kwon, J. Lim, X. Jin,* Y. Gogotsi,* and S.-J. Hwang*",
+      "journal": "ACS Nano",
+      "status": "published",
+      "date": "2024-02-27",
+      "dateLabel": "2024.02.27",
+      "citation": "18(8), 6243-6255",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=338&no=1&page=5",
+      "impact": "17.1",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=338&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 309,
+      "year": 2023,
+      "title": "Highly accessible dual-metal atomic pairs for enhancing oxygen redox reaction in zinc-air batteries",
+      "authors": "X. Ao,† L. Li,† S. Y. Yun, Y. Deng, W. Yoon, P. Wang, X. Jin, L. Dai, C. Wang,* and S.-J. Hwang*",
+      "journal": "Nano Energy",
+      "status": "published",
+      "date": "2023-12-15",
+      "dateLabel": "2023.12.15",
+      "citation": "118, 108952",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=334&no=1&page=5",
+      "impact": "17.60",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=334&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 308,
+      "year": 2023,
+      "title": "Boride-induced phase tuning of defect-introduced MoS₂ nanosheets to boost electrocatalytic hydrogen evolution reaction",
+      "authors": "D. W. Lee,† X. Jin,†* S. Y. Yun, and S.-J. Hwang*",
+      "journal": "J. Mater. Chem. A",
+      "status": "published",
+      "date": "2023-12-14",
+      "dateLabel": "2023.12.14",
+      "citation": "11, 25308-25315",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=337&no=1&page=5",
+      "impact": "11.9",
+      "note": "Invited for the special issue \"Celebrating the scientific accomplishments of RSC Fellows\"Selected as a Back Cover paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=337&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 307,
+      "year": 2023,
+      "title": "Defect-regulated two-dimensional superlattice of holey g-C₃N₄–TiO₂ nanohybrids: contrasting influence of vacancy content on hybridization impact and photocatalyst performance",
+      "authors": "N. H. Kwon,† J. Park,† X. Jin, S.-J. Kim, H. Kim,* and S.-J. Hwang*",
+      "journal": "ACS Nano",
+      "status": "published",
+      "date": "2023-12-12",
+      "dateLabel": "2023.12.12",
+      "citation": "17(23), 23732-23745",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=333&no=1&page=5",
+      "impact": "17.1",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=333&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 306,
+      "year": 2023,
+      "title": "Optimization of oxygen evolution electrocatalytic activity of metal oxide nanosheet via surface modification",
+      "authors": "H. b. M. Sidek, J. Lee, X. Jin, and S.-J. Hwang*",
+      "journal": "Bull. Kor. Chem. Soc.",
+      "status": "published",
+      "date": "2023-12",
+      "dateLabel": "2023.12",
+      "citation": "44, 959-1055",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=336&no=1&page=5",
+      "impact": "1.71",
+      "note": "Invited for the special issue \"Recent Advancement in Materials Chemistry: Structure, Property, and Function\"",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=336&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 305,
+      "year": 2023,
+      "title": "Parylene-coated SiO₂ aerogel with controlled thermal conductivity",
+      "authors": "Z. Song, M.-J. Kim, J.-H. Park, T. G. Yun, S.-J. Hwang, M.-J. Kang, H.-H. Park, and J.-C. Pyun*",
+      "journal": "Mater. Today Commun.",
+      "status": "published",
+      "date": "2023-08",
+      "dateLabel": "2023.08",
+      "citation": "36, 106689",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=331&no=1&page=5",
+      "impact": "3.662",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=331&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 304,
+      "year": 2023,
+      "title": "High efficacy of substrate dimensionality control in optimizing the specific capacitance and phase stability of hybridized nanostructures",
+      "authors": "Y. H. Park, S. B. Patil, X. Jin,* and S.-J. Hwang*",
+      "journal": "Nano Energy",
+      "status": "published",
+      "date": "2023-08",
+      "dateLabel": "2023.08",
+      "citation": "113, 108566",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=329&no=1&page=5",
+      "impact": "17.60",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=329&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 303,
+      "year": 2023,
+      "title": "Cooperation between dual metal atoms and nanoclusters enhances activity and stability for oxygen reduction and evolution",
+      "authors": "Z. Wang,*† X. Jin,† R. Xu, Z. Yang, S. Ma, T. Yan, C. Zhu, J. Fang, Y. Liu, S.-J. Hwang,* Z. Pan,* and H. J. Fan*",
+      "journal": "ACS Nano",
+      "status": "published",
+      "date": "2023-05-09",
+      "dateLabel": "2023.05.09",
+      "citation": "17, 8622-8633",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=330&no=1&page=5",
+      "impact": "18.027",
+      "note": ".We",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=330&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 302,
+      "year": 2023,
+      "title": "Preparation of carbon nitride nanotubes with P-doping and their photocatalytic properties for hydrogen evolution",
+      "authors": "D. Jang,† S. Lee,† N. H. Kwon,† T. Kim, S. Park, K. Y. Jang, E. Yoon, S. Choi, J. Han, T.-W. Lee, J. Kim, S.-J. Hwang,* and S. Park*",
+      "journal": "Carbon",
+      "status": "published",
+      "date": "2023-05",
+      "dateLabel": "2023.05",
+      "citation": "208, 290-302",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=328&no=1&page=5",
+      "impact": "11.307",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=328&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 301,
+      "year": 2022,
+      "title": "Advances in dielectric performance of atomically engineered Sr1.8Bi0.2Nb3O10 perovskite nanosheet thin films",
+      "authors": "H. Yim, S. Y. Yoo, H. Choi, H. J. Chang, S.-J. Hwang, S. Nahm, M. Osada, and J.-W. Choi*",
+      "journal": "J. Alloys Compd.",
+      "status": "published",
+      "date": "2022-12-05",
+      "dateLabel": "2022.12.05",
+      "citation": "925, 166606",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=326&no=1&page=5",
+      "impact": "5.316",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=326&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 300,
+      "year": 2022,
+      "title": "Monolayer graphitic carbon nitride as metal-free catalyst with enhanced performance in photo- and electro-catalysis",
+      "authors": "H. Piao, G. Choi, X. Jin, S.-J. Hwang, Y. J. Song, S.-P. Cho,* and J.-H. Choy*",
+      "journal": "Nano-Micro Lett.",
+      "status": "published",
+      "date": "2022-12",
+      "dateLabel": "2022.12",
+      "citation": "14, 55",
+      "publisher": "Springer",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=312&no=1&page=5",
+      "impact": "23.655",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=312&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 299,
+      "year": 2022,
+      "title": "High-performance Sb₂S₃ photoanode enabling iodide oxidation reaction for unbiased photoelectrochemical solar fuel production",
+      "authors": "Y. S. Park, X. Jin, J. Tan, H. Lee, J. Yun, S. Ma, G. Jang, T. Kim, S. G. Shim, K. Kim, J. Lee, C. U. Lee, S.-J. Hwang,* and J. Moon*",
+      "journal": "Energy Environ. Sci.",
+      "status": "published",
+      "date": "2022-11-01",
+      "dateLabel": "2022.11.01",
+      "citation": "15, 4725-4737",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=317&no=1&page=5",
+      "impact": "39.714",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=317&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 298,
+      "year": 2022,
+      "title": "Atomically thin holey two-dimensional Ru₂P nanosheets for enhanced hydrogen evolution electrocatalysis",
+      "authors": "X. Jin,† H. Jang,† N. Jarulertwathana, M. G. Kim,* and S.-J. Hwang*",
+      "journal": "ACS Nano",
+      "status": "published",
+      "date": "2022-10-25",
+      "dateLabel": "2022.10.25",
+      "citation": "16(10), 16452-16461",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=324&no=1&page=5",
+      "impact": "18.027",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=324&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 297,
+      "year": 2022,
+      "title": "A one-pot carbon-coating−ex-solution route to efficient Ru–MnO@C nanowire electrocatalysts with enhanced interfacial interactions",
+      "authors": "S. Y. Yun, X. Jin,* and S.-J. Hwang*",
+      "journal": "Chem. Eng. J.",
+      "status": "published",
+      "date": "2022-10-15",
+      "dateLabel": "2022.10.15",
+      "citation": "446, 136816",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=321&no=1&page=5",
+      "impact": "16.744",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=321&no=1&page=5"
+        }
+      ]
+    },
+    {
+      "num": 296,
+      "year": 2022,
+      "title": "Influence of monolayered RuO₂ nanosheets and Co²⁺ ion linkers in improving the electrocatalytic performance of MoS₂ nanoflowers",
+      "authors": "H. B. M. Sidek, S. Y. Yun, X. Jin, and S.-J. Hwang*",
+      "journal": "Energy & Fuels",
+      "status": "published",
+      "date": "2022-10-06",
+      "dateLabel": "2022.10.06",
+      "citation": "36(19), 11609-11618",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=322&no=1&page=6",
+      "impact": "4.654",
+      "note": "Invited for the special issue \"2022 Pioneers in Energy Research\"",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=322&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 295,
+      "year": 2022,
+      "title": "High efficiency of self-assembly between exfoliated MXene and layered-double-hydroxide nanosheets in exploring high-performance oxygen evolution reaction electrocatalysts",
+      "authors": "X. Jin,† H. Piao,† Y. Sun, J.-H. Choy, and S.-J. Hwang*",
+      "journal": "2D Mater.",
+      "status": "published",
+      "date": "2022-09-26",
+      "dateLabel": "2022.09.26",
+      "citation": "9(4), 044005",
+      "publisher": "IOP science",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=325&no=1&page=6",
+      "impact": "6.861",
+      "note": "Invited for the special issue \"Focus on MXenes\"",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=325&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 294,
+      "year": 2022,
+      "title": "A crucial role of enhanced Volmer−Tafel mechanism in improving the electrocatalytic activity via synergetic optimization of host, interlayer, and surface features of 2D nanosheets",
+      "authors": "H. K. Kim,† H. Jang,† X. Jin,* M. G. Kim,* and S.-J. Hwang*",
+      "journal": "Appl. Catal. B: Environ.",
+      "status": "published",
+      "date": "2022-09-05",
+      "dateLabel": "2022.09.05",
+      "citation": "312, 121391",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=320&no=1&page=6",
+      "impact": "24.319",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=320&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 293,
+      "year": 2022,
+      "title": "Redox-driven strong interfacial interactions between MnO₂ and covalent organic nanosheets for efficient oxygen reduction electrocatalysis",
+      "authors": "M.-S. Kim,† T.-H. Gu,† S. Park,† T. Kim, Y. K. Jo, Y. K. Jeong,* J. K. Park,* and S.-J. Hwang*",
+      "journal": "J. Mater. Chem. A",
+      "status": "published",
+      "date": "2022-08-07",
+      "dateLabel": "2022.08.07",
+      "citation": "10, 15508-15519",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=323&no=1&page=6",
+      "impact": "14.511",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=323&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 292,
+      "year": 2022,
+      "title": "Water-assisted formation of amine-bridged carbon nitride: a structural insight into the photocatalytic performance for H₂ evolution under visible light",
+      "authors": "D. Jang, S. Choi, N. H. Kwon, K. Y. Jang, S. Lee, T.-W. Lee, S.-J. Hwang, H. Kim, J. Kim,* and S. Park*",
+      "journal": "Appl. Catal. B: Environ.",
+      "status": "published",
+      "date": "2022-08-05",
+      "dateLabel": "2022.08.05",
+      "citation": "310, 121313",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=319&no=1&page=6",
+      "impact": "24.319",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=319&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 291,
+      "year": 2022,
+      "title": "Composition-controlled ultrathin holey TiO₁₋ₓNₓ nanosheets as powerful hybridization matrices for highly mass-efficient electrocatalysts",
+      "authors": "X. Jin,† K.-G. Lee,† T. Lee,† G. Lee, S. M. Oh, A. Soon,* and S.-J. Hwang*",
+      "journal": "Chem. Eng. J.",
+      "status": "published",
+      "date": "2022-06-01",
+      "dateLabel": "2022.06.01",
+      "citation": "437, 135415",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=315&no=1&page=6",
+      "impact": "16.744",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=315&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 290,
+      "year": 2022,
+      "title": "Multilayer conductive hybrid nanosheets as versatile hybridization matrices for optimizing the defect structure, structural ordering, and energy-functionality of nanostructured materials",
+      "authors": "N. H. Kwon, X. Jin, S.-J. Kim, H. Kim,* and S.-J. Hwang*",
+      "journal": "Adv. Sci.",
+      "status": "published",
+      "date": "2022-01-14",
+      "dateLabel": "2022.01.14",
+      "citation": "9(2), 2103042",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=314&no=1&page=6",
+      "impact": "17.521",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=314&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 289,
+      "year": 2022,
+      "title": "In situ defect engineering route to optimize the cationic redox activity of layered double hydroxide nanosheet via strong electronic coupling with holey substrate",
+      "authors": "X. Jin,† T. Lee,† W. Tamakloe,† S. B. Patil, A. Soon,* Y.-M. Kang,* and S.-J. Hwang*",
+      "journal": "Adv. Sci.",
+      "status": "published",
+      "date": "2022-01-05",
+      "dateLabel": "2022.01.05",
+      "citation": "9(1), 2103368",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=310&no=1&page=6",
+      "impact": "17.521",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=310&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 288,
+      "year": 2021,
+      "title": "Atomically dispersed Co₂-N₆ and Fe-N₄ costructures boost oxygen reduction reaction in both alkaline and acidic media",
+      "authors": "Z. Wang, X. Jin, C. Zhu, Y. Liu, H. Tan, R. Xi, Y. Zhang, L. Zhou, Z. Liu, S.-J. Hwang,* and H. J. Fan*",
+      "journal": "Adv. Mater.",
+      "status": "published",
+      "date": "2021-12-09",
+      "dateLabel": "2021.12.09",
+      "citation": "33(49), 2104718",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=313&no=1&page=6",
+      "impact": "30.849",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=313&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 287,
+      "year": 2021,
+      "title": "Complementary combinative strategy of defect engineering and graphene coupling for efficient energy-functional materials",
+      "authors": "M. Kim, Y. H. Park, M. H. Kim, X. Jin,* and S.-J. Hwang*",
+      "journal": "Chem. Asian J.",
+      "status": "published",
+      "date": "2021-12-01",
+      "dateLabel": "2021.12.01",
+      "citation": "16(2), 3937-3943",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=316&no=1&page=6",
+      "impact": "4.568",
+      "note": "Invited for the special collection celebrating the 75th anniversary of the Korean Chemical Society",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=316&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 286,
+      "year": 2021,
+      "title": "Synergetic advantages of atomically-coupled 2D inorganic and graphene nanosheets as versatile building blocks for diverse functional nanohybrids",
+      "authors": "X. Jin, T.-H. Gu, N. H. Kwon, and S.-J. Hwang*",
+      "journal": "Adv. Mater.",
+      "status": "published",
+      "date": "2021-11-25",
+      "dateLabel": "2021.11.25",
+      "citation": "33(47), 2005922",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=308&no=1&page=6",
+      "impact": "30.849",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=308&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 285,
+      "year": 2021,
+      "title": "Lattice engineering to simultaneously control the defect/stacking structures of layered double hydroxide nanosheets to optimize their energy functionalities",
+      "authors": "N. Kim,† T.-H. Gu,† D. Shin,† X. Jin, H. Shin, M. G. Kim, H. Kim,* and S.-J. Hwang*",
+      "journal": "ACS Nano",
+      "status": "published",
+      "date": "2021-05-25",
+      "dateLabel": "2021.05.25",
+      "citation": "15(5), 8306-8318",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=306&no=1&page=6",
+      "impact": "15.881",
+      "note": "Selected as a Supplementary Cover paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=306&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 284,
+      "year": 2021,
+      "title": "Enhanced interfacial electron transfer between Thylakoids and RuO₂ nanosheets for photosynthetic energy harvesting",
+      "authors": "H. Hong,† J. M. Lee,† J. H. Yun, Y. J. Kim, S. Kim, H. Shin, H. S. Ahn, S.-J. Hwang,* and W. Ryu*",
+      "journal": "Sci. Adv.",
+      "status": "published",
+      "date": "2021-05-12",
+      "dateLabel": "2021.05.12",
+      "citation": "7(20), eabf2543",
+      "publisher": "AAAS",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=296&no=1&page=6",
+      "impact": "14.136",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=296&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 283,
+      "year": 2021,
+      "title": "MnO₂-based nanostructured materials for various energy applications",
+      "authors": "N. H. Kwon, K.-G. Lee, H. K. Kim, and S.-J. Hwang*",
+      "journal": "Mater. Chem. Front.",
+      "status": "published",
+      "date": "2021-05-07",
+      "dateLabel": "2021.05.07",
+      "citation": "5, 3549-5375",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=311&no=1&page=6",
+      "impact": "6.482",
+      "note": "Invited for the special issue \"Functional materials for sustainable future-vision from Korea scientists\"",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=311&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 282,
+      "year": 2021,
+      "title": "Molecular-level control of the intersheet distance and electronic coupling between 2D semiconducting and metallic nanosheets: establishing design rules for high-performance hybrid photocatalysts",
+      "authors": "T.-H. Gu, X. Jin, S.-J. Park, M. G. Kim, and S.-J. Hwang*",
+      "journal": "Adv. Sci.",
+      "status": "published",
+      "date": "2021-04-07",
+      "dateLabel": "2021.04.07",
+      "citation": "8(7), 2004530",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=309&no=1&page=6",
+      "impact": "16.806",
+      "note": "Selected as a Frontispiece paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=309&no=1&page=6"
+        }
+      ]
+    },
+    {
+      "num": 281,
+      "year": 2021,
+      "title": "Synergetic hybridization effect of homogeneously-mixed inorganic and graphene nanosheets on the photocatalytic activity of semiconductor",
+      "authors": "N. H. Kwon, J. M. Lee, T.-H. Gu, X. Jin, and S.-J. Hwang*",
+      "journal": "Sol. RRL",
+      "status": "published",
+      "date": "2021-02",
+      "dateLabel": "2021.02",
+      "citation": "5 (2), 2000411",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=307&no=1&page=7",
+      "impact": "8.582",
+      "note": "Selected as a Back Cover paper Invited for the special issue \"Solar Photocatalysis\"",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=307&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 280,
+      "year": 2020,
+      "title": "Unique bi-directional coordinative interaction of 2D inorganic nanosheet with Prussian blue nanocrystal for optimizing its functionality",
+      "authors": "X. Jin, S. Y. Son, M. G. Kim, and S.-J. Hwang*",
+      "journal": "Nano Energy",
+      "status": "published",
+      "date": "2020-12",
+      "dateLabel": "2020.12",
+      "citation": "78, 105255",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=301&no=1&page=7",
+      "impact": "17.881",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=301&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 279,
+      "year": 2020,
+      "title": "Monolayered g-C₃N₄ nanosheet as an emerging cationic building block for bifunctional 2D superlattice hybrid catalysts with controlled defect structures",
+      "authors": "N. H. Kwon,† S.-J. Shin,† X. Jin, Y. Jung, G.-S. Hwang, H. Kim,* and S.-J. Hwang*",
+      "journal": "Appl. Catal. B: Environ.",
+      "status": "published",
+      "date": "2020-11-15",
+      "dateLabel": "2020.11.15",
+      "citation": "277, 119191",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=297&no=1&page=7",
+      "impact": "19.503",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=297&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 278,
+      "year": 2020,
+      "title": "2D inorganic nanosheets as versatile building blocks for hybrid electrode materials for supercapacitor",
+      "authors": "T.-H. Gu,† N. H. Kwon,† K.-G. Lee, X. Jin, and S.-J. Hwang*",
+      "journal": "Coord. Chem. Rev.",
+      "status": "published",
+      "date": "2020-10-15",
+      "dateLabel": "2020.10.15",
+      "citation": "421, 213439",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=303&no=1&page=7",
+      "impact": "22.315",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=303&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 277,
+      "year": 2020,
+      "title": "Structural changes of 2D FeₓMn₁₋ₓO₂ nanosheets for low-temperature growth of carbon nanotubes",
+      "authors": "J. Lim,* X. Jin, S. -J. Hwang,* and C. Scheu",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2020-09-03",
+      "dateLabel": "2020.09.03",
+      "citation": "30 (36), 2003849",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=304&no=1&page=7",
+      "impact": "18.808",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=304&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 276,
+      "year": 2020,
+      "title": "Unique advantages of 2D inorganic nanosheets in exploring high-performance electrocatalysts: synthesis, application, and perspective",
+      "authors": "X. Jin, T.-H. Gu, K.-G. Lee, M. J. Kim, M. S. Islam, and S.-J. Hwang*",
+      "journal": "Coord. Chem. Rev.",
+      "status": "published",
+      "date": "2020-07-15",
+      "dateLabel": "2020.07.15",
+      "citation": "415, 213280",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=293&no=1&page=7",
+      "impact": "22.315",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=293&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 275,
+      "year": 2020,
+      "title": "Interstratified heterostructures of metal hydroxide nanoclusters and MoS₂ monolayers with improved performance",
+      "authors": "T.-H. Gu,† J. Kim,† S. M. Oh, X. Jin, and S.-J. Hwang*",
+      "journal": "Nanoscale",
+      "status": "published",
+      "date": "2020-06-07",
+      "dateLabel": "2020.06.07",
+      "citation": "12(21), 11759-11766",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=305&no=1&page=7",
+      "impact": "7.790",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=305&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 274,
+      "year": 2020,
+      "title": "Recent advances in developing hybrid materials for sodium ion battery anodes",
+      "authors": "J. M. Lee, G. Singh, W. Cha, S. Kim, J. B. Yi, S. -J. Hwang, and A. Vinu*",
+      "journal": "ACS Energy Lett.",
+      "status": "published",
+      "date": "2020-05-18",
+      "dateLabel": "2020.05.18",
+      "citation": "5, 1939-1966",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=302&no=1&page=7",
+      "impact": "23.101",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=302&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 273,
+      "year": 2020,
+      "title": "Dramatic change of morphological, photophysical, and photocatalytic H₂ evolution properties of C₃N₄ materials by the removal of carbon impurities",
+      "authors": "H. Kim, D. G. Lim, N. H. Kwon, S. Son, S. Choi, J. Kim, S. -J. Hwang, and S. Park*",
+      "journal": "ACS Appl. Energy Mater.",
+      "status": "published",
+      "date": "2020-04-16",
+      "dateLabel": "2020.04.16",
+      "citation": "3(5), 4812-4820",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=300&no=1&page=7",
+      "impact": "6.024",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=300&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 272,
+      "year": 2020,
+      "title": "Synergistic control of structural disorder and surface bonding nature to optimize the functionality of manganese oxide as an electrocatalyst and a cathode for Li-O₂ batteries",
+      "authors": "X. Jin,† M. Park,† S.-J. Shin, Y. Jo, M. G. Kim, H. Kim, Y.-M. Kang,* and S.-J. Hwang*",
+      "journal": "Small",
+      "status": "published",
+      "date": "2020-03-26",
+      "dateLabel": "2020.03.26",
+      "citation": "16(12), 1903265",
+      "publisher": "Wiley",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=285&no=1&page=7",
+      "impact": "13.281",
+      "note": "Selected as an Inside Front Cover paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=285&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 271,
+      "year": 2020,
+      "title": "Recent progress of 2D inorganic nanosheet-based supercapacitor electrodes",
+      "authors": "S. M. Oh and S.-J. Hwang*",
+      "journal": "J. Kor. Ceram. Soc.",
+      "status": "published",
+      "date": "2020-02-12",
+      "dateLabel": "2020.02.12",
+      "citation": "57, 119-134",
+      "publisher": "The Korean Ceramic Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=295&no=1&page=7",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=295&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 270,
+      "year": 2020,
+      "title": "Crucial roles of interfacial coupling and oxygen defect in multifunctional 2D inorganic nanosheets",
+      "authors": "X. Jin,† D. A. Agyeman,† S. Kim,† Y. H. Kim, M. G. Kim, Y.-M. Kang,* and S.-J. Hwang*",
+      "journal": "Nano Energy",
+      "status": "published",
+      "date": "2020-01",
+      "dateLabel": "2020.01",
+      "citation": "67, 104192",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=291&no=1&page=7",
+      "impact": "17.881",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=291&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 269,
+      "year": 2019,
+      "title": "1D composite nanorods of cobalt phosphide-cobalt sulfide with improved electrocatalyst performance",
+      "authors": "H. B. M. Sidek, X. Jin, M. S. Islam, and S.-J. Hwang*",
+      "journal": "ChemCatChem",
+      "status": "published",
+      "date": "2019-12-18",
+      "dateLabel": "2019.12.18",
+      "citation": "11 (24), 6099-6104",
+      "publisher": "Wiley",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=294&no=1&page=7",
+      "impact": "4.853",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=294&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 268,
+      "year": 2019,
+      "title": "Revealing the flexible 1D primary and globular secondary structures of sulfur-rich amorphous transition metal polysulfides",
+      "authors": "S. Artemkina,* A. Enyashin,* A. Poltarak, A. Fedorenko, A. Makarova, P. Poltarak, E. Shin, S.-J. Hwang, S.-J. Kim, E. Grayfer,* and V. Fedorov",
+      "journal": "ChemNanoMat",
+      "status": "published",
+      "date": "2019-12",
+      "dateLabel": "2019.12",
+      "citation": "5(12), 1488-1497",
+      "publisher": "Wiley",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=292&no=1&page=7",
+      "impact": "3.384",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=292&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 267,
+      "year": 2019,
+      "title": "A phase transformation route to porous 2D Mn₃O₄ nanosheets with promising anode performance for Li-ion batteries",
+      "authors": "N. Jarulertwathana, X. Jin, and S.-J. Hwang*",
+      "journal": "Emergent Mater.",
+      "status": "published",
+      "date": "2019-12",
+      "dateLabel": "2019.12",
+      "citation": "2(4), 487-494",
+      "publisher": "Springer",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=289&no=1&page=7",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=289&no=1&page=7"
+        }
+      ]
+    },
+    {
+      "num": 266,
+      "year": 2019,
+      "title": "Understanding the relative efficacies and versatile roles of 2D conductive nanosheets in hybrid-type photocatalyst",
+      "authors": "S. Son,† J. M. Lee,† S.-J. Kim, H. Kim, X. Jin, K. K. Wang, M. Kim, J. W. Hwang, W. Choi, Y.-R. Kim,* H. Kim,* and S.-J.Hwang*",
+      "journal": "Appl. Catal. B: Environ",
+      "status": "published",
+      "date": "2019-11-25",
+      "dateLabel": "2019.11.25",
+      "citation": "257, 117875",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=286&no=1&page=8",
+      "impact": "16.683",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=286&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 265,
+      "year": 2019,
+      "title": "Multilayer hybrid nanosheet of mesoporous carbon-layered metal oxide as a highly efficient electrocatalyst for Li-O₂ batteries",
+      "authors": "Y. K. Jo,† W. Tamakloe,† X. Jin, J. H. Lim, S. B. Patil, Y. M. Kang,* and S. -J. Hwang*",
+      "journal": "Appl. Catal. B: Environ",
+      "status": "published",
+      "date": "2019-10-05",
+      "dateLabel": "2019.10.05",
+      "citation": "254, 523-530",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=284&no=1&page=8",
+      "impact": "16.683",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=284&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 264,
+      "year": 2019,
+      "title": "2D inorganic nanosheet-based hybrid photocatalysts: design, applications, and perspectives",
+      "authors": "Y. K. Jo,† J. M. Lee,† S. Sohn, and S. -J. Hwang*",
+      "journal": "J. Photochem. Photobiol. C: Photochem. Rev.",
+      "status": "published",
+      "date": "2019-09",
+      "dateLabel": "2019.09",
+      "citation": "40, 150-190",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=268&no=1&page=8",
+      "impact": "11.952",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=268&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 263,
+      "year": 2019,
+      "title": "Highly selective photoreduction of CO₂ with suppressing H₂ evolution over monolayer layered double hydroxide under irradiation above 600 nm",
+      "authors": "L. Tan, S. -M. Xu, Z. Wang, Y. Xu, X. Wang, X. Hao, S. Bai, C. Ning, Y. Wang, W. Zhang, Y. K. Jo, S.-J. Hwang, X. Cao, X. Zheng, H. Yan, Y. Zhao,* H. Duan,* and Y. -F. Song*",
+      "journal": "Angew. Chem. Int. Ed.",
+      "status": "published",
+      "date": "2019-08-19",
+      "dateLabel": "2019.08.19",
+      "citation": "58, 11860-11867",
+      "publisher": "Wiley",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=288&no=1&page=8",
+      "impact": "12.959",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=288&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 262,
+      "year": 2019,
+      "title": "RuO₂ two-dimensional nanosheets as robust catalyst for peroxymonosulfate activation",
+      "authors": "J. Lim, J. M. Lee, C. Kim, S.-J. Hwang, J. Lee,* and W. Choi*",
+      "journal": "Environ. Sci.: Nano",
+      "status": "published",
+      "date": "2019-07-01",
+      "dateLabel": "2019.07.01",
+      "citation": "6, 2084-2093",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=290&no=1&page=8",
+      "impact": "7.683",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=290&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 261,
+      "year": 2019,
+      "title": "Fullerene as an efficient hybridization matrix for exploring high-performance layered-double-hydroxide-based electrodes",
+      "authors": "Y. H. Kim, X. Jin,* and S.-J. Hwang*",
+      "journal": "J. Mater. Chem. A",
+      "status": "published",
+      "date": "2019-05-14",
+      "dateLabel": "2019.05.14",
+      "citation": "7 (18), 10971-10979",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=287&no=1&page=8",
+      "impact": "11.301",
+      "note": "Selected as an Inside Back Cover paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=287&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 260,
+      "year": 2019,
+      "title": "Organic-intercalant-free liquid-exfoliation route to layered metal oxide nanosheets via the control of electrostatic interlayer interaction",
+      "authors": "J. M. Lee,† B. Kang,† Y. K. Jo, and S. -J. Hwang*",
+      "journal": "ACS Appl. Mater. Interfaces",
+      "status": "published",
+      "date": "2019-03-27",
+      "dateLabel": "2019.03.27",
+      "citation": "11 (12), 12121-12132",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=283&no=1&page=8",
+      "impact": "8.758",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=283&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 259,
+      "year": 2019,
+      "title": "Remarkable influence of the local symmetry of substituted 3d metal ion on bifunctional electrocatalyst performance of α-MnO₂ nanowire",
+      "authors": "J. M. Lee and S.-J. Hwang*",
+      "journal": "J. Solid State Chem.",
+      "status": "published",
+      "date": "2019-01",
+      "dateLabel": "2019.01",
+      "citation": "269, 354-360",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=279&no=1&page=8",
+      "impact": "2.726",
+      "note": "Dedicated to the occasion of the 70th birthday of Prof. Jin-Ho Choy",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=279&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 258,
+      "year": 2018,
+      "title": "Ordered mesoporous C₃N₅ with a combined triazole and triazine framework and its graphene hybrids",
+      "authors": "I. Y. Kim, S. Kim, X. Jin, S. Premkumar, G. Chandra, N. -S. Lee, G. P. Mane, S. -J. Hwang, S. Umapathy, and A. Vinu*",
+      "journal": "Angew. Chem. Int. Ed.",
+      "status": "published",
+      "date": "2018-12-21",
+      "dateLabel": "2018.12.21",
+      "citation": "57, 17135-17140",
+      "publisher": "Wiley",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=277&no=1&page=8",
+      "impact": "12.257",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=277&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 257,
+      "year": 2018,
+      "title": "Two-dimensional layered hydroxide nanoporous nanohybrids pillared with zero-dimensional polyoxovanadate nanoclusters for enhanced water oxidation catalysis",
+      "authors": "J. L. Gunjakar, A. I. Inamdar, B. Hou, S. Cha, S. M. Pawar, A. T. A. Ahmed, H. S. Chavan, J. Kim, S. Cho, S. Lee, Y. Jo, S. -J. Hwang, H. Kim, and H. Im*",
+      "journal": "Small",
+      "status": "published",
+      "date": "2018-12-06",
+      "dateLabel": "2018.12.06",
+      "citation": "14 (49), 1703481",
+      "publisher": "Wiley",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=281&no=1&page=8",
+      "impact": "10.856",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=281&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 256,
+      "year": 2018,
+      "title": "α-MnO₂ nanowire-anchored highly oxidized cluster as a catalyst for Li-O₂ batteries: superior electrocatalytic activity and high functionality",
+      "authors": "T.-H. Gu,† D. A. Agyeman,† S.-J. Shin, X. Jin, J. M. Lee, H. Kim, Y.-M. Kang,* and S.-J. Hwang*",
+      "journal": "Angew. Chem. Int'l Ed.",
+      "status": "published",
+      "date": "2018-12-03",
+      "dateLabel": "2018.12.03",
+      "citation": "57, 15984-15989",
+      "publisher": "Wiley",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=280&no=1&page=8",
+      "impact": "12.257",
+      "note": "Selected as a Frontispiece paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=280&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 255,
+      "year": 2018,
+      "title": "An effective way to improve bifunctional electrocatalyst activity of manganese oxide via control of bond competition",
+      "authors": "B. Kang,† X. Jin,† S. M. Oh, S. Patil, M. G. Kim, S. H. Kim, and S. -J. Hwang*",
+      "journal": "Appl. Catal. B: Environ",
+      "status": "published",
+      "date": "2018-11-15",
+      "dateLabel": "2018.11.15",
+      "citation": "236, 107-116",
+      "publisher": "ELSEVIER",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=267&no=1&page=8",
+      "impact": "14.229",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=267&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 254,
+      "year": 2018,
+      "title": "Co²⁺-doping of magic-sized CdSe clusters: structural insights via ligand field transitions",
+      "authors": "J. Yang, F. Muckel, B. K. Choi, S. Lorenz, I. Y. Kim, J. Ackermann, H. Chang, T, Priesner, V. Kale, S.-J. Hwang, G. Bacher, and T. Hyeon*",
+      "journal": "Nano Lett.",
+      "status": "published",
+      "date": "2018-11-14",
+      "dateLabel": "2018.11.14",
+      "citation": "18 (11), 7350–735",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=278&no=1&page=8",
+      "impact": "12.279",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=278&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 253,
+      "year": 2018,
+      "title": "Superior role of MXene nanosheet as hybridization matrix over graphene in enhancing interfacial electronic coupling and functionalities of metal oxide",
+      "authors": "X. Jin, S.-J. Shin, N. Kim, B. Kang, H. Piao, J.-H. Choy, H. Kim,* and S.-J. Hwang*",
+      "journal": "Nano Energy",
+      "status": "published",
+      "date": "2018-11",
+      "dateLabel": "2018.11",
+      "citation": "53, 841-848",
+      "publisher": "Elsevier",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=271&no=1&page=8",
+      "impact": "15.548",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=271&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 252,
+      "year": 2018,
+      "title": "Critical role of the chemical environment of interlayer Na sites: an effective way to improve the Na ion electrode activity of layered titanate",
+      "authors": "M. Piao,† S. M. Oh,† J. Lim,† S. H. Kim, S.-C. Kim, Y. K. Jo, O. H. Han,* and S. -J. Hwang*",
+      "journal": "ACS Appl. Mater. Interfaces",
+      "status": "published",
+      "date": "2018-10-03",
+      "dateLabel": "2018.10.03",
+      "citation": "10 (39), 33112–33123",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=262&no=1&page=8",
+      "impact": "8.456",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=262&no=1&page=8"
+        }
+      ]
+    },
+    {
+      "num": 251,
+      "year": 2018,
+      "title": "Application of exfoliated inorganic nanosheets for strongly-coupled hybrid photocatalysts",
+      "authors": "S.-C. Kim, M. S. Islam, and S.-J. Hwang*",
+      "journal": "Sol. RRL",
+      "status": "published",
+      "date": "2018-09",
+      "dateLabel": "2018.09",
+      "citation": "2, 1800092",
+      "publisher": "Wiley",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=272&no=1&page=9",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=272&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 250,
+      "year": 2018,
+      "title": "Heterolayered 2D nanohybrids of uniformly-stacked transition metal dichalcogenide-transition metal oxide monolayers with improved energy-related functionalities",
+      "authors": "X. Jin, S.-J. Shin, J. Kim, N.-S. Lee, H. Kim, and S.-J. Hwang*",
+      "journal": "J. Mater. Chem. A",
+      "status": "published",
+      "date": "2018-08-21",
+      "dateLabel": "2018.08.21",
+      "citation": "6 (31), 15237-15244",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=273&no=1&page=9",
+      "impact": "10.733",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=273&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 249,
+      "year": 2018,
+      "title": "A rational method to kinetically control the rate-determining step to explore efficient electrocatalysts for the oxygen evolution reaction",
+      "authors": "N. H. Kwon,† M. Kim,† X. Jin, J. Lim, I. Y. Kim, N. -S. Lee, H. Kim,* and S. -J. Hwang*",
+      "journal": "NPG Asia Mater.",
+      "status": "published",
+      "date": "2018-07-23",
+      "dateLabel": "2018.07.23",
+      "citation": "10, 659-669",
+      "publisher": "Nature Publishing Group",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=258&no=1&page=9",
+      "impact": "8.052",
+      "note": "Selected as a Featured Article",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=258&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 248,
+      "year": 2018,
+      "title": "Understanding the crucial role of local crystal order in electrocatalytic activity of crystalline manganese oxide",
+      "authors": "J. M. Lee, S. B. Patil, B. Kang, S. Lee, M. G. Kim, and S. -J. Hwang*",
+      "journal": "J. Mater. Chem. A",
+      "status": "published",
+      "date": "2018-07-14",
+      "dateLabel": "2018.07.14",
+      "citation": "6 (26), 12565-12573",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=270&no=1&page=9",
+      "impact": "10.733",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=270&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 247,
+      "year": 2018,
+      "title": "One-pot synthesis of layered double hydroxide hollow nanospheres with ultrafast removal efficiency for heavy metal ions and organic contaminants",
+      "authors": "M. Mubarak, H. Jeon, Md. S. Islam, C. Yoon, J. S. Bae, S. -J. Hwang, W. S. Choi, and H. -J. Lee*",
+      "journal": "Chemosphere",
+      "status": "published",
+      "date": "2018-06",
+      "dateLabel": "2018.06",
+      "citation": "201, p 676-686",
+      "publisher": "ELSEVIER",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=266&no=1&page=9",
+      "impact": "5.108",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=266&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 246,
+      "year": 2018,
+      "title": "Holey 2D nanosheets of low-valent manganese oxides with an excellent oxygen catalytic activity and a high functionality as a catalyst for Li-O₂ batteries",
+      "authors": "K. Adpakpang,† S. M. Oh,† D. A. Agyeman,† X. Jin, N. Jarulertwathana, I. Y. Kim, T. Sarakonsri, Y.-M. Kang,* and S.-J. Hwang*",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2018-04-25",
+      "dateLabel": "2018.04.25",
+      "citation": "28, 1707106",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=263&no=1&page=9",
+      "impact": "15.621",
+      "note": "Selected as an Inside Back Cover paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=263&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 245,
+      "year": 2018,
+      "title": "Recent applications of 2D inorganic nanosheets for emerging energy storage system",
+      "authors": "S. M. Oh, S. B. Patil, X. Jin, and S. -J. Hwang*",
+      "journal": "Chem. Eur. J.",
+      "status": "published",
+      "date": "2018-04-03",
+      "dateLabel": "2018.04.03",
+      "citation": "24, 4757-4773",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=251&no=1&page=9",
+      "impact": "5.160",
+      "note": "Selected as a Frontispiece paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=251&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 244,
+      "year": 2018,
+      "title": "Bifunctional 2D superlattice electrocatalysts of layered double hydroxide-transition metal dichalcogenide active for overall water splitting",
+      "authors": "M. S. Islam,† M. Kim,† X. Jin, S. M. Oh, N. -S. Lee, H. Kim,* and S. -J. Hwang*",
+      "journal": "ACS Energy Lett.",
+      "status": "published",
+      "date": "2018-04-13",
+      "dateLabel": "2018.04.13",
+      "citation": "3, p 952–960",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=265&no=1&page=9",
+      "impact": "16.331",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=265&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 243,
+      "year": 2018,
+      "title": "Superior oxygen electrocatalysis on RuSex nanoparticles for rechargeable air cathode",
+      "authors": "J. -H. Jang, E. Lee, P. Xiao, K. Park, I. Y. Kim, G. Henkelman, S. -J. Hwang, Y. -U. Kwon,* and J. B. Goodenough*",
+      "journal": "Adv. Energy Mater.",
+      "status": "published",
+      "date": "2018-03-15",
+      "dateLabel": "2018.03.15",
+      "citation": "8, 1702037",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=252&no=1&page=9",
+      "impact": "24.884",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=252&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 242,
+      "year": 2018,
+      "title": "Intercalative hybridization of layered double hydroxide nanocrystals with mesoporous g-C3N4 for enhancing visible light-induced H2 production efficiency",
+      "authors": "J. M. Lee, J. -H. Yang, N. H. Kwon, Y. K. Jo, J. -H. Choy, and S. -J. Hwang*",
+      "journal": "Dalton Trans.",
+      "status": "published",
+      "date": "2018-03-07",
+      "dateLabel": "2018.03.07",
+      "citation": "47, p 2949-2955",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=253&no=1&page=9",
+      "impact": "4.052",
+      "note": "Selected as a Back Cover paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=253&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 241,
+      "year": 2018,
+      "title": "Exfoliated 2D lepidocrocite titanium oxide nanosheets for high sulfur content cathodes with highly stable Li–S battery performance",
+      "authors": "S. B. Patil,† H. J. Kim,† S. M. Oh, J. Kim, J. Shin, J. W. Choi,* and S. -J. Hwang*",
+      "journal": "ACS Energy Lett.",
+      "status": "published",
+      "date": "2018-02-09",
+      "dateLabel": "2018.02.09",
+      "citation": "3 (2), 412-419",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=255&no=1&page=9",
+      "impact": "16.331",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=255&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 240,
+      "year": 2018,
+      "title": "Novel flexible transparent conductive films with enhanced chemical and electromechanical sustainability: TiO2 nanosheet–Ag nanowire hybrid",
+      "authors": "H. Sohn, S. Kim, W. Shin, J. M. Lee, H. Lee, D. -J. Yun, K. -S. Moon, I. T. Han, C. Kwak,* and S. -J. Hwang",
+      "journal": "ACS Appl. Mater. Interfaces",
+      "status": "published",
+      "date": "2018-01-24",
+      "dateLabel": "2018.01.24",
+      "citation": "10 (3), p 2688–2700",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=254&no=1&page=9",
+      "impact": "8.456",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=254&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 239,
+      "year": 2017,
+      "title": "Nanostructured tin/nitrogen-doped reduced graphene oxide composites as capacity lithium-ion batteries anodes",
+      "authors": "N. Jarulertwathana, V. Laokawee, W. Susingrat, S. -J. Hwang, and T. Sarakonsri*",
+      "journal": "J. Mater. Sci-Mater. El.",
+      "status": "published",
+      "date": "2017-12",
+      "dateLabel": "2017.12",
+      "citation": "28 (24), 8994–19002",
+      "publisher": "Springer US",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=250&no=1&page=9",
+      "impact": "2.195",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=250&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 238,
+      "year": 2017,
+      "title": "New insight of the photocatalytic behaviors of graphitic carbon nitrides for hydrogen evolution and their associations with grain size, porosity, and photophysical properties",
+      "authors": "J. Oh, J. M. Lee, Y. Yoo, J. Kim, S. -J. Hwang, and S. Park*",
+      "journal": "Appl. Catal. B: Environ.",
+      "status": "published",
+      "date": "2017-12-05",
+      "dateLabel": "2017.12.05",
+      "citation": "218, 349-358",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=249&no=1&page=9",
+      "impact": "14.229",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=249&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 237,
+      "year": 2017,
+      "title": "Unidirection growth of single crystalline β-Na0.33V2O5 and α-V2O5 nanowires driven by controlling of pH in aqueous solution and their electrochemical performances for Na-ion batteries",
+      "authors": "Y. Lee,† S. M. Oh,† B. Park, B. U. Ye, N. -S. Lee, J. M. Baik, S. -J. Hwang,* and M. H. Kim*",
+      "journal": "CrystEngComm",
+      "status": "published",
+      "date": "2017-09-14",
+      "dateLabel": "2017.09.14",
+      "citation": "",
+      "publisher": "(19), 5028-5037. · Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=248&no=1&page=9",
+      "impact": "3.382",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=248&no=1&page=9"
+        }
+      ]
+    },
+    {
+      "num": 236,
+      "year": 2017,
+      "title": "A critical role of catalyst morphology in low-temperature synthesis of carbon nanotube–transition metal oxide nanocomposite",
+      "authors": "X. Jin, J. Lim, Y. Ha, N. H. Kwon, H. Shin, I. Y. Kim, N. -S. Lee, M. H. Kim, H. Kim,* and S. -J. Hwang*",
+      "journal": "Nanoscale",
+      "status": "published",
+      "date": "2017-09-14",
+      "dateLabel": "2017.09.14",
+      "citation": "",
+      "publisher": "(9), 12416-12424. · Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=247&no=1&page=10",
+      "impact": "6.970",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=247&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 235,
+      "year": 2017,
+      "title": "Enhancement of the water adsorptivity of metal–organic frameworks upon hybridization with layered double hydroxide nanosheets",
+      "authors": "H. B. M. Sidek, Y. K. Jo, T. W. Kim, Y. K. Hwang, J. -S. Chang, and S. -J. Hwang*",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2017-06-29",
+      "dateLabel": "2017.06.29",
+      "citation": "121 (28), 15008-15016.",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=246&no=1&page=10",
+      "impact": "4.309",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=246&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 234,
+      "year": 2017,
+      "title": "Kinetically-controlled layer-by-layer stacking of 2D nanosheet",
+      "authors": "J. Lim, X. Jin, Y. K. Jo, S. Lee, and S. -J. Hwang*",
+      "journal": "Angew. Chem. Int'l Ed.",
+      "status": "published",
+      "date": "2017-06-12",
+      "dateLabel": "2017.06.12",
+      "citation": "56 (25), 7093-7096.",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=244&no=1&page=10",
+      "impact": "12.257",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=244&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 233,
+      "year": 2017,
+      "title": "A 2D metal oxide nanosheet as an efficient additive for improving Na ion electrode activity of graphene-based nanocomposites",
+      "authors": "B. Park, S. M. Oh, X. Jin, K. Adpakpang, N. -S. Lee, and S. -J. Hwang*",
+      "journal": "Chem. Eur. J.",
+      "status": "published",
+      "date": "2017-05-11",
+      "dateLabel": "2017.05.11",
+      "citation": "23 (27), 6544-6551.",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=243&no=1&page=10",
+      "impact": "5.160",
+      "note": "Selected as a Cover & VIP paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=243&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 232,
+      "year": 2017,
+      "title": "A powerful role of exfoliated metal oxide 2D nanosheet as additives for improving electrocatalyst functionality of graphene",
+      "authors": "X. Jin, J. Lim, N. -S. Lee, and S. -J. Hwang*",
+      "journal": "Electrochim. Acta",
+      "status": "published",
+      "date": "2017-05-01",
+      "dateLabel": "2017.05.01",
+      "citation": "235, 720-729",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=241&no=1&page=10",
+      "impact": "5.383",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=241&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 231,
+      "year": 2017,
+      "title": "Synthesis of Sr2Nb3O10 nanosheets and their application for growth of thin film using an electrophoretic method",
+      "authors": "W. -H. Lee, M. Im, S. -H. Kwon, J. -U. Woo, S. Nahm,* J. -W. Choi, and S. -J. Hwang",
+      "journal": "J. Am. Cer. Soc.",
+      "status": "published",
+      "date": "2017-03",
+      "dateLabel": "2017.03",
+      "citation": "100 (3), 1098-1107",
+      "publisher": "Willy VCH",
+      "url": "",
+      "impact": "3.094"
+    },
+    {
+      "num": 230,
+      "year": 2017,
+      "title": "Exfoliated clay nanosheets as an efficient additive for improving the electrode functionality of graphene-based nanocomposites",
+      "authors": "K. Adpakpang, S. M. Oh, B. Park, and S. -J. Hwang*",
+      "journal": "Inorg. Chem. Front.",
+      "status": "published",
+      "date": "2017-03-01",
+      "dateLabel": "2017.03.01",
+      "citation": "",
+      "publisher": "(4), 521-529. · Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=239&no=1&page=10",
+      "impact": "5.934",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=239&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 229,
+      "year": 2017,
+      "title": "Hybridization of a metal–organic framework with a two-dimensional metal oxide nanosheet: optimization of functionality and stability",
+      "authors": "Y. K. Jo, M. Kim, X. Jin, I. Y. Kim, J. Lim, N. -S. Lee, Y. K. Hwang, J. -S. Chang, H. Kim, and S. -J. Hwang*",
+      "journal": "Chem. Mater.",
+      "status": "published",
+      "date": "2017-02-14",
+      "dateLabel": "2017.02.14",
+      "citation": "29 (3), 1028-1035.",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=238&no=1&page=10",
+      "impact": "10.159",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=238&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 228,
+      "year": 2017,
+      "title": "Improvement of Na ion electrode activity of metal oxide via composite formation with metal sulfide",
+      "authors": "S. M. Oh, I. Y. Kim, S. B. Patil, B. Park, J. M. Lee, K. Adpakpang, S. A. Chae, O. H. Han, and S. -J. Hwang*",
+      "journal": "ACS Appl. Mater. Interfaces",
+      "status": "published",
+      "date": "2017-01-25",
+      "dateLabel": "2017.01.25",
+      "citation": "9 (3), 2249–2260.",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=237&no=1&page=10",
+      "impact": "8.456",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=237&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 227,
+      "year": 2017,
+      "title": "Homogeneous cationic substitution for two-dimensional layered metal oxide nanosheet via galvanic exchange reaction",
+      "authors": "J. Lim, J. M. Lee, B. Park, X. Jin, and S. -J. Hwang*",
+      "journal": "Nanoscale",
+      "status": "published",
+      "date": "2017-01-14",
+      "dateLabel": "2017.01.14",
+      "citation": "",
+      "publisher": "(9), 792-801. · Royal Society of Chemistry.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=236&no=1&page=10",
+      "impact": "6.970",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=236&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 226,
+      "year": 2016,
+      "title": "Water-floating nanohybrid films of layered titanate–graphene for sanitization of algae without secondary pollution",
+      "authors": "I. Y. Kim, J. M. Lee, E. -H. Hwang, Y. -R. Pei, W. -B. Jin, J. -H. Choy, and S. -J. Hwang*",
+      "journal": "RSC Adv.",
+      "status": "published",
+      "date": "2016-10-10",
+      "dateLabel": "2016.10.10",
+      "citation": "6 (100), 98528-98535",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=235&no=1&page=10",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=235&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 225,
+      "year": 2016,
+      "title": "Stabilization of layered double oxide in hybrid matrix of graphene and layered metal oxide nanosheets: an effective way to explore efficient CO₂ adsorbent",
+      "authors": "H. B. M. Sidek, Y. K. Jo, I. Y. Kim, and S. -J. Hwang*",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2016-09-30",
+      "dateLabel": "2016.09.30",
+      "citation": "120(41), 23421-23429",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=234&no=1&page=10",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=234&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 224,
+      "year": 2016,
+      "title": "A vapor-phase carbon-deposition route to efficient inorganic nanosheet-based electrodes",
+      "authors": "J. M. Lee, N. H. Kwon, I. Y. Kim, and S. -J. Hwang*",
+      "journal": "Mater. Lett.",
+      "status": "published",
+      "date": "2016-09-15",
+      "dateLabel": "2016.09.15",
+      "citation": "179, 217-221",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=233&no=1&page=10",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=233&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 223,
+      "year": 2016,
+      "title": "Exfoliated metal oxide nanosheets as effective and applicable substrates for atomically dispersed metal nanoparticles with tailorable functionalities",
+      "authors": "J. Seo, X. Jin, M. Kim, I. Y. Kim, Y. K. Jo, S. Bera, N. -S. Lee, W. I. Lee, H. Kim, and S. -J. Hwang*",
+      "journal": "Adv. Mater. Interfaces",
+      "status": "published",
+      "date": "2016-09-07",
+      "dateLabel": "2016.09.07",
+      "citation": "3 (20), 1600661-1600670",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=232&no=1&page=10",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=232&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 222,
+      "year": 2016,
+      "title": "Efficient electrode material of restacked Na–V2O5–graphene nanocomposite for Na-ion batteries",
+      "authors": "B. Park, S. M. Oh, Y. K. Jo, and S. -J. Hwang*",
+      "journal": "Mater. Lett.",
+      "status": "published",
+      "date": "2016-09-01",
+      "dateLabel": "2016.09.01",
+      "citation": "178, 79-82",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=231&no=1&page=10",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=231&no=1&page=10"
+        }
+      ]
+    },
+    {
+      "num": 221,
+      "year": 2016,
+      "title": "A chemical bath deposition route to facet-controlled Ag₃PO₄ thin films with improved visible light photocatalytic activity",
+      "authors": "J. L. Gunjakar, Y. K. Jo, I. Y. Kim, J. M. Lee, S. B. Patil, J. -C. Pyun, and S. -J. Hwang*",
+      "journal": "J. Solid State Chem.",
+      "status": "published",
+      "date": "2016-08",
+      "dateLabel": "2016.08",
+      "citation": "240, 115-121",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=230&no=1&page=11",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=230&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 220,
+      "year": 2016,
+      "title": "A conductive hybridization matrix of RuO₂ two-dimensional nanosheets: a hybrid-type photocatalyst",
+      "authors": "J. M. Lee, E. K. Mok, S. Lee, N. -S. Lee, L. Debbichi, H. Kim, and S. -J. Hwang*",
+      "journal": "Angew. Chem. Int'l Ed.",
+      "status": "published",
+      "date": "2016-07-18",
+      "dateLabel": "2016.07.18",
+      "citation": "55(30), 8546-8550",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=229&no=1&page=11",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=229&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 219,
+      "year": 2016,
+      "title": "Effective chemical route to 2D nanostructured silicon electrode material: phase transition from exfoliated clay nanosheet to porous Si nanoplate",
+      "authors": "K. Adpakpang, S. B. Patil, S. M. Oh, J. -H. Kang, M. Lacroix, and S. -J. Hwang*",
+      "journal": "Electrochim. Acta",
+      "status": "published",
+      "date": "2016-06-20",
+      "dateLabel": "2016.06.20",
+      "citation": "204, 60-68",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=228&no=1&page=11",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=228&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 218,
+      "year": 2016,
+      "title": "Superior additive of exfoliated RuO₂ nanosheet for optimizing the electrode performance of metal oxide over graphene",
+      "authors": "S. Lee, X. Jin, I. Y. Kim, T. -H. Gu, J. -W. Choi, S. Nahm, and S. -J. Hwang*",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2016-05-23",
+      "dateLabel": "2016.05.23",
+      "citation": "120(22), 11786-11796",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=227&no=1&page=11",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=227&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 217,
+      "year": 2016,
+      "title": "Unusually huge charge storage capacity of Mn₃O₄–graphene nanocomposite achieved by incorporation of inorganic nanosheets",
+      "authors": "K. Adpakpang, X. Jin, S. Lee, S. M. Oh, N. -S. Lee, and S. -J. Hwang*",
+      "journal": "ACS Appl. Mater. Interfaces",
+      "status": "published",
+      "date": "2016-04-27",
+      "dateLabel": "2016.04.27",
+      "citation": "8(21), 13360-13372",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=226&no=1&page=11",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=226&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 216,
+      "year": 2016,
+      "title": "Rapid synthetic route to nanocrystalline carbon-mixed metal oxide nanocomposites with enhanced electrode functionality",
+      "authors": "J. M. Lee, T. H. Gu, N. H. Kwon, S. M. Oh, and S. -J. Hwang*",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2016-04-08",
+      "dateLabel": "2016.04.08",
+      "citation": "120(16), 8451-8460",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=225&no=1&page=11",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=225&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 215,
+      "year": 2016,
+      "title": "Highly stable nanocontainer of APTES-anchored layered titanate nanosheet for reliable protection/recovery of nucleic acid",
+      "authors": "T. W. Kim, I. Y. Kim, D. -H. Park, J. -H. Choy, and S. -J. Hwang*",
+      "journal": "Sci. Rep.",
+      "status": "published",
+      "date": "2016-02-24",
+      "dateLabel": "2016.02.24",
+      "citation": "6, 21993-22004",
+      "publisher": "Nature Publishing Group",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=224&no=1&page=11",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=224&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 214,
+      "year": 2016,
+      "title": "Electrophoretic deposition of Ca2Nb3O10− nanosheets synthesized by soft-chemical exfoliation",
+      "authors": "S. H. Kwon, M. Im, W. H. Lee, S. Nahm, J. -W. Choi, and S. -J. Hwang",
+      "journal": "J. Mater. Chem. C",
+      "status": "published",
+      "date": "2016-01",
+      "dateLabel": "2016.01",
+      "citation": "4 (1), 178-184",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=223&no=1&page=11",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=223&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 213,
+      "year": 2016,
+      "title": "Analysis of benzylpenicillin in milk using MALDI-TOF mass spectrometry with top-down synthesized TiO₂ nanowires as the solid matrix",
+      "authors": "J. -I. Kim, J. -M. Park, J. -Y. Noh, S. -J. Hwang, M.-J. Kang, and J. -C. Pyun*",
+      "journal": "Chemosphere",
+      "status": "published",
+      "date": "2016-01",
+      "dateLabel": "2016.01",
+      "citation": "143, 64-70",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=222&no=1&page=11",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=222&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 212,
+      "year": 2015,
+      "title": "A crucial role of Rh substituent ion in photoinduced internal electron transfer and enhanced photocatalytic activity of CdS–Ti(5.2–x)/6Rhx/2O2 nanohybrids",
+      "authors": "J. M. Lee, H. B. Jin, I. Y. Kim, Y. K. Jo, J. -W. Hwang, K. -K. Wang, M. G. Kim, Y. -R. Kim, and S. -J. Hwang*",
+      "journal": "Small",
+      "status": "published",
+      "date": "2015-11-18",
+      "dateLabel": "2015.11.18",
+      "citation": "11(43), 5771-5780",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=221&no=1&page=11",
+      "note": "Selected as a Cover paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=221&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 211,
+      "year": 2015,
+      "title": "Route to the smallest doped semiconductor: Mn2+-doped (CdSe)13 clusters",
+      "authors": "J. Yang, R. Fainblat, S. G. Kwon, F. Muckel, J. H. Yu, H. Terlinden, B. H. Kim, D. Iavarone, M. K. Choi, I. Y. Kim, I. C. Park, H. -K. Hong, J. Lee, J. S. Son, Z. Lee, K. Kang, S. -J. Hwang, G. Bacher, and T. Hyeon*",
+      "journal": "J. Am. Chem. Soc.",
+      "status": "published",
+      "date": "2015-10-02",
+      "dateLabel": "2015.10.02",
+      "citation": "137(40), 12776-12779",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=220&no=1&page=11",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=220&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 210,
+      "year": 2015,
+      "title": "Importance of the tuning of band position in optimizing the electronic coupling and photocatalytic activity of nanocomposite",
+      "authors": "X. Jin, E. K. Mok, J. -W. Baek, S. -H. Park and S. -J. Hwang*",
+      "journal": "J. Solid State Chem.",
+      "status": "published",
+      "date": "2015-10",
+      "dateLabel": "2015.10",
+      "citation": "230, 175-181",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=219&no=1&page=11",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=219&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 209,
+      "year": 2015,
+      "title": "Reductive hybridization route with exfoliated graphene oxide and MoS₂ nanosheets to efficient electrode materials",
+      "authors": "S. B. Patil, K. Adpakpang, S. M. Oh, J. M. Lee, and S. -J. Hwang*",
+      "journal": "Electrochim. Acta",
+      "status": "published",
+      "date": "2015-09-10",
+      "dateLabel": "2015.09.10",
+      "citation": "176, 188-196",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=218&no=1&page=11",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=218&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 208,
+      "year": 2015,
+      "title": "Porous hybrid network of graphene and metal oxide nanosheets as useful matrix for improving the electrode performance of layered double hydroxides",
+      "authors": "T. -H. Gu, J. L. Gunjakar, I. Y. Kim, S. B. Patil, J. M. Lee, X. Jin, N. -S. Lee, and S. -J. Hwang*",
+      "journal": "Small",
+      "status": "published",
+      "date": "2015-08-26",
+      "dateLabel": "2015.08.26",
+      "citation": "11(32), 3921-3931",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=217&no=1&page=11",
+      "note": "Selected as a Cover paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=217&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 207,
+      "year": 2015,
+      "title": "The beneficial effect of nanocrystalline and amorphous nature on the anode performance of manganese oxide for lithium ion batteries",
+      "authors": "S. M. Oh, I. Y. Kim, K. Adpakpang, and S. -J. Hwang*",
+      "journal": "Electrochim. Acta",
+      "status": "published",
+      "date": "2015-08-20",
+      "dateLabel": "2015.08.20",
+      "citation": "174, 391-399",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=216&no=1&page=11",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=216&no=1&page=11"
+        }
+      ]
+    },
+    {
+      "num": 206,
+      "year": 2015,
+      "title": "In situ formation of conductive metal sulfide domain in metal oxide matrix: an efficient way to improve the electrochemical activity of semiconducting metal oxide",
+      "authors": "I. Y. Kim, J. Seo, S. M. Oh, S. B. Patil, and S. -J. Hwang*",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2015-08-19",
+      "dateLabel": "2015.08.19",
+      "citation": "25(31), 4948-4955",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=215&no=1&page=12",
+      "note": "Selected as a Cover paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=215&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 205,
+      "year": 2015,
+      "title": "Phase tuning of nanostructured gallium oxide via hybridization with reduced graphene oxide for superior anode performance in Li-ion battery: an experimental and theoretical study",
+      "authors": "S. B. Patil, I. Y. Kim, J. L. Gunjakar, S. M. Oh, H. Kim, and S. -J. Hwang*",
+      "journal": "ACS Appl. Mater. Interfaces",
+      "status": "published",
+      "date": "2015-08-10",
+      "dateLabel": "2015.08.10",
+      "citation": "7(33), 18679-18688",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=214&no=1&page=12",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=214&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 204,
+      "year": 2015,
+      "title": "Evolution of the chemical bonding nature and electrode activity of indium selenide upon the composite formation with graphene nanosheets",
+      "authors": "S. M. Oh, E. Lee, K. Adpakpang, S. B. Patil, M. J. Park, Y. S. Lim, K. H. Lee, J. -Y. Kim, and S. -J. Hwang*",
+      "journal": "Electrochim. Acta",
+      "status": "published",
+      "date": "2015-07-10",
+      "dateLabel": "2015.07.10",
+      "citation": "170, 48-56",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=213&no=1&page=12",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=213&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 203,
+      "year": 2015,
+      "title": "An effective way to optimize the functionality of graphene-based nanocomposite: use of the colloidal mixture of graphene and inorganic nanosheets",
+      "authors": "X. Jin, K. Adpakpang, I. Y. Kim, S. M. Oh, N. -S. Lee, and S. -J. Hwang*",
+      "journal": "Sci. Rep.",
+      "status": "published",
+      "date": "2015-06-08",
+      "dateLabel": "2015.06.08",
+      "citation": "5, 11057-11069",
+      "publisher": "Nature Publishing Group",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=212&no=1&page=12",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=212&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 202,
+      "year": 2015,
+      "title": "2D and 3D hybrid systems for enhancement of chondrogenic differentiation of tonsil-derived Mesenchymal stem cells",
+      "authors": "J. Park, I. Y. Kim, M. Patel, H. J. Moon, S. -J. Hwang, and B. M. Jeong",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2015-05-06",
+      "dateLabel": "2015.05.06",
+      "citation": "25 (17), 2573-2582",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=211&no=1&page=12",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=211&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 201,
+      "year": 2015,
+      "title": "Efficient hybrid-type CO₂ adsorbents of reassembled layered double hydroxide 2D nanosheets with polyoxometalate 0D nanoclusters",
+      "authors": "J. L. Gunjakar, I. Y. Kim, and S. -J. Hwang*",
+      "journal": "Eur. J. Inorg. Chem.",
+      "status": "published",
+      "date": "2015-03",
+      "dateLabel": "2015.03",
+      "citation": "2015 (7), 1198-1202",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=210&no=1&page=12",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=210&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 200,
+      "year": 2015,
+      "title": "Non-monotonous dependence of the electrical conductivity and chemical stability of a graphene freestanding film on the degree of reduction",
+      "authors": "Y. K. Jo, I. Y. Kim, S. -J. Kim, S. I. Shin, A. Go, Y. Lee,* and S. -J. Hwang*",
+      "journal": "RSC Adv.",
+      "status": "published",
+      "date": "2015-02-10",
+      "dateLabel": "2015.02.10",
+      "citation": "5 (25), 19259-19263",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=209&no=1&page=12",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=209&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 199,
+      "year": 2014,
+      "title": "A linker-mediated self-assembly method to couple isocharged nanostructures: layered double hydroxide–CdS nanohybrids with high activity for visible-light-induced H2 generation",
+      "authors": "J. M. Lee, J. L. Gunjakar, Y. Ham, I. Y. Kim, K. Domen, and S. -J. Hwang*",
+      "journal": "Chem. Eur. J.",
+      "status": "published",
+      "date": "2014-12-15",
+      "dateLabel": "2014.12.15",
+      "citation": "20 (51), 17004-17010",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=208&no=1&page=12",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=208&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 198,
+      "year": 2014,
+      "title": "A direct hybridization between isocharged nanosheets of layered metal oxide and graphene through a surface-modification assembly process",
+      "authors": "K. Adpakpang, S. M. Oh, X. Jin and S. -J. Hwang*",
+      "journal": "Chem. Eur. J.",
+      "status": "published",
+      "date": "2014-11-17",
+      "dateLabel": "2014.11.17",
+      "citation": "20 (47), 15459-15466",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=207&no=1&page=12",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=207&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 197,
+      "year": 2014,
+      "title": "Unique advantages of exfoliated 2D nanosheets for tailoring the functionalities of nanocomposites",
+      "authors": "I. Y. Kim, Y. K. Jo, J. M. Lee, L. Wang, and S. -J. Hwang*",
+      "journal": "J. Phys. Chem. Lett.",
+      "status": "published",
+      "date": "2014-11-13",
+      "dateLabel": "2014.11.13",
+      "citation": "5 (23), 4149-4161",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=206&no=1&page=12",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=206&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 196,
+      "year": 2014,
+      "title": "Unique properties of 2D layered titanate nanosheets as a building block for the optimization of the photocatalytic activity and photostability of TiO₂-based nanohybrids",
+      "authors": "Y. K. Jo, I. Y. Kim, J. L. Gunjakar, J. M. Lee, N. -S. Lee, S. -H, Lee and S. -J. Hwang*",
+      "journal": "Chem. Eur. J.",
+      "status": "published",
+      "date": "2014-08-04",
+      "dateLabel": "2014.08.04",
+      "citation": "20 (32), 10011-10019",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=205&no=1&page=12",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=205&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 195,
+      "year": 2014,
+      "title": "A magnesiothermic route to multicomponent nanocomposites of FeSi₂@Si@graphene and FeSi₂@Si with promising anode performance",
+      "authors": "K. Adpakpang, J. -E. Park, S. M. Oh, S. -J. Kim, and S. -J. Hwang*",
+      "journal": "Electrochim. Acta",
+      "status": "published",
+      "date": "2014-08-01",
+      "dateLabel": "2014.08.01",
+      "citation": "136, 483-492",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=204&no=1&page=12",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=204&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 194,
+      "year": 2014,
+      "title": "Top-down synthesized TiO2 nanowires as a solid matrix for surface-assisted laser desorption/ionization time-of-flight (SALDI-TOF) mass spectrometry",
+      "authors": "J. -I. Kim, J. -M. Park, S. -J. Hwang, M. -J. Kang, and J. -C. Pyun*",
+      "journal": "Anal. Chim. Acta",
+      "status": "published",
+      "date": "2014-07-11",
+      "dateLabel": "2014.07.11",
+      "citation": "836, 53-60",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=203&no=1&page=12",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=203&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 193,
+      "year": 2014,
+      "title": "Microstructural variation and dielectric properties of KTiNbO5 and K3Ti5NbO14 ceramics",
+      "authors": "M. Im, S. -H. Kweon, J. -S. Kim, S. Nahm,* J. -W. Choi, and S. -J. Hwang",
+      "journal": "Cer. Int'l.",
+      "status": "published",
+      "date": "2014-05-01",
+      "dateLabel": "2014.05.01",
+      "citation": "40 (4), 5861-5867",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=202&no=1&page=12",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=202&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 192,
+      "year": 2014,
+      "title": "Strongly-coupled freestanding hybrid films of graphene and layered titanate nanosheets: an effective way to tailor the physicochemical and antibacterial properties of graphene film",
+      "authors": "I. Y. Kim, S. Park, H. Kim, S. Park, R. Ruoff, and S. -J. Hwang*",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2014-04-23",
+      "dateLabel": "2014.04.23",
+      "citation": "24 (16), 2288-2294",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=201&no=1&page=12",
+      "note": "Selected as a Cover paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=201&no=1&page=12"
+        }
+      ]
+    },
+    {
+      "num": 191,
+      "year": 2014,
+      "title": "Composition-tailored 2D Mn1−xRuxO2 nanosheets and their reassembled nanocomposites: improvement of electrode performance upon Ru substitution",
+      "authors": "S. -J. Kim, I. Y. Kim, S. B. Patil, S. M. Oh, N. -S. Lee, and S. -J. Hwang*",
+      "journal": "Chem. Eur. J.",
+      "status": "published",
+      "date": "2014-04-22",
+      "dateLabel": "2014.04.22",
+      "citation": "20 (17), 5132-5140",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=200&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=200&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 190,
+      "year": 2014,
+      "title": "A facile exfoliation-crystal growth route to multicomponent Ag2CO3/Ag-Ti5NbO14 nanohybrids with improved visible light photocatalytic activity",
+      "authors": "S. Park, J. M. Lee, Y. K. Jo, I. Y. Kim, and S. -J. Hwang*",
+      "journal": "Dalton Trans.",
+      "status": "published",
+      "date": "2014-03-24",
+      "dateLabel": "2014.03.24",
+      "citation": "43 (27), 10566-10573",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=199&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=199&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 189,
+      "year": 2014,
+      "title": "Exploration of nanostructured functional materials based on hybridization of inorganic 2D nanosheets",
+      "authors": "J. L. Gunjakar, I. Y. Kim, J. M. Lee, Y. K. Jo, and S. -J. Hwang*",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2014-01-09",
+      "dateLabel": "2014.01.09",
+      "citation": "118(8), 3847-3863",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=198&no=1&page=13",
+      "note": "Selected as a Cover paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=198&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 188,
+      "year": 2014,
+      "title": "Surface-anchored CdS@Ag₃PO₄ nanocomposite with efficient visible light photocatalytic activity",
+      "authors": "Y. K. Jo, I. Y. Kim, J. M. Lee, S. Nahm, J. -W. Choi, and S. -J. Hwang*",
+      "journal": "Mater. Lett.",
+      "status": "published",
+      "date": "2014-01-01",
+      "dateLabel": "2014.01.01",
+      "citation": "114, 152-155",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=197&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=197&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 187,
+      "year": 2013,
+      "title": "A crucial role of bond covalency competition in determining the bandgap and photocatalytic performance of silver oxosalts",
+      "authors": "X. Jin, I. Y. Kim, Y. K. Jo, J. L. Bettis, H. -J. Koo, M. -H. Whangbo, and S. -J. Hwang*",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2013-12-02",
+      "dateLabel": "2013.12.02",
+      "citation": "117 (50), 26509-26516",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=196&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=196&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 186,
+      "year": 2013,
+      "title": "Polymer–inorganic supramolecular nanohybrids for red, white, green, and blue applications",
+      "authors": "D. -H. Park, S. -J. Hwang, J. -M. Oh, J. -H. Yang, and J. -H. Choy*",
+      "journal": "Prog. Polymer Sci.",
+      "status": "published",
+      "date": "2013-10-01",
+      "dateLabel": "2013.10.01",
+      "citation": "38 (10-11), 1442-1486",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=195&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=195&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 185,
+      "year": 2013,
+      "title": "A new type of efficient CO₂ adsorbent with improved thermal stability: self-assembled nanohybrids with optimized microporosity and gas adsorption functions",
+      "authors": "T. W. Kim, I. Y. Kim, T. S. Jung, C. H. Ko, and S. -J. Hwang*",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2013-09-20",
+      "dateLabel": "2013.09.20",
+      "citation": "23 (35), 4377-4385",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=194&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=194&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 184,
+      "year": 2013,
+      "title": "A phase transformation route to Fe₂O₃–Mn₃O₄nanocomposite with improved electrode performance",
+      "authors": "S. M. Oh, I. Y. Kim, S. -J. Kim, W. Jung, and S. -J. Hwang*",
+      "journal": "Mater. Lett.",
+      "status": "published",
+      "date": "2013-09-15",
+      "dateLabel": "2013.09.15",
+      "citation": "114, 221-224",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=193&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=193&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 183,
+      "year": 2013,
+      "title": "Microstructures and microwave dielectric properties of Bi2O3-deficient Bi12SiO20 ceramics",
+      "authors": "B. -J. Jeong, M. -R, Joung, S. -H. Kwon, J. -S. Kim, S. Nahm, J. -W. Choi, and S. -J. Hwang",
+      "journal": "J. Am. Cer. Soc.",
+      "status": "published",
+      "date": "2013-07-01",
+      "dateLabel": "2013.07.01",
+      "citation": "96 (7), 2225-2229",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=192&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=192&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 182,
+      "year": 2013,
+      "title": "Highly efficient visible light-induced O₂ generation by self-assembled nanohybrids of inorganic nanosheets and polyoxometalate nanoclusters",
+      "authors": "J. L. Gunjakar, T. W. Kim, I. Y. Kim, J. M. Lee and S. -J. Hwang*",
+      "journal": "Sci. Rep.",
+      "status": "published",
+      "date": "2013-06-26",
+      "dateLabel": "2013.06.26",
+      "citation": "3, 2080-2087",
+      "publisher": "Nature Publishing Group",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=191&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=191&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 181,
+      "year": 2013,
+      "title": "Graphene-assisted room-temperature synthesis of 2D nanostructured hybrid electrode materials: dramatic acceleration of the formation rate of 2D metal oxide nanoplates induced by reduced graphene oxide…",
+      "authors": "D. -Y. Sung, J. L. Gunjakar, T. W. Kim, I. Y. Kim, Y. R. Lee, and S. -J. Hwang*",
+      "journal": "Chem. Eur. J.",
+      "status": "published",
+      "date": "2013-05-27",
+      "dateLabel": "2013.05.27",
+      "citation": "19 (22), 7109-7117",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=190&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=190&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 180,
+      "year": 2013,
+      "title": "Synthesis and dielectric properties of HCa2Nb3O10layered structure ceramics",
+      "authors": "H. Yim, S.-Y. Yoo, S. Nahm, S. -J. Hwang, S. -J. Yoon, and J. -W. Choi*",
+      "journal": "Cer. Int'l.",
+      "status": "published",
+      "date": "2013-05-01",
+      "dateLabel": "2013.05.01",
+      "citation": "39, S611-S614",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=189&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=189&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 179,
+      "year": 2013,
+      "title": "Sintering behavior and dielectric properties of KCa2Nb3O10 ceramics",
+      "authors": "S. -H. Kwon, M. Im, G. Han, J. -S. Kim, S. Nahm, J. -W. Choi, and S. -J. Hwang",
+      "journal": "J. Eur. Cer. Soc.",
+      "status": "published",
+      "date": "2013-05-01",
+      "dateLabel": "2013.05.01",
+      "citation": "33 (5), 907-911",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=188&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=188&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 178,
+      "year": 2013,
+      "title": "Self-assembly of layered double hydroxide 2D nanoplates with graphene nanosheets: an effective way to improve the photocatalytic activity of 2D nanostructured materials for visible light-induced O2gen…",
+      "authors": "J. L. Gunjakar, I. Y. Kim, J. M. Lee, N. -S. Lee, and S. -J. Hwang*",
+      "journal": "Energy Environ. Sci.",
+      "status": "published",
+      "date": "2013-03-01",
+      "dateLabel": "2013.03.01",
+      "citation": "6 (3), 1008-1017",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=187&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=187&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 177,
+      "year": 2013,
+      "title": "Remarkable enhancement of the electrode performance of nanocrystalline LiMn₂O₄ via solvothermally-assisted immobilization on reduced graphene oxide nanosheets",
+      "authors": "K. -Y. Jo, S. -Y. Han, J. M. Lee, I. Y. Kim, S. Nahm, J. -W. Choi, and S. -J. Hwang*",
+      "journal": "Electrochim. Acta",
+      "status": "published",
+      "date": "2013-03-01",
+      "dateLabel": "2013.03.01",
+      "citation": "92, 188-196",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=186&no=1&page=13",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=186&no=1&page=13"
+        }
+      ]
+    },
+    {
+      "num": 176,
+      "year": 2013,
+      "title": "Role of alumina buffer layer on the dielectric and piezoelectric properties of PZT system thick films",
+      "authors": "T. H. Shin, J. -Y. Ha, H. C. Song, S. -J. Yoon, S. -J. Hwang, S. Nahm, H. -H. Park. and J. -W. Choi*",
+      "journal": "J. Am. Cer. Soc.",
+      "status": "published",
+      "date": "2013-02-01",
+      "dateLabel": "2013.02.01",
+      "citation": "96 (2), 491-495",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=185&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=185&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 175,
+      "year": 2013,
+      "title": "A beneficial role of exfoliated layered metal oxide nanosheets in optimizing the electrocatalytic activity and pore structure of Pt-reduced graphene oxide nanocomposites",
+      "authors": "S. I. Shin, A. Go, I. Y. Kim, J. M. Lee, Y. Lee and S. -J. Hwang*",
+      "journal": "Energy Environ Sci.",
+      "status": "published",
+      "date": "2013-02-01",
+      "dateLabel": "2013.02.01",
+      "citation": "6 (2), 608-617",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=184&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=184&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 174,
+      "year": 2013,
+      "title": "Quantum-dot-sensitized solar cell with unprecedentedly high photocurrent",
+      "authors": "J. -W. Lee, D. -Y. Son, T. K. Ahn, H. -W. Shin, I. Y. Kim, S. -J. Hwang, M. J. Ko, S. Sul, W. Han, and N. -G. Park*",
+      "journal": "Sci. Rep.",
+      "status": "published",
+      "date": "2013-01-10",
+      "dateLabel": "2013.01.10",
+      "citation": "3, 1050",
+      "publisher": "Nature Publishing Group",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=183&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=183&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 173,
+      "year": 2013,
+      "title": "Biological synthesis of free-standing uniformed goethite nanowires by Shewanella sp. HN-41",
+      "authors": "S. Jiang, M. -G. Kim, I. Y. Kim, S. -J. Hwang, and H. -G. Hur",
+      "journal": "J. Mater. Chem. A",
+      "status": "published",
+      "date": "2013-01-04",
+      "dateLabel": "2013.01.04",
+      "citation": "1 (5), 1646-1650",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=182&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=182&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 172,
+      "year": 2012,
+      "title": "Microstructure and microwave dielectric properties of Bi12SiO20 ceramics",
+      "authors": "B. -J. Jeong, M. -R. Joung, S. -H. Kwon, J. -S. Kim, S. Nahm, J. -W. Choi, and S. -J. Hwang",
+      "journal": "Mater. Res. Bull.",
+      "status": "published",
+      "date": "2012-12-01",
+      "dateLabel": "2012.12.01",
+      "citation": "47 (12), 4510-4513",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=181&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=181&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 171,
+      "year": 2012,
+      "title": "A layer-by-layer assembly route to [Mn⅓Co⅓Ni⅓]O₂ hollow spheres with electrochemical activity",
+      "authors": "Y. R. Lee, M. A Woo, K. M. Lee, T. W. Kim, J. -H. Choy, and S. -J. Hwang*",
+      "journal": "J. Phys. Chem. Solids",
+      "status": "published",
+      "date": "2012-12-01",
+      "dateLabel": "2012.12.01",
+      "citation": "73 (12), 1492-1495",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=180&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=180&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 170,
+      "year": 2012,
+      "title": "Synthesis and electrochemical characterization of 2D nanostructured Li4Ti5O12 with lithium electrode functionality",
+      "authors": "S. -Y. Han, I. Y. Kim, and S. -J. Hwang*",
+      "journal": "J. Phys. Chem. Solids",
+      "status": "published",
+      "date": "2012-12-01",
+      "dateLabel": "2012.12.01",
+      "citation": "73 (12), 1444-1447",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=179&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=179&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 169,
+      "year": 2012,
+      "title": "Graphene nanosheets as a platform for the 2D ordering of metal oxide nanoparticles: mesoporous 2D aggregate of anatase TiO2 nanoparticles with improved electrode performance",
+      "authors": "J. M. Lee, I. Y. Kim, S. Y. Han, T. W. Kim and S. -J. Hwang*",
+      "journal": "Chem. Eur. J.",
+      "status": "published",
+      "date": "2012-10-22",
+      "dateLabel": "2012.10.22",
+      "citation": "18 (43), 13800-13809",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=178&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=178&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 168,
+      "year": 2012,
+      "title": "Electrochemically active nanocomposites of Li4Ti5O12 2D nanosheets and SnO2 0D nanocrystals with improved electrode performance",
+      "authors": "S. Y. Han, I. Y. Kim, S. H. Lee, and S. -J. Hwang*",
+      "journal": "Electrochim. Acta",
+      "status": "published",
+      "date": "2012-07-15",
+      "dateLabel": "2012.07.15",
+      "citation": "74, 59-64",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=177&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=177&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 167,
+      "year": 2012,
+      "title": "Improved electrochromic performances of NiO based thin films by lithium addition: From single layers to devices",
+      "authors": "H. Moulki, D. H. Park, B. -K. Min, H. Kwon, S. -J. Hwang, J. -H. Choy, T. Toupance, G. Campet, and A. Rougier",
+      "journal": "Electrochim. Acta",
+      "status": "published",
+      "date": "2012-07-15",
+      "dateLabel": "2012.07.15",
+      "citation": "74, 46-52",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=176&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=176&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 166,
+      "year": 2012,
+      "title": "Effect of Bi₂O₃ doping on the sintering temperature and microwave dielectric properties of LiAlSiO₄ ceramics",
+      "authors": "B. -J. Jeong, M. -R. Joung, S. -H. Kwon, J. -S. Kim, S. Nahm, J. -W. Choi, and S. -J. Hwang",
+      "journal": "J. Am. Cer. Soc.",
+      "status": "published",
+      "date": "2012-06-01",
+      "dateLabel": "2012.06.01",
+      "citation": "95 (6), 1811-1813",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=175&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=175&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 165,
+      "year": 2012,
+      "title": "A strong electronic coupling between graphene nanosheets and layered titanate nanoplates: a soft-chemical route to highly porous nanocomposites with improved photocatalytic activity",
+      "authors": "I. Y. Kim, J. M. Lee, T. W. Kim, H. N. Kim, H. -I. Kim, W. Choi, and S. -J. Hwang*",
+      "journal": "small",
+      "status": "published",
+      "date": "2012-04-10",
+      "dateLabel": "2012.04.10",
+      "citation": "8 (7), 1038-1048",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=174&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=174&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 164,
+      "year": 2012,
+      "title": "Solvothermal-assisted hybridization between reduced graphene oxide and lithium metal oxides: a facile route to graphene-based composite materials",
+      "authors": "S. Y. Han, I. Y. Kim, K. Y. Jo, and S. -J. Hwang*",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2012-04-05",
+      "dateLabel": "2012.04.05",
+      "citation": "116 (13), 7269–7279",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=173&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=173&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 163,
+      "year": 2012,
+      "title": "Mixed colloidal suspensions of reduced graphene oxide and layered metal oxide nanosheets: useful precursors for the porous nanocomposites and hybrid films of graphene/metal oxide",
+      "authors": "Y. R. Lee, I. Y. Kim, T. W. Kim, J. M. Lee, and S. -J. Hwang*",
+      "journal": "Chem. Eur. J.",
+      "status": "published",
+      "date": "2012-02-20",
+      "dateLabel": "2012.02.20",
+      "citation": "18 (8), 2263-2271",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=172&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=172&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 162,
+      "year": 2012,
+      "title": "Heterolayered Li+–MnO₂–[Mn⅓Co⅓Ni⅓]O₂ nanocomposites with improved electrode functionality: effects of heat treatment and layer doping on the electrode performance of reassembled lithium manganate",
+      "authors": "K. M. Lee, Y. R. Lee, I. Y. Kim, T. W. Kim, S. Y. Han, and S. -J. Hwang*",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2012-02-09",
+      "dateLabel": "2012.02.09",
+      "citation": "116 (5), 3311–3319",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=171&no=1&page=14",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=171&no=1&page=14"
+        }
+      ]
+    },
+    {
+      "num": 161,
+      "year": 2011,
+      "title": "One-pot synthesis of core-shell-like Pt3Co nanoparticle electrocatalyst with Pt-enriched surface for oxygen reduction reaction in fuel cells",
+      "authors": "J. -H. Jang, J. Kim, Y. -H. Lee, I. Y. Kim, M. -H. Park, C. -W. Yang, S. -J. Hwang, and Y. -U. Kwon,*",
+      "journal": "Energy Environ. Sci.",
+      "status": "published",
+      "date": "2011-12-01",
+      "dateLabel": "2011.12.01",
+      "citation": "4, 4947-4953",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=170&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=170&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 160,
+      "year": 2011,
+      "title": "Mesoporous layer-by-layer ordered nanohybrids of layered double hydroxide and layered metal oxide: highly active visible light photocatalysts with improved chemical stability",
+      "authors": "J. L. Gunjakar, T. W. Kim, H. N. Kim, I. Y. Kim, and S. -J. Hwang,*",
+      "journal": "J. Am. Chem. Soc.",
+      "status": "published",
+      "date": "2011-09-28",
+      "dateLabel": "2011.09.28",
+      "citation": "133, 14998-15007",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=169&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=169&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 159,
+      "year": 2011,
+      "title": "Cocatalyst-free photocatalysts for efficient visible-light-induced H2 production: Porous assembly of CdS quantum dots and layered titanate nanosheets",
+      "authors": "H. N. Kim, T. W. Kim, I. Y. Kim, and S. -J. Hwang,*",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2011-08-23",
+      "dateLabel": "2011.08.23",
+      "citation": "21, 3111-3118",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=168&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=168&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 158,
+      "year": 2011,
+      "title": "Self-assembly of nanosized 0D clusters: CdS quantum dot-polyoxotungstate nanohybrids with strongly coupled electronic structures and visible-light-active photofunctions",
+      "authors": "H. N. Kim, T. W. Kim, K. H. Choi, I. Y. Kim, Y. -R. Kim, and S. -J. Hwang,*",
+      "journal": "Chem. Eur. J.",
+      "status": "published",
+      "date": "2011-08-22",
+      "dateLabel": "2011.08.22",
+      "citation": "17, 9626-9633",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=167&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=167&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 157,
+      "year": 2011,
+      "title": "A dual-polymer electrochromic device with high coloration efficiency and fast response time: Poly(3,4-(1,4-butylene-(2-ene)dioxy)thiophene)-Polyaniline ECD",
+      "authors": "J. -H. Kang, Z. Xu, S. M. Paek, F. Wang, S. -J. Hwang, J. Y. Yoon, and J. -H. Choy,",
+      "journal": "Chem. Asian J.",
+      "status": "published",
+      "date": "2011-08-01",
+      "dateLabel": "2011.08.01",
+      "citation": "216, 2123-2129",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=166&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=166&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 156,
+      "year": 2011,
+      "title": "Room temperature synthesis routes to the 2D nanoplates and 1D nanowires/nanorods of manganese oxides with highly stable pseudocapacitance behaviors",
+      "authors": "D. -Y. Sung, I. Y. Kim, T. W. Kim, M. -S. Song, and S. -J. Hwang,*",
+      "journal": "J. Phys. Chem. C",
+      "status": "submitted",
+      "date": "2011-07-14",
+      "dateLabel": "2011.07.14",
+      "citation": "115, 13171-13179",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=165&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=165&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 155,
+      "year": 2011,
+      "title": "Amorphous tungstate precursor route to nanostructured tungsten oxide film with electrochromic property",
+      "authors": "I. -R. Jeon, J. -H. Kang, S. -M. Paek, S. -J. Hwang, and J. -H. Choy,*",
+      "journal": "J. Nanosci. Nanotech.",
+      "status": "published",
+      "date": "2011-07-01",
+      "dateLabel": "2011.07.01",
+      "citation": "11, 6518-6522",
+      "publisher": "American scientific Publishers",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=164&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=164&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 154,
+      "year": 2011,
+      "title": "A composite formation route to well-crystalline manganese oxide nanocrystals: high catalytic activity of manganate-alumina nanocomposites",
+      "authors": "T. W. Kim, H. Yoo, I. Y. Kim, A. R. Han, J. -S. Chang, J. S. Lee, and S. -J. Hwang,*",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2011-06-21",
+      "dateLabel": "2011.06.21",
+      "citation": "21, 2301-2310",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=163&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=163&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 153,
+      "year": 2011,
+      "title": "Synthesis and electrochemical characterization of reduced graphene oxide-manganese oxide nanocomposites",
+      "authors": "Y. R. Lee, M. -S. Song, K. M. Lee, I. Y. Kim, and S. -J. Hwang,*",
+      "journal": "J. Electrochem. Sci. Tech.",
+      "status": "published",
+      "date": "2011-06-01",
+      "dateLabel": "2011.06.01",
+      "citation": "2, 1-7",
+      "publisher": "Korean Electrochemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=162&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=162&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 152,
+      "year": 2011,
+      "title": "Synthesis of large ring 3,4-alkylenedioxythiophenes (ADOT) derivatives via mitsunobu reaction",
+      "authors": "Z. Xu, J. -H. Kang, F. Wang, S. -M. Paek, S. -J. Hwang, Y. Kim, S. -J. Kim, J. -H. Choy, and J. Y. Yoon",
+      "journal": "Tetrahedron Lett.",
+      "status": "published",
+      "date": "2011-06-01",
+      "dateLabel": "2011.06.01",
+      "citation": "52, 2823-2825",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=161&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=161&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 151,
+      "year": 2011,
+      "title": "One-pot synthesis of platinum nanoparticles embedded on reduced graphene oxide nanosheets for oxygen reduction in methanol fuel cells",
+      "authors": "H. -W. Ha, I. Y. Kim, S. -J. Hwang, and R. S. Ruoff*",
+      "journal": "Electrochem. Solid-State Lett.",
+      "status": "published",
+      "date": "2011-04-27",
+      "dateLabel": "2011.04.27",
+      "citation": "14, B70-B73",
+      "publisher": "The Electrochemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=160&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=160&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 150,
+      "year": 2011,
+      "title": "Effects of polyelectrolyte hybridization on the crystal structure, physicochemical properties, and electrochemical activity of layered manganese oxide",
+      "authors": "K. M. Lee, M. -S. Song, I. Y. Kim, T. W. Kim, and S. -J. Hwang,*",
+      "journal": "Mater. Chem. Phys.",
+      "status": "published",
+      "date": "2011-03-14",
+      "dateLabel": "2011.03.14",
+      "citation": "127, 271-277",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=159&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=159&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 149,
+      "year": 2011,
+      "title": "Mixed valent Zn-Co-layered double hydroxides and their exfoliated nanosheets with electrode functionality",
+      "authors": "M. A Woo, M. - S. Song, T. W. Kim, I. Y. Kim, J. Y. Joo, Y. S. Lee, S. J. Kim, J. -H. Choy, and S. -J. Hwang,*",
+      "journal": "J. Mater. Chem.",
+      "status": "published",
+      "date": "2011-03-11",
+      "dateLabel": "2011.03.11",
+      "citation": "21, 4286-4292",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=158&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=158&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 148,
+      "year": 2011,
+      "title": "Synthesis and lithium electrode application of ZnO-ZnFe2O4 nanocomposites and porously assembled ZnFe2O4 nanoparticles",
+      "authors": "M. A Woo, T. W. Kim, I. Y. Kim, and S. -J. Hwang",
+      "journal": "Solid State Ionics",
+      "status": "submitted",
+      "date": "2011-03-15",
+      "dateLabel": "2011.03.15",
+      "citation": "182, 91-97",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=157&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=157&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 147,
+      "year": 2011,
+      "title": "Porous zirconium complex-layered titanate nanohybrids with gas adsorption and photocatalytic activity",
+      "authors": "I. Y. Kim, K. Y. Lee, T. W. Kim, and S. -J. Hwang",
+      "journal": "Mater. Lett.",
+      "status": "published",
+      "date": "2011-03-15",
+      "dateLabel": "2011.03.15",
+      "citation": "65, 894-896",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=156&no=1&page=15",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=156&no=1&page=15"
+        }
+      ]
+    },
+    {
+      "num": 146,
+      "year": 2011,
+      "title": "Study on the structural and photocatalytic properties for pore size tailored SnO2-pillared layered titanate nanohybrids",
+      "authors": "J. -E. Ko, I. Y. Kim, S. -J. Hwang, and H. Jung,*",
+      "journal": "J. Nanosci. Nanotech.",
+      "status": "published",
+      "date": "2011-02-01",
+      "dateLabel": "2011.02.01",
+      "citation": "11, 1726-1729",
+      "publisher": "American Scientific Publishers",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=155&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=155&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 145,
+      "year": 2011,
+      "title": "Phosphate-intercalated Ca-Fe-layered double hydroxides: crystal structure, bonding character, and release kinetics of phosphate",
+      "authors": "M. A Woo, T. W. Kim, M. J. Paek, H. -W. Ha, and S. -J. Hwang,*",
+      "journal": "J. Solid State Chem.",
+      "status": "published",
+      "date": "2011-01-01",
+      "dateLabel": "2011.01.01",
+      "citation": "184, 171-176",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=154&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=154&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 144,
+      "year": 2011,
+      "title": "UV screening of ferulic acid-zinc basic salt nanohybrid with controlled release rate",
+      "authors": "T. Biswick, D. -H. Park, Y. -G. Shul, S. -J. Hwang, and J. -H. Choy,*",
+      "journal": "J. Nanosci. Nanotech.",
+      "status": "published",
+      "date": "2011-01-01",
+      "dateLabel": "2011.01.01",
+      "citation": "11, 413-416",
+      "publisher": "American Scientific Publishers",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=153&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=153&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 143,
+      "year": 2010,
+      "title": "Porously assembled 2D nanosheets of alkali metal manganese oxides with highly reversible pseudocapacitance behaviors",
+      "authors": "M. -S. Song, K. M. Lee, Y. R. Lee, I. Y. Kim, T. W. Kim, J. L. Gunjakar, and S. -J. Hwang",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2010-12-23",
+      "dateLabel": "2010.12.23",
+      "citation": "114, 22134-22140",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=152&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=152&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 142,
+      "year": 2010,
+      "title": "Unilamellar nanosheet of layered manganese cobalt nickel oxide and its heterolayered film with polycations",
+      "authors": "E. -J. Oh, T. W. Kim, K. M. Lee, M. -S. Song, A. -Y. Jee, S. T. Lim, H. -W. Ha, M. Lee, J. -H. Choy, and S. -J. Hwang",
+      "journal": "ACS Nano",
+      "status": "published",
+      "date": "2010-08-24",
+      "dateLabel": "2010.08.24",
+      "citation": "4, 4437-4444",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=151&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=151&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 141,
+      "year": 2010,
+      "title": "Effects of synthesis temperature and precursor composition on the crystal structure, morphology, and electrode activity of 1D nanostructured manganese oxides",
+      "authors": "I. Y. Kim, S. H. Lee, H. -W. Ha, T. W. Kim, Y. S. Han, J. K. Kang, D. H. Lee, and S. -J. Hwang",
+      "journal": "J. Power Sources",
+      "status": "published",
+      "date": "2010-05-24",
+      "dateLabel": "2010.05.24",
+      "citation": "195, 6101-6107",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=150&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=150&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 140,
+      "year": 2010,
+      "title": "Unique phase transformation behavior and visible light photocatalytic activity of titanium oxide hybridized with copper oxide",
+      "authors": "T. W. Kim, H. -W. Ha, M. -J. Paek, S. -H. Hyun, J. -H. Choy, and S. -J. Hwang",
+      "journal": "J. Mater. Chem.",
+      "status": "published",
+      "date": "2010-04-13",
+      "dateLabel": "2010.04.13",
+      "citation": "20, 3238-3245",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=149&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=149&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 139,
+      "year": 2010,
+      "title": "Pre-swelled nanostructured electrode for lithium ion battery: TiO2-pillared layered MnO2",
+      "authors": "J. H, Kang, S. M. Paek, S. -J. Hwang, and J. -H. Choy",
+      "journal": "J. Mater. Chem.",
+      "status": "published",
+      "date": "2010-03-03",
+      "dateLabel": "2010.03.03",
+      "citation": "20, 2033-2038",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=148&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=148&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 138,
+      "year": 2010,
+      "title": "Improvement of anode performance of tin dioxide nanocrystals upon cobalt substitution",
+      "authors": "H. -W. Ha and S. -J. Hwang",
+      "journal": "Electrochim. Acta",
+      "status": "published",
+      "date": "2010-02-22",
+      "dateLabel": "2010.02.22",
+      "citation": "55, 2841-2847",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=147&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=147&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 137,
+      "year": 2010,
+      "title": "Mesoporous assembly of 2D manganate nanosheets intercalated with cobalt ions",
+      "authors": "T. W. Kim, T. S. Jung, S. -H. Hyun, and S. -J. Hwang",
+      "journal": "Mater. Lett.",
+      "status": "published",
+      "date": "2010-01-14",
+      "dateLabel": "2010.01.14",
+      "citation": "64, 565-568",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=146&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=146&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 136,
+      "year": 2010,
+      "title": "Electronic structure and local atomic arrangement of transition metal ions in nanoporous iron-substituted nickel phosphates, VSB-1 and VSB-5",
+      "authors": "T. W. Kim, E. J. Oh, S. H. Jhung, J. -S. Chang, and S. -J. Hwang",
+      "journal": "J. Nanosci. Nanotech.",
+      "status": "published",
+      "date": "2010-01-01",
+      "dateLabel": "2010.01.01",
+      "citation": "10, 233-239",
+      "publisher": "American Scientific Publishers",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=145&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=145&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 135,
+      "year": 2009,
+      "title": "Relationship between anode performance and chemical bonding nature of mesoporous metal oxide-layered titanate nanohybrids",
+      "authors": "H. -W. Ha, T. W. Kim, J. -H. Choy, and S. -J. Hwang,*",
+      "journal": "J. Phys. Chem. C",
+      "status": "submitted",
+      "date": "2009-12-31",
+      "dateLabel": "2009.12.31",
+      "citation": "113, 21941-21948",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=144&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=144&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 134,
+      "year": 2009,
+      "title": "Origin of improved electrochemical activity of 1D nanostructured β-MnO2 nanorods: effect of Mn valence in precursor on the crystal structure and electrode activity of manganates",
+      "authors": "I. Y. Kim, H. W. Ha, T. W. Kim, Y. Paik, J. -H. Choy, and S. -J. Hwang*",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2009-12-17",
+      "dateLabel": "2009.12.17",
+      "citation": "113, 21274-21282",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=143&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=143&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 133,
+      "year": 2009,
+      "title": "Enhanced lithium storage capacity and cyclic performance of nanostructured TiO2-MoO3 hybrid electrode",
+      "authors": "S. -M. Paek, J. -H. Kang, H. Jung, S. -J. Hwang, and J. -H. Choy*",
+      "journal": "Chem. Commun.",
+      "status": "published",
+      "date": "2009-12-01",
+      "dateLabel": "2009.12.01",
+      "citation": "0, 7536-7538",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=142&no=1&page=16",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=142&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 132,
+      "year": 2009,
+      "title": "Effect of cation substitution on the lattice vibration and crystal structure of magnetic RuSr1.9A0.1GdCu2O8 (A = Ca, Sr, and Ba) superconductors",
+      "authors": "T. W. Kim, I. S. Yang, and S. -J. Hwang,*",
+      "journal": "Bull. Kor. Chem. Soc.",
+      "status": "published",
+      "date": "2009-11-11",
+      "dateLabel": "2009.11.11",
+      "citation": "30, 2559-2562",
+      "publisher": "Korean Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=141&no=1&page=16",
+      "note": "Selected as COVER paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=141&no=1&page=16"
+        }
+      ]
+    },
+    {
+      "num": 131,
+      "year": 2009,
+      "title": "Soft-chemical exfoliation route to layered cobalt oxide monolayers and its application for film deposition and nanoparticle synthesis",
+      "authors": "T. W. Kim, E. J. Oh, S. T. Lim, D. H. Park, A. Y. Jee, M. Lee, S. H. Hyun, J. -H. Choy, and S. -J. Hwang,*",
+      "journal": "Chem. Eur. J.",
+      "status": "published",
+      "date": "2009-09-24",
+      "dateLabel": "2009.09.24",
+      "citation": "15, 10752-10761",
+      "publisher": "Wiley-VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=140&no=1&page=17",
+      "note": "Selected as FRONTISPIECE paper & VIP paper",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=140&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 130,
+      "year": 2009,
+      "title": "Electrochromic device of PEDOT-PANI hybrid system for fast response and high optical contrast",
+      "authors": "J. -H. Kang, Y. -J. Oh, S. -M. Paek, S. -J. Hwang, and J. -H. Choy,*",
+      "journal": "Solar Energy Mater. Solar Cells",
+      "status": "published",
+      "date": "2009-09-04",
+      "dateLabel": "2009.09.04",
+      "citation": "93, 2040-2044",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=139&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=139&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 129,
+      "year": 2009,
+      "title": "Hierarchically assembled 2D nanoplates and 0D nanoparticles of lithium-rich layered lithium manganates applicable for lithium ion battery",
+      "authors": "J. Y. Paek, H. -W. Ha, I. Y. Kim, and S. -J. Hwang,*",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2009-10-01",
+      "dateLabel": "2009.10.01",
+      "citation": "113, 17392-17398",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=138&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=138&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 128,
+      "year": 2009,
+      "title": "Improved photocatalytic activity and adsorption ability of mesoporous potassium-intercalated layered titanate",
+      "authors": "T. W. Kim, I. Y. Kim, J. H. Im, H. -W. Ha, and S. -J. Hwang,*",
+      "journal": "J. Photochem. Photobiol. A: Chem.",
+      "status": "published",
+      "date": "2009-06-12",
+      "dateLabel": "2009.06.12",
+      "citation": "205, 173-178",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=137&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=137&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 127,
+      "year": 2009,
+      "title": "Cubic and hexagonal mesostructured hexarhenium selenocyanides: supramolecular assemblies of octahedral nanoclusters",
+      "authors": "S. Huh, M. -J. Suh, V. Vien, Y. Kim, S. -J. Hwang,* and S. -J. Kim,*",
+      "journal": "Small",
+      "status": "published",
+      "date": "2009-05-09",
+      "dateLabel": "2009.05.09",
+      "citation": "5 (10), 1123-1127",
+      "publisher": "Wiley-VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=136&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=136&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 126,
+      "year": 2009,
+      "title": "Remarkable capacity retention of nanostructured manganese oxide upon cycling as an electrode material for supercapacitor",
+      "authors": "R. Ragupathy, D. H. Park, G. Campet, H. N. Vasan,* S. -J. Hwang, J. -H. Choy, and N. Munichandraiah",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2009-04-16",
+      "dateLabel": "2009.04.16",
+      "citation": "113 (15), 6303-6309",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=135&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=135&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 125,
+      "year": 2009,
+      "title": "Mesoporous assembly of layered titanate with well-dispersed Pt cocatalyst",
+      "authors": "T. Jung, T. W. Kim, and S. -J. Hwang,*",
+      "journal": "Bull. Kor. Chem. Soc.",
+      "status": "published",
+      "date": "2009-02-20",
+      "dateLabel": "2009.02.20",
+      "citation": "30, 449-453",
+      "publisher": "Korean Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=134&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=134&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 124,
+      "year": 2008,
+      "title": "A simple and direct method for synthesis of vanadium oxide ribbon-like nanobelts",
+      "authors": "H. Phetmung,* T. W. Kim, S. -J. Hwang, and J. -H. Choy",
+      "journal": "J. Iran. Chem. Soc.",
+      "status": "submitted",
+      "date": "2008-12-01",
+      "dateLabel": "2008.12.01",
+      "citation": "5, 706-711",
+      "publisher": "Iranian Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=133&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=133&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 123,
+      "year": 2008,
+      "title": "Effects of vanadium- and iron-doping on the crystal morphology and electrochemical properties of 1D nanostructured manganese oxides",
+      "authors": "H. N. Yoo, D. H. Park, and S. -J. Hwang,*",
+      "journal": "J. Power Sources",
+      "status": "published",
+      "date": "2008-11-17",
+      "dateLabel": "2008.11.17",
+      "citation": "185, 1374-1379",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=132&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=132&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 122,
+      "year": 2008,
+      "title": "Soft-chemical synthesis of nanometer-thick carbon-coated titania: effect of carbon-coating on the photocataytic activity of TiO2",
+      "authors": "A. R. Han and S. -J. Hwang,*",
+      "journal": "J. Nanosci. Nanotech.",
+      "status": "published",
+      "date": "2008-10-30",
+      "dateLabel": "2008.10.30",
+      "citation": "8, 5494-5498",
+      "publisher": "American Scientific Publishers",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=131&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=131&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 121,
+      "year": 2008,
+      "title": "Influence of synthesis temperature on the crystal structure and electrode property of sulfur-doped manganese oxide nanowires",
+      "authors": "D. H. Park, T. W. Kim, E. J. Oh, and S. -J. Hwang,*",
+      "journal": "J. Nanosci. Nanotech.",
+      "status": "published",
+      "date": "2008-10-30",
+      "dateLabel": "2008.10.30",
+      "citation": "8, 5489-5493",
+      "publisher": "American Scientific Publishers",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=130&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=130&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 120,
+      "year": 2008,
+      "title": "Porous organo-functionalized silica/clay hybrids",
+      "authors": "S. -M. Paek, S. -R. Lee, J. -H. Kang, S. -J. Hwang, and J. -H. Choy,*",
+      "journal": "J. Nanosci. Nanotech.",
+      "status": "published",
+      "date": "2008-10-30",
+      "dateLabel": "2008.10.30",
+      "citation": "8, 5293-5296",
+      "publisher": "American Scientific Publishers",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=129&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=129&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 119,
+      "year": 2008,
+      "title": "New antimony substituted Mg-AlLDHs",
+      "authors": "J. A Kim, S. -J. Hwang, and J. -H. Choy",
+      "journal": "J. Nanosci. Nanotech.",
+      "status": "published",
+      "date": "2008-10-30",
+      "dateLabel": "2008.10.30",
+      "citation": "8 (10), 5172-5175",
+      "publisher": "J. Nanosci. Nanotech.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=128&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=128&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 118,
+      "year": 2008,
+      "title": "Optical iris application of electrochromic thin films",
+      "authors": "J. -H. Kang, S. -M. Paek, S. -J. Hwang, and J. -H. Choy,*",
+      "journal": "Electrochem. Commun.",
+      "status": "published",
+      "date": "2008-11-01",
+      "dateLabel": "2008.11.01",
+      "citation": "10, 1785-1787",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=127&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=127&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 117,
+      "year": 2008,
+      "title": "Formation efficiency of 1D nanostructured titanium oxide affected by the structure and composition of titanate precursor: a mechanism study",
+      "authors": "M. J. Paek, H. W. Ha, T. W. Kim, S. J. Moon, J. O. Baeg, J. -H. Choy, and S. -J. Hwang,*",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2008-10-17",
+      "dateLabel": "2008.10.17",
+      "citation": "112, 15969-15972",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=126&no=1&page=17",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=126&no=1&page=17"
+        }
+      ]
+    },
+    {
+      "num": 116,
+      "year": 2008,
+      "title": "Mesoporous iron oxide-layered titanate nanohybrids: soft-chemical synthesis, characterization, and photocatalyst application",
+      "authors": "T. W. Kim, H. W. Ha, M. -J. Paek, I. H. Paek, S. -H. Hyun, J. -H. Choy, and S. -J. Hwang,*",
+      "journal": "J. Phys. Chem. C",
+      "status": "submitted",
+      "date": "2008-09-25",
+      "dateLabel": "2008.09.25",
+      "citation": "112(38), 14853-14862",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=125&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=125&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 115,
+      "year": 2008,
+      "title": "Controlled release of donepezil intercalated in smectite clays",
+      "authors": "J. K. Park, Y. B. Choy, J. -M. Oh, J. Y. Kim, S. -J. Hwang, and J. H. Choy*",
+      "journal": "Int’l. J. Pharmaceut.",
+      "status": "published",
+      "date": "2008-07-01",
+      "dateLabel": "2008.07.01",
+      "citation": "359(1-2), 198-204",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=124&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=124&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 114,
+      "year": 2008,
+      "title": "Itraconazole-Laponite: Kinetics and mechanism of drug release",
+      "authors": "H. Jung, H. -M. Kim, Y. B. Choy, S. -J. Hwang, and J. -H. Choy",
+      "journal": "Appl. Clay Sci.",
+      "status": "published",
+      "date": "2008-06-01",
+      "dateLabel": "2008.06.01",
+      "citation": "40, 99-107",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=123&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=123&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 113,
+      "year": 2008,
+      "title": "Nanohybrids of edible dyes intercalated in ZnAl layered double hydroxides",
+      "authors": "J. H. Choy, Y. -H. Kim, Y. -H. Son, Y. B. Choy. J. -M. Oh, and S. -J. Hwang",
+      "journal": "J. Phys. Chem. Solids",
+      "status": "published",
+      "date": "2008-05-16",
+      "dateLabel": "2008.05.16",
+      "citation": "69(5-6), 1547-1551",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=122&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=122&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 112,
+      "year": 2008,
+      "title": "Effects of hydronium intercalation and cation substitution on the photocatalytic performance of layered titanium oxide",
+      "authors": "M. J. Paek, T. W. Kim, and S. -J. Hwang",
+      "journal": "J. Phys. Chem. Solids",
+      "status": "published",
+      "date": "2008-05-16",
+      "dateLabel": "2008.05.16",
+      "citation": "69(5-6), 1444-1446",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=121&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=121&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 111,
+      "year": 2008,
+      "title": "Influence of crystal structure on the chemical bonding nature and photocatalytic activity of hexagonal and cubic perovskite compounds",
+      "authors": "S. H. Lee, I. Y. Kim, T. W. Kim, and S. -J. Hwang,*",
+      "journal": "Bull. Kor. Chem. Soc.",
+      "status": "published",
+      "date": "2008-04-25",
+      "dateLabel": "2008.04.25",
+      "citation": "29, 817-821",
+      "publisher": "Korean Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=120&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=120&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 110,
+      "year": 2008,
+      "title": "Direct soft-chemical synthesis of chalcogen-doped manganese oxide 1D nanostructures: influence of chalcogen doping on their electrode performance",
+      "authors": "T. W. Kim, D. H. Park, S. T. Lim, S. -J. Hwang,* B. -K. Min, and J. -H. Choy",
+      "journal": "Small",
+      "status": "published",
+      "date": "2008-04-01",
+      "dateLabel": "2008.04.01",
+      "citation": "4(4), 507-514",
+      "publisher": "Wiley-VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=119&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=119&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 109,
+      "year": 2008,
+      "title": "A room temperature etching route to tungsten oxide hydrate nanoplates with expanded surface area",
+      "authors": "A. R. Han, S. -J. Hwang,* H. Jung, and J. -H. Choy",
+      "journal": "Mater. Lett.",
+      "status": "published",
+      "date": "2008-04-01",
+      "dateLabel": "2008.04.01",
+      "citation": "62, 2297-2300",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=118&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=118&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 108,
+      "year": 2008,
+      "title": "Transformation from microcrystalline LiMn1-xCrxO2 to 1D nanostructured b-Mn1-xCrxO2: promising electrode performance of b-MnO2-type nanowire",
+      "authors": "D. H. Park, H. W. Ha, S. H. Lee, S. -J. Hwang,* and J. H. Choy",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2008-04-03",
+      "dateLabel": "2008.04.03",
+      "citation": "112, 5160-5164",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=117&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=117&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 107,
+      "year": 2008,
+      "title": "X-ray absorption spectroscopic and magnetic characterization of cobalt-doped zinc oxide nanocrystals prepared by molten salt method",
+      "authors": "A. R. Han, S. -J. Hwang,* Y. Zhao, and Y. -U. Kwon",
+      "journal": "J. Magn. Magn. Mater.",
+      "status": "published",
+      "date": "2008-04-01",
+      "dateLabel": "2008.04.01",
+      "citation": "320, 1591-1596",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=116&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=116&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 106,
+      "year": 2008,
+      "title": "Effects of bond covalency on the lattice stability and fatigue behavior of ferroelectric bismuth transition metal oxides",
+      "authors": "T. W. Kim, S. G. Hur, A. R. Han, S. -J. Hwang,* and J. -H. Choy",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2008-03-06",
+      "dateLabel": "2008.03.06",
+      "citation": "112, 3434-3438",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=115&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=115&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 105,
+      "year": 2008,
+      "title": "Laponite-based nanohybrid for enhanced solubility and controlled release of itraconazole",
+      "authors": "H. Jung, H. -M. Kim, Y. B. Choy, S. -J. Hwang, and J. -H. Choy",
+      "journal": "Int’l. J. Pharmaceut.",
+      "status": "published",
+      "date": "2008-02-12",
+      "dateLabel": "2008.02.12",
+      "citation": "349, 283-290",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=114&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=114&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 104,
+      "year": 2008,
+      "title": "Bifunctional heterogeneous catalysts for selective epoxidation and visible light driven photolysis: nickel oxide-containing porous nanocomposite",
+      "authors": "T. W. Kim, S. -J. Hwang,* S. H. Jhung, J. -S. Chang, H. Park, W. Choi, and J. -H. Choy",
+      "journal": "Adv. Mater.",
+      "status": "published",
+      "date": "2008-02",
+      "dateLabel": "2008.02",
+      "citation": "20(3), 539-542",
+      "publisher": "Wiley-VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=113&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=113&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 103,
+      "year": 2007,
+      "title": "Local atomic arrangement and electronic configuration of nanocrystalline zinc oxide hybridized with redoxable 2D lattice of manganese oxide",
+      "authors": "T. W. Kim, A. R. Han, S. -J. Hwang,* and J. -H. Choy",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2007-11-15",
+      "dateLabel": "2007.11.15",
+      "citation": "111(45), 16774-16780",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=112&no=1&page=18",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=112&no=1&page=18"
+        }
+      ]
+    },
+    {
+      "num": 102,
+      "year": 2007,
+      "title": "Enhanced contrast of electrochromic full cell systems with nanocrystalline PEDOT-prussian blue",
+      "authors": "J. -H. Kang, S. -M. Park, H. Jung, Y -B. Choy, S. -J. Hwang, and J. -H. Choy",
+      "journal": "J. Nanosci. & Nanotech.",
+      "status": "published",
+      "date": "2007-10-20",
+      "dateLabel": "2007.10.20",
+      "citation": "7",
+      "publisher": "American Scientific Publishers",
+      "url": "",
+      "note": "Ask us for this article"
+    },
+    {
+      "num": 101,
+      "year": 2007,
+      "title": "Effect of copper doping on the crystal structure and morphology of 1D nanostructured manganese oxides",
+      "authors": "S. H. Lee, D. H. Park, S. -J. Hwang,* and J. -H. Choy",
+      "journal": "J. Nanosci. & Nanotech.",
+      "status": "published",
+      "date": "2007-10-20",
+      "dateLabel": "2007.10.20",
+      "citation": "7",
+      "publisher": "American Scientific Publishers",
+      "url": "",
+      "note": "Ask us for this article"
+    },
+    {
+      "num": 100,
+      "year": 2007,
+      "title": "Soft-chemical synthesis and electrochemical characterization of multicomponent Mn1-x-yCoxNiyO2 nanostructures",
+      "authors": "T. W. Kim, S. H. Lee, S. -J. Hwang,* S. H. Hyun, and J. -H. Choy",
+      "journal": "J. Nanosci. & Nanotech.",
+      "status": "published",
+      "date": "2007-10-20",
+      "dateLabel": "2007.10.20",
+      "citation": "7",
+      "publisher": "American Scientific Publishers",
+      "url": "",
+      "note": "Ask us for this article"
+    },
+    {
+      "num": 99,
+      "year": 2007,
+      "title": "Non-hydrothermal synthesis of 1D nanostructured manganese-based oxides: effect of cation substitution on the electrochemical performance of nanowires",
+      "authors": "D. H. Park, S. -H. Lee, T. W. Kim, S. T. Lim, S. -J. Hwang,* Y. S. Yoon, Y. H. Lee, and J. -H. Choy",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2007-10-12",
+      "dateLabel": "2007.10.12",
+      "citation": "17, 2949-2956",
+      "publisher": "Wiley VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=108&no=1&page=19",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=108&no=1&page=19"
+        }
+      ]
+    },
+    {
+      "num": 98,
+      "year": 2007,
+      "title": "Single step synthesis, characterization, and application of nanostructured KxMn1-yCoyO2 with tunable chemical compositions and crystal structures",
+      "authors": "S. H. Lee, T. W. Kim, D. H. Park, J. -H. Choy, and S. -J. Hwang",
+      "journal": "Chem. Mater.",
+      "status": "published",
+      "date": "2007-10-02",
+      "dateLabel": "2007.10.02",
+      "citation": "19, 5010-5017",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=107&no=1&page=19",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=107&no=1&page=19"
+        }
+      ]
+    },
+    {
+      "num": 97,
+      "year": 2007,
+      "title": "Substitution effect of pentavalent bismuth ions on the electronic structure and physicochemical properties of perovskite-structured Ba(In0.5Ta0.5-xBix)O3 semiconductors",
+      "authors": "T. W. Kim, S. G. Hur, S. -J. Hwang,* H. Park, Y. Park, W. Choi, and J. -H. Choy",
+      "journal": "Mater. Res. Bull.",
+      "status": "published",
+      "date": "2007-09-07",
+      "dateLabel": "2007.09.07",
+      "citation": "42, 1914-1920",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=106&no=1&page=19",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=106&no=1&page=19"
+        }
+      ]
+    },
+    {
+      "num": 96,
+      "year": 2007,
+      "title": "A soft chemical dehydration route to the carbon coating of metal oxides : its application for spinel lithium manganate",
+      "authors": "A. R. Han, T. W. Kim, D. H. Park, S. -J. Hwang,* and J. -H. Choy",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2007-08-02",
+      "dateLabel": "2007.08.02",
+      "citation": "111, 11347-11352",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=105&no=1&page=19",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=105&no=1&page=19"
+        }
+      ]
+    },
+    {
+      "num": 95,
+      "year": 2007,
+      "title": "Asymmetric high-Tc superconducting gas separation membrane",
+      "authors": "E. -S. Jang, J. -J. Chang, J. Gwak, A. Ayral, V. Rouessac, R. Cot, S. -J. Hwang, and J. -H. Choy",
+      "journal": "Chem. Mater.",
+      "status": "published",
+      "date": "2007-07-24",
+      "dateLabel": "2007.07.24",
+      "citation": "19, 3840-3844",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=104&no=1&page=19",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=104&no=1&page=19"
+        }
+      ]
+    },
+    {
+      "num": 94,
+      "year": 2007,
+      "title": "Spectroscopic evidences on weak electron transfer from intercalated iodine molecules to single walled carbon nanotubes",
+      "authors": "Y. Jung, S. -J. Hwang,* and S. J. Kim",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2007-07-19",
+      "dateLabel": "2007.07.19",
+      "citation": "111, 10181-10184",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=103&no=1&page=19",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=103&no=1&page=19"
+        }
+      ]
+    },
+    {
+      "num": 93,
+      "year": 2007,
+      "title": "New inorganic-based drug delivery system of indole-3-acetic acid-layered metal hydroxide nanohybrids with controlled release rate",
+      "authors": "J. H. Yang, Y. S. Han, M. Park, S. -J. Hwang, and J. -H. Choy",
+      "journal": "Chem. Mater.",
+      "status": "published",
+      "date": "2007-05-15",
+      "dateLabel": "2007.05.15",
+      "citation": "19, 2679-2685",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=102&no=1&page=19",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=102&no=1&page=19"
+        }
+      ]
+    },
+    {
+      "num": 92,
+      "year": 2007,
+      "title": "Chemical bonding character and physicochemical properties of mesoporous zinc oxide-layered titanate nanocomposites",
+      "authors": "T. W. Kim, S. -J. Hwang,* Y. Park, W. Choi, and J. -H. Choy",
+      "journal": "J. Phys. Chem. C",
+      "status": "published",
+      "date": "2007-02-01",
+      "dateLabel": "2007.02.01",
+      "citation": "111, 1658-1664",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=101&no=1&page=19",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=101&no=1&page=19"
+        }
+      ]
+    },
+    {
+      "num": 91,
+      "year": 2007,
+      "title": "Effects of p- and d-block metal co-substitution on the electronic structure and physicochemical properties of InMO₄ (M = Nb and Ta) semiconductors",
+      "authors": "S. T. Lim, T. W. Kim, S. G. Hur, S. -J. Hwang,* H. Park, W. Choi, and J. -H. Choy",
+      "journal": "Chem. Phys. Lett.",
+      "status": "published",
+      "date": "2007-02-01",
+      "dateLabel": "2007.02.01",
+      "citation": "434, 251-255",
+      "publisher": "Elsevier Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=100&no=1&page=19",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=100&no=1&page=19"
+        }
+      ]
+    },
+    {
+      "num": 90,
+      "year": 2007,
+      "title": "Heterostructured visible light active photocatalyst of porous chromia nanoparticle-layered titanate nanohybrid",
+      "authors": "T. W. Kim, S. G. Hur, S. -J. Hwang,* H. Park, W. Choi, and J. -H. Choy",
+      "journal": "Adv. Funct. Mater.",
+      "status": "published",
+      "date": "2007-01-17",
+      "dateLabel": "2007.01.17",
+      "citation": "17, 307-314",
+      "publisher": "Willy VCH",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=99&no=1&page=19",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=99&no=1&page=19"
+        }
+      ]
+    },
+    {
+      "num": 89,
+      "year": 2006,
+      "title": "Fine tuning of the face orientation of ZnO crystals to optimize their photocatalytic activity",
+      "authors": "E. S. Jang, J. -H. Won, S. -J. Hwang, and J. -H. Choy*",
+      "journal": "Adv. Mater.",
+      "status": "published",
+      "date": "2006-12",
+      "dateLabel": "2006.12",
+      "citation": "18 (24), 3309-3312",
+      "publisher": "Wiley VCH.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=98&no=1&page=19",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=98&no=1&page=19"
+        }
+      ]
+    },
+    {
+      "num": 88,
+      "year": 2006,
+      "title": "A soft chemical route to multicomponent lithium transition metal oxide nanowires as promising cathode materials for lithium secondary batteries",
+      "authors": "D. -H. Park, S. -T. Lim, and S. -J. Hwang,*",
+      "journal": "Electrochim. Acta",
+      "status": "published",
+      "date": "2006-12-01",
+      "dateLabel": "2006.12.01",
+      "citation": "52 (4), 1462-1466",
+      "publisher": "Elsevier Sciences.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=97&no=1&page=19",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=97&no=1&page=19"
+        }
+      ]
+    },
+    {
+      "num": 87,
+      "year": 2006,
+      "title": "Influences of A- and B-site cations on the physicochemical properties of perovskite-structured A(In1/3Nb1/3B1/3)O3 (A = Sr, Ba; B = Sn, Pb) photocatalysts",
+      "authors": "S. G. Hur, T. W. Kim, S. -J. Hwang,* and J. -H. Choy*",
+      "journal": "J. Photochem. Photobiol. A: Chem.",
+      "status": "published",
+      "date": "2006-09-30",
+      "dateLabel": "2006.09.30",
+      "citation": "183 (1-2), 176–181",
+      "publisher": "Elsevier Sciences.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=96&no=1&page=19",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=96&no=1&page=19"
+        }
+      ]
+    },
+    {
+      "num": 86,
+      "year": 2006,
+      "title": "Influence of nickel content on the chemical bonding character of LiMn2−xNixO4 spinel oxides",
+      "authors": "D. H. Park, S. T. Lim, S. -J. Hwang,* J. -H. Choy,** J. H. Choi, and J. Choo",
+      "journal": "J. Power Sources",
+      "status": "published",
+      "date": "2006-09-22",
+      "dateLabel": "2006.09.22",
+      "citation": "159 (2), 1346-1352",
+      "publisher": "Elsevier Sciences.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=95&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=95&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 85,
+      "year": 2006,
+      "title": "Chemical bonding nature and mesoporous structure of nickel intercalated montmorillonite clay",
+      "authors": "H. M. Park, T. W. Kim, S. -J. Hwang,* and J. -H. Choy*",
+      "journal": "Bull. Kor. Chem. Soc.",
+      "status": "published",
+      "date": "2006-09-21",
+      "dateLabel": "2006.09.21",
+      "citation": "27 (9), 1323-1328.",
+      "publisher": "Korean Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=94&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=94&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 84,
+      "year": 2006,
+      "title": "Effects of sulfur substitution on chemical bonding nature and electrochemical performance of layered LiMn0.9Cr0.1O2−xSx",
+      "authors": "S. T. Lim, D. H. Park, S. H. Lee, S. -J. Hwang,* Y. S. Yoon, and S. -G. Kang",
+      "journal": "Bull. Kor. Chem. Soc.",
+      "status": "published",
+      "date": "2006-09-20",
+      "dateLabel": "2006.09.20",
+      "citation": "27 (9), 1310–1314.",
+      "publisher": "Korean Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=93&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=93&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 83,
+      "year": 2006,
+      "title": "Evidence of two-dimensional superconductivity in the single crystalline nanohybrid of organic-bismuth cuprate",
+      "authors": "I. -W. Chung, S. -J. Kwon, S. -J. Kim, E. S. Jang, S. -J. Hwang, and J. -H. Choy*",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2006-08-24",
+      "dateLabel": "2006.08.24",
+      "citation": "110 (33), 16197–16200.",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=92&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=92&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 82,
+      "year": 2006,
+      "title": "Chimie douce synthesis of chalcogen-doped manganese oxides",
+      "authors": "S. T. Lim, D. H. Park, Y. S. Yoon, and S. -J. Hwang*",
+      "journal": "J. Kor. Chem. Soc.",
+      "status": "published",
+      "date": "2006-08-20",
+      "dateLabel": "2006.08.20",
+      "citation": "50 (4), 315-320",
+      "publisher": "Korean Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=91&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=91&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 81,
+      "year": 2006,
+      "title": "A novel heterostructured RuS2-titanate nanohybrid",
+      "authors": "H. Jung, H. -C. Lee, S. -M. Paek, S. -J. Hwang, and J. -H. Choy*",
+      "journal": "J. Phys. Chem. Solids",
+      "status": "published",
+      "date": "2006-05-01",
+      "dateLabel": "2006.05.01",
+      "citation": "69 (5–6), 1248-1251",
+      "publisher": "Elsevier Sciences.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=90&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=90&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 80,
+      "year": 2006,
+      "title": "Novel synthesis of Bis (N-oxopyridine-2-thionato) zinc (II) using solid precursors",
+      "authors": "W. -Y. Jo, S. -M. Paek, M. Park, S. -J. Hwang, and J. -H. Choy*",
+      "journal": "J. Phys. Chem. Solids",
+      "status": "published",
+      "date": "2006-05-01",
+      "dateLabel": "2006.05.01",
+      "citation": "68 (5–6), 1071-1074",
+      "publisher": "Elsevier Sciences.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=89&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=89&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 79,
+      "year": 2006,
+      "title": "Exfoliation–restacking route to Au nanoparticle-clay nanohybrids",
+      "authors": "S. -M. Paek, J. -U. Jang, S. -J. Hwang, and J. -H. Choy*",
+      "journal": "J. Phys. Chem. Solids",
+      "status": "published",
+      "date": "2006-05-01",
+      "dateLabel": "2006.05.01",
+      "citation": "68 (5–6), 1020-1023",
+      "publisher": "Elsevier Sciences.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=88&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=88&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 78,
+      "year": 2006,
+      "title": "Nanostructured TiO2 films for dye-sensitized solar cells",
+      "authors": "S. -M. Paek, H. Jung, Y. -J. Lee, N. -G. Park, S. -J. Hwang, and J. -H. Choy*",
+      "journal": "J. Phys. Chem. Solids",
+      "status": "published",
+      "date": "2006-05-01",
+      "dateLabel": "2006.05.01",
+      "citation": "67 (5–6), 1308-1311",
+      "publisher": "Elsevier Sciences.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=87&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=87&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 77,
+      "year": 2006,
+      "title": "Exfoliation and reassembling route to mesoporous titania nanohybrids",
+      "authors": "S. -M. Paek, H. Jung, Y. -J. Lee, M. Park, S. -J. Hwang,* and J. -H. Choy*",
+      "journal": "Chem. Mater.",
+      "status": "published",
+      "date": "2006-03-07",
+      "dateLabel": "2006.03.07",
+      "citation": "18 (5), 1134–1140",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=86&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=86&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 76,
+      "year": 2006,
+      "title": "Intracrystalline structure and physicochemical properties of mixed SiO2-TiO2 sol-pillared aluminosilicate",
+      "authors": "J. -H. Park, J. -H. Yang, J. -B. Yoon, S. -J. Hwang, and J. -H. Choy*",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2006-02-02",
+      "dateLabel": "2006.02.02",
+      "citation": "110 (4), 1592–1598",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=85&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=85&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 75,
+      "year": 2006,
+      "title": "Heterostructured nanohybrid of zinc oxide-montmorillonite clay",
+      "authors": "S. G. Hur, T. W. Kim, S. -J. Hwang*, S. -H. Hwang, J. H. Yang, and J. -H. Choy",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2006-02-02",
+      "dateLabel": "2006.02.02",
+      "citation": "110 (4), 1599–1604",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=84&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=84&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 74,
+      "year": 2006,
+      "title": "High-Tc superconducting thin film from bismuth cuprate nano-colloids",
+      "authors": "J. -J. Chang, E. -S. Jang, B. -H. Sohn, S. -J. Hwang, and J. -H. Choy*",
+      "journal": "Thin Solid Films",
+      "status": "published",
+      "date": "2006-01",
+      "dateLabel": "2006.01",
+      "citation": "495 (1–2), 78-81",
+      "publisher": "Elsevier Sciences.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=83&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=83&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 73,
+      "year": 2006,
+      "title": "Layered titanate–zinc oxide nanohybrids with mesoporosity",
+      "authors": "T. W. Kim, S. G. Hur, S. -J. Hwang*, and J. -H. Choy*",
+      "journal": "Chem. Commun.",
+      "status": "published",
+      "date": "2006-01-01",
+      "dateLabel": "2006.01.01",
+      "citation": "",
+      "publisher": "(2), 220-222. · Royal Society of Chemistry.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=82&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=82&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 72,
+      "year": 2005,
+      "title": "Visible light active platinum-ion-doped TiO2 photocatalyst",
+      "authors": "S. Kim, S. -J. Hwang, and W. Choi*",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2005-12-29",
+      "dateLabel": "2005.12.29",
+      "citation": "109 (51), 24260–24267.",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=81&no=1&page=20",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=81&no=1&page=20"
+        }
+      ]
+    },
+    {
+      "num": 71,
+      "year": 2005,
+      "title": "An improved chemical reduction route for fine nickel powders",
+      "authors": "C. -O. Bae, Y. -H. Kim, J. H. Son, S. -J. Hwang**, Y. -U. Kwon, B. -Y. Lee*, and Y. -S. Kim*",
+      "journal": "J. Ind. Eng. Chem.",
+      "status": "published",
+      "date": "2005-12-01",
+      "dateLabel": "2005.12.01",
+      "citation": "11 (6), 902-910.",
+      "publisher": "The Korean Society of Industrial and Engineering Chemistry.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=80&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=80&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 70,
+      "year": 2005,
+      "title": "Low-temperature synthesis of LixMn0.67Ni0.33O2 (0.2 < x < 0.33) nanowires with a hexagonal layered structure",
+      "authors": "D. H. Park, S. T. Lim, S. -J. Hwang*, C. -S. Yoon, Y. -K. Sun, and J. -H. Choy*",
+      "journal": "Adv. Mater.",
+      "status": "published",
+      "date": "2005-12",
+      "dateLabel": "2005.12",
+      "citation": "17 (23), 2834-2837.",
+      "publisher": "Wiley VCH.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=79&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=79&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 69,
+      "year": 2005,
+      "title": "Influences of alkaline earth metal substitution on the crystal structure and physical properties of magnetic RuSr1.9A0.1GdCu2O8 (A ) Ca, Sr, and Ba) superconductors",
+      "authors": "S. G. Hur, D. H. Park, S. -J. Hwang*, S. J. Kim, J. H. Lee, and S. Y. Lee",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2005-11-24",
+      "dateLabel": "2005.11.24",
+      "citation": "109 (46), 21694–21699.",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=78&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=78&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 68,
+      "year": 2005,
+      "title": "Thermodynamic correlations and band gap calculations in metal oxides",
+      "authors": "J. Portier, H. S. Hilal, I. Saadeddin, S. J. Hwang, M. A. Subramanian, and G. Campet",
+      "journal": "Prog. Solid State Chem.",
+      "status": "published",
+      "date": "2005-11",
+      "dateLabel": "2005.11",
+      "citation": "32 (3-4), 207-217.",
+      "publisher": "Elsevier Sciences.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=77&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=77&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 67,
+      "year": 2005,
+      "title": "Synthesis of new visible light active photocatalysts of Ba(In1/3Pb1/3M‘1/3)O3 (M‘ = Nb, Ta): a band gap engineering strategy based on electronegativity of a metal component",
+      "authors": "S. G. Hur, T. W. Kim, S. -J. Hwang*, H. Park, W. Choi, S. J. Kim, and J. -H. Choy",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2005-07-19",
+      "dateLabel": "2005.07.19",
+      "citation": "109 (36), 17346–17346.",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=76&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=76&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 66,
+      "year": 2005,
+      "title": "Evolution of the crystal and electronic structures of magnetic RuSr2-xLaxGdCu2O8 superconductors upon La substitution",
+      "authors": "S. G. Hur, D. H. Park, S. -J. Hwang*, S. J. Kim, J. H. Lee, and S. Y. Lee",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2005-05-19",
+      "dateLabel": "2005.05.19",
+      "citation": "109 (19), 9239–9244.",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=75&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=75&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 65,
+      "year": 2005,
+      "title": "Reply to “Comment on “Effect of chromium substitution on lattice vibration of spinel lithium manganate: a new interpretation of Raman spectrum of LiMn2O4”",
+      "authors": "S. -J. Hwang* and D. -H. Park",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2005-04-21",
+      "dateLabel": "2005.04.21",
+      "citation": "109 (15), 7589–7590.",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=74&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=74&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 64,
+      "year": 2005,
+      "title": "Electrochemistry of inorganic nanocrystalline electrode materials for lithium batteries",
+      "authors": "C. W. Kwon, S. J. Hwang, M. H. Delville, C. Labrugere, A. V. Murugan, B. B. Kale and G. Campet*",
+      "journal": "Active & Passive Electr. Comp.",
+      "status": "published",
+      "date": "2005-03-01",
+      "dateLabel": "2005.03.01",
+      "citation": "26 (1), 23-29.",
+      "publisher": "Taylor & Francis.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=73&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=73&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 63,
+      "year": 2005,
+      "title": "X-ray absorption spectroscopic study on the electronic structure of copper and ruthenium ions in RuSr2GdCu2O8 superconductor",
+      "authors": "S. G. Hur and S. -J. Hwang*",
+      "journal": "J. Kor. Chem. Soc.",
+      "status": "published",
+      "date": "2005-02",
+      "dateLabel": "2005.02",
+      "citation": "49 (1), 78-82.",
+      "publisher": "Korean Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=72&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=72&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 62,
+      "year": 2004,
+      "title": "Incorporation of an ionic conducting alkali-metal halide into a two-dimensional copper oxide lattice through a novel stepwise intercalation route",
+      "authors": "D. H. Park, S. G. Hur, J. -H. Jun, and S. -J. Hwang*",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2004-12-02",
+      "dateLabel": "2004.12.02",
+      "citation": "108 (48), 18455–18459.",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=70&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=70&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 61,
+      "year": 2004,
+      "title": "Structure of exfoliated titanate nanosheets determined by atomic pair distribution function analysis",
+      "authors": "M. Gateshki, S. -J. Hwang, D. H. Park, Y. Ren, and V. Petkov*",
+      "journal": "Chem. Mater.",
+      "status": "published",
+      "date": "2004-12-01",
+      "dateLabel": "2004.12.01",
+      "citation": "16 (24), 5153-5157.",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=69&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=69&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 60,
+      "year": 2004,
+      "title": "Evidence of the intercalative redox polymerization of ehylenedioxythiophene into V2O5 ; achievement of highly conducting poly(3,4-ethylenedioxythiophene)/V2O5 nanohybrids",
+      "authors": "A. V. Murugan, C. W. Kwon, S. J. Hwang, M. H. Delville, J. Portier, and G. Campet",
+      "journal": "Active & Passive Electr. Comp.",
+      "status": "published",
+      "date": "2004-12-01",
+      "dateLabel": "2004.12.01",
+      "citation": "27 (4), 229-236.",
+      "publisher": "Taylor & Francis.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=68&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=68&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 59,
+      "year": 2004,
+      "title": "Evolution of the chemical bonding nature of ferroelectric bismuth titanate upon cation substitution",
+      "authors": "S. G. Hur, D. H. Park, T. W. Kim, and S. -J. Hwang",
+      "journal": "Appl. Phys. Lett.",
+      "status": "published",
+      "date": "2004-10-01",
+      "dateLabel": "2004.10.01",
+      "citation": "85 (18), 4130-4132.",
+      "publisher": "American Institute of Physics.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=67&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=67&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 58,
+      "year": 2004,
+      "title": "Quaternary selenostannates Na2−xGa2−xSn1+xSe6and AGaSnSe4 (A=K, Rb, and Cs) through rapid cooling of melts. Kinetics versus thermodynamics in the polymorphism of AGaSnSe4",
+      "authors": "S. -J. Hwang, R. Iyer, and M. G. Kanatzidis*",
+      "journal": "J. Solid State Chem.",
+      "status": "published",
+      "date": "2004-10-01",
+      "dateLabel": "2004.10.01",
+      "citation": "177, 3640-3649.",
+      "publisher": "Elsevier Sciences.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=66&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=66&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 57,
+      "year": 2004,
+      "title": "Structure of nanocrystalline alkali metal manganese oxides by the atomic pair distribution function technique",
+      "authors": "M. Gateshki, S. -J. Hwang, D. H. Park, Y. Ren, and V. Petkov",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2004-09-30",
+      "dateLabel": "2004.09.30",
+      "citation": "108 (39), 14956-14963.",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=65&no=1&page=21",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=65&no=1&page=21"
+        }
+      ]
+    },
+    {
+      "num": 56,
+      "year": 2004,
+      "title": "Effect of chromium substitution on the lattice vibration of spinel lithium manganate: a new interpretation of the Raman spectrum of LiMn2O4",
+      "authors": "S. -J. Hwang*, D. -H. Park, J. -H. Choy, and G. Campet",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2004-08-26",
+      "dateLabel": "2004.08.26",
+      "citation": "108 (34), 12713–12717.",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=64&no=1&page=22",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=64&no=1&page=22"
+        }
+      ]
+    },
+    {
+      "num": 55,
+      "year": 2004,
+      "title": "Influence of host lattice on the chemical bonding nature of guest species in high-Tc superconducting I−Bi2Sr1.5-xLaxCa1.5Cu2Oy nanohybrids",
+      "authors": "S. -J. Hwang*, D. H. Park, and J. -H. Choy",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2004-04-05",
+      "dateLabel": "2004.04.05",
+      "citation": "108 (32), 12044–12048.",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=63&no=1&page=22",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=63&no=1&page=22"
+        }
+      ]
+    },
+    {
+      "num": 54,
+      "year": 2004,
+      "title": "Cooling of melts: kinetic stabilization and polymorphic transitions in the KInSnSe4 system",
+      "authors": "S. -J. Hwang, R. G. Iyer, P. N. Trikalitis, A. G. Ogden, and M. G. Kanatzidis*",
+      "journal": "Inorg. Chem.",
+      "status": "published",
+      "date": "2004-04-05",
+      "dateLabel": "2004.04.05",
+      "citation": "43 (7), 2237-2239.",
+      "publisher": "American Chemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=62&no=1&page=22",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=62&no=1&page=22"
+        }
+      ]
+    },
+    {
+      "num": 53,
+      "year": 2004,
+      "title": "Role of iodine species in structural stability of nanocrystalline manganese oxyiodides",
+      "authors": "S. -J. Hwang*, C. -W. Kwon, G. Campet, and J. -H. Choy",
+      "journal": "Electrochem. Solid State Lett.",
+      "status": "published",
+      "date": "2004-03-01",
+      "dateLabel": "2004.03.01",
+      "citation": "7 (3), A49-A52.",
+      "publisher": "The Electrochemical Society.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=61&no=1&page=22",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=61&no=1&page=22"
+        }
+      ]
+    },
+    {
+      "num": 52,
+      "year": 2004,
+      "title": "Relationship between structural stability and crystallinity in layered manganese oxide",
+      "authors": "S. -J. Hwang*",
+      "journal": "J. Kor. Chem. Soc.",
+      "status": "published",
+      "date": "2004-02-01",
+      "dateLabel": "2004.02.01",
+      "citation": "48 (1), 46-52.",
+      "publisher": "Korean Chemical Society.",
+      "url": ""
+    },
+    {
+      "num": 51,
+      "year": 2004,
+      "title": "Effect of reaction media on electrochemical performance of nanocrystalline manganese oxyiodides prepared by Chimie Douce route",
+      "authors": "S. -J. Hwang*, D. -H. Park, C. -W. Kwon, G. Campet, and J. -H. Choy",
+      "journal": "J. Power Sources",
+      "status": "published",
+      "date": "2004-01-02",
+      "dateLabel": "2004.01.02",
+      "citation": "125 (1), 119-123.",
+      "publisher": "Elsevier Sciences.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=58&no=1&page=22",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=58&no=1&page=22"
+        }
+      ]
+    },
+    {
+      "num": 50,
+      "year": 2003,
+      "title": "방사광 X선을 이용한 나노결정 화합물에 대한 구조분석법",
+      "authors": "S. -J. Hwang*",
+      "journal": "방사광 과학과 기술 (특별기고)",
+      "status": "published",
+      "date": "2003-12-01",
+      "dateLabel": "2003.12.01",
+      "citation": "10권 4호, 17-19",
+      "publisher": "한국방사광이용자협회",
+      "url": ""
+    },
+    {
+      "num": 49,
+      "year": 2003,
+      "title": "Local atomic arrangement and electronic structure of nanocrystalline transition metal oxides determined by X-ray absorption spectroscopy",
+      "authors": "S. -J. Hwang* and J. -H. Choy",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2003-06-19",
+      "dateLabel": "2003.06.19",
+      "citation": "107, 5791-5796",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=56&no=1&page=22",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=56&no=1&page=22"
+        }
+      ]
+    },
+    {
+      "num": 48,
+      "year": 2003,
+      "title": "Electrochemistry of inorganic nanocrystalline electrode materials for lithium batteries",
+      "authors": "C. W. Kwon, S. -J. Hwang, M. H. Delville, C. Labrugere, A. V. Murugan, B. B. Kale, K. Vijayamohanan, and G. Campet",
+      "journal": "Active Passive Electr. Comp.",
+      "status": "published",
+      "date": "2003-03",
+      "dateLabel": "2003.03",
+      "citation": "26, 23-29",
+      "publisher": "Taylor & Francis",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=55&no=1&page=22",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=55&no=1&page=22"
+        }
+      ]
+    },
+    {
+      "num": 47,
+      "year": 2002,
+      "title": "Structure of nanocrystalline materials with intrinsic disorder from atomic pair distribution function analysis: The intercalation compound AgxMoS2",
+      "authors": "S. -J. Hwang, V. Petkov, K. K. Rangan, S. Shastri, and M. G. Kanatzidis",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2002-12-05",
+      "dateLabel": "2002.12.05",
+      "citation": "106, 12453-12458",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=54&no=1&page=22",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=54&no=1&page=22"
+        }
+      ]
+    },
+    {
+      "num": 46,
+      "year": 2002,
+      "title": "Variation of chemical bonding nature of layered LiMnO2 upon delithiation/relithiation and Cr substitution",
+      "authors": "S. -J. Hwang, H. S. Park, and J. -H. Choy",
+      "journal": "Solid State Ionics",
+      "status": "published",
+      "date": "2002-11",
+      "dateLabel": "2002.11",
+      "citation": "151, 275-283",
+      "publisher": "Elsevier Science",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=53&no=1&page=22",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=53&no=1&page=22"
+        }
+      ]
+    },
+    {
+      "num": 45,
+      "year": 2002,
+      "title": "Local crystal structure around manganese in new potassium-based nanocrystalline manganese oxyiodide",
+      "authors": "S. -J. Hwang, C. W. Kwon, J. Portier, G. Campet, H. S. Park, J. -H. Choy, P. V. Huong, M. Yoshimura, and M. Kakihana",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2002-04-25",
+      "dateLabel": "2002.04.25",
+      "citation": "106, 4053-4060",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=52&no=1&page=22",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=52&no=1&page=22"
+        }
+      ]
+    },
+    {
+      "num": 44,
+      "year": 2001,
+      "title": "Micro-Raman spectroscopic study on layered lithium manganese oxide and its delithiated/relithiated derivatives",
+      "authors": "S. -J. Hwang, H. S. Park, J. -H. Choy, G. Campet, J. Portier, C. W. Kwon, and J. Etourneau",
+      "journal": "Electrochem. Solid State Lett.",
+      "status": "published",
+      "date": "2001-12",
+      "dateLabel": "2001.12",
+      "citation": "4, A213-A216",
+      "publisher": "The Electrochemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=51&no=1&page=22",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=51&no=1&page=22"
+        }
+      ]
+    },
+    {
+      "num": 43,
+      "year": 2001,
+      "title": "A novel synthetic route to TiO2-pillared layered titanate with enhanced photocatalytic activity",
+      "authors": "J. -H. Choy, H. C. Lee, H. Jung, and S. -J. Hwang",
+      "journal": "J. Mater. Chem.",
+      "status": "published",
+      "date": "2001-09-04",
+      "dateLabel": "2001.09.04",
+      "citation": "11, 2232-2234",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=50&no=1&page=22",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=50&no=1&page=22"
+        }
+      ]
+    },
+    {
+      "num": 42,
+      "year": 2001,
+      "title": "Pseudogap features of intrinsic tunneling in Bi2212 single crystals",
+      "authors": "A. Yurgens, D. Winkler, T. Claeson, S. -J. Hwang, and J. -H. Choy",
+      "journal": "Physica C",
+      "status": "published",
+      "date": "2001-09",
+      "dateLabel": "2001.09",
+      "citation": "362, 286-289",
+      "publisher": "Elsevier Science",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=49&no=1&page=22",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=49&no=1&page=22"
+        }
+      ]
+    },
+    {
+      "num": 41,
+      "year": 2001,
+      "title": "Polarized X-ray absorption spectroscopic study on mercuric bromide intercalated Bi2Sr2CaCu2Oy single crystal",
+      "authors": "S. -J. Hwang and J. -H. Choy",
+      "journal": "J. Solid State Chem.",
+      "status": "published",
+      "date": "2001-08",
+      "dateLabel": "2001.08",
+      "citation": "160, 39-44",
+      "publisher": "Academic Press",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=48&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=48&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 40,
+      "year": 2001,
+      "title": "Origin of the metallization of c-axis resistivity upon iodine intercalation into Bi2Sr2CaCu2O8+delta",
+      "authors": "J. -H. Choy, S. -J. Hwang, S. H. Hwang, W. Lee, D. Jung, M. Lee, and H. J. Lee",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2001-06-07",
+      "dateLabel": "2001.06.07",
+      "citation": "105, 5174-5177",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=47&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=47&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 39,
+      "year": 2001,
+      "title": "Chimie douce route to hetero-structured high-Tc cuprates",
+      "authors": "J. -H. Choy, S. J. Kwon, S. -J. Hwang, Y. I. Kim, and E. S. Jang",
+      "journal": "Int’l. J. Inorg. Mater.",
+      "status": "published",
+      "date": "2001-06",
+      "dateLabel": "2001.06",
+      "citation": "3, 253-263",
+      "publisher": "Elsevier Science",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=46&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=46&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 38,
+      "year": 2001,
+      "title": "Relationship between chemical bonding character and electrochemical performance in nickel-substituted lithium manganese oxides",
+      "authors": "H. S. Park, S. -J. Hwang, and J. -H. Choy",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2001-03-31",
+      "dateLabel": "2001.03.31",
+      "citation": "105, 4860-4866",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=45&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=45&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 37,
+      "year": 2001,
+      "title": "Variation of the chemical bonding nature of LiMn2-xNixO4 spinel oxides upon delithiation and lithiation reactions",
+      "authors": "S. -J. Hwang, H. S. Park, J. -H. Choy, and G. Campet",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2001-01-11",
+      "dateLabel": "2001.01.11",
+      "citation": "105, 335-342",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=44&no=1&page=23",
+      "note": "aa",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=44&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 36,
+      "year": 2000,
+      "title": "HRTEM and micro-Raman studies on superconducting-superionic conducting nanohybrid, Ag1.17I1.54Bi2Sr2CaCu2Oy",
+      "authors": "J. -H. Choy, Y. I. Kim, S. -J. Hwang, Y. Muraoka, N. Ohnishi, K. Hiraga, and P. V. Huong",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2000-10-05",
+      "dateLabel": "2000.10.05",
+      "citation": "104, 9086-9090",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=43&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=43&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 35,
+      "year": 2000,
+      "title": "Soft chemical routes to heterostructured high-Tc superconducting materials",
+      "authors": "J. -H. Choy, S. J. Kwon, S. -J. Hwang, and E. S. Jang",
+      "journal": "MRS Bulletin",
+      "status": "published",
+      "date": "2000-09",
+      "dateLabel": "2000.09",
+      "citation": "25, 32-39",
+      "publisher": "Material Research Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=42&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=42&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 34,
+      "year": 2000,
+      "title": "Effects of chromium substitution on chemical bonding nature and electrochemical performance of layered lithium manganese oxide",
+      "authors": "S. -J. Hwang, H. S. Park, J. -H. Choy, and G. Campet",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2000-08-17",
+      "dateLabel": "2000.08.17",
+      "citation": "104, 7612-7618",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=41&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=41&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 33,
+      "year": 2000,
+      "title": "Trigonal planar (D3h) AuI3 complex stabilized in a solid lattice",
+      "authors": "J. -H. Choy, Y. I. Kim, S. -J. Hwang, and P. V. Huong",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "2000-08-10",
+      "dateLabel": "2000.08.10",
+      "citation": "104, 7273-7277",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=40&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=40&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 32,
+      "year": 2000,
+      "title": "A new cointercalated superconducting bismuth cuprate, (HgI2)0.5I0.5Bi1.85Pb0.35Sr1.9Ca2.1Cu3.1O10+delta",
+      "authors": "J. -H. Choy, W. Lee, and S. J. Hwang",
+      "journal": "J. Mater. Chem.",
+      "status": "published",
+      "date": "2000-07-14",
+      "dateLabel": "2000.07.14",
+      "citation": "10, 1679-1684",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=39&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=39&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 31,
+      "year": 2000,
+      "title": "Evolution of local structure around manganese in layered LiMnO2 upon chemical and electrochemical delithiation/relithiation",
+      "authors": "S. -J. Hwang, H. S. Park, J. -H. Choy, and G. Campet",
+      "journal": "Chem. Mater.",
+      "status": "published",
+      "date": "2000-07",
+      "dateLabel": "2000.07",
+      "citation": "12, 1818-1826",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=38&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=38&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 30,
+      "year": 2000,
+      "title": "Intercalation route to novel superconducting nano-hybrids",
+      "authors": "J. -H. Choy, W. Lee, E. S. Jang, S. J. Kwon, S. -J. Hwang, and Y. I. Kim",
+      "journal": "Mol. Cryst. Liq. Cryst.",
+      "status": "published",
+      "date": "2000-04",
+      "dateLabel": "2000.04",
+      "citation": "341, 479-484",
+      "publisher": "Gordon & Breach Science Publisher",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=37&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=37&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 29,
+      "year": 1999,
+      "title": "Pseudo-gap features of intrinsic tunneling in (HgBr2)-Bi2212 single crystals",
+      "authors": "A. Yurgens, D. Winkler, T. Claeson, S. -J. Hwang, and J. -H. Choy",
+      "journal": "Int’l J. Mod. Phys. B",
+      "status": "published",
+      "date": "1999-12-20",
+      "dateLabel": "1999.12.20",
+      "citation": "13, 3758-3763",
+      "publisher": "World Scientific",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=36&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=36&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 28,
+      "year": 1999,
+      "title": "Heterostructured Bi-based cuprate high-Tc superconductors with unusually coordinated metal halides",
+      "authors": "J. -H. Choy, Y. I. Kim, S. -J. Hwang, and I. S. Yang",
+      "journal": "J. Solid State Chem.",
+      "status": "published",
+      "date": "1999-10",
+      "dateLabel": "1999.10",
+      "citation": "147, 328-335",
+      "publisher": "Academic Press",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=35&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=35&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 27,
+      "year": 1999,
+      "title": "Evolution of crystal and electronic structures of Sr2CuO3 upon fluorination process",
+      "authors": "J. -H. Choy, W. Lee, and S. -J. Hwang",
+      "journal": "Physica C",
+      "status": "published",
+      "date": "1999-09",
+      "dateLabel": "1999.09",
+      "citation": "322, 93-99",
+      "publisher": "Elsevier Science",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=34&no=1&page=23",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=34&no=1&page=23"
+        }
+      ]
+    },
+    {
+      "num": 26,
+      "year": 1999,
+      "title": "PLR (Plastic Lithium Rechargeable) batteries using nanoscale materials: a conventional source of electrical energy for the future?",
+      "authors": "G. Campet, N. Treuil, A. Poquet, S. -J. Hwang, C. Labrugère, A. Deshayes, J. C. Frison, J. Portier, J. M. Reau, and J. -H. Choy",
+      "journal": "Bull. Kor. Chem. Soc.",
+      "status": "published",
+      "date": "1999-08-20",
+      "dateLabel": "1999.08.20",
+      "citation": "20, 885-892",
+      "publisher": "대한화학회",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=33&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=33&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 25,
+      "year": 1999,
+      "title": "Relationship between chemical bonding nature and electrochemical property of LiMn2O4 spinel oxides with various particle sizes: “electrochemical grafting concept\"",
+      "authors": "N. Treuil, C. Labrugère, M. Menetrier, J. Portier, G. Campet, A. Deshayes, J. C. Frison, S. -J. Hwang, S. W. Song, and J. -H. Choy",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "1999-03-25",
+      "dateLabel": "1999.03.25",
+      "citation": "103, 2100-2106",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=32&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=32&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 24,
+      "year": 1999,
+      "title": "Physical and electrochemical characterization of nanocrystalline LiMn2O4 prepared by a modified citrate route",
+      "authors": "J. -H. Choy, D. H. Kim, C. W. Kwon, S. -J. Hwang, and Y. I. Kim",
+      "journal": "J. Power Sources",
+      "status": "published",
+      "date": "1999-01-01",
+      "dateLabel": "1999.01.01",
+      "citation": "77, 1-11",
+      "publisher": "Elsevier Science",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=31&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=31&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 23,
+      "year": 1999,
+      "title": "Anomalous thermoelectric power behaviors of iodine intercalated (Bi,Pb)2Sr2Can-1CunO2n+4+delta superconductors (n = 2 and 3)",
+      "authors": "J. -H. Choy, S. -J. Hwang, and W. Lee",
+      "journal": "J. Solid State Chem.",
+      "status": "published",
+      "date": "1999-01",
+      "dateLabel": "1999.01",
+      "citation": "142, 199-205",
+      "publisher": "Academic Press",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=30&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=30&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 22,
+      "year": 1999,
+      "title": "Intercalation route to nano-hybrids: inorganic/organic-high Tc cuprate hybrid materials",
+      "authors": "J. -H. Choy, S. J. Kwon, S. -J. Hwang, Y. I. Kim, and W. Lee",
+      "journal": "J. Mater. Chem.",
+      "status": "published",
+      "date": "1999-01",
+      "dateLabel": "1999.01",
+      "citation": "9, 129-135",
+      "publisher": "Royal Society of Chemistry",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=29&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=29&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 21,
+      "year": 1998,
+      "title": "Superionic and superconducting nanohybrids with hetero-structure, AgxIwBi2Sr2Can-1CunOy (0.76 ≤ x ≤ 1.17, n = 1, 2, and 3)",
+      "authors": "J. -H. Choy, Y. I. Kim, and S. -J. Hwang",
+      "journal": "J. Phys. Chem. B",
+      "status": "published",
+      "date": "1998-11-12",
+      "dateLabel": "1998.11.12",
+      "citation": "102, 9191-9202",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=28&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=28&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 20,
+      "year": 1998,
+      "title": "Intercalation route to new hybrid organic-inorganic superconductors",
+      "authors": "J. -H. Choy, S. J. Kwon, and S. -J. Hwang",
+      "journal": "Mol. Cryst. Liq. Cryst.",
+      "status": "published",
+      "date": "1998-10",
+      "dateLabel": "1998.10",
+      "citation": "311, 383-388",
+      "publisher": "Gordon & Breach Science Publisher",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=27&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=27&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 19,
+      "year": 1998,
+      "title": "Charge transfer-Tc relation in the superconducting intercalates IBi2Sr2CaCu2Oy",
+      "authors": "S. -J. Hwang, N. G. Park, D. H. Kim, and J. -H. Choy",
+      "journal": "J. Solid State Chem.",
+      "status": "published",
+      "date": "1998-06",
+      "dateLabel": "1998.06",
+      "citation": "138, 66-73",
+      "publisher": "Academic Press",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=26&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=26&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 18,
+      "year": 1998,
+      "title": "Intercalation route to new superconducting and insulating hybrid systems, M-X-Bi2Sr2Can-1CunOy (M = Hg, Ag, X = Br, I, n = 1, 2)",
+      "authors": "J. -H. Choy, S. -J. Hwang, Y. I. Kim, and S. J. Kwon",
+      "journal": "Solid State Ionics",
+      "status": "published",
+      "date": "1998-05-01",
+      "dateLabel": "1998.05.01",
+      "citation": "108, 17-22",
+      "publisher": "Elsevier Science.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=25&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=25&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 17,
+      "year": 1998,
+      "title": "The electrical transport of intercalated BSCCO",
+      "authors": "J. H. Lee, G. T. Kim, Y. W. Park, J. -H. Choy, S. -J. Hwang, and W. Lee",
+      "journal": "Chinese J. Phys.",
+      "status": "published",
+      "date": "1998-04",
+      "dateLabel": "1998.04",
+      "citation": "36, 316-323",
+      "publisher": "The Physical Society of Republic of China",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=24&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=24&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 16,
+      "year": 1998,
+      "title": "Chimie douce reaction to layered high-Tc superconducting/super-ionic conducting heterostructures",
+      "authors": "Y. I. Kim, S. -J. Hwang, H. I. Yoo, and J. -H. Choy",
+      "journal": "Kor. J. Cer.",
+      "status": "published",
+      "date": "1998-02",
+      "dateLabel": "1998.02",
+      "citation": "4, 95-98",
+      "publisher": "한국세라믹학회",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=23&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=23&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 15,
+      "year": 1998,
+      "title": "Chemical bonding between host and guest in the (HgBr2)0.5Bi2Sr1.5-xLaxCa1.5Cu2Oy (x = 0.0, 0.2, and 0.4) superconducting-insulating nanocomposite system",
+      "authors": "S. -J. Hwang, S. J. Kim, and J. -H. Choy",
+      "journal": "Phys. Rev. B",
+      "status": "published",
+      "date": "1998-02-01",
+      "dateLabel": "1998.02.01",
+      "citation": "57, 3156-3163",
+      "publisher": "American Physical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=22&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=22&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 14,
+      "year": 1998,
+      "title": "Metallization and 250 K anomaly of HgBr2-intercalated Bi-2212 single crystal",
+      "authors": "G. T. Kim, J. H. Lee, Y. W. Park, J. -H. Choy, and S. -J. Hwang",
+      "journal": "Supercond. Sci. Technol.",
+      "status": "published",
+      "date": "1998-01",
+      "dateLabel": "1998.01",
+      "citation": "11, 133-137",
+      "publisher": "IOP Publishing",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=21&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=21&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 13,
+      "year": 1998,
+      "title": "In-situ temperature-dependent x-ray-absorption spectroscopic studies for the mercury-based superconductors",
+      "authors": "S. -J. Hwang, J. -H. Choy, and N. H. Hur",
+      "journal": "Phys. Rev. B",
+      "status": "published",
+      "date": "1998-01-01",
+      "dateLabel": "1998.01.01",
+      "citation": "57, 1259-1265",
+      "publisher": "American Physical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=20&no=1&page=24",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=20&no=1&page=24"
+        }
+      ]
+    },
+    {
+      "num": 12,
+      "year": 1997,
+      "title": "Two-dimensional hybrid superconductor",
+      "authors": "J. -H. Choy and S. -J. Hwang",
+      "journal": "Bull. Kor. Cer. Soc.",
+      "status": "published",
+      "date": "1997-04",
+      "dateLabel": "1997.04",
+      "citation": "12, 234-241",
+      "publisher": "한국요업학회",
+      "url": ""
+    },
+    {
+      "num": 11,
+      "year": 1997,
+      "title": "Pt LIII-edge EXAFS studies on Pt-Cu-Fe alloy electrocatalysts supported on carbon",
+      "authors": "D. K. Kim, J. -H. Choy, K. S. Han, S. -J. Hwang, W. Roh, and H. Kim",
+      "journal": "J. Phys. IV",
+      "status": "published",
+      "date": "1997-04",
+      "dateLabel": "1997.04",
+      "citation": "7, C2-953-954",
+      "publisher": "EDP Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=18&no=1&page=25",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=18&no=1&page=25"
+        }
+      ]
+    },
+    {
+      "num": 10,
+      "year": 1997,
+      "title": "X-ray absorption spectroscopic study of new high-Tc superconducting intercalation compound of (HgX2)0.5Bi2Sr2CaCu2Oyy (X = Br, I)",
+      "authors": "J. -H. Choy and S. -J. Hwang",
+      "journal": "J. Phys. IV",
+      "status": "published",
+      "date": "1997-04",
+      "dateLabel": "1997.04",
+      "citation": "7, C2-1233-1234",
+      "publisher": "EDP Sciences",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=17&no=1&page=25",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=17&no=1&page=25"
+        }
+      ]
+    },
+    {
+      "num": 9,
+      "year": 1997,
+      "title": "Raman spectroscopic evidence on molecular mercuric bromide in the two-dimensional lattice of (HgBr2)0.5Bi2Sr2CaCu2Oy",
+      "authors": "J. -H. Choy, S. -J. Hwang, and D. K. Kim",
+      "journal": "Phys. Rev. B",
+      "status": "published",
+      "date": "1997-03-01",
+      "dateLabel": "1997.03.01",
+      "citation": "55, 5674-5677",
+      "publisher": "American Physical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=16&no=1&page=25",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=16&no=1&page=25"
+        }
+      ]
+    },
+    {
+      "num": 8,
+      "year": 1997,
+      "title": "Intracrystalline structure of molecular mercury halide intercalated in high-Tc superconducting lattice of Bi2Sr2CaCu2Oy",
+      "authors": "J. H. Choy, S. J. Hwang, and N. G. Park",
+      "journal": "J. Am. Chem. Soc.",
+      "status": "published",
+      "date": "1997-02-19",
+      "dateLabel": "1997.02.19",
+      "citation": "119, 1624-1633",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=15&no=1&page=25",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=15&no=1&page=25"
+        }
+      ]
+    },
+    {
+      "num": 7,
+      "year": 1996,
+      "title": "Effect of HgI2 intercalation on Bi2Sr2CaCu2Oy: interlayer coupling effect",
+      "authors": "M. K. Bae, M. S. Kim, S. I. Lee, N. -G. Park, S. -J. Hwang, D. H. Kim, and J. -H. Choy",
+      "journal": "Phys. Rev. B",
+      "status": "published",
+      "date": "1996-05-01",
+      "dateLabel": "1996.05.01",
+      "citation": "53, 12416-12421",
+      "publisher": "American Physical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=14&no=1&page=25",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=14&no=1&page=25"
+        }
+      ]
+    },
+    {
+      "num": 6,
+      "year": 1996,
+      "title": "Evolution of superconducting transition temperature (Tc) upon intercalation of HgBr2 into the Bi2Sr1.5-xLaxCa1.5Cu2Oy",
+      "authors": "J. -H. Choy, N. -G. Park, S. -J. Hwang, and Z. G. Khim",
+      "journal": "J. Phys. Chem.",
+      "status": "published",
+      "date": "1996-02-29",
+      "dateLabel": "1996.02.29",
+      "citation": "100, 3783-3787",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=13&no=1&page=25",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=13&no=1&page=25"
+        }
+      ]
+    },
+    {
+      "num": 5,
+      "year": 1995,
+      "title": "Evolution of high Tc superconductivity of Bi4Sr3-xLaxCa3Cu4Oy upon iodine intercalation",
+      "authors": "J. -H. Choy, S. -J. Hwang, D. H. Kim, and H. H. Park",
+      "journal": "Synth. Met.",
+      "status": "published",
+      "date": "1995-04",
+      "dateLabel": "1995.04",
+      "citation": "71, 1589-1590",
+      "publisher": "Elsevier Science",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=12&no=1&page=25",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=12&no=1&page=25"
+        }
+      ]
+    },
+    {
+      "num": 4,
+      "year": 1995,
+      "title": "A new high-Tc superconducting intercalation compound",
+      "authors": "J. -H. Choy, N. -G. Park, S. -J. Hwang, and Y. I. Kim",
+      "journal": "Synth. Met.",
+      "status": "published",
+      "date": "1995-04",
+      "dateLabel": "1995.04",
+      "citation": "71, 1551-1553",
+      "publisher": "Elsevier Science",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=11&no=1&page=25",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=11&no=1&page=25"
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "year": 1994,
+      "title": "New superconducting intercalation compounds: (HgX2)0.5Bi2Sr2CaCu2Oy (X = Br and I)",
+      "authors": "J. -H. Choy, N. -G. Park, S. -J. Hwang, D. H. Kim, and N. H. Hur",
+      "journal": "J. Am. Chem. Soc.",
+      "status": "published",
+      "date": "1994-12-14",
+      "dateLabel": "1994.12.14",
+      "citation": "116, 11564-11565",
+      "publisher": "American Chemical Society",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=10&no=1&page=25",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=10&no=1&page=25"
+        }
+      ]
+    },
+    {
+      "num": 2,
+      "year": 1994,
+      "title": "XANES and EXAFS studies on a new superconducting intercalation compound, AgIBi2Sr2CaCu2Oy",
+      "authors": "J. -H. Choy, D. K. Kim, N. -G. Park, D. H. Kim, S. -J. Hwang, S. H. Hwang, and N. H. Hur,",
+      "journal": "Physica C",
+      "status": "published",
+      "date": "1994-12",
+      "dateLabel": "1994.12",
+      "citation": "235-240, 1023-1024",
+      "publisher": "Elsevier Science.",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=9&no=1&page=25",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=9&no=1&page=25"
+        }
+      ]
+    },
+    {
+      "num": 1,
+      "year": 1993,
+      "title": "Unusual high oxidation state of iodine intercalated in the Bi2Sr2CaCu2Ox superconductor",
+      "authors": "J. -H. Choy, S. G. Kang, D. H. Kim, S. -J. Hwang, M. Itoh, Y. Inaguma, and T. Nakamura",
+      "journal": "J. Solid State Chem.",
+      "status": "published",
+      "date": "1993-01",
+      "dateLabel": "1993.01",
+      "citation": "102, 284-287",
+      "publisher": "Academic Press",
+      "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=8&no=1&page=25",
+      "sourceLinks": [
+        {
+          "label": "LINK",
+          "url": "http://anml21.yonsei.ac.kr/bbs/link.php?bo_table=sub5_1&wr_id=8&no=1&page=25"
+        }
+      ]
     }
   ],
   "news": [
@@ -69,6 +7111,6 @@ const records={
 };
 function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.date))}
 function node(tag,text,ko){const e=document.createElement(tag);e.textContent=text;if(ko)e.dataset.ko=ko;return e}
-function render(target,type,limit){if(!target)return;let list=ordered(records[type].filter(r=>type!=='publications'||r.status==='published'));if(limit)list=list.slice(0,limit);const fragment=document.createDocumentFragment();for(const r of list){const item=document.createElement('article');item.className='item';const h=node('h3','');if(type==='publications'){const a=node('a',r.title);a.href=r.url;h.append(a);item.append(h,node('small',[r.journal,r.citation,r.dateLabel].filter(Boolean).join(' · ')));}else{item.append(node('small',r.date.replace(/-/g,'.')));h.textContent=r.title;h.dataset.ko=r.ko;item.append(h);}fragment.append(item)}target.replaceChildren(fragment)}
-window.ANMLContent={render};
+function render(target,type,limit){if(!target)return;let list=type==='publications'?records.publications.filter(r=>r.status==='published'):ordered(records[type]);if(limit)list=list.slice(0,limit);const fragment=document.createDocumentFragment();for(const r of list){const item=document.createElement('article');item.className='item';const h=node('h3','');if(type==='publications'){const a=node('a',r.title);a.href=r.url||('section.html?view=paper#paper-'+r.num);h.append(a);item.append(h,node('small',[r.journal,r.citation,r.dateLabel||String(r.year)].filter(Boolean).join(' · ')));}else{item.append(node('small',r.date.replace(/-/g,'.')));h.textContent=r.title;h.dataset.ko=r.ko;item.append(h);}fragment.append(item)}target.replaceChildren(fragment)}
+window.ANMLContent={render,publications:records.publications};
 })();
