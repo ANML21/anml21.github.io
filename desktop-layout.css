@@ -149,7 +149,7 @@
   .research-page .research-jump,
   .detail-page .detail-content .intro-next .textlink,
   .paper-page .paper-authors, .paper-citation,
-  .archive-authors, .archive-details,
+  .detail-content .archive-body :is(.archive-authors,.archive-details),
   .alumni-table, .weekly-schedule,
   .lecture-list li, .lecture-code,
   .lecture-page .lecture-section .textlink,
