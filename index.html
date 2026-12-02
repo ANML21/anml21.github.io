@@ -435,6 +435,18 @@ header.top .brand-divider{display:block;width:1px;height:44px;background:#d8e0e5
 #home .research-mission .institute-mark{width:43px;height:43px}
 }
 </style>
+<style id="home-cms-layout">
+#home [hidden]{display:none!important}
+#home .single-update .home-updates{grid-template-columns:minmax(0,1fr)}
+#home .single-update .home-updates>div{border-left:0;padding-left:0}
+#home .people-editorial.no-gallery{grid-template-columns:minmax(0,1fr)}
+#home .featured-note{display:block!important}
+#home .featured-paper.no-featured-image{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+#home .featured-grid[data-count="1"]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+#home .featured-grid[data-count="1"] .featured-paper:first-child{grid-row:auto;border-right:0;padding-right:0}
+#home .featured-grid[data-count="2"]{grid-template-rows:auto}
+#home .featured-grid[data-count="2"] .featured-paper:first-child{grid-row:auto}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="brand brand-dual" href="index.html" aria-label="ANML21 · Defectronics Energy Materials — Home"><img class="brand-lockup" src="anml21-logo-refined.svg" width="2048" height="570" alt=""><span class="brand-divider" aria-hidden="true"></span><img class="brand-dem" src="dem-logo.svg" width="208" height="68" alt="Defectronics Energy Materials"></a><nav class="links" id="nav-links" aria-label="Main navigation"><a class="nav-single" href="section.html?view=introduction" data-ko="연구실 소개">Introduction</a><a class="nav-single" href="section.html?view=research" data-ko="연구 분야">Research field</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-2"><span data-ko="구성원">Members</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-2" hidden><a href="section.html?view=professor" data-ko="교수">Professor</a><a href="section.html?view=research-professor" data-ko="연구교수">Research professor</a><a href="section.html?view=postdoc" data-ko="박사후연구원">Postdoc</a><a href="section.html?view=student" data-ko="학생">Student</a><a href="section.html?view=researcher" data-ko="연구원">Researcher</a><a href="section.html?view=alumni" data-ko="졸업생">Alumni</a></div></div><a class="nav-single" href="section.html?view=facilities" data-ko="연구 시설">Facilities</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-4"><span data-ko="연구 실적">Publication</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-4" hidden><a href="section.html?view=paper" data-ko="논문">Paper</a><a href="section.html?view=patent" data-ko="특허">Patent</a><a href="section.html?view=international-conference" data-ko="국제 학회">International conference</a><a href="section.html?view=local-conference" data-ko="국내 학회">Local conference</a><a href="section.html?view=book" data-ko="저서">Book</a></div></div><a class="nav-single" href="section.html?view=lecture" data-ko="강의">Teaching</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-6"><span data-ko="게시판">Board</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-6" hidden><a href="section.html?view=news" data-ko="공지 및 소식">News</a><a href="section.html?view=gallery" data-ko="갤러리">Gallery</a><a href="section.html?view=seminar" data-ko="세미나 일정">Seminar schedule</a></div></div></nav><div class="nav-tools"><div class="language-switch" role="group" aria-label="Language"><button type="button" data-language="ko" aria-label="한국어" aria-pressed="false">KR</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-label="English" aria-pressed="true">EN</button></div><button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div></div></header>
@@ -463,20 +475,73 @@ window.ANMLLanguage.initialize();
 <script src="site-content.js?v=2" data-page="home"></script>
 <script>
 (async()=>{try{await window.ANMLContentReady;
-if(window.ANMLContent){ANMLContent.render(document.getElementById("recent-publications"),"publications",3);ANMLContent.render(document.getElementById("recent-news"),"news",3);
-const papers=ANMLContent.publications||[];
+if(window.ANMLContent){
+const papers=ANMLContent.publications||[],news=ANMLContent.news||[];
+const eligible=p=>['published','in press'].includes(p.status);
+const safeImage=v=>typeof v==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(webp|png|jpe?g)$/i.test(v);
+const make=(tag,cls='',value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e};
+const bilingual=(tag,cls,en,ko)=>{const e=make(tag,cls,en);e.dataset.ko=ko||en;return e};
+const read=async(path)=>{const r=await fetch(path,{cache:'no-cache',signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error('Cannot load '+path);return r.json()};
+const homeConfig=await read('data/professor.json').then(p=>p.homepage||{}).catch(()=>({}));
+const latestPapers=papers.filter(eligible).sort((a,b)=>b.num-a.num);
+const latestNews=news.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+const unique=arr=>[...new Set(arr)];
+const newsKey=r=>String(r.id||r.legacyId||'');
+const count=c=>Math.max(1,Math.min(6,Number.isInteger(c?.count)?c.count:3));
+function listFor(source,c,key){
+ const ids=Array.isArray(c?.ids)?unique(c.ids.map(String)):[];
+ const chosen=ids.map(id=>source.find(r=>String(key(r))===id)).filter(Boolean);
+ if(c?.mode==='manual')return chosen.slice(0,6);
+ if(c?.mode==='pinned')return [...chosen,...source.filter(r=>!ids.includes(String(key(r))))].slice(0,count(c));
+ return source.slice(0,count(c))
+}
+function paperLink(p,cls=''){const a=make('a',cls);a.href=typeof p.url==='string'&&/^https?:\/\//i.test(p.url)?p.url:'section.html?view=paper#paper-'+p.num;a.target='_blank';a.rel='noopener noreferrer';return a}
+function renderList(target,rows,type){
+ target.replaceChildren();
+ for(const r of rows){const item=make('article','item'),h=make('h3');
+ if(type==='paper'){const a=paperLink(r);ANMLContent.renderTitle(a,r);h.append(a);item.append(h,make('small','',[r.journal,r.citation,r.status==='in press'?'In press':null,ANMLContent.paperDate(r)||String(r.year)].filter(Boolean).join(' · ')))}
+ else{h.textContent=r.title;h.dataset.ko=r.ko||r.title;item.append(make('small','',ANMLContent.formatArchiveRange(r.date,r.endDate)),h)}
+ target.append(item)}
+}
+const recent=listFor(latestPapers,homeConfig.recent,p=>p.num),notices=listFor(latestNews,homeConfig.news,newsKey);
+renderList(document.getElementById('recent-publications'),recent,'paper');
+renderList(document.getElementById('recent-news'),notices,'news');
 document.getElementById('home-paper-count').textContent=papers.filter(p=>p.status==='published').length.toLocaleString('en-US');
 const target=document.getElementById('home-featured-papers');
-const picks=papers.filter(p=>['published','in press'].includes(p.status)&&typeof p.cover==='string'&&/^covers\/[a-zA-Z0-9_.-]+\.(webp|png|jpe?g)$/i.test(p.cover)).sort((a,b)=>b.num-a.num).slice(0,3);
-if(picks.length){target.replaceChildren();for(const p of picks){
-const card=document.createElement('article');card.className='featured-paper';
-const href=typeof p.url==='string'&&/^https?:\/\//i.test(p.url)?p.url:'section.html?view=paper#paper-'+p.num;
-function link(cls){const a=document.createElement('a');a.className=cls;a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
-const imageLink=link('featured-image');imageLink.setAttribute('aria-label',p.title);const img=document.createElement('img');img.src=p.cover;img.alt='';img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>imageLink.hidden=true,{once:true});imageLink.append(img);
-const copy=document.createElement('div');copy.className='featured-copy';const journal=document.createElement('p');journal.className='featured-journal';journal.textContent=[p.journal,p.year].filter(Boolean).join(' · ');const title=document.createElement('h3');const titleLink=link('');ANMLContent.renderTitle(titleLink,p);title.append(titleLink);copy.append(journal,title);
-if(p.note){const note=document.createElement('p');note.className='featured-note';note.textContent=p.note;copy.append(note)}
-const more=link('featured-read');more.textContent='Read publication ↗';more.dataset.ko='논문 보기 ↗';copy.append(more);card.append(imageLink,copy);target.append(card)
-}}else{document.getElementById('featured-research').hidden=true;}
+const picks=Array.isArray(homeConfig.featured)?homeConfig.featured.slice(0,3).map(c=>({c,p:latestPapers.find(p=>p.num===c.num)})).filter(x=>x.p):latestPapers.filter(p=>safeImage(p.cover)).slice(0,3).map(p=>({p,c:{image:p.cover,noteEn:p.note||''}}));
+target.replaceChildren();
+target.dataset.count=String(picks.length);
+for(const {p,c} of picks){
+ const card=make('article','featured-paper');
+ if(safeImage(c.image)){const imageLink=paperLink(p,'featured-image'),img=make('img');imageLink.setAttribute('aria-label',p.title);img.src=c.image;img.alt='';img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>{imageLink.hidden=true;card.classList.add('no-featured-image')},{once:true});imageLink.append(img);card.append(imageLink)}else card.classList.add('no-featured-image');
+ const copy=make('div','featured-copy'),journal=make('p','featured-journal',[p.journal,p.year].filter(Boolean).join(' · ')),title=make('h3'),titleLink=paperLink(p);
+ if(c.titleEn||c.titleKo){titleLink.textContent=c.titleEn||p.title;titleLink.dataset.ko=c.titleKo||c.titleEn||p.title}else ANMLContent.renderTitle(titleLink,p);
+ title.append(titleLink);copy.append(journal,title);
+ if(c.noteEn||c.noteKo)copy.append(bilingual('p','featured-note',c.noteEn||c.noteKo,c.noteKo||c.noteEn));
+ const more=paperLink(p,'featured-read');more.textContent='Read publication ↗';more.dataset.ko='논문 보기 ↗';copy.append(more);card.append(copy);target.append(card)
+}
+if(!picks.length)document.getElementById('featured-research').hidden=true;
+if(homeConfig.gallery){
+ const preview=document.querySelector('.home-gallery-preview'),img=preview?.querySelector('img'),caption=preview?.querySelector('.gallery-preview-caption span');
+ if(homeConfig.gallery.enabled===false){if(preview)preview.hidden=true}
+ else if(homeConfig.gallery.albumId){
+  const albums=await read('data/gallery.json').catch(()=>null);
+  if(albums){const album=albums.find(a=>String(a.id)===String(homeConfig.gallery.albumId));
+   const chosen=album?.images?.includes(homeConfig.gallery.image)?homeConfig.gallery.image:album?.images?.[0];
+   if(img&&safeImage(chosen)){img.src=chosen;if(caption){caption.textContent=album.titleEn||album.titleKo||'Gallery';caption.dataset.ko=album.titleKo||album.titleEn||'갤러리'}}else if(preview)preview.hidden=true;
+  }
+ }
+}
+const sections={research:document.querySelector('#home > #research'),featured:document.querySelector('#home > #featured-research'),updates:document.querySelector('#home > .home-updates-section'),impact:document.querySelector('#home > .home-impact'),people:document.querySelector('#home > #people')};
+const defaults=['research','featured','updates','impact','people'];
+const order=Array.isArray(homeConfig.order)?unique([...homeConfig.order.filter(k=>defaults.includes(k)),...defaults]):defaults;
+const hidden=Array.isArray(homeConfig.hidden)?homeConfig.hidden:[];
+for(const k of order){const section=sections[k];if(section){section.hidden=section.hidden||hidden.includes(k);document.getElementById('home').append(section)}}
+const newsPanel=document.getElementById('news'),recentPanel=document.getElementById('publications');
+newsPanel.hidden=homeConfig.news?.enabled===false||!notices.length;recentPanel.hidden=homeConfig.recent?.enabled===false||!recent.length;
+const updates=document.querySelector('#home > .home-updates-section');if(newsPanel.hidden&&recentPanel.hidden)updates.hidden=true;
+if(newsPanel.hidden!==recentPanel.hidden)updates.classList.add('single-update');
+if(document.querySelector('.home-gallery-preview')?.hidden)document.querySelector('.people-editorial')?.classList.add('no-gallery');
 fetch('https://raw.githubusercontent.com/ANML21/anml21.github.io/main/scholar-metrics.json',{cache:'no-cache',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Metrics unavailable');return r.json()}).then(d=>{if(d.author_id!=='W7ATlgIAAAAJ'||!Number.isSafeInteger(d.citations)||!Number.isSafeInteger(d.h_index)||d.h_index<=0||d.citations<d.h_index)throw Error('Invalid metrics');document.getElementById('home-citations').textContent=d.citations.toLocaleString('en-US');document.getElementById('home-h-index').textContent=d.h_index.toLocaleString('en-US')}).catch(()=>{document.getElementById('home-citations').title=document.getElementById('home-h-index').title='Google Scholar metrics not available'});
 }
 }catch(error){console.error(error);for(const id of ['recent-publications','recent-news']){const e=document.getElementById(id);if(e)e.textContent='Unable to load records. Please refresh.'}}
