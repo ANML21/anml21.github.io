@@ -1,7 +1,9 @@
-/* Shared page width for the header, homepage, section pages and footer. */
+/* Public typography and widths for the homepage and section pages. */
 :root {
+  --font-scale: .9;
   --max: 1360px;
   --page-gutter: 18px;
+  font-size: calc(100% * var(--font-scale));
 }
 .wrap {
   width: min(var(--max), calc(100% - 2 * var(--page-gutter)));
@@ -31,14 +33,14 @@
 @media (min-width: 901px) {
   :root {
     --page-gutter: 44px;
-    --type-page: 3rem;         /* 48px */
-    --type-section: 2rem;      /* 32px */
-    --type-subsection: 1.5rem; /* 24px */
-    --type-item: 1.25rem;      /* 20px */
-    --type-body: 1.1875rem;    /* 19px */
-    --type-secondary: 1.0625rem; /* 17px */
-    --type-label: 1rem;        /* 16px */
-    --type-caption: .875rem;   /* 14px */
+    --type-page: 3rem;
+    --type-section: 2rem;
+    --type-subsection: 1.5rem;
+    --type-item: 1.25rem;
+    --type-body: 1.1875rem;
+    --type-secondary: 1.0625rem;
+    --type-label: 1rem;
+    --type-caption: .875rem;
   }
 
   /* No separate width cap on paragraphs or teaching content. */
