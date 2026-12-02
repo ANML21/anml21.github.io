@@ -1178,5 +1178,58 @@
         }
       ]
     }
+  },
+  "homepage": {
+    "version": 1,
+    "order": [
+      "research",
+      "featured",
+      "updates",
+      "impact",
+      "people"
+    ],
+    "hidden": [],
+    "featured": null,
+    "news": {
+      "mode": "auto",
+      "count": 3,
+      "ids": [],
+      "enabled": true
+    },
+    "recent": {
+      "mode": "auto",
+      "count": 3,
+      "ids": [],
+      "enabled": true
+    },
+    "gallery": {
+      "enabled": true,
+      "photos": [
+        {
+          "albumId": "legacy-180",
+          "image": "covers/gallery-18841de9-2913-4fd3-8f86-2d99d36d6ab9.webp"
+        },
+        {
+          "albumId": "legacy-178",
+          "image": "covers/gallery-0e1955bd-29fe-4e6d-b32d-9794b92097f8.webp"
+        },
+        {
+          "albumId": "legacy-169",
+          "image": "covers/gallery-19cc6ee5-c0cc-4a1f-8f49-6c2ff2349372.webp"
+        },
+        {
+          "albumId": "legacy-156",
+          "image": "covers/gallery-b2df4c82-cc14-4da2-8438-97193412258c.webp"
+        },
+        {
+          "albumId": "legacy-138",
+          "image": "covers/gallery-a83fadcf-c3be-450f-b8aa-cda99002a88b.webp"
+        },
+        {
+          "albumId": "legacy-119",
+          "image": "covers/gallery-bf914804-8557-40b5-a8c9-d90010d362c8.webp"
+        }
+      ]
+    }
   }
 }
