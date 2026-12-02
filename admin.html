@@ -50,18 +50,27 @@ sup{top:-.43em}
 <section id="workspace" hidden><div class="toolbar"><div><h2 id="moduleHeading" style="margin:0">논문 관리</h2><span class="muted" id="stats"></span><p class="hint" id="storageStatus" style="margin:4px 0 0"></p></div><div class="row"><button id="activateSplit" type="button" hidden>데이터 분리 전환 완료</button><button id="reload" type="button">최신 데이터 불러오기</button><button id="logout" type="button">연결 해제</button></div></div>
 <nav class="module-tabs grouped-tabs" aria-label="관리 항목"><div class="module-group"><span class="module-group-label">연구실 정보</span><div class="module-group-buttons"><button type="button" id="tabIntro" data-module="introduction" aria-pressed="false">연구실 소개</button><button type="button" id="tabResearch" data-module="research" aria-pressed="false">연구 분야</button><button type="button" id="tabFacilities" data-module="facilities" aria-pressed="false">연구 시설</button></div></div><div class="module-group"><span class="module-group-label">구성원</span><div class="module-group-buttons"><button type="button" id="tabPI" data-module="professor" aria-pressed="false">PI (교수)</button><button type="button" id="tabMembers" data-module="members" aria-pressed="false">현재 구성원</button><button type="button" id="tabAlumni" data-module="alumni" aria-pressed="false">졸업생</button></div></div><div class="module-group"><span class="module-group-label">연구실적</span><div class="module-group-buttons"><button type="button" id="tabPaper" data-module="paper" aria-pressed="true">논문</button><button type="button" id="tabArchive" data-module="archive" aria-pressed="false">특허·학회·저서</button></div></div><div class="module-group"><span class="module-group-label">강의</span><div class="module-group-buttons"><button type="button" id="tabLectures" data-module="lectures" aria-pressed="false">강의</button></div></div><div class="module-group"><span class="module-group-label">게시판</span><div class="module-group-buttons"><button type="button" id="tabNews" data-module="news" aria-pressed="false">공지·소식</button><button type="button" id="tabGallery" data-module="gallery" aria-pressed="false">갤러리</button><button type="button" id="tabSeminars" data-module="seminars" aria-pressed="false">세미나 일정</button></div></div><div id="systemGroup" class="module-group" hidden><span class="module-group-label">시스템</span><div class="module-group-buttons"><button type="button" id="tabSystem" data-module="system" aria-pressed="false">유지보수</button></div></div></nav><div id="paperLayout" class="layout"><aside class="panel list-panel"><div class="list-tools"><label for="query">논문 검색</label><input id="query" type="search" placeholder="제목 · 저자 · 저널 · 번호"><div class="row"><select id="filter" aria-label="출판 상태 필터"><option value="">전체 상태</option><option value="published">Published</option><option value="in press">In press</option><option value="accepted">Accepted</option><option value="revised">Revised</option><option value="submitted">Submitted</option></select><button type="button" id="add" class="primary">+ 논문 추가</button></div><p id="matchCount" class="hint"></p></div><div id="list" class="list"></div></aside>
 <section class="panel"><div id="empty" class="no-selection">왼쪽 목록에서 논문을 선택하거나 새 논문을 추가하세요.</div><fieldset id="editor" hidden><div class="editor-head"><div><h2 style="margin:0">논문 편집</h2><small id="recordLabel"></small></div><button id="reset" type="button">변경 취소</button></div>
-<div class="row"><input id="doi" type="text" placeholder="DOI 또는 https://doi.org/..." aria-label="DOI 조회"><button id="lookup" type="button">DOI 정보 불러오기</button></div><p class="hint">Crossref 조회는 비어 있는 정보와 자동 갱신이 허용된 서지 정보만 채웁니다. 저자 순서, 교신저자 표시, 화학식은 직접 확인하세요.</p>
+<div class="row"><input id="doi" type="text" placeholder="DOI 또는 https://doi.org/..." aria-label="DOI 조회"><button id="lookup" type="button">DOI 정보 불러오기</button></div><p class="hint">DOI나 DOI 링크를 붙여넣으면 서지 정보를 채웁니다. 저자 기호와 화학식은 확인해 주세요.</p>
 <div style="border:1px solid var(--line,#dce4ec);padding:12px;border-radius:5px;margin:12px 0">
 <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="doiAuto" style="width:auto"> DOI 자동 갱신 (매일 Crossref 확인)</label>
-<p class="hint">수동 수정한 항목은 자동으로 잠깁니다. 자동 갱신을 다시 허용하려면 해당 항목의 잠금을 해제하세요. 제목·저자·저널·IF·출판사·URL·표지는 자동 갱신하지 않습니다.</p>
+<p class="hint">수동 수정한 항목은 자동으로 잠깁니다. 잠금을 풀면 DOI 조회와 자동 갱신을 허용합니다. 빈 IF는 같은 저널과 출판연도의 연구실 기록에서 값이 일치할 때만 채웁니다.</p>
 <div style="display:flex;flex-wrap:wrap;gap:8px 18px" aria-label="수동 수정 잠금">
-<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-year" style="width:auto"> 연도 잠금</label><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-date" style="width:auto"> 출판일 잠금</label><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-citation" style="width:auto"> 권·호·페이지 잠금</label><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-status" style="width:auto"> 출판 상태 잠금</label>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-title" style="width:auto"> 제목 잠금</label>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-authors" style="width:auto"> 저자 잠금</label>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-journal" style="width:auto"> 저널명 잠금</label>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-impact" style="width:auto"> IF 잠금</label>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-citation" style="width:auto"> 권·호·페이지 잠금</label>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-publisher" style="width:auto"> 출판사 잠금</label>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-date" style="width:auto"> 출판일 잠금</label>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-year" style="width:auto"> 연도 잠금</label>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-status" style="width:auto"> 출판 상태 잠금</label>
+<label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="doi-lock-url" style="width:auto"> 논문 URL 잠금</label>
 </div><p class="hint" id="doiSyncHint"></p></div>
 <div class="fields">
 <div class="full"><label id="titleLabel" for="titleEditor">논문 제목 *</label><div class="format-toolbar" role="group" aria-label="논문 제목 서식"><button type="button" data-format="subscript" title="아래첨자">x<sub>2</sub> 아래첨자</button><button type="button" data-format="superscript" title="위첨자">x<sup>2</sup> 위첨자</button><button type="button" data-format="italic" title="이탤릭체"><i>I</i> 이탤릭</button><button type="button" data-format="removeFormat" title="선택한 글자의 서식 제거">서식 제거</button></div><div id="titleEditor" class="title-editor" contenteditable="true" role="textbox" aria-labelledby="titleLabel" aria-multiline="false" tabindex="0"></div><input id="title" type="hidden"><div class="hint">글자를 드래그해 선택한 뒤 서식 버튼을 누르세요. 붙여넣기는 일반 텍스트로 처리합니다.</div></div>
-<div class="full"><label for="authors">저자 *</label><textarea id="authors" rows="3" placeholder="J. Lee, S.-J. Hwang,* and ..."></textarea></div>
-<div><label for="journal">저널명</label><input id="journal"></div><div><label for="impact">IF (Impact Factor)</label><input id="impact" inputmode="decimal" placeholder="18.027"></div>
-<div><label for="citation">권·호·페이지 / 논문 번호</label><input id="citation" placeholder="16(10), 16452-16461"></div><div><label for="publisher">출판사</label><input id="publisher"></div>
+<div class="full"><label for="authors">저자 *</label><div class="format-toolbar"><button type="button" id="equalContribution" title="커서 위치 또는 선택 영역 뒤에 † 삽입">† 공동 1저자</button></div><textarea id="authors" rows="3" placeholder="J. Lee†, A. Kim†, and S.-J. Hwang*"></textarea></div>
+<div><label for="journal">저널명</label><input id="journal" placeholder="Angew. Chem. Int. Ed."></div><div><label for="impact">IF (Impact Factor)</label><input id="impact" inputmode="decimal" placeholder="17.6"></div>
+<div><label for="citation">권·호·페이지 / 논문 번호</label><input id="citation" placeholder="16(10), 16452-16461"></div><div><label for="publisher">출판사</label><input id="publisher" placeholder="Wiley-VCH"></div>
 <div><label for="date">출판일 (YYYY.MM.DD 또는 YYYY.MM)</label><input id="date" placeholder="2022.10.25"></div><div><label for="year">연도 *</label><input id="year" type="number" min="1900" max="2199"></div>
 <div><label for="status">출판 상태</label><select id="status"><option value="submitted">Submitted</option><option value="revised">Revised</option><option value="accepted">Accepted</option><option value="in press">In press</option><option value="published">Published</option></select></div>
 <div class="full"><label for="url">논문 URL</label><input id="url" type="url" placeholder="https://doi.org/..."></div>
@@ -124,13 +133,31 @@ if(location.origin!=='https://anml21-auth.mseanml21.workers.dev')return;
 const $=id=>document.getElementById(id);
 const repo='ANML21/anml21.github.io',branch='main';
 const fieldNames=['title','authors','journal','impact','status','year','date','citation','publisher','url','note'];
-const doiSyncFields=['year','date','citation','status'];let doiManualFields=new Set();
-const normalizeDoi=s=>String(s||'').trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'').replace(/^doi:\s*/i,'').toLowerCase();
+const doiSyncFields=fieldNames.filter(k=>k!=='note');
+const paperStatusRank={submitted:0,revised:1,accepted:2,'in press':3,published:4};
+let pendingDoiLookup=null,lastDoiLookup='';
+function normalizeDoi(input){
+ const value=String(input??'').trim().replace(/^doi:\s*/i,'');
+ if(!/^https?:\/\/(?:dx\.)?doi\.org\//i.test(value))return value.toLowerCase();
+ try{return decodeURIComponent(new URL(value).pathname.slice(1)).toLowerCase()}catch{return ''}
+}
 const validDoi=s=>/^10\.\d{4,9}\/[^\s<>]+$/.test(s);
 const doiLocked=k=>$('doi-lock-'+k).checked;
-function updateDoiHint(){const doi=normalizeDoi($('doi').value),locked=doiSyncFields.filter(doiLocked).length;$('doiSyncHint').textContent=!doi?'DOI를 입력하면 연동할 수 있습니다.':!$('doiAuto').checked?'자동 갱신 중지 · 직접 저장만 적용':'자동 갱신 대상 '+(4-locked)+'개 · 수동 잠금 '+locked+'개';}
-function markDoiManual(k){if(busy)return;doiManualFields.add(k);if(doiSyncFields.includes(k))$('doi-lock-'+k).checked=true;updatePreview();}
-function doiLinkIfBlank(){const d=normalizeDoi($('doi').value);if(validDoi(d)&&!$('url').value.trim()&&!doiManualFields.has('url'))$('url').value='https://doi.org/'+d;}
+function updateDoiHint(){
+ const doi=normalizeDoi($('doi').value),locked=doiSyncFields.filter(doiLocked).length;
+ $('doiSyncHint').textContent=!doi?'DOI를 입력하면 연동할 수 있습니다.':!$('doiAuto').checked?'매일 자동 갱신 중지':'자동 갱신 허용 '+(doiSyncFields.length-locked)+'개 · 잠금 '+locked+'개';
+}
+function markDoiManual(k){
+ if(busy)return;
+ if(doiSyncFields.includes(k))$('doi-lock-'+k).checked=true;
+ updatePreview();
+}
+function cancelDoiLookup(){
+ const running=pendingDoiLookup;
+ pendingDoiLookup=null;
+ running?.controller.abort();
+ $('lookup').disabled=false;
+}
 let records=null,source='',sourceSha='',selected=null,baseline=null,coverData='',coverRemoved=false,busy=false;
 let workerVersion=0,sessionRole='',maintenanceResult=null,figureDraft=[];
 let module='paper',extraSelected=null,extraBaseline=null,extraImageData='',extraRemoved=false;
@@ -152,10 +179,10 @@ function collectTitle(editor=titleEditor){const runs=[];function add(text,tags){
 function setTitle(p){renderTitle(titleEditor,p);titleSelection=null;$('title').value=p.title||''}
 function rememberTitleSelection(){const sel=window.getSelection();if(sel&&sel.rangeCount&&titleEditor.contains(sel.anchorNode)&&titleEditor.contains(sel.focusNode))titleSelection=sel.getRangeAt(0).cloneRange()}
 document.addEventListener('selectionchange',rememberTitleSelection);
-for(const button of document.querySelectorAll('[data-format]')){button.addEventListener('mousedown',e=>e.preventDefault());button.addEventListener('click',()=>{if(busy)return;rememberTitleSelection();if(!titleSelection||titleSelection.collapsed||!titleEditor.contains(titleSelection.commonAncestorContainer)){notify('먼저 제목에서 서식을 적용할 글자를 선택하세요.');return}titleEditor.focus();const sel=window.getSelection();sel.removeAllRanges();sel.addRange(titleSelection);document.execCommand('styleWithCSS',false,false);document.execCommand(button.dataset.format,false,null);rememberTitleSelection();updatePreview()})}
+for(const button of document.querySelectorAll('[data-format]')){button.addEventListener('mousedown',e=>e.preventDefault());button.addEventListener('click',()=>{if(busy)return;rememberTitleSelection();if(!titleSelection||titleSelection.collapsed||!titleEditor.contains(titleSelection.commonAncestorContainer)){notify('먼저 제목에서 서식을 적용할 글자를 선택하세요.');return}titleEditor.focus();const sel=window.getSelection();sel.removeAllRanges();sel.addRange(titleSelection);document.execCommand('styleWithCSS',false,false);document.execCommand(button.dataset.format,false,null);rememberTitleSelection();markDoiManual('title')})}
 titleEditor.addEventListener('input',()=>markDoiManual('title'));
 titleEditor.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
-titleEditor.addEventListener('paste',e=>{e.preventDefault();if(busy)return;document.execCommand('insertText',false,(e.clipboardData?.getData('text/plain')||'').replace(/[\r\n\t]+/g,' '));updatePreview()});
+titleEditor.addEventListener('paste',e=>{e.preventDefault();if(busy)return;document.execCommand('insertText',false,(e.clipboardData?.getData('text/plain')||'').replace(/[\r\n\t]+/g,' '));markDoiManual('title')});
 titleEditor.addEventListener('drop',e=>e.preventDefault());
 
 function notify(message,type='',commit=''){const n=$('notice');n.hidden=!message;n.className='notice'+(type?' '+type:'');n.textContent=message;if(commit){const a=el('a','','커밋 확인 ↗');a.href='https://github.com/'+repo+'/commit/'+commit;a.target='_blank';a.rel='noopener noreferrer';n.append(a)}}
@@ -192,7 +219,31 @@ function changed(){if(module==='system')return figureDraft.length>0;if(isSitePag
 function discardOK(){return !changed()||confirm('저장하지 않은 변경사항을 취소할까요?')}
 function current(){return records?.publications.find(p=>p.num===selected)}
 function resetCover(){coverData='';coverRemoved=false;$('coverFile').value=''}
-function choose(num,force=false){if(busy||(!force&&!discardOK()))return;selected=num;const p=current();resetCover();const fresh=num==='new';$('doi').value=p?.doi||'';$('doiAuto').checked=p?.doiSync?.enabled===true||fresh;doiManualFields=new Set();for(const k of doiSyncFields){const sync=p?.doiSync;const external=sync&&!sync.locked?.includes(k)&&String(sync.last?.[k]??'')!==String(p?.[k]??'');$('doi-lock-'+k).checked=!!(sync?(sync.locked?.includes(k)||external):p&&String(p[k]??'')!=='')}for(const k of ['title','authors','journal','publisher','url'])if(p?.[k])doiManualFields.add(k);if(!p&&!fresh){baseline=null;$('editor').hidden=true;$('empty').hidden=false;renderList();return}const data=p||{year:new Date().getFullYear(),status:'submitted'};for(const k of fieldNames)$(k).value=k==='date'?formatPaperDate(data.date):data[k]??'';setTitle(data);baseline=JSON.stringify(values());$('recordLabel').textContent=fresh?'신규 논문 · 저장 시 번호 자동 부여':'논문 #'+p.num;$('delete').disabled=fresh;$('editor').hidden=false;$('empty').hidden=true;updatePreview();renderList()}
+function choose(num,force=false){
+ if(busy||(!force&&!discardOK()))return;
+ cancelDoiLookup();
+ selected=num;
+ const p=current(),fresh=num==='new';
+ resetCover();
+ $('doi').value=p?.doi||'';
+ lastDoiLookup=normalizeDoi($('doi').value);
+ $('doiAuto').checked=p?.doiSync?.enabled===true||fresh;
+ for(const k of doiSyncFields){
+  const value=String(p?.[k]??''),sync=p?.doiSync;
+  $('doi-lock-'+k).checked=Boolean(sync?.locked?.includes(k)||String(sync?.last?.[k]??'')!==value);
+ }
+ if(!p&&!fresh){baseline=null;$('editor').hidden=true;$('empty').hidden=false;renderList();return}
+ const data=p||{year:new Date().getFullYear(),status:'submitted'};
+ for(const k of fieldNames)$(k).value=k==='date'?formatPaperDate(data.date):data[k]??'';
+ setTitle(data);
+ baseline=JSON.stringify(values());
+ $('recordLabel').textContent=fresh?'신규 논문 · 저장 시 번호 자동 부여':'논문 #'+p.num;
+ $('delete').disabled=fresh;
+ $('editor').hidden=false;
+ $('empty').hidden=true;
+ updatePreview();
+ renderList();
+}
 function safeCover(path){return typeof path==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(jpg|jpeg|png|webp)$/i.test(path)?path:''}
 function showImage(id,src){const img=$(id);img.hidden=!src;if(src)img.src=src;else img.removeAttribute('src')}
 function renderPaperCitation(target,p){
@@ -203,7 +254,7 @@ function renderPaperCitation(target,p){
  if(p.journal)target.append(el('em','',p.impact?p.journal+' (IF='+p.impact+')':p.journal));
  if(details)target.append((p.journal?', ':'')+details);
 }
-function updatePreview(){updateDoiHint();const v=values(),src=coverData||(!coverRemoved?safeCover(current()?.cover):'');renderTitle($('previewTitle'),v.title?v:{title:'논문 제목'});const author= $('previewAuthors');author.replaceChildren();let pos=0;for(const m of v.authors.matchAll(/\bS\.\s*[-‐‑–]?\s*J\.\s*Hwang\b/gi)){author.append(document.createTextNode(v.authors.slice(pos,m.index)),el('strong','',m[0]));pos=m.index+m[0].length}author.append(document.createTextNode(v.authors.slice(pos)));renderPaperCitation($('previewCitation'),v);$('previewNote').textContent=v.note;showImage('coverPreview',src);showImage('previewImage',src);$('coverInfo').textContent=coverData?'새 표지 선택됨 (아직 저장되지 않음)':src?'기존 표지 연결됨':'이미지 없음';$('dirty').textContent=changed()?'저장되지 않은 변경사항':'';$('save').disabled=selected!=='new'&&!changed()}
+function updatePreview(){updateDoiHint();const v=values(),src=coverData||(!coverRemoved?safeCover(current()?.cover):'');renderTitle($('previewTitle'),v.title?v:{title:'논문 제목'});const author= $('previewAuthors');author.replaceChildren();let pos=0;for(const m of v.authors.matchAll(/\bS\.\s*[-‐‑–]?\s*J\.\s*Hwang\b/gi)){author.append(document.createTextNode(v.authors.slice(pos,m.index)),el('strong','',m[0]));pos=m.index+m[0].length}author.append(document.createTextNode(v.authors.slice(pos)));renderPaperCitation($('previewCitation'),v);$('previewNote').textContent=v.note;showImage('coverPreview',src);showImage('previewImage',src);$('coverInfo').textContent=coverData?'새 표지 선택됨 (아직 저장되지 않음)':src?'기존 표지 연결됨':'이미지 없음';$('dirty').textContent=changed()?'저장되지 않은 변경사항':'';$('save').disabled=!!pendingDoiLookup||(selected!=='new'&&!changed())}
 function validate(v){if(v.doi&&!validDoi(v.doi))throw Error('유효한 DOI를 입력하세요.');if(v.doi&&records.publications.some(p=>p.num!==selected&&normalizeDoi(p.doi)===v.doi))throw Error('이미 등록된 DOI입니다.');if(!v.title||!v.authors)throw Error('제목과 저자는 필수입니다.');if(!/^\d{4}$/.test(v.year)||+v.year<1900||+v.year>2199)throw Error('연도를 확인하세요.');if(v.impact&&!/^\d+(?:\.\d+)?$/.test(v.impact))throw Error('IF는 숫자로 입력하세요.');if(v.date){if(!/^\d{4}-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?$/.test(v.date))throw Error('출판일은 YYYY.MM 또는 YYYY.MM.DD 형식이어야 합니다.');if(v.date.length===10){const date=new Date(v.date+'T00:00:00Z');if(!Number.isFinite(+date)||date.toISOString().slice(0,10)!==v.date)throw Error('유효한 출판일을 입력하세요.')}}if(v.url){let u;try{u=new URL(v.url)}catch{throw Error('논문 URL이 올바르지 않습니다.')}if(!['https:','http:'].includes(u.protocol)||u.username||u.password||/\s|…/.test(v.url))throw Error('유효한 HTTP(S) 논문 주소를 입력하세요.')}if(!['submitted','revised','accepted','in press','published'].includes(v.status))throw Error('출판 상태를 확인하세요.')}
 function buildRecord(v,base,num){const {doi,doiAuto,doiLocked,...fields}=v;const p={...(base||{}),...fields,num,year:Number(v.year)};if(!p.impact)delete p.impact;if(doi){p.doi=doi;p.doiSync={enabled:doiAuto,locked:doiLocked,last:Object.fromEntries(doiSyncFields.map(k=>[k,p[k]??'']))}}else{delete p.doi;delete p.doiSync}if(!p.titleRuns.length)delete p.titleRuns;if(!base||base.date!==v.date)p.dateLabel=formatPaperDate(v.date);if(!base||base.url!==v.url){delete p.directLink;delete p.linkKind;if(v.url){if(/^https?:\/\/scholar\.google\.com\/scholar(?:\?|$)/i.test(v.url))p.linkKind='scholar-search';else p.directLink=true}}if(coverRemoved)delete p.cover;if(coverData)p.cover='covers/paper-admin-'+num+'.webp';return p}
 async function commitData(next,latest,message,img,onProgress=null){
@@ -228,10 +279,11 @@ async function commitData(next,latest,message,img,onProgress=null){
  const tr=await gh('/git/trees','POST',{base_tree:currentCommit.tree.sha,tree});const commit=await gh('/git/commits','POST',{message,tree:tr.sha,parents:[latest.head]});await gh('/git/refs/heads/'+branch,'PATCH',{sha:commit.sha,force:false});return commit.sha
 }
 $('activateSplit').addEventListener('click',async()=>{if(busy||!splitCanActivate||!discardOK())return;if(!confirm('분리된 데이터 파일을 사용하도록 전환할까요? 기존 데이터는 그대로 유지됩니다.'))return;setBusy(true);notify('데이터 구조 전환 중…');let commit='';try{const latest=await readLatest();if(!latest.canActivate||latest.sha!==sourceSha)throw Error('최신 데이터를 다시 불러오세요.');commit=await commitData(latest.data,latest,'Finalize split data storage',null);install(await readLatest());setBusy(false);setModule(module,true);notify('데이터 분리 전환 완료.','success',commit)}catch(e){notify(e.message,'error',commit)}finally{setBusy(false)}});
-async function save(remove=false){if(busy||selected===null||!records)return;let v=values();if(!remove){try{validate(v)}catch(e){notify(e.message,'error');return}}const base=current();if(remove&&(!base||!confirm('#'+base.num+' 논문을 삭제할까요? GitHub 커밋 이력에는 남습니다.')))return;if(!remove&&!confirm('이 변경사항을 공개 홈페이지에 반영할까요?'))return;setBusy(true);notify('GitHub에 저장 중…');let committed='';let num=selected;try{const latest=await readLatest();if(latest.sha!==sourceSha)throw Error('다른 관리자가 데이터를 변경했습니다. 현재 입력을 복사한 뒤 최신 데이터를 불러오고 다시 수정하세요.');const next=latest.data;if(remove){next.publications=next.publications.filter(p=>p.num!==num)}else{if(num==='new')num=Math.max(0,...next.publications.map(p=>p.num))+1;const p=buildRecord(v,base,num);const idx=next.publications.findIndex(x=>x.num===num);if(idx<0)next.publications.unshift(p);else next.publications[idx]=p}const img=!remove&&coverData?{path:'covers/paper-admin-'+num+'.webp',data:coverData}:null;committed=await commitData(next,latest,(remove?'Delete':base?'Update':'Add')+' publication #'+num,img);const refreshed=await readLatest();install(refreshed);baseline=null;resetCover();setBusy(false);choose(remove?null:num,true);notify('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){notify(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{setBusy(false);if(selected!==null)updatePreview()}}
-async function reload(){if(busy||!discardOK())return;setBusy(true);notify('최신 데이터 확인 중…');try{const latest=await readLatest();install(latest);baseline=null;resetCover();setBusy(false);if(module==='paper')choose(typeof selected==='number'?selected:null,true);else if(module==='professor')loadPI();else if(module==='archive')loadArchive(false);else if(module==='lectures')loadLectures();else if(isSitePage(module))loadSitePage();else if(module==='system'){resetFileHistory();figureDraft=[];maintenanceResult=null;renderMaintenance();await scanMaintenance()}else if(module==='seminars')loadWeekly($('weeklyTerm').value);else if(isBoard(module))boardChoose(null,true);else extraChoose(null,true);notify('최신 데이터 로드 완료.','success')}catch(e){notify(e.message,'error')}finally{setBusy(false)}}
+async function save(remove=false){if(busy||selected===null||!records||(!remove&&pendingDoiLookup))return;let v=values();if(!remove){try{validate(v)}catch(e){notify(e.message,'error');return}}const base=current();if(remove&&(!base||!confirm('#'+base.num+' 논문을 삭제할까요? GitHub 커밋 이력에는 남습니다.')))return;if(!remove&&!confirm('이 변경사항을 공개 홈페이지에 반영할까요?'))return;cancelDoiLookup();setBusy(true);notify('GitHub에 저장 중…');let committed='';let num=selected;try{const latest=await readLatest();if(latest.sha!==sourceSha)throw Error('다른 관리자가 데이터를 변경했습니다. 현재 입력을 복사한 뒤 최신 데이터를 불러오고 다시 수정하세요.');const next=latest.data;if(remove){next.publications=next.publications.filter(p=>p.num!==num)}else{if(num==='new')num=Math.max(0,...next.publications.map(p=>p.num))+1;const p=buildRecord(v,base,num);const idx=next.publications.findIndex(x=>x.num===num);if(idx<0)next.publications.unshift(p);else next.publications[idx]=p}const img=!remove&&coverData?{path:'covers/paper-admin-'+num+'.webp',data:coverData}:null;committed=await commitData(next,latest,(remove?'Delete':base?'Update':'Add')+' publication #'+num,img);const refreshed=await readLatest();install(refreshed);baseline=null;resetCover();setBusy(false);choose(remove?null:num,true);notify('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){notify(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{setBusy(false);if(selected!==null)updatePreview()}}
+async function reload(){if(busy||!discardOK())return;cancelDoiLookup();if(module==='paper'&&selected!==null)updatePreview();setBusy(true);notify('최신 데이터 확인 중…');try{const latest=await readLatest();install(latest);baseline=null;resetCover();setBusy(false);if(module==='paper')choose(typeof selected==='number'?selected:null,true);else if(module==='professor')loadPI();else if(module==='archive')loadArchive(false);else if(module==='lectures')loadLectures();else if(isSitePage(module))loadSitePage();else if(module==='system'){resetFileHistory();figureDraft=[];maintenanceResult=null;renderMaintenance();await scanMaintenance()}else if(module==='seminars')loadWeekly($('weeklyTerm').value);else if(isBoard(module))boardChoose(null,true);else extraChoose(null,true);notify('최신 데이터 로드 완료.','success')}catch(e){notify(e.message,'error')}finally{setBusy(false)}}
 async function logout(){
  if(busy||!discardOK())return;
+ cancelDoiLookup();
  setBusy(true);
  try{
   const response=await fetch('/logout',{method:'POST',cache:'no-store'});
@@ -267,11 +319,100 @@ async function optimizeUpload(file,kind){
  }finally{bitmap.close()}
 }
 async function readCover(){const file=$('coverFile').files[0];if(!file||busy)return;setBusy(true);try{coverData=await optimizeUpload(file,'cover');coverRemoved=false;updatePreview();notify('WebP 표지 준비 완료 · '+Math.ceil(imageByteLength(coverData)/1000)+'KB','success')}catch(e){notify(e.message,'error')}finally{setBusy(false);updatePreview()}}
-function clean(s){return String(s||'').replace(/<\/?(?:jats:)?sub[^>]*>/gi,'').replace(/<\/?[^>]+>/g,'').replace(/&amp;/g,'&').trim()}
-function initials(given){return String(given||'').split(/\s+/).filter(Boolean).map(word=>word.split('-').map(x=>x?x[0].toUpperCase()+'.':'').join('-')).join(' ')}
-function metadata(m){const parts=(m['published-print']||m['published-online']||m.published||m.issued)?.['date-parts']?.[0]||[];const date=parts.length>=2?parts.map((x,i)=>i?String(x).padStart(2,'0'):String(x)).join('.'):'';return {title:clean(m.title?.[0]),authors:(m.author||[]).map(a=>a.name||[initials(a.given),a.family].filter(Boolean).join(' ')).filter(Boolean).join(', '),journal:m['short-container-title']?.[0]||m['container-title']?.[0]||'',year:parts[0]||'',date,citation:[m.volume?(m.volume+(m.issue?'('+m.issue+')':'')):'',m.page||m['article-number']].filter(Boolean).join(', '),publisher:m.publisher||'',url:'https://doi.org/'+m.DOI}}
-async function lookup(){if(busy)return;const doi=normalizeDoi($('doi').value);if(!validDoi(doi)){notify('유효한 DOI를 입력하세요.','error');return}setBusy(true);notify('Crossref 조회 중…');try{const res=await fetch('https://api.crossref.org/works/'+encodeURIComponent(doi),{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000)});if(!res.ok)throw Error('Crossref 조회 실패: '+res.status);const m=(await res.json()).message;if(!m||normalizeDoi(m.DOI)!==doi||m.type!=='journal-article')throw Error('DOI와 일치하는 학술지 논문 정보가 없습니다.');const fields=metadata(m);if(confirm('조회 결과: '+fields.title+'\n\n수동 입력값은 보존하고, 빈 항목 및 잠금 해제된 서지 정보를 채울까요? 출판 상태는 직접 확인하세요.')){for(const [k,v] of Object.entries(fields)){if(v===undefined||v==='')continue;if(doiSyncFields.includes(k)){if(!doiLocked(k))$(k).value=v;continue}if(doiManualFields.has(k)||$(k).value.trim())continue;if(k==='title')setTitle({title:v});else $(k).value=v} $('doi').value=doi;doiLinkIfBlank();updatePreview();notify('서지 정보를 불러왔습니다. 수동 입력값은 유지됩니다. 검토 후 저장하세요.','success')}else notify('조회 결과 적용 취소.')}catch(e){notify(e.message,'error')}finally{setBusy(false);updatePreview()}}
-
+function validDateParts(value){
+ const parts=value?.['date-parts']?.[0];
+ if(!Array.isArray(parts)||parts.length<1)return null;
+ const [year,month,day]=parts;
+ if(!Number.isInteger(year)||year<1900||year>2199)return null;
+ if(parts.length>1&&(!Number.isInteger(month)||month<1||month>12))return null;
+ if(parts.length>2&&(!Number.isInteger(day)||day<1||day>new Date(Date.UTC(year,month,0)).getUTCDate()))return null;
+ return parts.slice(0,3);
+}
+function cleanMetadata(value){
+ return String(value??'').replace(/<\/?[^>]+>/g,'').replace(/&amp;/g,'&').trim();
+}
+function authorInitials(given){
+ return String(given??'').trim().split(/\s+/).filter(Boolean).map(word=>
+  word.split(/[-‐‑–]/).filter(Boolean).map(part=>part[0].toUpperCase()+'.').join('-')
+ ).join(' ');
+}
+function doiUrl(doi){
+ return 'https://doi.org/'+doi.split('/').map(encodeURIComponent).join('/');
+}
+function metadata(m){
+ const print=validDateParts(m['published-print']),online=validDateParts(m['published-online']),published=validDateParts(m.published);
+ const parts=print||online||published||validDateParts(m.issued);
+ const shortJournal=cleanMetadata(m['short-container-title']?.[0]),fullJournal=cleanMetadata(m['container-title']?.[0]);
+ const volume=cleanMetadata(m.volume),issue=cleanMetadata(m.issue),page=cleanMetadata(m.page||m['article-number']);
+ let authors='';
+ if(Array.isArray(m.author))authors=m.author.map(a=>a&&(
+  cleanMetadata(a.name)||[authorInitials(a.given),cleanMetadata(a.family)].filter(Boolean).join(' ')
+ )).filter(Boolean).join(', ');
+ return {
+  title:cleanMetadata(m.title?.[0]),authors,journal:shortJournal||fullJournal,publisher:cleanMetadata(m.publisher),
+  year:parts?.[0],
+  date:parts?.length>1?parts.map((n,i)=>i?String(n).padStart(2,'0'):String(n)).join('-'):'',
+  citation:[volume+(issue?'('+issue+')':''),page].filter(Boolean).join(', '),
+  status:print||(volume&&page&&(online||published))?'published':online||published?'in press':'',
+  url:doiUrl(m.DOI),completeCitation:Boolean(volume&&page),journalNames:[shortJournal,fullJournal].filter(Boolean),
+ };
+}
+const journalKey=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+function archiveImpact(records,journal,year,aliases,selected){
+ const names=new Set(aliases.map(journalKey).filter(Boolean)),matches=new Map();
+ if(!names.has(journalKey(journal))||!year)return '';
+ for(const record of records){
+  if(record.num===selected||String(record.year)!==String(year)||!names.has(journalKey(record.journal)))continue;
+  // Use imported and manually maintained values as references, not values filled by a previous lookup.
+  if(record.doi&&!record.legacyId&&!record.doiSync?.locked?.includes('impact'))continue;
+  const value=String(record.impact??'').trim();
+  if(/^\d+(?:\.\d+)?$/.test(value)&&!matches.has(Number(value)))matches.set(Number(value),value);
+ }
+ return matches.size===1?matches.values().next().value:'';
+}
+async function lookup(force=false){
+ if(busy||selected===null)return;
+ const doi=normalizeDoi($('doi').value);
+ if(!validDoi(doi)){if(force)notify('유효한 DOI를 입력하세요.','error');return}
+ if(pendingDoiLookup?.doi===doi||(!force&&lastDoiLookup===doi))return;
+ cancelDoiLookup();
+ lastDoiLookup=doi;
+ if(!doiLocked('url'))$('url').value=doiUrl(doi);
+ const request={doi,controller:new AbortController()};
+ pendingDoiLookup=request;
+ $('lookup').disabled=true;
+ updatePreview();
+ notify('Crossref 조회 중…');
+ try{
+  const signal=AbortSignal.any([request.controller.signal,AbortSignal.timeout(20000)]);
+  const res=await fetch('https://api.crossref.org/works/'+encodeURIComponent(doi),{cache:'no-store',credentials:'omit',redirect:'error',signal});
+  if(!res.ok)throw Error('Crossref 조회 실패: '+res.status);
+  const m=(await res.json()).message;
+  if(pendingDoiLookup!==request)return;
+  if(!m||normalizeDoi(m.DOI)!==doi||m.type!=='journal-article')throw Error('DOI와 일치하는 학술지 논문 정보가 없습니다.');
+  const next=metadata(m),draft=values();
+  for(const k of doiSyncFields){
+   const value=next[k];
+   if(doiLocked(k)||value===undefined||value==='')continue;
+   if(k==='status'&&paperStatusRank[value]<=paperStatusRank[draft.status])continue;
+   if(k==='citation'&&draft.citation&&!next.completeCitation)continue;
+   if(k==='date'&&draft.date&&value.length<draft.date.length)continue;
+   if(k==='title'){if(value!==draft.title)setTitle({title:value});continue}
+   $(k).value=k==='date'?formatPaperDate(value):value;
+  }
+  const journal=$('journal').value,year=$('year').value;
+  const contextChanged=journalKey(journal)!==journalKey(draft.journal)||year!==draft.year;
+  const impact=!doiLocked('impact')&&(!draft.impact||contextChanged)
+   ?archiveImpact(records.publications,journal,year,next.journalNames,selected):'';
+  if(!doiLocked('impact')&&(impact||contextChanged))$('impact').value=impact;
+  $('doi').value=doi;
+  notify(impact?'서지 정보를 불러왔습니다. IF는 같은 저널·출판연도의 연구실 기록에서 가져왔습니다.':'서지 정보를 불러왔습니다. 검토 후 저장하세요.','success');
+ }catch(e){
+  if(pendingDoiLookup===request)notify(e.message,'error');
+ }finally{
+  if(pendingDoiLookup===request){cancelDoiLookup();updatePreview()}
+ }
+}
 
 let piBaseline=null,piPhotoData='',piDraft=null;
 const piLabels={education:'학력',career:'주요 경력',awards:'수상 및 영예'};
@@ -353,7 +494,7 @@ const memberLabels={'research-professor':'연구교수',postdoc:'박사후연구
 const extraInputs=['newsDate','newsEndDate','newsEn','newsKo','memberCategory','memberOrder','memberEn','memberKo','memberRole','memberEmail','memberNation','memberGrade','alumniDestination'];
 function memberGroup(category){return records?.members?.[category]||[]}
 function clearExtra(){extraSelected=null;extraBaseline=null;extraImageData='';extraRemoved=false;$('alumniHistory').replaceChildren();$('extraPhoto').value='';$('extraEditor').hidden=true;$('extraEmpty').hidden=false}
-function setModule(next,force=false){if(next==='system'&&sessionRole!=='owner')return;if(!force&&(busy||!discardOK()))return;baseline=null;selected=null;resetCover();clearExtra();clearArchive();clearBoard();clearWeekly();clearLectures();clearSitePage();figureDraft=[];module=next;$('moduleHeading').textContent=moduleNames[next];$('paperLayout').hidden=next!=='paper';$('extraLayout').hidden=next==='paper'||next==='professor'||next==='archive'||next==='seminars'||next==='lectures'||next==='system'||isSitePage(next)||isBoard(next);$('boardLayout').hidden=!isBoard(next);$('weeklyLayout').hidden=next!=='seminars';$('lectureLayout').hidden=next!=='lectures';$('sitePageLayout').hidden=!isSitePage(next);$('systemLayout').hidden=next!=='system';$('archiveLayout').hidden=next!=='archive';$('piLayout').hidden=next!=='professor';document.querySelectorAll('[data-module]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.module===next)));if(next==='paper'){if(records)choose(null,true);else{$('stats').textContent='';$('editor').hidden=true;$('empty').hidden=false}}else if(next==='professor'){loadPI()}else if(next==='archive'){loadArchive(true)}else if(next==='seminars'){loadWeekly()}else if(next==='lectures'){loadLectures()}else if(isSitePage(next)){loadSitePage()}else if(next==='system'){resetFileHistory();maintenanceResult=null;renderMaintenance();scanMaintenance()}else if(isBoard(next)){$('boardSearch').value='';$('boardAdd').textContent=next==='gallery'?'+ 앨범 추가':'+ 세미나 추가';renderBoardList()}else{$('extraQuery').value='';$('extraFilter').value='';$('extraFilter').hidden=next!=='members';$('extraAdd').textContent=next==='news'?'+ 소식 추가':next==='alumni'?'+ 졸업생 추가':'+ 구성원 추가';$('extraSearchLabel').textContent=next==='news'?'소식 검색':next==='alumni'?'졸업생 검색':'구성원 검색';renderExtraList()}}
+function setModule(next,force=false){if(next==='system'&&sessionRole!=='owner')return;if(!force&&(busy||!discardOK()))return;cancelDoiLookup();baseline=null;selected=null;resetCover();clearExtra();clearArchive();clearBoard();clearWeekly();clearLectures();clearSitePage();figureDraft=[];module=next;$('moduleHeading').textContent=moduleNames[next];$('paperLayout').hidden=next!=='paper';$('extraLayout').hidden=next==='paper'||next==='professor'||next==='archive'||next==='seminars'||next==='lectures'||next==='system'||isSitePage(next)||isBoard(next);$('boardLayout').hidden=!isBoard(next);$('weeklyLayout').hidden=next!=='seminars';$('lectureLayout').hidden=next!=='lectures';$('sitePageLayout').hidden=!isSitePage(next);$('systemLayout').hidden=next!=='system';$('archiveLayout').hidden=next!=='archive';$('piLayout').hidden=next!=='professor';document.querySelectorAll('[data-module]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.module===next)));if(next==='paper'){if(records)choose(null,true);else{$('stats').textContent='';$('editor').hidden=true;$('empty').hidden=false}}else if(next==='professor'){loadPI()}else if(next==='archive'){loadArchive(true)}else if(next==='seminars'){loadWeekly()}else if(next==='lectures'){loadLectures()}else if(isSitePage(next)){loadSitePage()}else if(next==='system'){resetFileHistory();maintenanceResult=null;renderMaintenance();scanMaintenance()}else if(isBoard(next)){$('boardSearch').value='';$('boardAdd').textContent=next==='gallery'?'+ 앨범 추가':'+ 세미나 추가';renderBoardList()}else{$('extraQuery').value='';$('extraFilter').value='';$('extraFilter').hidden=next!=='members';$('extraAdd').textContent=next==='news'?'+ 소식 추가':next==='alumni'?'+ 졸업생 추가':'+ 구성원 추가';$('extraSearchLabel').textContent=next==='news'?'소식 검색':next==='alumni'?'졸업생 검색':'구성원 검색';renderExtraList()}}
 function extraRecord(){if(!extraSelected||extraSelected.index<0)return null;return module==='news'?records.news[extraSelected.index]:memberGroup(extraSelected.category)[extraSelected.index]}
 function extraValues(){const val=id=>$(id).value.trim();if(module==='news')return {date:val('newsDate'),endDate:val('newsEndDate'),title:val('newsEn'),ko:val('newsKo')};const category=val('memberCategory');return {category,order:val('memberOrder'),en:val('memberEn'),ko:val('memberKo'),role:val('memberRole'),email:val('memberEmail'),nation:val('memberNation'),grade:val('memberGrade'),...(category==='alumni'?{history:historyValues(),destination:val('alumniDestination')}:{})}}
 
@@ -897,7 +1038,26 @@ $('boardSave').addEventListener('click',()=>saveBoard());$('boardDelete').addEve
 document.querySelectorAll('[data-module]').forEach(b=>b.addEventListener('click',()=>setModule(b.dataset.module)));
 $('extraQuery').addEventListener('input',renderExtraList);$('extraFilter').addEventListener('change',renderExtraList);$('extraAdd').addEventListener('click',()=>extraChoose({index:-1,category:module==='members'?($('extraFilter').value||'student'):module==='alumni'?'alumni':''}));$('extraReset').addEventListener('click',()=>{if(discardOK())extraChoose(extraSelected,true)});$('extraSave').addEventListener('click',()=>saveExtra());$('extraDelete').addEventListener('click',()=>saveExtra(true));$('extraPhoto').addEventListener('change',readMemberPhoto);$('extraPhotoRemove').addEventListener('click',()=>{extraImageData='';extraRemoved=!!extraRecord()?.img;$('extraPhoto').value='';updateExtraPreview()});for(const id of extraInputs)if(id!=='memberCategory')$(id).addEventListener('input',updateExtraPreview);$('memberRole').addEventListener('change',updateExtraPreview);
 
-$('reload').addEventListener('click',reload);$('logout').addEventListener('click',logout);$('query').addEventListener('input',renderList);$('filter').addEventListener('change',renderList);$('add').addEventListener('click',()=>choose('new'));$('reset').addEventListener('click',()=>{if(discardOK())choose(selected,true)});$('save').addEventListener('click',()=>save());$('delete').addEventListener('click',()=>save(true));$('lookup').addEventListener('click',lookup);$('coverFile').addEventListener('change',readCover);$('removeCover').addEventListener('click',()=>{resetCover();coverRemoved=!!current()?.cover;updatePreview()});for(const k of fieldNames)$(k).addEventListener('input',()=>markDoiManual(k));$('doi').addEventListener('input',updatePreview);$('doi').addEventListener('change',()=>{doiLinkIfBlank();updatePreview()});$('doiAuto').addEventListener('change',updatePreview);for(const k of doiSyncFields)$('doi-lock-'+k).addEventListener('change',updatePreview);window.addEventListener('beforeunload',e=>{if(changed()||busy){e.preventDefault();e.returnValue=''}});
+$('reload').addEventListener('click',reload);$('logout').addEventListener('click',logout);$('query').addEventListener('input',renderList);$('filter').addEventListener('change',renderList);$('add').addEventListener('click',()=>choose('new'));$('reset').addEventListener('click',()=>{if(discardOK())choose(selected,true)});$('save').addEventListener('click',()=>save());$('delete').addEventListener('click',()=>save(true));$('lookup').addEventListener('click',()=>lookup(true));$('coverFile').addEventListener('change',readCover);$('removeCover').addEventListener('click',()=>{resetCover();coverRemoved=!!current()?.cover;updatePreview()});for(const k of fieldNames)$(k).addEventListener('input',()=>markDoiManual(k));$('doi').addEventListener('input',event=>{
+ const doi=normalizeDoi($('doi').value);
+ if(pendingDoiLookup&&pendingDoiLookup.doi!==doi)cancelDoiLookup();
+ if(doi!==lastDoiLookup)lastDoiLookup='';
+ updatePreview();
+ if(event.inputType==='insertFromPaste')lookup();
+});
+$('doi').addEventListener('change',()=>lookup());
+$('doi').addEventListener('keydown',event=>{
+ if(event.key!=='Enter'||event.isComposing)return;
+ event.preventDefault();
+ lookup(true);
+});
+$('equalContribution').addEventListener('click',()=>{
+ const authors=$('authors');
+ const position=authors.selectionEnd;
+ authors.focus();
+ authors.setRangeText('†',position,position,'end');
+ markDoiManual('authors');
+});$('doiAuto').addEventListener('change',updatePreview);for(const k of doiSyncFields)$('doi-lock-'+k).addEventListener('change',updatePreview);window.addEventListener('beforeunload',e=>{if(changed()||busy){e.preventDefault();e.returnValue=''}});
 (async()=>{
  setBusy(true);
  notify('GitHub 로그인 확인 중…');
