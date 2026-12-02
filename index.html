@@ -300,6 +300,94 @@ header.top .brand-divider{display:block;width:1px;height:44px;background:#d8e0e5
  #home .home-updates-section{padding:25px 0 32px}
 }
 </style>
+<style id="home-editorial-layout">
+#home .home-institute{padding:32px 0 0}
+#home .institute-panel{padding:26px 32px;border:0;border-left:3px solid #167c7a;border-radius:0;background:#eef5f4;align-items:center}
+#home .institute-kicker{color:#80334f}
+#home .institute-panel h2{font-size:clamp(1.45rem,2vw,1.85rem)}
+#home .institute-aside{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex-shrink:0}
+#home .institute-mark{display:block;width:76px;height:76px;opacity:.88}
+#home .editorial-kicker{font-size:.83rem;letter-spacing:.11em;color:#167c7a;font-weight:700;margin:0 0 8px;line-height:1.4}
+#home .editorial-loading{color:var(--muted);margin:0}
+#home .home-featured{padding:46px 0 42px}
+#home .home-featured .section-head,#home .research .section-head,#home .home-people .section-head{margin-bottom:22px}
+#home .featured-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:0 30px}
+#home .featured-paper{min-width:0;padding:0 0 16px;border-bottom:1px solid var(--line)}
+#home .featured-paper:first-child{grid-row:span 2;border-bottom:0;padding:0 28px 0 0;border-right:1px solid var(--line);display:grid;grid-template-rows:auto auto;align-content:start;gap:16px}
+#home .featured-paper:not(:first-child){display:grid;grid-template-columns:minmax(85px,.85fr) minmax(0,1.15fr);gap:14px;align-content:start}
+#home .featured-paper:nth-child(3){padding-top:16px;border-bottom:0}
+#home .featured-image{display:flex;justify-content:center;align-items:center;background:#f4f7f7;min-width:0;overflow:hidden}
+#home .featured-paper:first-child .featured-image{height:clamp(245px,28vw,365px)}
+#home .featured-paper:not(:first-child) .featured-image{height:clamp(125px,14vw,185px)}
+#home .featured-image img{display:block;width:100%;height:100%;object-fit:contain}
+#home .featured-copy{min-width:0}
+#home .featured-journal{font-size:.82rem;font-weight:700;color:#80334f;line-height:1.4;margin:0 0 7px}
+#home .featured-copy h3{font-size:1.1rem;line-height:1.45;font-weight:650;overflow-wrap:anywhere;margin:0 0 8px}
+#home .featured-paper:first-child h3{font-size:clamp(1.35rem,2vw,1.75rem);line-height:1.35}
+#home .featured-copy h3 a:hover{color:#167c7a}
+#home .featured-note{font-size:.86rem;color:var(--muted);line-height:1.5;margin:0 0 7px}
+#home .featured-read{color:#167c7a;font-size:.88rem;font-weight:650}
+#home .research{background:#fff;padding-top:8px;padding-bottom:42px}
+#home .research-editorial-list{border-top:1px solid #b7c9cc}
+#home .research-editorial-row{display:grid;grid-template-columns:42px minmax(0,1fr) 40px;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:20px 0}
+#home .research-index{color:#167c7a;font-size:1.18rem;font-weight:650}
+#home .research-editorial-row .card-body{display:grid;grid-template-columns:minmax(170px,.9fr) minmax(0,1.65fr);align-items:center;gap:22px;padding:0}
+#home .research-editorial-row h3,#home .research-editorial-row p{margin:0;line-height:1.55}
+#home .research-editorial-row h3{font-size:1.24rem;font-weight:650;color:#0f3140}
+#home .research-editorial-row p{color:var(--muted)}
+#home .research-row-link{font-size:1.6rem;text-align:center;color:#167c7a}
+#home .home-updates-section{padding:32px 0 42px}
+#home .home-updates{column-gap:36px}
+#home .home-updates>div+div{border-left:1px solid var(--line);padding-left:35px}
+#home .home-impact{background:#eaf2f2;border-top:1px solid #d9e5e4;border-bottom:1px solid #d9e5e4;padding:35px 0 38px}
+#home .impact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+#home .impact-grid>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:8px 4px}
+#home .impact-grid>div+div{border-left:1px solid #c7d9d9}
+#home .impact-grid strong{font-size:clamp(1.75rem,4.2vw,3.1rem);color:#0f3140;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+#home .impact-grid span{color:#49616b;font-size:1rem}
+#home .home-people{background:#fff;border:0}
+#home .people-editorial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+#home .home-gallery-preview{min-width:0}
+#home .home-gallery-preview>a{display:block;background:#f3f6f7}
+#home .home-gallery-preview img{width:100%;height:clamp(200px,25vw,310px);object-fit:contain;display:block}
+#home .gallery-preview-caption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;padding-top:9px;color:var(--muted)}
+#home .people-editorial .people-summary{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:0}
+#home .people-editorial .pi-profile{min-width:0;gap:16px}
+#home .people-editorial .pi-photo{width:110px;flex:0 0 110px}
+#home .people-editorial .pi-info{min-width:0}
+#home .people-editorial .pi-info h3{font-size:1.45rem}
+#home .people-editorial .people-links{display:flex;flex-wrap:wrap;gap:10px 20px}
+@media(max-width:820px){
+ #home .home-institute{padding-top:20px}
+ #home .institute-panel{padding:20px 18px;flex-direction:row;align-items:center;gap:12px}
+ #home .institute-mark{width:55px;height:55px}
+ #home .institute-aside{gap:10px}
+ #home .institute-link{white-space:normal;text-align:right;font-size:.85rem}
+ #home .home-featured{padding:32px 0}
+ #home .featured-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:16px}
+ #home .featured-paper:first-child{grid-row:auto;border-right:0;border-bottom:1px solid var(--line);padding:0 0 20px}
+ #home .featured-paper:first-child .featured-image{height:260px}
+ #home .featured-paper:not(:first-child){grid-template-columns:minmax(90px,.72fr) minmax(0,1.28fr)}
+ #home .featured-paper:not(:first-child) .featured-image{height:138px}
+ #home .featured-paper:nth-child(3){padding-top:0}
+ #home .research-editorial-row{grid-template-columns:27px minmax(0,1fr) 22px;gap:12px;padding:15px 0}
+ #home .research-editorial-row .card-body{grid-template-columns:minmax(0,1fr);gap:5px}
+ #home .research{padding-bottom:28px}
+ #home .home-updates>div+div{border-left:0;padding-left:0}
+ #home .home-impact{padding:28px 0}
+ #home .impact-grid span{font-size:.87rem}
+ #home .people-editorial{grid-template-columns:minmax(0,1fr);gap:25px}
+}
+@media(max-width:440px){
+ #home .institute-panel{align-items:flex-start;position:relative}
+ #home .institute-mark{width:45px;height:45px}
+ #home .institute-aside{flex-basis:65px}
+ #home .institute-panel h2{font-size:1.18rem}
+ #home .institute-description{font-size:.94rem}
+ #home .featured-paper:first-child .featured-image{height:230px}
+ #home .featured-copy h3{font-size:1.02rem}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="brand brand-dual" href="index.html" aria-label="ANML21 · Defectronics Energy Materials — Home"><img class="brand-lockup" src="anml21-logo-refined.svg" width="2048" height="570" alt=""><span class="brand-divider" aria-hidden="true"></span><img class="brand-dem" src="dem-logo.svg" width="208" height="68" alt="Defectronics Energy Materials"></a><nav class="links" id="nav-links" aria-label="Main navigation"><a class="nav-single" href="section.html?view=introduction" data-ko="연구실 소개">Introduction</a><a class="nav-single" href="section.html?view=research" data-ko="연구 분야">Research field</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-2"><span data-ko="구성원">Members</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-2" hidden><a href="section.html?view=professor" data-ko="교수">Professor</a><a href="section.html?view=research-professor" data-ko="연구교수">Research professor</a><a href="section.html?view=postdoc" data-ko="박사후연구원">Postdoc</a><a href="section.html?view=student" data-ko="학생">Student</a><a href="section.html?view=researcher" data-ko="연구원">Researcher</a><a href="section.html?view=alumni" data-ko="졸업생">Alumni</a></div></div><a class="nav-single" href="section.html?view=facilities" data-ko="연구 시설">Facilities</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-4"><span data-ko="연구 실적">Publication</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-4" hidden><a href="section.html?view=paper" data-ko="논문">Paper</a><a href="section.html?view=patent" data-ko="특허">Patent</a><a href="section.html?view=international-conference" data-ko="국제 학회">International conference</a><a href="section.html?view=local-conference" data-ko="국내 학회">Local conference</a><a href="section.html?view=book" data-ko="저서">Book</a></div></div><a class="nav-single" href="section.html?view=lecture" data-ko="강의">Teaching</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-6"><span data-ko="게시판">Board</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-6" hidden><a href="section.html?view=news" data-ko="공지 및 소식">News</a><a href="section.html?view=gallery" data-ko="갤러리">Gallery</a><a href="section.html?view=seminar" data-ko="세미나 일정">Seminar schedule</a></div></div></nav><div class="nav-tools"><div class="language-switch" role="group" aria-label="Language"><button type="button" data-language="ko" aria-label="한국어" aria-pressed="false">KR</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-label="English" aria-pressed="true">EN</button></div><button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div></div></header>
@@ -311,14 +399,16 @@ header.top .brand-divider{display:block;width:1px;height:44px;background:#d8e0e5
 <button class="field-motion" id="field-motion" type="button" aria-label="Pause artwork animation" title="Pause animation" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="field-pause" d="M5 3h3v14H5zM12 3h3v14h-3z"/><path class="field-play" d="M5 3l12 7-12 7z"/></svg></button>
 </div>
 </figure></div></section>
-<section class="section home-institute" id="research-institute"><div class="wrap"><div class="institute-panel"><div class="institute-copy"><p class="institute-kicker" data-ko="리더연구과제">LEADING RESEARCH PROGRAM</p><h2 lang="en">Research Institute for Defectronics Energy Materials</h2><p class="institute-description" data-ko="결함 및 전자구조 제어를 통한 차세대 에너지 소재 연구">Defect and electronic structure engineering for advanced energy materials.</p></div><a class="section-more institute-link" href="section.html?view=introduction" data-ko="연구실 소개 →">About the laboratory →</a></div></div></section>
-<section class="section home-updates-section"><div class="wrap home-updates"><div id="news"><div class="section-head"><h2 data-ko="연구실 소식">Latest news</h2><a class="section-more" href="section.html?view=news" data-ko="전체 소식 →">All news →</a></div><div id="recent-news"></div></div><div id="publications"><div class="section-head"><h2 data-ko="최근 논문">Recent publications</h2><a class="section-more" href="section.html?view=paper" data-ko="전체 논문 →">All publications →</a></div><div id="recent-publications"></div></div></div></section>
-<section id="research" class="section research"><div class="wrap"><div class="section-head"><h2 data-ko="연구 분야">Research</h2><a class="section-more" href="section.html?view=research" data-ko="전체 연구 분야 →">All research →</a></div><div class="cards">
-<article class="research-card"><div class="card-body"><h3 data-ko="에너지 저장 소재">Energy Storage</h3><p data-ko="이차전지 및 전기화학 에너지 저장 시스템을 위한 전극·계면 소재를 연구합니다.">Electrode and interfacial materials for rechargeable batteries and other electrochemical energy storage systems.</p></div></article>
-<article class="research-card"><div class="card-body"><h3 data-ko="에너지 전환 소재">Energy Conversion</h3><p data-ko="지속 가능한 화학 반응과 에너지 전환을 위한 광촉매 및 전기화학 촉매 소재를 연구합니다.">Photocatalytic and electrocatalytic materials for sustainable chemical transformations and energy conversion.</p></div></article>
-<article class="research-card"><div class="card-body"><h3 data-ko="기능성 나노소재">Functional Nanomaterials</h3><p data-ko="이차원 나노시트, 나노혼성체 및 기능성 나노구조체의 구조–물성 상관관계를 연구합니다.">Two-dimensional nanosheets, hybrid materials, and structure–property relationships in functional nanostructures.</p></div></article>
+<section class="section home-institute" id="research-institute"><div class="wrap"><div class="institute-panel"><div class="institute-copy"><p class="institute-kicker" data-ko="리더연구과제">LEADING RESEARCH PROGRAM</p><h2 lang="en">Research Institute for Defectronics Energy Materials</h2><p class="institute-description" data-ko="결함 및 전자구조 제어를 통한 차세대 에너지 소재 연구">Defect and electronic structure engineering for advanced energy materials.</p></div><div class="institute-aside"><svg class="institute-mark" viewBox="10 12 70 70" aria-hidden="true"><circle cx="18" cy="20" r="6" fill="#167C7A"/><circle cx="36" cy="20" r="6" fill="#167C7A"/><circle cx="54" cy="20" r="6" fill="#167C7A"/><circle cx="72" cy="20" r="6" fill="#167C7A"/><circle cx="18" cy="38" r="6" fill="#167C7A"/><circle cx="36" cy="38" r="6" fill="#167C7A"/><circle cx="54" cy="38" r="5.4" fill="none" stroke="#167C7A" stroke-width="1.2"/><circle cx="72" cy="38" r="6" fill="#167C7A"/><circle cx="18" cy="56" r="6" fill="#167C7A"/><circle cx="36" cy="56" r="6" fill="#C4A06A"/><circle cx="54" cy="56" r="6" fill="#167C7A"/><circle cx="72" cy="56" r="6" fill="#167C7A"/><circle cx="18" cy="74" r="6" fill="#167C7A"/><circle cx="36" cy="74" r="6" fill="#167C7A"/><circle cx="54" cy="74" r="6" fill="#167C7A"/><circle cx="72" cy="74" r="6" fill="#167C7A"/></svg><a class="section-more institute-link" href="section.html?view=introduction" data-ko="연구실 소개 →">About the laboratory →</a></div></div></div></section>
+<section class="section home-featured" id="featured-research"><div class="wrap"><div class="editorial-kicker" data-ko="01 / 대표 연구">01 / SELECTED RESEARCH</div><div class="section-head"><h2 data-ko="대표 연구 성과">Research Highlights</h2><a class="section-more" href="section.html?view=paper" data-ko="전체 논문 →">All publications →</a></div><div class="featured-grid" id="home-featured-papers" aria-live="polite"><p class="editorial-loading" data-ko="연구 성과를 불러오는 중입니다.">Loading research highlights.</p></div></div></section>
+<section id="research" class="section research"><div class="wrap"><div class="editorial-kicker" data-ko="02 / 연구 분야">02 / OUR RESEARCH</div><div class="section-head"><h2 data-ko="연구 분야">Research Areas</h2><a class="section-more" href="section.html?view=research" data-ko="전체 연구 분야 →">All research →</a></div><div class="research-editorial-list">
+<article class="research-editorial-row"><span class="research-index" aria-hidden="true">01</span><div class="card-body"><h3 data-ko="에너지 저장 소재">Energy Storage</h3><p data-ko="이차전지 및 전기화학 에너지 저장 시스템을 위한 전극·계면 소재를 연구합니다.">Electrode and interfacial materials for rechargeable batteries and other electrochemical energy storage systems.</p></div><a class="research-row-link" href="section.html?view=research" aria-label="Explore research"><span aria-hidden="true">↗</span></a></article>
+<article class="research-editorial-row"><span class="research-index" aria-hidden="true">02</span><div class="card-body"><h3 data-ko="에너지 전환 소재">Energy Conversion</h3><p data-ko="지속 가능한 화학 반응과 에너지 전환을 위한 광촉매 및 전기화학 촉매 소재를 연구합니다.">Photocatalytic and electrocatalytic materials for sustainable chemical transformations and energy conversion.</p></div><a class="research-row-link" href="section.html?view=research" aria-label="Explore research"><span aria-hidden="true">↗</span></a></article>
+<article class="research-editorial-row"><span class="research-index" aria-hidden="true">03</span><div class="card-body"><h3 data-ko="기능성 나노소재">Functional Nanomaterials</h3><p data-ko="이차원 나노시트, 나노혼성체 및 기능성 나노구조체의 구조–물성 상관관계를 연구합니다.">Two-dimensional nanosheets, hybrid materials, and structure–property relationships in functional nanostructures.</p></div><a class="research-row-link" href="section.html?view=research" aria-label="Explore research"><span aria-hidden="true">↗</span></a></article>
 </div></div></section>
-<section class="section home-people" id="people"><div class="wrap"><div class="section-head"><h2 data-ko="지도교수">PI</h2><a class="section-more" href="section.html?view=student" data-ko="전체 구성원 →">Members and alumni →</a></div><div class="people-summary"><div class="pi-profile"><a class="pi-photo" href="section.html?view=professor" aria-label="Professor Seong-Ju Hwang"><img src="https://yssmc.yonsei.ac.kr/profileImg/thumb_6fbb9c632a5bf374d408f3d9d751a65e.jpg" alt="Professor Seong-Ju Hwang" width="250" height="333" loading="lazy" decoding="async"></a><div class="pi-info"><p class="people-role" data-ko="정교수">Full Professor</p><h3><a href="section.html?view=professor" class="pi-name"><span class="en-only" lang="en"><span class="pi-name-prefix">Professor</span> <span class="pi-name-person">Seong-Ju Hwang</span></span><span class="ko-only" lang="ko">황성주 교수</span></a></h3><p data-ko="연세대학교 신소재공학과">Department of Materials Science and Engineering, Yonsei University</p><p data-ko="연세대학교 배터리공학과">Department of Battery Engineering, Yonsei University</p></div></div><div class="people-links"><a href="section.html?view=professor" data-ko="교수 소개 →">Professor →</a><a href="section.html?view=student" data-ko="학생 →">Students →</a><a href="section.html?view=alumni" data-ko="졸업생 →">Alumni →</a></div></div></div></section></main>
+<section class="section home-updates-section"><div class="wrap home-updates"><div id="news"><div class="editorial-kicker" data-ko="03 / 소식">03 / UPDATES</div><div class="section-head"><h2 data-ko="연구실 소식">Latest news</h2><a class="section-more" href="section.html?view=news" data-ko="전체 소식 →">All news →</a></div><div id="recent-news"></div></div><div id="publications"><div class="editorial-kicker" data-ko="04 / 논문">04 / PUBLICATIONS</div><div class="section-head"><h2 data-ko="최근 논문">Recent publications</h2><a class="section-more" href="section.html?view=paper" data-ko="전체 논문 →">All publications →</a></div><div id="recent-publications"></div></div></div></section>
+<section class="section home-impact"><div class="wrap"><div class="section-head"><div><div class="editorial-kicker" data-ko="연구 실적">RESEARCH IMPACT</div><h2 data-ko="연구 실적">Research in Numbers</h2></div><a class="section-more" href="section.html?view=paper" data-ko="연구 실적 →">Publications →</a></div><div class="impact-grid"><div><strong id="home-paper-count">—</strong><span data-ko="출판 논문">Publications</span></div><div><strong id="home-citations">—</strong><span data-ko="총 피인용 수">Total citations</span></div><div><strong id="home-h-index">—</strong><span>h-index</span></div></div></div></section>
+<section class="section home-people" id="people"><div class="wrap"><div class="editorial-kicker" data-ko="05 / 구성원">05 / OUR PEOPLE</div><div class="section-head"><h2 data-ko="연구실 구성원">Our People</h2><a class="section-more" href="section.html?view=student" data-ko="전체 구성원 →">Members and alumni →</a></div><div class="people-editorial"><div class="home-gallery-preview"><a href="section.html?view=gallery"><img src="covers/thumb-gallery-legacy-178.webp" alt="" loading="lazy" decoding="async"></a><div class="gallery-preview-caption"><span data-ko="2026년 11월 워크샵">November 2026 workshop</span><a class="section-more" href="section.html?view=gallery" data-ko="갤러리 →">Gallery →</a></div></div><div class="people-summary"><div class="pi-profile"><a class="pi-photo" href="section.html?view=professor" aria-label="Professor Seong-Ju Hwang"><img src="https://yssmc.yonsei.ac.kr/profileImg/thumb_6fbb9c632a5bf374d408f3d9d751a65e.jpg" alt="Professor Seong-Ju Hwang" width="250" height="333" loading="lazy" decoding="async"></a><div class="pi-info"><p class="people-role" data-ko="정교수">Full Professor</p><h3><a href="section.html?view=professor" class="pi-name"><span class="en-only" lang="en"><span class="pi-name-prefix">Professor</span> <span class="pi-name-person">Seong-Ju Hwang</span></span><span class="ko-only" lang="ko">황성주 교수</span></a></h3><p data-ko="연세대학교 신소재공학과">Department of Materials Science and Engineering, Yonsei University</p><p data-ko="연세대학교 배터리공학과">Department of Battery Engineering, Yonsei University</p></div></div><div class="people-links"><a href="section.html?view=professor" data-ko="교수 소개 →">Professor →</a><a href="section.html?view=student" data-ko="학생 →">Students →</a><a href="section.html?view=alumni" data-ko="졸업생 →">Alumni →</a></div></div></div></div></section></main>
 <footer id="contact"><div class="wrap"><div class="foot"><div><h3>ANML21</h3><p><span class="en-only">Advanced Nano-energy Materials Laboratory 21<br>Department of Materials Science and Engineering<br>Yonsei University</span><span class="ko-only" lang="ko">나노에너지신소재연구실<br>연세대학교 신소재공학과</span></p></div><div><h3 data-ko="연락처">Contact</h3><p><span class="en-only">Engineering Building B, Room 212<br>50 Yonsei-ro, Seodaemun-gu<br>Seoul 03722, Republic of Korea</span><span class="ko-only" lang="ko">서울특별시 서대문구 연세로 50<br>연세대학교 공학관 B동 212호<br>우편번호 03722</span></p></div></div><nav class="footer-related" aria-label="Related links"><h3 data-ko="관련 사이트">Related Links</h3><div class="footer-related-links"><a href="https://www.yonsei.ac.kr/" target="_blank" rel="noopener noreferrer" data-ko="연세대학교 ↗">Yonsei University ↗</a><a href="https://mse.yonsei.ac.kr/mse/index.do" target="_blank" rel="noopener noreferrer" data-ko="연세대학교 신소재공학과 ↗">Yonsei Materials Science and Engineering ↗</a><a href="http://ymsebk.yonsei.ac.kr/index.php?mid=bk21&amp;m=0" target="_blank" rel="noopener noreferrer" data-ko="신소재공학과 BK21 사업단 ↗">MSE BK21 Program ↗</a></div></nav><div class="copyright" data-ko="ANML21 · 연세대학교">ANML21 · Yonsei University</div></div></footer>
 <script>
 window.ANMLLanguage.initialize();
@@ -326,7 +416,22 @@ window.ANMLLanguage.initialize();
 <script src="site-content.js?v=2" data-page="home"></script>
 <script>
 (async()=>{try{await window.ANMLContentReady;
-if(window.ANMLContent){ANMLContent.render(document.getElementById("recent-publications"),"publications",3);ANMLContent.render(document.getElementById("recent-news"),"news",3);}
+if(window.ANMLContent){ANMLContent.render(document.getElementById("recent-publications"),"publications",3);ANMLContent.render(document.getElementById("recent-news"),"news",3);
+const papers=ANMLContent.publications||[];
+document.getElementById('home-paper-count').textContent=papers.filter(p=>p.status==='published').length.toLocaleString('en-US');
+const target=document.getElementById('home-featured-papers');
+const picks=papers.filter(p=>['published','in press'].includes(p.status)&&typeof p.cover==='string'&&/^covers\/[a-zA-Z0-9_.-]+\.(webp|png|jpe?g)$/i.test(p.cover)).sort((a,b)=>b.num-a.num).slice(0,3);
+if(picks.length){target.replaceChildren();for(const p of picks){
+const card=document.createElement('article');card.className='featured-paper';
+const href=typeof p.url==='string'&&/^https?:\/\//i.test(p.url)?p.url:'section.html?view=paper#paper-'+p.num;
+function link(cls){const a=document.createElement('a');a.className=cls;a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
+const imageLink=link('featured-image');imageLink.setAttribute('aria-label',p.title);const img=document.createElement('img');img.src=p.cover;img.alt='';img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>imageLink.hidden=true,{once:true});imageLink.append(img);
+const copy=document.createElement('div');copy.className='featured-copy';const journal=document.createElement('p');journal.className='featured-journal';journal.textContent=[p.journal,p.year].filter(Boolean).join(' · ');const title=document.createElement('h3');const titleLink=link('');ANMLContent.renderTitle(titleLink,p);title.append(titleLink);copy.append(journal,title);
+if(p.note){const note=document.createElement('p');note.className='featured-note';note.textContent=p.note;copy.append(note)}
+const more=link('featured-read');more.textContent='Read publication ↗';more.dataset.ko='논문 보기 ↗';copy.append(more);card.append(imageLink,copy);target.append(card)
+}}else{document.getElementById('featured-research').hidden=true;}
+fetch('https://raw.githubusercontent.com/ANML21/anml21.github.io/main/scholar-metrics.json',{cache:'no-cache',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Metrics unavailable');return r.json()}).then(d=>{if(d.author_id!=='W7ATlgIAAAAJ'||!Number.isSafeInteger(d.citations)||!Number.isSafeInteger(d.h_index)||d.h_index<=0||d.citations<d.h_index)throw Error('Invalid metrics');document.getElementById('home-citations').textContent=d.citations.toLocaleString('en-US');document.getElementById('home-h-index').textContent=d.h_index.toLocaleString('en-US')}).catch(()=>{document.getElementById('home-citations').title=document.getElementById('home-h-index').title='Google Scholar metrics not available'});
+}
 }catch(error){console.error(error);for(const id of ['recent-publications','recent-news']){const e=document.getElementById(id);if(e)e.textContent='Unable to load records. Please refresh.'}}
 
 (()=>{const menu=document.querySelector('.menu'),nav=document.getElementById('nav-links'),buttons=[...document.querySelectorAll('[data-language]')],strings=[...document.querySelectorAll('[data-ko]')],groups=[...nav.querySelectorAll('.nav-group')],desktop=window.matchMedia('(min-width:821px) and (hover:hover)');strings.forEach(el=>{if(!Object.hasOwn(el.dataset,'en'))el.dataset.en=el.textContent});
