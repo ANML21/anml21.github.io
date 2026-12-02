@@ -447,6 +447,23 @@ header.top .brand-divider{display:block;width:1px;height:44px;background:#d8e0e5
 #home .featured-grid[data-count="2"]{grid-template-rows:auto}
 #home .featured-grid[data-count="2"] .featured-paper:first-child{grid-row:auto}
 </style>
+<style id="home-slideshow-layout">
+#home .home-slideshow{position:relative;overflow:hidden;touch-action:pan-y;background:#f3f6f7}
+#home .home-slide-track{display:flex;transition:transform .55s cubic-bezier(.22,.61,.36,1);will-change:transform}
+#home .home-slide{display:block;flex:0 0 100%;min-width:0}
+#home .home-slide-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:38px;display:grid;place-items:center;border:0;background:rgba(15,49,64,.72);color:#fff;cursor:pointer;z-index:1;padding:0;border-radius:3px}
+#home .home-slide-arrow.prev{left:9px}#home .home-slide-arrow.next{right:9px}
+#home .home-slide-arrow::before{content:"";width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:4px}
+#home .home-slide-arrow.prev::before{transform:rotate(-135deg);margin-right:0;margin-left:4px}
+#home .home-slide-arrow:hover{background:#0f3140}
+#home .home-slide-dots{display:flex;align-items:center;justify-content:center;gap:3px;margin:6px 0 0}
+#home .home-slide-dot{display:grid;place-items:center;background:transparent;border:0;width:20px;height:24px;padding:0;cursor:pointer;color:#b2c3c6}
+#home .home-slide-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#home .home-slide-dot.active{color:#167c7a}
+#home .home-slide-pause{font-size:.8rem;color:#49616b;background:transparent;border:0;padding:3px 8px;cursor:pointer}
+#home .home-slide-arrow:focus-visible,#home .home-slide-dot:focus-visible,#home .home-slide-pause:focus-visible{outline:2px solid #167c7a;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#home .home-slide-track{transition:none}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="brand brand-dual" href="index.html" aria-label="ANML21 · Defectronics Energy Materials — Home"><img class="brand-lockup" src="anml21-logo-refined.svg" width="2048" height="570" alt=""><span class="brand-divider" aria-hidden="true"></span><img class="brand-dem" src="dem-logo.svg" width="208" height="68" alt="Defectronics Energy Materials"></a><nav class="links" id="nav-links" aria-label="Main navigation"><a class="nav-single" href="section.html?view=introduction" data-ko="연구실 소개">Introduction</a><a class="nav-single" href="section.html?view=research" data-ko="연구 분야">Research field</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-2"><span data-ko="구성원">Members</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-2" hidden><a href="section.html?view=professor" data-ko="교수">Professor</a><a href="section.html?view=research-professor" data-ko="연구교수">Research professor</a><a href="section.html?view=postdoc" data-ko="박사후연구원">Postdoc</a><a href="section.html?view=student" data-ko="학생">Student</a><a href="section.html?view=researcher" data-ko="연구원">Researcher</a><a href="section.html?view=alumni" data-ko="졸업생">Alumni</a></div></div><a class="nav-single" href="section.html?view=facilities" data-ko="연구 시설">Facilities</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-4"><span data-ko="연구 실적">Publication</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-4" hidden><a href="section.html?view=paper" data-ko="논문">Paper</a><a href="section.html?view=patent" data-ko="특허">Patent</a><a href="section.html?view=international-conference" data-ko="국제 학회">International conference</a><a href="section.html?view=local-conference" data-ko="국내 학회">Local conference</a><a href="section.html?view=book" data-ko="저서">Book</a></div></div><a class="nav-single" href="section.html?view=lecture" data-ko="강의">Teaching</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-6"><span data-ko="게시판">Board</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-6" hidden><a href="section.html?view=news" data-ko="공지 및 소식">News</a><a href="section.html?view=gallery" data-ko="갤러리">Gallery</a><a href="section.html?view=seminar" data-ko="세미나 일정">Seminar schedule</a></div></div></nav><div class="nav-tools"><div class="language-switch" role="group" aria-label="Language"><button type="button" data-language="ko" aria-label="한국어" aria-pressed="false">KR</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-label="English" aria-pressed="true">EN</button></div><button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div></div></header>
@@ -521,14 +538,46 @@ for(const {p,c} of picks){
  const more=paperLink(p,'featured-read');more.textContent='Read publication ↗';more.dataset.ko='논문 보기 ↗';copy.append(more);card.append(copy);target.append(card)
 }
 if(!picks.length)document.getElementById('featured-research').hidden=true;
+function mountHomeSlideshow(preview,slides){
+ if(!preview||!slides.length)return;
+ const caption=preview.querySelector('.gallery-preview-caption span'),old=preview.querySelector(':scope > a');
+ const viewport=make('div','home-slideshow'),track=make('div','home-slide-track');viewport.setAttribute('role','region');viewport.setAttribute('aria-label','Research group photographs');viewport.append(track);
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const frames=slides.map((slide,i)=>{
+  const frame=make('a','home-slide');frame.href='section.html?view=gallery';frame.setAttribute('aria-label',slide.en||slide.ko||'Gallery');
+  const img=make('img');img.src=slide.image;img.alt=slide.en||slide.ko||'';img.loading=i===0?'eager':'lazy';img.decoding='async';frame.append(img);track.append(frame);return frame
+ });
+ old?.replaceWith(viewport);
+ let index=0,timer=null,paused=reduced.matches,hover=false,focused=false,pointer=null;
+ const dots=[],controls=make('div','home-slide-dots');
+ function setCaption(){if(!caption)return;caption.dataset.en=slides[index].en||slides[index].ko||'Gallery';caption.dataset.ko=slides[index].ko||slides[index].en||'갤러리';caption.textContent=document.documentElement.lang==='ko'?caption.dataset.ko:caption.dataset.en}
+ function show(i){index=(i+slides.length)%slides.length;track.style.transform='translateX(-'+(index*100)+'%)';frames.forEach((f,j)=>{f.tabIndex=j===index?0:-1;f.setAttribute('aria-hidden',String(j!==index))});dots.forEach((d,j)=>{d.classList.toggle('active',j===index);d.setAttribute('aria-current',String(j===index))});setCaption()}
+ function restart(){clearInterval(timer);if(slides.length>1&&!paused&&!hover&&!focused&&!document.hidden&&!reduced.matches)timer=setInterval(()=>show(index+1),5000)}
+ function manual(i){show(i);restart()}
+ function arrow(direction){const b=make('button','home-slide-arrow '+(direction<0?'prev':'next'));b.type='button';b.setAttribute('aria-label',direction<0?'Previous photo':'Next photo');b.addEventListener('click',()=>manual(index+direction));return b}
+ if(slides.length>1){
+  viewport.append(arrow(-1),arrow(1));
+  slides.forEach((_,i)=>{const dot=make('button','home-slide-dot');dot.type='button';dot.setAttribute('aria-label','Photo '+(i+1));dot.addEventListener('click',()=>manual(i));dots.push(dot);controls.append(dot)});
+  const pause=make('button','home-slide-pause');pause.type='button';function pauseLabel(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');pause.title=paused?'Play slideshow':'Pause slideshow'}pauseLabel();pause.addEventListener('click',()=>{paused=!paused;pauseLabel();restart()});controls.append(pause);preview.append(controls);
+  preview.addEventListener('mouseenter',()=>{hover=true;restart()});preview.addEventListener('mouseleave',()=>{hover=false;restart()});
+  preview.addEventListener('focusin',()=>{focused=true;restart()});preview.addEventListener('focusout',e=>{if(!preview.contains(e.relatedTarget)){focused=false;restart()}});
+  viewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(index+(e.key==='ArrowLeft'?-1:1))}});
+  viewport.addEventListener('touchstart',e=>{pointer=e.touches[0]?.clientX??null},{passive:true});viewport.addEventListener('touchend',e=>{if(pointer!==null){const dx=(e.changedTouches[0]?.clientX??pointer)-pointer;if(Math.abs(dx)>45)manual(index+(dx<0?1:-1));pointer=null}},{passive:true});viewport.addEventListener('touchcancel',()=>{pointer=null},{passive:true});
+  document.addEventListener('visibilitychange',restart);reduced.addEventListener?.('change',()=>{paused=reduced.matches;pauseLabel();restart()})
+ }
+ show(0);restart()
+}
 if(homeConfig.gallery){
- const preview=document.querySelector('.home-gallery-preview'),img=preview?.querySelector('img'),caption=preview?.querySelector('.gallery-preview-caption span');
- if(homeConfig.gallery.enabled===false){if(preview)preview.hidden=true}
- else if(homeConfig.gallery.albumId){
-  const albums=await read('data/gallery.json').catch(()=>null);
-  if(albums){const album=albums.find(a=>String(a.id)===String(homeConfig.gallery.albumId));
-   const chosen=album?.images?.includes(homeConfig.gallery.image)?homeConfig.gallery.image:album?.images?.[0];
-   if(img&&safeImage(chosen)){img.src=chosen;if(caption){caption.textContent=album.titleEn||album.titleKo||'Gallery';caption.dataset.ko=album.titleKo||album.titleEn||'갤러리'}}else if(preview)preview.hidden=true;
+ const preview=document.querySelector('.home-gallery-preview'),g=homeConfig.gallery;
+ if(g.enabled===false){if(preview)preview.hidden=true}
+ else{
+  const requested=Array.isArray(g.photos)?g.photos.slice(0,10):g.albumId?[{albumId:g.albumId,image:g.image||''}]:[];
+  if(requested.length){
+   const albums=await read('data/gallery.json').catch(()=>null);
+   if(albums){const slides=[],seen=new Set();
+    for(const r of requested){const album=albums.find(a=>String(a.id)===String(r.albumId)),image=r.image?(album?.images?.includes(r.image)?r.image:''):album?.images?.[0];if(!safeImage(image)||seen.has(image))continue;seen.add(image);slides.push({image,en:album.titleEn||album.titleKo||'Gallery',ko:album.titleKo||album.titleEn||'갤러리'})}
+    if(slides.length)mountHomeSlideshow(preview,slides);else if(preview)preview.hidden=true;
+   }
   }
  }
 }
