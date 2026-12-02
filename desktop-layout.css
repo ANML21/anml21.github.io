@@ -1,9 +1,36 @@
-/* Shared desktop design tokens for all public pages.
-   Every role uses the same type size regardless of the page.
-   Existing mobile/tablet rules are preserved. */
+/* Shared page width for the header, homepage, section pages and footer. */
+:root {
+  --max: 1360px;
+  --page-gutter: 18px;
+}
+.wrap {
+  width: min(var(--max), calc(100% - 2 * var(--page-gutter)));
+  margin-inline: auto;
+}
+@media (min-width: 691px) {
+  :root { --page-gutter: 22px; }
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 25px;
+  padding-top: 28px;
+}
+.detail-side[hidden] { display: none; }
+
+@media (min-width: 821px) {
+  .detail-layout { padding-top: 45px; }
+  .detail-layout:has(> .detail-side:not([hidden])) {
+    grid-template-columns: clamp(170px, 18vw, 220px) minmax(0, 1fr);
+    gap: clamp(28px, 3.4vw, 48px);
+  }
+}
+
+/* Shared desktop typography and component sizing. */
 @media (min-width: 901px) {
   :root {
-    --max: 1360px;
+    --page-gutter: 44px;
     --type-page: 3rem;         /* 48px */
     --type-section: 2rem;      /* 32px */
     --type-subsection: 1.5rem; /* 24px */
@@ -14,54 +41,6 @@
     --type-caption: .875rem;   /* 14px */
   }
 
-  /* Shared geometry: unchanged from the previous width adjustment. */
-  /* Shared outer width; grouped pages use a fixed left sidebar. */
-  .wrap, .detail-page .detail-hero .wrap,
-  .detail-page .detail-layout {
-    width: min(var(--max),calc(100% - 88px));
-    max-width: var(--max);
-    margin-inline: auto;
-  }
-  .detail-page .detail-layout,
-  .introduction-page .detail-layout, .lecture-page .detail-layout,
-  .research-page .detail-layout, .facilities-page .detail-layout {
-    display: block;
-    max-width: var(--max);
-    padding-top: 45px;
-  }
-  .detail-page .detail-content {
-    display: block;
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    margin: 0;
-  }
-  /* All visible group menus use the same left sidebar on desktop.
-     Standalone pages with a hidden menu retain the full content width. */
-  .detail-page .detail-layout:has(> .detail-side:not([hidden])) {
-    display: grid;
-    grid-template-columns: 220px minmax(0,1fr);
-    gap: 48px;
-    align-items: stretch;
-  }
-  .detail-page .detail-side:not([hidden]) {
-    display: block;
-    width: 100%;
-    border: 0;
-    border-right: 1px solid var(--line);
-    padding: 0 22px 0 0;
-    margin: 0;
-  }
-  .detail-page .detail-side[hidden] { display: none; }
-  .detail-page .detail-side h2 { display: block; margin-bottom: 15px; }
-  .detail-page .detail-side a {
-    display: block;
-    padding: 11px 9px;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-    line-height: 1.5;
-  }
   /* No separate width cap on paragraphs or teaching content. */
   .detail-page .detail-content p,
   .lecture-page .lecture-section p { max-width: none; }
