@@ -449,8 +449,8 @@ header.top .brand-divider{display:block;width:1px;height:44px;background:#d8e0e5
 </style>
 <style id="home-slideshow-layout">
 #home .home-slideshow{position:relative;overflow:hidden;touch-action:pan-y;background:#f3f6f7}
-#home .home-slide-track{display:flex;transition:transform .55s cubic-bezier(.22,.61,.36,1);will-change:transform}
-#home .home-slide{display:block;flex:0 0 100%;min-width:0}
+#home .home-slide-track{display:flex;width:100%;min-width:0;transition:transform .55s cubic-bezier(.22,.61,.36,1);will-change:transform}
+#home .home-slide{display:block;flex:0 0 100%;width:100%;min-width:0;max-width:100%}
 #home .home-slide-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:38px;display:grid;place-items:center;border:0;background:rgba(15,49,64,.72);color:#fff;cursor:pointer;z-index:1;padding:0;border-radius:3px}
 #home .home-slide-arrow.prev{left:9px}#home .home-slide-arrow.next{right:9px}
 #home .home-slide-arrow::before{content:"";width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:4px}
@@ -498,7 +498,17 @@ const eligible=p=>['published','in press'].includes(p.status);
 const safeImage=v=>typeof v==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(webp|png|jpe?g)$/i.test(v);
 const make=(tag,cls='',value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e};
 const bilingual=(tag,cls,en,ko)=>{const e=make(tag,cls,en);e.dataset.ko=ko||en;return e};
-const read=async(path)=>{const r=await fetch(path,{cache:'no-cache',signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error('Cannot load '+path);return r.json()};
+const read=async(path)=>{
+ // CMS edits may not trigger a Pages rebuild immediately. Read current main data first,
+ // just as the publication loader does, and retain the deployed copy as a fallback.
+ const urls=['https://raw.githubusercontent.com/ANML21/anml21.github.io/main/'+path,path];
+ for(const url of urls){
+  try{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
+   try{const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(path==='data/gallery.json'&&!Array.isArray(data))throw Error('Invalid gallery');if(path==='data/professor.json'&&(!data||typeof data!=='object'||Array.isArray(data)))throw Error('Invalid professor data');return data}finally{clearTimeout(timer)}
+  }catch(error){console.warn('Homepage data fallback:',url,error)}
+ }
+ throw Error('Cannot load '+path)
+};
 const homeConfig=await read('data/professor.json').then(p=>p.homepage||{}).catch(()=>({}));
 const latestPapers=papers.filter(eligible).sort((a,b)=>b.num-a.num);
 const latestNews=news.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -548,22 +558,22 @@ function mountHomeSlideshow(preview,slides){
   const img=make('img');img.src=slide.image;img.alt=slide.en||slide.ko||'';img.loading=i===0?'eager':'lazy';img.decoding='async';frame.append(img);track.append(frame);return frame
  });
  old?.replaceWith(viewport);
- let index=0,timer=null,paused=reduced.matches,hover=false,focused=false,pointer=null;
+ let index=0,timer=null,paused=false,hover=false,focused=false,pointer=null;
  const dots=[],controls=make('div','home-slide-dots');
  function setCaption(){if(!caption)return;caption.dataset.en=slides[index].en||slides[index].ko||'Gallery';caption.dataset.ko=slides[index].ko||slides[index].en||'갤러리';caption.textContent=document.documentElement.lang==='ko'?caption.dataset.ko:caption.dataset.en}
  function show(i){index=(i+slides.length)%slides.length;track.style.transform='translateX(-'+(index*100)+'%)';frames.forEach((f,j)=>{f.tabIndex=j===index?0:-1;f.setAttribute('aria-hidden',String(j!==index))});dots.forEach((d,j)=>{d.classList.toggle('active',j===index);d.setAttribute('aria-current',String(j===index))});setCaption()}
- function restart(){clearInterval(timer);if(slides.length>1&&!paused&&!hover&&!focused&&!document.hidden&&!reduced.matches)timer=setInterval(()=>show(index+1),5000)}
+ function restart(){clearInterval(timer);if(slides.length>1&&!paused&&!hover&&!focused&&!document.hidden)timer=setInterval(()=>show(index+1),5000)}
  function manual(i){show(i);restart()}
  function arrow(direction){const b=make('button','home-slide-arrow '+(direction<0?'prev':'next'));b.type='button';b.setAttribute('aria-label',direction<0?'Previous photo':'Next photo');b.addEventListener('click',()=>manual(index+direction));return b}
  if(slides.length>1){
   viewport.append(arrow(-1),arrow(1));
   slides.forEach((_,i)=>{const dot=make('button','home-slide-dot');dot.type='button';dot.setAttribute('aria-label','Photo '+(i+1));dot.addEventListener('click',()=>manual(i));dots.push(dot);controls.append(dot)});
   const pause=make('button','home-slide-pause');pause.type='button';function pauseLabel(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');pause.title=paused?'Play slideshow':'Pause slideshow'}pauseLabel();pause.addEventListener('click',()=>{paused=!paused;pauseLabel();restart()});controls.append(pause);preview.append(controls);
-  preview.addEventListener('mouseenter',()=>{hover=true;restart()});preview.addEventListener('mouseleave',()=>{hover=false;restart()});
+  preview.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;restart()}});preview.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;restart()}});
   preview.addEventListener('focusin',()=>{focused=true;restart()});preview.addEventListener('focusout',e=>{if(!preview.contains(e.relatedTarget)){focused=false;restart()}});
   viewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(index+(e.key==='ArrowLeft'?-1:1))}});
   viewport.addEventListener('touchstart',e=>{pointer=e.touches[0]?.clientX??null},{passive:true});viewport.addEventListener('touchend',e=>{if(pointer!==null){const dx=(e.changedTouches[0]?.clientX??pointer)-pointer;if(Math.abs(dx)>45)manual(index+(dx<0?1:-1));pointer=null}},{passive:true});viewport.addEventListener('touchcancel',()=>{pointer=null},{passive:true});
-  document.addEventListener('visibilitychange',restart);reduced.addEventListener?.('change',()=>{paused=reduced.matches;pauseLabel();restart()})
+  document.addEventListener('visibilitychange',restart);reduced.addEventListener?.('change',restart)
  }
  show(0);restart()
 }
