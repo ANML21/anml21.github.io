@@ -1,0 +1,75 @@
+name: Backup website to Google Drive
+on:
+  schedule:
+    - cron: '15 18 * * 6'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: anml-drive-backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check backup configuration
+        id: configured
+        env:
+          RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
+        shell: bash
+        run: |
+          if [[ -z "$RCLONE_CONFIG" ]]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Google Drive backup is not configured. Add the RCLONE_CONFIG repository secret."
+            echo "Google Drive backup not configured." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.configured.outputs.ready == 'true'
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install rclone
+        if: steps.configured.outputs.ready == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y rclone
+      - name: Back up and verify
+        if: steps.configured.outputs.ready == 'true'
+        env:
+          RCLONE_CONFIG: ${{ secrets.RCLONE_CONFIG }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cfg="$RUNNER_TEMP/anml-rclone.conf"
+          work="$(mktemp -d "$RUNNER_TEMP/anml-backup.XXXXXX")"
+          trap 'rm -f "$cfg"; rm -rf "$work"' EXIT
+          printf '%s\n' "$RCLONE_CONFIG" > "$cfg"
+          unset RCLONE_CONFIG
+          rc() { rclone --config "$cfg" "$@"; }
+          sha="$(git rev-parse HEAD)"
+          stamp="$(TZ=Asia/Seoul date +%F)"
+          root="anml:ANML21-Backups"
+          rc mkdir "$root"
+          # A verified completion marker prevents duplicate backups of unchanged main.
+          completed="$(rc lsf "$root" --recursive --files-only --include "*/complete-$sha.txt")"
+          if [[ -n "$completed" ]]; then
+            echo "A verified backup already exists for $sha." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          dest="$root/${stamp}_${sha:0:12}"
+          git archive --format=zip --prefix=ANML21/ --output="$work/website.zip" HEAD
+          git bundle create "$work/main-history.bundle" refs/heads/main
+          git bundle verify "$work/main-history.bundle"
+          unzip -tq "$work/website.zip"
+          printf 'Repository: ANML21/anml21.github.io\nBranch: main\nCommit: %s\nBackup date (KST): %s\n' "$sha" "$stamp" > "$work/manifest.txt"
+          (cd "$work" && sha256sum website.zip main-history.bundle manifest.txt > SHA256SUMS)
+          rc copy "$work" "$dest" --checksum --retries 3
+          rc check "$work" "$dest" --one-way
+          printf '%s\n' "$sha" > "$work/complete-$sha.txt"
+          rc copyto "$work/complete-$sha.txt" "$dest/complete-$sha.txt" --checksum
+          echo "Verified backup: ANML21-Backups/${stamp}_${sha:0:12}" >> "$GITHUB_STEP_SUMMARY"
