@@ -387,6 +387,14 @@ header.top .brand-divider{display:block;width:1px;height:44px;background:#d8e0e5
  #home .featured-paper:first-child .featured-image{height:230px}
  #home .featured-copy h3{font-size:1.02rem}
 }
+
+/* featured-height-balance: let the lead cover fill the height of both secondary articles. */
+@media(min-width:821px){
+ #home .featured-grid{grid-template-rows:auto auto;align-items:stretch}
+ #home .featured-paper:first-child{grid-template-rows:minmax(245px,1fr) auto;align-content:stretch;padding-bottom:16px}
+ #home .featured-paper:first-child .featured-image{position:relative;height:auto;min-height:clamp(245px,28vw,365px)}
+ #home .featured-paper:first-child .featured-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+}
 </style>
 </head>
 <body>
