@@ -214,7 +214,7 @@ async function readLatest(){
 function install(latest){records=latest.data;source=latest.src;sourceSha=latest.sha;splitCanActivate=latest.canActivate;$('activateSplit').hidden=!splitCanActivate;$('storageStatus').textContent=latest.legacy?'호환 모드 · 분리 파일과 동시 저장':latest.canActivate?'분리 파일 검증 완료 · 전환 버튼 또는 다음 저장 시 호환 파일 제거':'분리 데이터 모드 · 변경된 파일만 저장'}
 function normalize(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').replace(/\.\s*-/g,'.-').trim()}
 function renderList(){if(!records)return;const q=normalize($('query').value),status=$('filter').value;const list=records.publications.filter(p=>(!status||p.status===status)&&normalize([p.num,p.title,p.authors,p.journal,p.year].join(' ')).includes(q)).sort((a,b)=>b.num-a.num);$('stats').textContent='전체 '+records.publications.length+'편 · Published '+records.publications.filter(p=>p.status==='published').length+'편';$('matchCount').textContent=list.length+'건';const frag=document.createDocumentFragment();for(const p of list){const b=el('button','paper-row'+(selected===p.num?' selected':''));b.type='button';const meta=el('div','meta');meta.append(el('span','','#'+p.num+' · '+p.year),el('span','status',p.status));const name=el('span','name');renderTitle(name,p);b.append(meta,name,el('span','muted',p.journal||'—'));b.addEventListener('click',()=>choose(p.num));frag.append(b)}$('list').replaceChildren(frag)}
-function formatPaperCitation(value){return String(value??'').replace(/^(\d+)\s+\(/,'$1(')}
+function formatPaperCitation(value){return String(value??'').replace(/^(\d+)\s+\(/,'$1(').replace(/(^|,\s*)pp?(?:\.\s*|\s+)(?=\d)/gi,'$1')}
 function formatPaperDate(value){return String(value??'').replace(/[-/]/g,'.')}
 function values(){const fields=Object.fromEntries(fieldNames.map(k=>[k,$(k).value.trim()]));fields.date=fields.date.replace(/\./g,'-');fields.citation=formatPaperCitation(fields.citation);return {...fields,...collectTitle(),doi:normalizeDoi($('doi').value),doiAuto:$('doiAuto').checked,doiLocked:doiSyncFields.filter(doiLocked)}}
 function changed(){if(module==='system')return figureDraft.length>0;if(isSitePage(module))return sitePageChanged();if(module==='lectures')return lectureChanged();if(module==='seminars')return weeklyChanged();if(isBoard(module))return boardChanged();if(module==='archive')return archiveChanged();if(module==='professor')return piChanged();return module==='paper'?baseline!==null&&(JSON.stringify(values())!==baseline||!!coverData||coverRemoved):extraBaseline!==null&&(JSON.stringify(extraValues())!==extraBaseline||!!extraImageData||extraRemoved)}
@@ -345,7 +345,7 @@ function metadata(m){
  const print=validDateParts(m['published-print']),online=validDateParts(m['published-online']),published=validDateParts(m.published);
  const parts=print||online||published||validDateParts(m.issued);
  const shortJournal=cleanMetadata(m['short-container-title']?.[0]),fullJournal=cleanMetadata(m['container-title']?.[0]);
- const volume=cleanMetadata(m.volume),issue=cleanMetadata(m.issue),page=cleanMetadata(m.page||m['article-number']);
+ const volume=cleanMetadata(m.volume),issue=cleanMetadata(m.issue),page=cleanMetadata(m.page).replace(/^pp?(?:\.\s*|\s+)(?=\d)/i,'')||cleanMetadata(m['article-number']);
  let authors='';
  if(Array.isArray(m.author))authors=m.author.map(a=>a&&(
   cleanMetadata(a.name)||[authorInitials(a.given),cleanMetadata(a.family)].filter(Boolean).join(' ')

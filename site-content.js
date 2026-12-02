@@ -3,7 +3,7 @@
 const isHome=document.currentScript?.dataset.page==='home';const view=new URLSearchParams(location.search).get('view')||'introduction';const pageKeys={'paper':['publications'],'patent':['patent'],'international-conference':['international'],'local-conference':['local'],'book':['book'],'professor':['professor','publications','patent','international','local'],'news':['news'],'gallery':['gallery'],'seminar':['seminars'],'lecture':['professor'],'introduction':['professor'],'research':['professor'],'facilities':['professor'],'research-professor':['members'],'postdoc':['members'],'student':['members'],'researcher':['members'],'alumni':['members']};const keys=isHome?['publications','news']:(pageKeys[view]||[]);const records={};
 /* GitHub Actions commits made with GITHUB_TOKEN do not initiate a branch Pages build.
    Publication records are therefore read from main, with a local deployed fallback. */
-function formatPaperCitation(value){return String(value??'').replace(/^(\d+)\s+\(/,'$1(')}
+function formatPaperCitation(value){return String(value??'').replace(/^(\d+)\s+\(/,'$1(').replace(/(^|,\s*)pp?(?:\.\s*|\s+)(?=\d)/gi,'$1')}
 async function readPublicData(k){
  if(k==='publications'){
   try{

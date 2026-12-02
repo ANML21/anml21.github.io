@@ -32,7 +32,7 @@ function metadata(m){
  const print=validDateParts(m['published-print']),online=validDateParts(m['published-online']),published=validDateParts(m.published);
  const parts=print||online||published||validDateParts(m.issued);
  const shortJournal=cleanMetadata(m['short-container-title']?.[0]),fullJournal=cleanMetadata(m['container-title']?.[0]);
- const volume=cleanMetadata(m.volume),issue=cleanMetadata(m.issue),page=cleanMetadata(m.page||m['article-number']);
+ const volume=cleanMetadata(m.volume),issue=cleanMetadata(m.issue),page=cleanMetadata(m.page).replace(/^pp?(?:\.\s*|\s+)(?=\d)/i,'')||cleanMetadata(m['article-number']);
  let authors='';
  if(Array.isArray(m.author))authors=m.author.map(a=>a&&(
   cleanMetadata(a.name)||[authorInitials(a.given),cleanMetadata(a.family)].filter(Boolean).join(' ')
