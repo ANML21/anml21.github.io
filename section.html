@@ -666,7 +666,7 @@ if(p.journal){
   journal.textContent=p.impact?p.journal+' (IF='+p.impact+')':p.journal;
   citation.append(journal);
 }
-const dateLabel=window.ANMLContent.paperDate(p).replace(/^(\d{4})\.(\d{2})(?:\.(\d{2}))?$/,(_,year,month,day)=>[year,month,day].filter(Boolean).join('/'));
+const dateLabel=window.ANMLContent.paperDate(p);
 const bibliography=[p.citation,dateLabel,p.publisher].map(v=>String(v??'').trim()).filter(Boolean);
 if(bibliography.length) citation.append((citation.childNodes.length?', ':'')+bibliography.join(', '));
 if(p.status){
