@@ -3,10 +3,11 @@
   --font-scale: .9;
   --max: 1360px;
   --page-gutter: 18px;
+  --page-width: min(var(--max), calc(100% - 2 * var(--page-gutter)));
   font-size: calc(100% * var(--font-scale));
 }
 .wrap {
-  width: min(var(--max), calc(100% - 2 * var(--page-gutter)));
+  width: var(--page-width);
   margin-inline: auto;
 }
 @media (min-width: 691px) {
@@ -22,10 +23,20 @@
 .detail-side[hidden] { display: none; }
 
 @media (min-width: 821px) {
+  :root {
+    --sidebar-width: clamp(170px, 18vw, 220px);
+    --sidebar-gap: clamp(28px, 3.4vw, 48px);
+    --standalone-width: calc(var(--page-width) - var(--sidebar-width) - var(--sidebar-gap));
+  }
+
   .detail-layout { padding-top: 45px; }
   .detail-layout:has(> .detail-side:not([hidden])) {
-    grid-template-columns: clamp(170px, 18vw, 220px) minmax(0, 1fr);
-    gap: clamp(28px, 3.4vw, 48px);
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    gap: var(--sidebar-gap);
+  }
+  #home > section > .wrap,
+  .detail-layout:has(> .detail-side[hidden]) {
+    width: var(--standalone-width);
   }
 }
 
