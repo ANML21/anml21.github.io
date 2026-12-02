@@ -135,7 +135,7 @@ const repo='ANML21/anml21.github.io',branch='main';
 const fieldNames=['title','authors','journal','impact','status','year','date','citation','publisher','url','note'];
 const doiSyncFields=fieldNames.filter(k=>k!=='note');
 const paperStatusRank={submitted:0,revised:1,accepted:2,'in press':3,published:4};
-let pendingDoiLookup=null,lastDoiLookup='';
+let pendingDoiLookup=null,lastDoiLookup='',doiLookupTimer;
 function normalizeDoi(input){
  const value=String(input??'').trim().replace(/^doi:\s*/i,'');
  if(!/^https?:\/\/(?:dx\.)?doi\.org\//i.test(value))return value.toLowerCase();
@@ -153,6 +153,7 @@ function markDoiManual(k){
  updatePreview();
 }
 function cancelDoiLookup(){
+ clearTimeout(doiLookupTimer);
  const running=pendingDoiLookup;
  pendingDoiLookup=null;
  running?.controller.abort();
@@ -1040,10 +1041,12 @@ $('extraQuery').addEventListener('input',renderExtraList);$('extraFilter').addEv
 
 $('reload').addEventListener('click',reload);$('logout').addEventListener('click',logout);$('query').addEventListener('input',renderList);$('filter').addEventListener('change',renderList);$('add').addEventListener('click',()=>choose('new'));$('reset').addEventListener('click',()=>{if(discardOK())choose(selected,true)});$('save').addEventListener('click',()=>save());$('delete').addEventListener('click',()=>save(true));$('lookup').addEventListener('click',()=>lookup(true));$('coverFile').addEventListener('change',readCover);$('removeCover').addEventListener('click',()=>{resetCover();coverRemoved=!!current()?.cover;updatePreview()});for(const k of fieldNames)$(k).addEventListener('input',()=>markDoiManual(k));$('doi').addEventListener('input',event=>{
  const doi=normalizeDoi($('doi').value);
+ clearTimeout(doiLookupTimer);
  if(pendingDoiLookup&&pendingDoiLookup.doi!==doi)cancelDoiLookup();
  if(doi!==lastDoiLookup)lastDoiLookup='';
  updatePreview();
  if(event.inputType==='insertFromPaste')lookup();
+ else if(validDoi(doi)&&!lastDoiLookup)doiLookupTimer=setTimeout(lookup,750);
 });
 $('doi').addEventListener('change',()=>lookup());
 $('doi').addEventListener('keydown',event=>{
