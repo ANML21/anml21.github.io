@@ -124,7 +124,7 @@
   .introduction-page .intro-application p,
   .research-page .research-field-copy p,
   .research-page .research-overview,
-  .professor-page .professor-section p,
+  .professor-page .professor-section p:not(.professor-thesis),
   .lecture-page .lecture-section p,
   .detail-content .weekly-next>p,
   #home .hero .hero-description,
@@ -141,7 +141,7 @@
 
   /* Secondary content, lists, tables and text links. */
   .professor-contacts, .professor-jump, .professor-cv-row,
-  .professor-date, .professor-page .professor-thesis,
+  .professor-date,
   .professor-stat span,
   .members-page .member-degree, .member-detail,
   .facility-jump, .facility-spec,
