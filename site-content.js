@@ -3,6 +3,7 @@
 const isHome=document.currentScript?.dataset.page==='home';const view=new URLSearchParams(location.search).get('view')||'introduction';const pageKeys={'paper':['publications'],'patent':['patent'],'international-conference':['international'],'local-conference':['local'],'book':['book'],'professor':['professor','publications','patent','international','local'],'news':['news'],'gallery':['gallery'],'seminar':['seminars'],'lecture':['professor'],'introduction':['professor'],'research':['professor'],'facilities':['professor'],'research-professor':['members'],'postdoc':['members'],'student':['members'],'researcher':['members'],'alumni':['members']};const keys=isHome?['publications','news']:(pageKeys[view]||[]);const records={};
 /* GitHub Actions commits made with GITHUB_TOKEN do not initiate a branch Pages build.
    Publication records are therefore read from main, with a local deployed fallback. */
+function formatPaperCitation(value){return String(value??'').replace(/^(\d+)\s+\(/,'$1(')}
 async function readPublicData(k){
  if(k==='publications'){
   try{
@@ -15,7 +16,7 @@ async function readPublicData(k){
  }
  const r=await fetch(files[k],{cache:'no-cache'});if(!r.ok)throw Error('Unable to load '+files[k]);return r.json();
 }
-window.ANMLContentReady=Promise.all(keys.map(async k=>{const value=await readPublicData(k);if(['members','professor'].includes(k)?!value||typeof value!=='object'||Array.isArray(value):!Array.isArray(value))throw Error('Invalid data: '+files[k]);records[k]=value})).then(()=>{function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.date))}
+window.ANMLContentReady=Promise.all(keys.map(async k=>{const value=await readPublicData(k);if(['members','professor'].includes(k)?!value||typeof value!=='object'||Array.isArray(value):!Array.isArray(value))throw Error('Invalid data: '+files[k]);records[k]=k==='publications'?value.map(p=>({...p,citation:formatPaperCitation(p.citation)})):value})).then(()=>{function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.date))}
 function node(tag,text,ko){const e=document.createElement(tag);e.textContent=text;if(ko)e.dataset.ko=ko;return e}
 const titleScriptChars=new Map();
 for(const [tag,chars,plain] of [['sub','₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₔₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ','0123456789+-=()aeoxəhklmnpstijruv'],['sup','⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁱⁿ','0123456789+-=()in']]){Array.from(chars).forEach((ch,i)=>titleScriptChars.set(ch,{tag,text:Array.from(plain)[i]}))}
