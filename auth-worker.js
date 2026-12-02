@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v9';
+const BUILD = 'anml-auth-v10';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const REPO = 'ANML21/anml21.github.io';
@@ -208,6 +208,70 @@ async function saveContent(request,env,user){
 const ROOT_IMAGE=/^(?:Figure[1-5]|facility-\d+|member-(?:postdoc|student|researcher|research-professor)-\d+)\.(?:jpe?g|png|webp)$/i;
 const IMAGE_EXT=/\.(?:jpe?g|png|webp|gif|svg|ico)$/i;
 const COVER_FILE=/^covers\/[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp)$/i;
+const RESTORED_IMAGE=/^covers\/restored-[a-f0-9-]{36}\.(?:jpe?g|png|webp)$/;
+const isHistoryImage=path=>COVER_FILE.test(path)||ROOT_IMAGE.test(path);
+
+async function maintenanceHistory(token,params){
+ const path=params.get('path'),head=params.get('head'),page=params.get('page');
+ requireOK(DATA_PATHS.has(path)&&SHA.test(head||'')&&/^[1-9]\d{0,3}$/.test(page||''),'이력 조회 요청이 올바르지 않습니다.');
+ const query=new URLSearchParams({sha:head,path,per_page:'15',page});
+ const rows=await apiJSON(token,'/commits?'+query);
+ requireOK(Array.isArray(rows),'GitHub 이력 응답 오류',502);
+ return json(rows.map(row=>({
+  sha:row.sha,
+  commit:{message:row.commit?.message,author:{name:row.commit?.author?.name,date:row.commit?.author?.date},committer:{date:row.commit?.committer?.date}},
+  author:{login:row.author?.login}
+ })));
+}
+async function historyImageTree(token,sha){
+ requireOK(SHA.test(sha||''),'올바르지 않은 GitHub 버전입니다.');
+ const commit=await apiJSON(token,'/git/commits/'+sha);
+ requireOK(SHA.test(commit.tree?.sha),'GitHub 버전 확인 오류',502);
+ const result=await apiJSON(token,'/git/trees/'+commit.tree.sha+'?recursive=1');
+ requireOK(!result.truncated&&Array.isArray(result.tree),'이 버전의 이미지 목록을 안전하게 확인할 수 없습니다.',409);
+ const paths=result.tree.filter(f=>isHistoryImage(f.path));
+ return {
+  tree:commit.tree.sha,
+  occupied:new Set(paths.map(f=>f.path)),
+  images:paths.filter(f=>f.type==='blob'&&/^100(?:644|755)$/.test(f.mode)).map(f=>[f.path,f.sha])
+ };
+}
+async function maintenanceRestore(request,env,user){
+ const b=await readBody(request,3*1024*1024);
+ requireOK(SHA.test(b.head||'')&&SHA.test(b.source||'')&&b.source!==b.head&&
+  DATA_PATHS.has(b.path)&&Array.isArray(b.images)&&b.images.length<=500,'복원 요청 형식 오류');
+ validateJSON(b.path,b.content);
+ const token=await installationToken(env),ref=await apiJSON(token,'/git/ref/heads/main');
+ requireOK(ref.object?.sha===b.head,'비교 후 새 변경이 저장되었습니다. 최신 이력을 불러오고 다시 비교해 주세요.',409);
+ const tree=[{path:b.path,mode:'100644',type:'blob',content:b.content}];
+ let baseTree;
+ if(b.images.length){
+  const [now,then]=await Promise.all([historyImageTree(token,b.head),historyImageTree(token,b.source)]);
+  baseTree=now.tree;
+  const old=new Map(then.images),seen=new Set();
+  for(const copy of b.images){
+   requireOK(plain(copy)&&typeof copy.from==='string'&&typeof copy.to==='string'&&
+    isHistoryImage(copy.from)&&(copy.to===copy.from||RESTORED_IMAGE.test(copy.to))&&
+    !now.occupied.has(copy.to)&&!seen.has(copy.to)&&b.content.includes(JSON.stringify(copy.to)),'이미지 복원 경로가 올바르지 않습니다.');
+   const sha=old.get(copy.from);
+   requireOK(SHA.test(sha||''),'선택 버전에서 복원할 이미지를 찾을 수 없습니다.',409);
+   seen.add(copy.to);tree.push({path:copy.to,mode:'100644',type:'blob',sha});
+  }
+ }else{
+  const base=await apiJSON(token,'/git/commits/'+b.head);
+  baseTree=base.tree?.sha;
+ }
+ requireOK(SHA.test(baseTree||''),'복원 기준 버전 확인 오류',502);
+ const tr=await apiJSON(token,'/git/trees','POST',{base_tree:baseTree,tree});
+ requireOK(SHA.test(tr.sha||''),'GitHub 트리 저장 오류',502);
+ const label=typeof b.label==='string'?b.label.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,100):'';
+ const title='Restore '+b.path+(label?' · '+label:'')+' from '+b.source.slice(0,12);
+ const commit=await apiJSON(token,'/git/commits','POST',{message:title+'\n\nSource: '+b.source+'\nEditor: '+user.login+' (GitHub ID '+user.id+')',tree:tr.sha,parents:[b.head]});
+ requireOK(SHA.test(commit.sha||''),'GitHub 복원 커밋 응답 오류',502);
+ await apiJSON(token,'/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});
+ return json({sha:commit.sha,previous:b.head});
+}
+
 async function maintenanceScan(token){
  const ref=await apiJSON(token,'/git/ref/heads/main'),head=ref.object?.sha;
  requireOK(SHA.test(head),'저장소 버전 확인 실패',502);
@@ -335,6 +399,18 @@ export default {async fetch(request,env){
    const user=session?await identity(session.token,env):null;
    if(!user)return json({message:'로그인이 만료되었거나 관리자 권한이 없습니다.'},401);
    const endpoint=path.slice(4);
+   if(endpoint==='/maintenance/history'&&method==='GET'){
+    if(user.role!=='owner')return json({message:'총괄 관리자 전용 기능입니다.'},403);
+    return await maintenanceHistory(await installationToken(env),url.searchParams);
+   }
+   if(endpoint==='/maintenance/history-tree'&&method==='GET'){
+    if(user.role!=='owner')return json({message:'총괄 관리자 전용 기능입니다.'},403);
+    return json((await historyImageTree(await installationToken(env),url.searchParams.get('ref'))).images);
+   }
+   if(endpoint==='/maintenance/restore'&&method==='POST'&&!url.search){
+    if(user.role!=='owner'||request.headers.get('Origin')!==HOST)return json({message:'총괄 관리자 전용 기능입니다.'},403);
+    return await maintenanceRestore(request,env,user);
+   }
    if(endpoint==='/maintenance/scan'&&method==='GET'&&!url.search){
     if(user.role!=='owner')return json({message:'총괄 관리자 전용 기능입니다.'},403);
     return json(await maintenanceScan(await installationToken(env)));
