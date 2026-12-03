@@ -521,8 +521,8 @@
         }
       ],
       "approach": {
-        "en": "Defectronics-based Materials Design",
-        "ko": "디펙트로닉스 기반 소재 설계",
+        "en": "Defectronics-based Catalyst Design",
+        "ko": "디펙트로닉스 기반 촉매 설계",
         "foundation": {
           "en": "Precision control of lattice defects and local structures",
           "ko": "격자결함 및 국소구조 정밀 제어"
