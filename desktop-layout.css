@@ -75,11 +75,12 @@
 
   /* Navigation and recurring labels. */
   header.top #nav-links, header.top #nav-links .submenu a,
-  .detail-side a { font-size: var(--type-label); }
-  .detail-side h2, .detail-hero #detail-group { font-size: var(--type-item); }
+  .detail-side a { font-size:calc((var(--type-label)) * var(--site-font-nav,1)); }
+  .detail-side h2 { font-size: calc(var(--type-item) * var(--site-font-nav,1)); }
+  .detail-hero #detail-group { font-size: calc(var(--type-item) * var(--site-font-meta,1)); }
 
   /* Page heading: all detail pages. Homepage wordmark remains a display exception. */
-  .detail-page .detail-hero #detail-title { font-size: var(--type-page); }
+  .detail-page .detail-hero #detail-title { font-size:calc((var(--type-page)) * var(--site-font-display,1)); }
 
   /* Primary section headings and profile names. */
   .detail-content h2,
@@ -92,13 +93,13 @@
   .lecture-page .lecture-section h2,
   .lecture-page .detail-content .lecture-level-title,
   #home .section-head h2,
-  #home .people-summary .pi-info h3 { font-size: var(--type-section); }
+  #home .people-summary .pi-info h3 { font-size:calc((var(--type-section)) * var(--site-font-heading,1)); }
 
   /* Subsections and larger card headings. */
   .introduction-page .intro-section h3,
   .members-page .member-info h2,
   #home .hero .hero-fullname,
-  #home .card-body h3 { font-size: var(--type-subsection); }
+  #home .card-body h3 { font-size:calc((var(--type-subsection)) * var(--site-font-item,1)); }
 
   /* Individual records and card titles. */
   .detail-content .detail-card h3,
@@ -112,9 +113,9 @@
   .lecture-page .detail-content .lecture-card h3,
   .weekly-role-group .weekly-speaker>span:last-child,
   #home .home-updates .item h3,
-  .foot h3 { font-size: var(--type-item); }
+  .foot h3 { font-size:calc((var(--type-item)) * var(--site-font-item,1)); }
   .research-field-number, .research-page .research-field-number, .facility-number {
-    font-size: var(--type-item);
+    font-size:calc((var(--type-item)) * var(--site-font-item,1));
   }
 
   /* Main descriptive prose: one size and line height for every page. */
@@ -129,7 +130,7 @@
   .detail-content .weekly-next>p,
   #home .hero .hero-description,
   #home .card-body p,
-  #home .people-summary .pi-info p { font-size: var(--type-body); }
+  #home .people-summary .pi-info p { font-size:calc((var(--type-body)) * var(--site-font-body,1)); }
   .introduction-page .intro-section p,
   .introduction-page .intro-application p,
   .research-page .research-field-copy p,
@@ -157,7 +158,7 @@
   #home .section-head .section-more,
   #home .people-links,
   #home .people-summary .pi-info .people-role {
-    font-size: var(--type-secondary);
+    font-size:calc((var(--type-secondary)) * var(--site-font-meta,1));
   }
 
   /* Form controls, dates, record indices and metadata. */
@@ -174,7 +175,7 @@
   .alumni-table th, .lecture-page .detail-content .lecture-empty,
   #home .home-updates .item small, #home .hero .eyebrow,
   .foot p, .footer-related h3, .footer-related-links a {
-    font-size: var(--type-label);
+    font-size:calc((var(--type-label)) * var(--site-font-meta,1));
   }
 
   /* Compact auxiliary labels only. */
@@ -182,9 +183,14 @@
   .professor-stat small, .professor-page .professor-source-note,
   .research-page .research-image-unavailable,
   .facility-photo-fallback, .copyright {
-    font-size: var(--type-caption);
+    font-size:calc((var(--type-caption)) * var(--site-font-meta,1));
   }
   .professor-stat strong, .paper-metric strong, .archive-summary strong {
-    font-size: var(--type-section);
+    font-size:calc((var(--type-section)) * var(--site-font-heading,1));
   }
+}
+
+@media(min-width:901px){
+  .professor-jump,.facility-jump,.research-page .research-jump,.detail-page .detail-content .intro-next .textlink,.lecture-page .lecture-section .textlink {font-size:calc(var(--type-secondary) * var(--site-font-nav,1))}
+  .detail-content :is(.paper-controls,.news-controls)>div:not(.archive-invited-filter)>label,.detail-content :is(.paper-controls,.news-controls) :is(input[type="search"],select),.paper-control input,.paper-control select,.news-controls input,.news-controls select,.member-filters button,.footer-related-links a {font-size:calc(var(--type-label) * var(--site-font-nav,1))}
 }
