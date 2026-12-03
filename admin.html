@@ -1064,8 +1064,8 @@ function homeTextDefaults(base,saved){return Object.fromEntries(Object.entries(b
 const homeFontBasePx={display:49.68,heading:28.8,item:15.84,lead:20.88,body:14.4,label:14.4,meta:14.4,link:14.4,metric:44.64,metricLabel:15.84};
 const homeFontReferences={display:'메인 배너 제목 최대 크기',heading:'PC 섹션 제목',item:'최근 논문·소식 제목',lead:'메인 슬로건 최대 크기',body:'연구단 설명',label:'섹션 번호',meta:'최근 논문 서지정보',link:'이동 링크',metric:'연구 실적 숫자 최대 크기',metricLabel:'PC 연구 실적 항목명'};
 function homeContentDefaults(saved){const hero=homeTextDefaults(homeHeroDefaults,saved.hero),research=homeTextDefaults(homeResearchDefaults,saved.research);hero.image=safeCover(hero.image)||homeHeroDefaults.image;research.areas=(Array.isArray(saved.research?.areas)&&saved.research.areas.length?saved.research.areas:homeResearchDefaults.areas).slice(0,6).map(v=>homeTextDefaults({titleEn:'',titleKo:'',descriptionEn:'',descriptionKo:''},v));const fontPx=Object.fromEntries(homeFontGroups.map(([k])=>{const base=homeFontBasePx[k],px=saved.fontPx?.[k],legacy=saved.font?.[k];return [k,Number.isFinite(px)&&px>=8&&px<=100?px:Number.isInteger(legacy)&&legacy>=85&&legacy<=115?Number((base*legacy/100).toFixed(4)):base]}));return {hero,research,fontPx}}
-const homeLogoDefaults={lab:'anml21-logo-refined.svg',dem:'dem-logo-raleway.svg',symbol:'dem-logo-raleway.svg',homeSymbol:'dem-logo-raleway.svg'};
-function homeLogoSettings(saved){return Object.fromEntries(Object.keys(homeLogoDefaults).map(k=>[k,{img:safeCover(saved?.[k]?.img)||''}]))}
+const homeLogoDefaults={lab:'anml21-logo-refined.svg',dem:'dem-logo-raleway.svg',symbol:'dem-logo-raleway.svg'};
+function homeLogoSettings(saved){return Object.fromEntries(Object.keys(homeLogoDefaults).map(k=>[k,{img:safeCover(saved?.[k]?.img)||(k==='symbol'?safeCover(saved?.homeSymbol?.img):'')||''}]))}
 function homeDefaults(saved={}){
  const order=[...new Set([...(Array.isArray(saved.order)?saved.order.filter(x=>homeDefaultOrder.includes(x)):[]),...homeDefaultOrder])];
  const list=(c={})=>({mode:['auto','manual','pinned'].includes(c?.mode)?c.mode:'auto',count:Math.max(1,Math.min(6,Number.isInteger(c?.count)?c.count:3)),ids:Array.isArray(c?.ids)?[...new Set(c.ids.map(String))]:[],enabled:c?.enabled!==false});
@@ -1108,23 +1108,22 @@ async function prepareLogo(file){
  }finally{if(url)URL.revokeObjectURL(url);bitmap?.close?.()}
 }
 function renderHomeLogos(root){
- const b=homeBlock(root,'홈페이지 공통 로고','상단 로고, 메인 01 영역 심볼, 연구실 소개 심볼을 개별 관리합니다. SVG, PNG, JPG, WebP 파일을 고해상도 PNG로 변환하여 저장합니다. 투명 배경을 유지합니다. 원본 SVG는 별도로 보관하세요.');
+ const b=homeBlock(root,'홈페이지 공통 로고','상단 로고와 리더연구과제 공통 심볼을 개별 관리합니다. 메인 01 및 연구실 소개는 동일한 심볼을 사용합니다. SVG, PNG, JPG, WebP 파일을 고해상도 PNG로 변환하여 저장합니다. 투명 배경을 유지합니다. 원본 SVG는 별도로 보관하세요.');
  const logos=homeDraft.logos;
- for(const [key,label,hint] of [['lab','연구실 로고 (상단 왼쪽)','기존 가로형 로고와 비슷한 비율을 권장합니다.'],['dem','연구단 로고 (상단 오른쪽)','기존 가로형 심볼+문구 조합을 권장합니다.'],['homeSymbol','메인 01 · 리더연구과제 심볼','이 위치에만 적용됩니다. 상단 및 연구실 소개 로고와 독립적입니다. 투명 배경 정사각형 심볼을 권장합니다.'],['symbol','연구실 소개 · 리더연구과제 심볼','별도 이미지가 없으면 연구단 로고 왼쪽 부분을 사용합니다.']]){
+ for(const [key,label,hint] of [['lab','연구실 로고 (상단 왼쪽)','기존 가로형 로고와 비슷한 비율을 권장합니다.'],['dem','연구단 로고 (상단 오른쪽)','기존 가로형 심볼+문구 조합을 권장합니다.'],['symbol','리더연구과제 공통 심볼 (메인 01 · 연구실 소개)','두 위치에 동시에 적용되며 상단 로고와 독립적입니다. 투명 배경 정사각형 심볼을 권장합니다.']]){
   const card=el('div','home-config-feature');card.append(el('strong','',label),el('p','hint',hint));b.append(card);
-  const explicit=logos[key].img,derived=key==='symbol'&&!explicit,source=explicit||(derived?logos.dem.img:'');
+  const explicit=logos[key].img,source=explicit;
   if(source){
    const preview=el('img','home-config-preview');preview.alt=label+' 미리보기';preview.src=homeImages.get(source)?.data||source;
-   preview.style.background='#fff';preview.style.width=(key==='symbol'||key==='homeSymbol')?'80px':'260px';preview.style.height=(key==='symbol'||key==='homeSymbol')?'80px':'88px';
-   if(derived){preview.style.objectFit='cover';preview.style.objectPosition='left center'}
-   card.append(preview,el('p','hint',homeImages.has(source)?'새 이미지 · 저장 대기 중':(derived?'연구단 로고 자동 연동':'현재 등록된 이미지')));
+   preview.style.background='#fff';preview.style.width=key==='symbol'?'80px':'260px';preview.style.height=key==='symbol'?'80px':'88px';
+   card.append(preview,el('p','hint',homeImages.has(source)?'새 이미지 · 저장 대기 중':'현재 등록된 이미지'));
   }else{
    const link=el('a','','현재 기본 로고 보기');link.href='https://anml21.github.io/'+homeLogoDefaults[key];link.target='_blank';link.rel='noopener noreferrer';card.append(el('p','hint','현재 기본 SVG 사용'),link);
   }
   const file=el('input');file.type='file';file.accept='.svg,.png,.jpg,.jpeg,.webp';file.setAttribute('aria-label',label+' 변경');
   const lab=el('label','','이미지 교체');lab.append(file);card.append(lab);
   file.addEventListener('change',async()=>{const f=file.files[0];if(!f||busy)return;setBusy(true);try{const data=await prepareLogo(f),path='covers/research-admin-'+crypto.randomUUID()+'.png';homeImages.set(path,{path,data});logos[key].img=path;notify('로고 PNG 준비 완료 · '+Math.ceil(imageByteLength(data)/1000)+'KB','success')}catch(e){notify(e.message,'error')}finally{setBusy(false);renderHome()}});
-  card.append(homeButton(key==='symbol'?'연구단 로고에 자동 연동':'기본 로고 복원',()=>{logos[key].img='';renderHome()},!explicit));
+  card.append(homeButton('기본 로고 복원',()=>{logos[key].img='';renderHome()},!explicit));
  }
 }
 function renderHomeContent(root){
