@@ -1362,10 +1362,11 @@
     "hidden": [],
     "featured": null,
     "news": {
-      "mode": "auto",
+      "mode": "balanced",
       "count": 3,
       "ids": [],
-      "enabled": true
+      "enabled": true,
+      "highlightCount": 1
     },
     "recent": {
       "mode": "auto",
