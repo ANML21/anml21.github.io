@@ -8,7 +8,8 @@
   const original=img.getAttribute('src');
   const explicit=safe(logos?.[key]?.img);
   const path=explicit||(key==='symbol'?safe(logos?.dem?.img):'');
-  if(!path)return;
+  if(!path||img.dataset.brandApplied===path)return;
+  img.dataset.brandApplied=path;
   if(key==='symbol'&&explicit)img.classList.add('custom-brand-symbol');
   img.addEventListener('error',()=>{img.classList.remove('custom-brand-symbol');if(original)img.src=original},{once:true});
   img.src=path;
