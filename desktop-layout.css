@@ -1,3 +1,28 @@
+/* Six canonical font sizes. The administrator sets desktop CSS pixels; mobile uses one shared scale per role. */
+:root {
+  --site-px-display:43.2px;
+  --site-px-heading:28.8px;
+  --site-px-item:18px;
+  --site-px-body:17.1px;
+  --site-px-meta:15.3px;
+  --site-px-nav:14.4px;
+  --site-size-display:var(--site-px-display);
+  --site-size-heading:var(--site-px-heading);
+  --site-size-item:var(--site-px-item);
+  --site-size-body:var(--site-px-body);
+  --site-size-meta:var(--site-px-meta);
+  --site-size-nav:var(--site-px-nav);
+}
+@media(max-width:690px){
+  :root{
+    --site-size-display:calc(var(--site-px-display) * .75);
+    --site-size-heading:calc(var(--site-px-heading) * .8333333333);
+    --site-size-item:calc(var(--site-px-item) * .94);
+    --site-size-body:calc(var(--site-px-body) * .94);
+    --site-size-meta:calc(var(--site-px-meta) * .9);
+  }
+}
+
 /* Public typography and widths for the homepage and section pages. */
 :root {
   --font-scale: .9;
@@ -75,12 +100,12 @@
 
   /* Navigation and recurring labels. */
   header.top #nav-links, header.top #nav-links .submenu a,
-  .detail-side a { font-size:calc((var(--type-label)) * var(--site-font-nav,1)); }
-  .detail-side h2 { font-size: calc(var(--type-item) * var(--site-font-nav,1)); }
-  .detail-hero #detail-group { font-size: calc(var(--type-item) * var(--site-font-meta,1)); }
+  .detail-side a { font-size:var(--site-size-nav); }
+  .detail-side h2 { font-size:var(--site-size-nav); }
+  .detail-hero #detail-group { font-size:var(--site-size-meta); }
 
   /* Page heading: all detail pages. Homepage wordmark remains a display exception. */
-  .detail-page .detail-hero #detail-title { font-size:calc((var(--type-page)) * var(--site-font-display,1)); }
+  .detail-page .detail-hero #detail-title { font-size:var(--site-size-display); }
 
   /* Primary section headings and profile names. */
   .detail-content h2,
@@ -93,13 +118,13 @@
   .lecture-page .lecture-section h2,
   .lecture-page .detail-content .lecture-level-title,
   #home .section-head h2,
-  #home .people-summary .pi-info h3 { font-size:calc((var(--type-section)) * var(--site-font-heading,1)); }
+  #home .people-summary .pi-info h3 { font-size:var(--site-size-heading); }
 
   /* Subsections and larger card headings. */
   .introduction-page .intro-section h3,
   .members-page .member-info h2,
   #home .hero .hero-fullname,
-  #home .card-body h3 { font-size:calc((var(--type-subsection)) * var(--site-font-item,1)); }
+  #home .card-body h3 { font-size:var(--site-size-item); }
 
   /* Individual records and card titles. */
   .detail-content .detail-card h3,
@@ -113,9 +138,9 @@
   .lecture-page .detail-content .lecture-card h3,
   .weekly-role-group .weekly-speaker>span:last-child,
   #home .home-updates .item h3,
-  .foot h3 { font-size:calc((var(--type-item)) * var(--site-font-item,1)); }
+  .foot h3 { font-size:var(--site-size-item); }
   .research-field-number, .research-page .research-field-number, .facility-number {
-    font-size:calc((var(--type-item)) * var(--site-font-item,1));
+    font-size:var(--site-size-meta);
   }
 
   /* Main descriptive prose: one size and line height for every page. */
@@ -130,7 +155,7 @@
   .detail-content .weekly-next>p,
   #home .hero .hero-description,
   #home .card-body p,
-  #home .people-summary .pi-info p { font-size:calc((var(--type-body)) * var(--site-font-body,1)); }
+  #home .people-summary .pi-info p { font-size:var(--site-size-body); }
   .introduction-page .intro-section p,
   .introduction-page .intro-application p,
   .research-page .research-field-copy p,
@@ -158,7 +183,7 @@
   #home .section-head .section-more,
   #home .people-links,
   #home .people-summary .pi-info .people-role {
-    font-size:calc((var(--type-secondary)) * var(--site-font-meta,1));
+    font-size:var(--site-size-meta);
   }
 
   /* Form controls, dates, record indices and metadata. */
@@ -175,7 +200,7 @@
   .alumni-table th, .lecture-page .detail-content .lecture-empty,
   #home .home-updates .item small, #home .hero .eyebrow,
   .foot p, .footer-related h3, .footer-related-links a {
-    font-size:calc((var(--type-label)) * var(--site-font-meta,1));
+    font-size:var(--site-size-meta);
   }
 
   /* Compact auxiliary labels only. */
@@ -183,14 +208,14 @@
   .professor-stat small, .professor-page .professor-source-note,
   .research-page .research-image-unavailable,
   .facility-photo-fallback, .copyright {
-    font-size:calc((var(--type-caption)) * var(--site-font-meta,1));
+    font-size:var(--site-size-meta);
   }
   .professor-stat strong, .paper-metric strong, .archive-summary strong {
-    font-size:calc((var(--type-section)) * var(--site-font-heading,1));
+    font-size:var(--site-size-heading);
   }
 }
 
 @media(min-width:901px){
-  .professor-jump,.facility-jump,.research-page .research-jump,.detail-page .detail-content .intro-next .textlink,.lecture-page .lecture-section .textlink {font-size:calc(var(--type-secondary) * var(--site-font-nav,1))}
-  .detail-content :is(.paper-controls,.news-controls)>div:not(.archive-invited-filter)>label,.detail-content :is(.paper-controls,.news-controls) :is(input[type="search"],select),.paper-control input,.paper-control select,.news-controls input,.news-controls select,.member-filters button,.footer-related-links a {font-size:calc(var(--type-label) * var(--site-font-nav,1))}
+  .professor-jump,.facility-jump,.research-page .research-jump,.detail-page .detail-content .intro-next .textlink,.lecture-page .lecture-section .textlink {font-size:var(--site-size-nav)}
+  .detail-content :is(.paper-controls,.news-controls)>div:not(.archive-invited-filter)>label,.detail-content :is(.paper-controls,.news-controls) :is(input[type="search"],select),.paper-control input,.paper-control select,.news-controls input,.news-controls select,.member-filters button,.footer-related-links a {font-size:var(--site-size-nav)}
 }
