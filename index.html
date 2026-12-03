@@ -581,7 +581,13 @@ if(Array.isArray(researchSettings.areas)&&researchSettings.areas.length>=1&&rese
  const list=document.querySelector('.research-editorial-list');list.replaceChildren();
  researchSettings.areas.forEach((v,i)=>{const row=make('article','research-editorial-row'),n=make('span','research-index',String(i+1).padStart(2,'0')),copy=make('div','card-body'),title=bilingual('h3','',v.titleEn,v.titleKo),description=bilingual('p','',v.descriptionEn,v.descriptionKo),link=make('a','research-row-link'),arrow=make('span','','↗');n.setAttribute('aria-hidden','true');arrow.setAttribute('aria-hidden','true');link.href='section.html?view=research&tab=general';link.setAttribute('aria-label','Explore research');link.append(arrow);copy.append(title,description);row.append(n,copy,link);list.append(row)})
 }
-for(const key of ["display","heading","item","lead","body","label","meta","link","metric","metricLabel"]){const v=homeConfig.font?.[key];if(Number.isInteger(v)&&v>=85&&v<=115)document.getElementById('home').style.setProperty('--home-font-'+key,String(v/100))}
+// Fixed reference sizes in CSS px, based on the existing 14.4px root at default browser settings.
+const homeFontBasePx={display:49.68,heading:28.8,item:15.84,lead:20.88,body:14.4,label:14.4,meta:14.4,link:14.4,metric:44.64,metricLabel:15.84};
+for(const [key,base] of Object.entries(homeFontBasePx)){
+ const px=homeConfig.fontPx?.[key],legacy=homeConfig.font?.[key];
+ const scale=Number.isFinite(px)&&px>=8&&px<=100?px/base:Number.isInteger(legacy)&&legacy>=85&&legacy<=115?legacy/100:1;
+ document.getElementById('home').style.setProperty('--home-font-'+key,String(scale));
+}
 
 const latestPapers=papers.filter(eligible).sort((a,b)=>b.num-a.num);
 const latestNews=news.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
