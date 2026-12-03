@@ -27,7 +27,7 @@
   for(const [key,base] of Object.entries(bases)){
    const v=config.fontSitePx?.[key], [oldKey,oldBase]=legacy[key],oldPx=config.fontPx?.[oldKey],oldPercent=config.font?.[oldKey];
    const scale=Number.isFinite(v)&&v>=8&&v<=100?v/base:Number.isFinite(oldPx)&&oldPx>=8&&oldPx<=100?oldPx/oldBase:Number.isInteger(oldPercent)&&oldPercent>=85&&oldPercent<=115?oldPercent/100:1;
-   document.documentElement.style.setProperty('--site-font-'+key,String(scale));
+   document.documentElement.style.setProperty('--site-px-'+key,Number((base*scale).toFixed(4))+'px');
   }
  });
  window.ANMLBrandReady=settings.then(config=>config.logos||{});
