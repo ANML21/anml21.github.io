@@ -1071,8 +1071,12 @@ const homeLogoDefaults={lab:'anml21-logo-refined.svg',dem:'dem-logo-raleway.svg'
 function homeLogoSettings(saved){return Object.fromEntries(Object.keys(homeLogoDefaults).map(k=>[k,{img:safeCover(saved?.[k]?.img)||(k==='symbol'?safeCover(saved?.homeSymbol?.img):'')||''}]))}
 function homeDefaults(saved={}){
  const order=[...new Set([...(Array.isArray(saved.order)?saved.order.filter(x=>homeDefaultOrder.includes(x)):[]),...homeDefaultOrder])];
- const list=(c={})=>({mode:['auto','manual','pinned'].includes(c?.mode)?c.mode:'auto',count:Math.max(1,Math.min(6,Number.isInteger(c?.count)?c.count:3)),ids:Array.isArray(c?.ids)?[...new Set(c.ids.map(String))]:[],enabled:c?.enabled!==false});
- return {version:1,...homeContentDefaults(saved),logos:homeLogoSettings(saved.logos),order,hidden:Array.isArray(saved.hidden)?saved.hidden.filter(x=>homeDefaultOrder.includes(x)):[],featured:Array.isArray(saved.featured)?saved.featured.slice(0,3).map(x=>({num:Number(x.num),image:x.image||'',titleEn:x.titleEn||'',titleKo:x.titleKo||'',noteEn:x.noteEn||'',noteKo:x.noteKo||''})):null,news:list(saved.news),recent:list(saved.recent),gallery:{enabled:saved.gallery?.enabled!==false,photos:Array.isArray(saved.gallery?.photos)?saved.gallery.photos.slice(0,10).map(r=>({albumId:String(r.albumId||''),image:r.image||''})):saved.gallery?.albumId?[{albumId:String(saved.gallery.albumId),image:saved.gallery.image||homeAlbums().find(a=>String(a.id)===String(saved.gallery.albumId))?.images?.[0]||''}]:[]}}
+ const list=(c={},isNews=false)=>{
+  const count=Math.max(1,Math.min(6,Number.isInteger(c?.count)?c.count:3));
+  const modes=isNews?['balanced','auto','highlight','lab','manual','pinned']:['auto','manual','pinned'];
+  return {mode:modes.includes(c?.mode)?c.mode:isNews?'balanced':'auto',count,ids:Array.isArray(c?.ids)?[...new Set(c.ids.map(String))]:[],enabled:c?.enabled!==false,...(isNews?{highlightCount:Math.max(0,Math.min(count,Number.isInteger(c?.highlightCount)?c.highlightCount:1))}:{})}
+ };
+ return {version:1,...homeContentDefaults(saved),logos:homeLogoSettings(saved.logos),order,hidden:Array.isArray(saved.hidden)?saved.hidden.filter(x=>homeDefaultOrder.includes(x)):[],featured:Array.isArray(saved.featured)?saved.featured.slice(0,3).map(x=>({num:Number(x.num),image:x.image||'',titleEn:x.titleEn||'',titleKo:x.titleKo||'',noteEn:x.noteEn||'',noteKo:x.noteKo||''})):null,news:list(saved.news,true),recent:list(saved.recent),gallery:{enabled:saved.gallery?.enabled!==false,photos:Array.isArray(saved.gallery?.photos)?saved.gallery.photos.slice(0,10).map(r=>({albumId:String(r.albumId||''),image:r.image||''})):saved.gallery?.albumId?[{albumId:String(saved.gallery.albumId),image:saved.gallery.image||homeAlbums().find(a=>String(a.id)===String(saved.gallery.albumId))?.images?.[0]||''}]:[]}}
 }
 function homeChanged(){return !!homeDraft&&JSON.stringify(homeDraft)!==homeBaseline}
 function homeStatus(){if(module!=='home')return;$('homeDirty').textContent=homeChanged()?'저장되지 않은 변경사항':'';$('homeSave').disabled=busy||!homeChanged()}
@@ -1085,7 +1089,7 @@ function homeMove(arr,i,delta){const j=i+delta;if(j<0||j>=arr.length)return;[arr
 function homeRow(parent,arr,i,title,remove=true){const row=el('div','home-config-row');row.append(el('strong','',title),homeButton('↑',()=>homeMove(arr,i,-1),i===0),homeButton('↓',()=>homeMove(arr,i,1),i===arr.length-1));if(remove)row.append(homeButton('제거',()=>{arr.splice(i,1);renderHome()}));parent.append(row);return row}
 function homePicker(parent,rows,key,label,onAdd,excluded=[],maxed=false){const w=el('div','home-config-pick'),q=el('input'),select=el('select');q.type='search';q.placeholder='제목·연도·저널 검색';q.setAttribute('aria-label','항목 검색');select.setAttribute('aria-label','상세 페이지 목록');const add=homeButton('+ 선택',()=>{if(select.value)onAdd(select.value)},maxed);function fill(){const term=normalize(q.value),current=select.value;select.replaceChildren();const placeholder=el('option','','목록에서 선택');placeholder.value='';select.append(placeholder);for(const r of rows){const id=String(key(r)),name=label(r);if(!id||excluded.map(String).includes(id)||!normalize(name).includes(term))continue;const o=el('option','',name);o.value=id;select.append(o)}if([...select.options].some(o=>o.value===current))select.value=current;add.disabled=maxed||!select.value}q.addEventListener('input',fill);select.addEventListener('change',()=>add.disabled=maxed||!select.value);w.append(q,select,add);parent.append(w);fill()}
 function homePaperLabel(p){return '#'+p.num+' · '+p.year+' · '+p.journal+' · '+p.title}
-function homeNewsLabel(n){return n.date+' · '+(n.ko||n.title)}
+function homeNewsLabel(n){return (n.category==='highlight'?'[주요 소식] ':'[연구실 소식] ')+n.date+' · '+(n.ko||n.title)}
 function homeAlbumLabel(a){return a.date+' · '+(a.titleKo||a.titleEn||'앨범')}
 function loadHome(){if(!records)return;homeImages.clear();homeGalleryAlbum='';homeGalleryImage='';homeDraft=homeDefaults(records.professor.homepage||{});homeBaseline=JSON.stringify(homeDraft);$('stats').textContent='메인 페이지 표시 설정';renderHome()}
 async function prepareLogo(file){
@@ -1174,14 +1178,32 @@ function renderHome(){
   });
  }
  for(const [key,title,source,id,label] of [['news','공지 및 소식',homeNews(),homeNewsKey,homeNewsLabel],['recent','최근 논문',homePapers(),p=>p.num,homePaperLabel]]){
-  const c=homeDraft[key],b=homeBlock(root,title,'자동 최신순 또는 상세 페이지 목록에서 직접 선택할 수 있습니다.');
+  const c=homeDraft[key],isNews=key==='news',b=homeBlock(root,title,isNews?'주요 소식과 연구실 소식의 비율, 최신순 또는 고정·직접 선택 방식을 설정합니다.':'자동 최신순 또는 상세 페이지 목록에서 직접 선택할 수 있습니다.');
   homeCheck(b,'메인에 표시',c.enabled,v=>c.enabled=v);
-  homeSelect(b,'표시 방식',[['auto','최신순 자동 표시'],...(key==='news'?[['pinned','선택한 소식 고정 + 나머지 최신순']]:[]),['manual','직접 선택한 항목만 표시']],c.mode,v=>{c.mode=v;renderHome()});
-  if(c.mode!=='manual')homeSelect(b,'표시 개수',Array.from({length:6},(_,i)=>[i+1,i+1+'개']),c.count,v=>{c.count=Number(v);renderHome()});
-  if(c.mode!=='auto'){
+  const modes=isNews?[['balanced','주요 소식과 연구실 소식 혼합'],['auto','전체 최신순 자동 표시'],['highlight','주요 소식만 자동 표시'],['lab','연구실 소식만 자동 표시'],['pinned','선택한 소식 고정 + 나머지 최신순'],['manual','직접 선택한 항목만 표시']]:[['auto','최신순 자동 표시'],['manual','직접 선택한 항목만 표시']];
+  homeSelect(b,'표시 방식',modes,c.mode,v=>{c.mode=v;renderHome()});
+  if(c.mode!=='manual')homeSelect(b,'표시 개수',Array.from({length:6},(_,i)=>[i+1,i+1+'개']),c.count,v=>{c.count=Number(v);if(isNews)c.highlightCount=Math.min(c.highlightCount,c.count);renderHome()});
+  if(isNews&&c.mode==='balanced'){
+   homeSelect(b,'주요 소식 개수',Array.from({length:c.count+1},(_,i)=>[i,i+'건']),c.highlightCount,v=>{c.highlightCount=Number(v);renderHome()});
+   b.append(el('p','hint','주요 소식 '+c.highlightCount+'건 + 연구실 소식 '+(c.count-c.highlightCount)+'건 · 각 분류 최신순. 한 분류에 소식이 부족하면 다른 분류로 채웁니다.'));
+  }
+  if(c.mode==='manual'||c.mode==='pinned'){
    homePicker(b,source,id,label,v=>{c.ids.push(v);renderHome()},c.ids,c.ids.length>=6||(c.mode==='pinned'&&c.ids.length>=c.count));
    c.ids.forEach((v,i)=>{const r=source.find(x=>String(id(x))===v);homeRow(b,c.ids,i,r?label(r):'원본 삭제 또는 상태 변경 · '+v)});
    if(!c.ids.length)b.append(el('p','hint','선택된 항목이 없습니다.'));
+  }
+  if(isNews&&c.enabled){
+   const isHighlight=r=>r.category==='highlight',chosen=c.ids.map(v=>source.find(r=>String(id(r))===v)).filter(Boolean);
+   let preview;
+   if(c.mode==='manual')preview=chosen.slice(0,6);
+   else if(c.mode==='pinned')preview=[...chosen,...source.filter(r=>!chosen.includes(r))].slice(0,c.count);
+   else if(c.mode==='highlight')preview=source.filter(isHighlight).slice(0,c.count);
+   else if(c.mode==='lab')preview=source.filter(r=>!isHighlight(r)).slice(0,c.count);
+   else if(c.mode==='balanced'){const mix=[...source.filter(isHighlight).slice(0,c.highlightCount),...source.filter(r=>!isHighlight(r)).slice(0,c.count-c.highlightCount)];preview=[...mix,...source.filter(r=>!mix.includes(r))].slice(0,c.count)}
+   else preview=source.slice(0,c.count);
+   b.append(el('p','hint','현재 데이터 기준 메인 화면에 표시될 소식'));
+   const ordered=el('ol','');for(const r of preview)ordered.append(el('li','',label(r)));b.append(ordered);
+   if(!preview.length)b.append(el('p','hint','표시할 소식이 없습니다.'));
   }
  }
  const g=homeDraft.gallery,gb=homeBlock(root,'연구실 사진 슬라이드쇼','여러 앨범에서 최대 10장의 사진을 선택할 수 있습니다. 선택한 순서대로 좌우 슬라이드쇼에 표시되며 원본 사진은 복제하지 않습니다.');
@@ -1221,7 +1243,7 @@ async function saveHome(){
   for(const [key] of homeFontGroups)if(!Number.isFinite(draft.fontSitePx[key])||draft.fontSitePx[key]<8||draft.fontSitePx[key]>100)throw Error('글자 크기는 8~100px 범위에서 입력하세요.');
 
   if(Array.isArray(draft.featured))for(const r of draft.featured){if(!homePapers().some(p=>p.num===r.num))throw Error('대표 연구의 원본 논문을 다시 선택하세요.');if(!safeCover(r.image)||!r.image.startsWith('covers/research-admin-'))throw Error('선택한 대표 연구마다 메인 전용 이미지를 업로드하세요.');for(const k of ['titleEn','titleKo','noteEn','noteKo'])r[k]=r[k].trim()}
-  for(const [key,source,id] of [['news',homeNews(),homeNewsKey],['recent',homePapers(),p=>p.num]]){const c=draft[key];if(c.mode!=='auto'&&c.ids.some(v=>!source.some(r=>String(id(r))===v)))throw Error('삭제되거나 상태가 변경된 '+(key==='news'?'소식':'논문')+' 선택을 제거하세요.');if(c.mode==='pinned'&&c.ids.length>c.count)throw Error('고정 소식 수가 표시 개수보다 많습니다.')}
+  for(const [key,source,id] of [['news',homeNews(),homeNewsKey],['recent',homePapers(),p=>p.num]]){const c=draft[key];if(['manual','pinned'].includes(c.mode)&&c.ids.some(v=>!source.some(r=>String(id(r))===v)))throw Error('삭제되거나 상태가 변경된 '+(key==='news'?'소식':'논문')+' 선택을 제거하세요.');if(c.mode==='pinned'&&c.ids.length>c.count)throw Error('고정 소식 수가 표시 개수보다 많습니다.')}
   if(draft.gallery.photos.length>10||new Set(draft.gallery.photos.map(r=>r.image)).size!==draft.gallery.photos.length)throw Error('슬라이드 사진은 중복 없이 최대 10장 선택하세요.');for(const r of draft.gallery.photos){const album=homeAlbums().find(a=>String(a.id)===String(r.albumId));if(!album||!safeCover(r.image)||!album.images.includes(r.image))throw Error('삭제된 갤러리 사진을 제거하거나 다시 선택하세요.')}
  }catch(e){notify(e.message,'error');return}
  if(!confirm('메인 페이지 및 공통 로고 설정을 공개 홈페이지에 반영할까요?'))return;
