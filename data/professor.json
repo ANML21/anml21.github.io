@@ -1328,17 +1328,13 @@
         }
       ]
     },
-    "fontPx": {
-      "display": 49.68,
+    "fontSitePx": {
+      "display": 43.2,
       "heading": 28.8,
-      "item": 15.84,
-      "lead": 20.88,
-      "body": 14.4,
-      "label": 14.4,
-      "meta": 14.4,
-      "link": 14.4,
-      "metric": 44.64,
-      "metricLabel": 15.84
+      "item": 18,
+      "body": 17.1,
+      "meta": 15.3,
+      "nav": 14.4
     },
     "logos": {
       "lab": {
@@ -1348,7 +1344,7 @@
         "img": ""
       },
       "symbol": {
-        "img": "covers/research-admin-b570e1a4-48b6-4a34-959b-275831801b1d.png"
+        "img": "covers/research-admin-ee1ebcd3-d6a0-4676-909e-bdb16cec7705.png"
       }
     },
     "order": [
