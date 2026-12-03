@@ -531,8 +531,8 @@
         }
       ],
       "approach": {
-        "en": "Defectronics-based Catalyst Design",
-        "ko": "디펙트로닉스 기반 촉매 설계",
+        "en": "Defects, Interfaces and Catalytic Function",
+        "ko": "격자결함, 계면 및 촉매 기능",
         "foundation": {
           "en": "Precision control of lattice defects and local structures",
           "ko": "격자결함 및 국소구조 정밀 제어"
@@ -556,8 +556,8 @@
           }
         ],
         "outcome": {
-          "en": "High activity and selectivity in heterogeneous catalysis",
-          "ko": "고활성·고선택성 불균일 촉매 설계"
+          "en": "Catalytic activity and reaction selectivity",
+          "ko": "촉매 활성 및 반응 선택성"
         },
         "applications": [
           {
@@ -576,50 +576,50 @@
       },
       "leader": {
         "overview": {
-          "en": "Defectronics-based design of highly active and selective heterogeneous catalysts through precise control of lattice defects and their interactions with hybrid interfaces, external stimuli, chirality and radicals.",
-          "ko": "격자결함과 혼성계면, 외부자극, 카이랄성 및 라디칼 간 상호작용을 정밀하게 제어하여 고활성·고선택성 불균일 촉매의 설계 원리를 확립하고자 합니다."
+          "en": "Defectronics explores the role of lattice defects in determining the properties and functions of materials. Our research brings together precision defect engineering, interfacial chemistry, external stimuli, chirality and radical chemistry to understand catalytic reactivity and selectivity, with a focus on heterogeneous catalysts for energy conversion.",
+          "ko": "디펙트로닉스(Defectronics)는 격자결함이 소재의 물성과 기능을 결정하는 원리를 탐구하는 연구 분야입니다. 격자결함의 정밀 제어를 계면화학, 외부자극, 카이랄성 및 라디칼 화학과 연계하여 촉매 반응성과 선택성의 기원을 연구하며, 특히 에너지 전환용 불균일 촉매에 주목합니다."
         },
         "fields": [
           {
-            "en": "Precision Lattice Defect Engineering",
-            "ko": "격자결함 정밀 제어",
-            "enText": "Atomically thin inorganic nanosheets and other low-dimensional nanomaterials provide a flexible platform for controlling Schottky, Frenkel and interstitial defects. We aim to tailor defect type, ionic identity, concentration and dimensionality (0D–3D), and clarify how local coordination and electronic structure govern catalytic reactivity.",
-            "koText": "원자층 두께의 무기 나노시트와 저차원 나노소재를 기반으로 Schottky, Frenkel 및 Interstitial 결함의 종류, 이온종, 농도 및 차원(0D–3D)을 정밀하게 제어하는 합성 전략을 개발하고, 국소 배위환경과 전자구조가 촉매 반응성에 미치는 영향을 규명하고자 합니다.",
+            "en": "Lattice Defects",
+            "ko": "격자결함",
+            "enText": "Atomically thin inorganic nanosheets and other low-dimensional nanomaterials offer a platform for investigating Schottky, Frenkel and interstitial defects. We study how defect type, ionic species, concentration and dimensionality (0D–3D) influence local coordination, electronic structure and catalytic reactivity.",
+            "koText": "원자층 두께의 무기 나노시트와 저차원 나노소재를 기반으로 Schottky, Frenkel 및 침입형 결함을 연구합니다. 결함의 종류, 이온종, 농도 및 차원(0D–3D)에 따른 국소 배위환경, 전자구조 및 촉매 반응성의 변화를 탐구합니다.",
             "img": ""
           },
           {
-            "en": "Defect-mediated Hybridization",
-            "ko": "결함 기반 혼성화 및 계면 제어",
-            "enText": "We investigate defect-assisted interfacial coordination and electronic coupling between inorganic nanostructures, single atoms and nanoclusters. The aim is to establish hybridization strategies that jointly optimize catalytic activity and structural stability.",
-            "koText": "격자결함을 활용한 무기 나노구조체, 단일원자 및 나노클러스터 간 계면 배위결합과 전자 커플링을 연구합니다. 촉매 활성과 구조 안정성을 동시에 향상시킬 수 있는 혼성화 전략을 확립하고자 합니다.",
+            "en": "Defects & Hybrid Interfaces",
+            "ko": "결함과 혼성계면",
+            "enText": "Lattice defects provide sites for interfacial coordination and electronic coupling among inorganic nanostructures, single atoms and nanoclusters. We investigate how these interactions affect catalytic activity and structural stability.",
+            "koText": "격자결함은 무기 나노구조체, 단일원자 및 나노클러스터 사이의 계면 배위결합과 전자 커플링에 관여합니다. 이러한 상호작용이 촉매 활성과 구조 안정성에 미치는 영향을 연구합니다.",
             "img": ""
           },
           {
-            "en": "Defect–External Stimulus Interactions",
-            "ko": "격자결함과 외부자극 간 상호작용",
-            "enText": "We investigate how lattice strain, magnetic fields and ultrasonic stimulation interact with engineered defects to modulate local bonding, electronic structure, charge transfer and reaction kinetics. These studies aim to establish design principles for stimuli-responsive catalysts.",
-            "koText": "격자 변형, 자기장 및 초음파 등의 외부자극이 격자결함과 상호작용하여 국소 화학결합, 전자구조, 전하전달 및 반응속도에 미치는 영향을 규명하고, 외부자극 응답형 촉매의 설계 원리를 확립하고자 합니다.",
+            "en": "Defects & External Stimuli",
+            "ko": "결함과 외부자극",
+            "enText": "We explore the interplay between lattice defects and external stimuli, including strain, magnetic fields and ultrasound, with particular attention to local chemical bonding, electronic structure, charge transfer and reaction kinetics.",
+            "koText": "격자 변형, 자기장, 초음파 등 외부자극과 격자결함 사이의 상호작용을 연구합니다. 국소 화학결합, 전자구조, 전하전달 및 반응속도의 변화에 주목합니다.",
             "img": ""
           },
           {
             "en": "Chirality & Spin Selectivity",
-            "ko": "카이랄성 및 스핀 선택성",
-            "enText": "We explore the integration of chiral components with defect-engineered nanomaterials, focusing on chiral-induced spin selectivity (CISS), spin-selective charge transport and control of reaction selectivity.",
-            "koText": "격자결함이 제어된 나노소재와 카이랄성의 결합을 통해 카이랄 유도 스핀 선택성(CISS), 스핀 선택적 전하 수송 및 반응 선택성 제어의 상관관계를 연구하고자 합니다.",
+            "ko": "카이랄성과 스핀 선택성",
+            "enText": "Chiral components coupled with defect-engineered nanomaterials provide a platform for exploring chiral-induced spin selectivity (CISS). Our research examines the relationship between spin-selective charge transport and catalytic reaction selectivity.",
+            "koText": "격자결함이 제어된 나노소재와 카이랄성의 결합을 기반으로 카이랄 유도 스핀 선택성(CISS)을 탐구합니다. 스핀 선택적 전하 수송과 촉매 반응 선택성의 상관관계를 연구합니다.",
             "img": ""
           },
           {
-            "en": "Radical–Defect Interactions",
-            "ko": "라디칼과 격자결함 간 상호작용",
-            "enText": "We aim to clarify how interactions between radical species and lattice defects influence radical stabilization, charge redistribution, spin states and catalytic pathways, and use these insights to design active and selective heterogeneous catalysts.",
-            "koText": "라디칼 종과 격자결함 간 상호작용이 라디칼 안정화, 전하 재분포, 스핀 상태 및 촉매 반응 경로에 미치는 영향을 규명하고, 이를 고활성·고선택성 불균일 촉매 설계에 활용하고자 합니다.",
+            "en": "Radicals & Lattice Defects",
+            "ko": "라디칼과 격자결함",
+            "enText": "We investigate how radical species interact with lattice defects, focusing on radical stabilization, charge redistribution, spin states and their relationship to catalytic reaction pathways.",
+            "koText": "라디칼 종과 격자결함 사이의 상호작용을 연구하며, 라디칼 안정화, 전하 재분포 및 스핀 상태와 촉매 반응 경로의 상관관계에 주목합니다.",
             "img": ""
           },
           {
-            "en": "Mechanistic Elucidation",
-            "ko": "작동 메커니즘 규명 및 이론계산",
-            "enText": "We aim to integrate in-situ and operando spectroscopy, intermediate and product analysis, and theoretical calculations to reveal dynamic structure–reactivity relationships. The long-term goal is to identify activity and selectivity descriptors and establish transferable catalyst design principles.",
-            "koText": "In-situ 및 operando 분광분석, 반응 중간체·생성물 분석과 이론계산을 연계하여 동적인 구조–반응성 상관관계를 규명하고, 활성 및 선택성 결정 인자를 도출하여 보편적인 촉매 설계 원리를 확립하고자 합니다.",
+            "en": "Catalytic Mechanisms",
+            "ko": "촉매 작동 메커니즘",
+            "enText": "In-situ and operando spectroscopy, intermediate and product analysis, and theoretical calculations complement one another in the study of catalytic mechanisms. We examine dynamic structure–reactivity relationships and the descriptors of catalytic activity and selectivity.",
+            "koText": "In-situ 및 operando 분광분석, 반응 중간체·생성물 분석과 이론계산을 연계하여 촉매 작동 메커니즘을 연구합니다. 작동 중 구조–반응성 상관관계와 촉매 활성 및 선택성 결정 인자를 탐구합니다.",
             "img": ""
           }
         ]
