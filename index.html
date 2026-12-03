@@ -576,6 +576,10 @@ html.scroll-reveal-enabled [data-scroll-reveal].is-visible{opacity:1;translate:0
 #home .featured-journal{font-weight:700;font-style:normal}
 #home .publication-pi-author{font-weight:750;color:inherit}
 </style>
+<style id="home-news-category-display">
+#home .home-news-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px}
+#home .home-news-highlight{font-size:var(--site-size-meta);font-weight:650;color:#167c7a;line-height:1.4}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="brand brand-dual" href="index.html" aria-label="ANML21 · Defectronics Energy Materials — Home"><img class="brand-lockup" data-brand-logo="lab" src="anml21-logo-refined.svg" width="2048" height="570" alt=""><span class="brand-divider" aria-hidden="true"></span><img class="brand-dem" data-brand-logo="dem" src="dem-logo-raleway.svg?v=2" width="2442" height="724" alt="Defectronics Energy Materials"></a><nav class="links" id="nav-links" aria-label="Main navigation"><a class="nav-single" href="section.html?view=introduction" data-ko="연구실 소개">Introduction</a><a class="nav-single" href="section.html?view=research" data-ko="연구 분야">Research field</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-2"><span data-ko="구성원">Members</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-2" hidden><a href="section.html?view=professor" data-ko="교수">Professor</a><a href="section.html?view=research-professor" data-ko="연구교수">Research professor</a><a href="section.html?view=postdoc" data-ko="박사후연구원">Postdoc</a><a href="section.html?view=student" data-ko="학생">Student</a><a href="section.html?view=researcher" data-ko="연구원">Researcher</a><a href="section.html?view=alumni" data-ko="졸업생">Alumni</a></div></div><a class="nav-single" href="section.html?view=facilities" data-ko="연구 시설">Facilities</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-4"><span data-ko="연구 실적">Publication</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-4" hidden><a href="section.html?view=paper" data-ko="논문">Paper</a><a href="section.html?view=patent" data-ko="특허">Patent</a><a href="section.html?view=international-conference" data-ko="국제 학회">International conference</a><a href="section.html?view=local-conference" data-ko="국내 학회">Local conference</a><a href="section.html?view=book" data-ko="저서">Book</a></div></div><a class="nav-single" href="section.html?view=lecture" data-ko="강의">Teaching</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-6"><span data-ko="게시판">Board</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-6" hidden><a href="section.html?view=news" data-ko="공지 및 소식">News</a><a href="section.html?view=gallery" data-ko="갤러리">Gallery</a><a href="section.html?view=seminar" data-ko="세미나 일정">Seminar schedule</a></div></div></nav><div class="nav-tools"><div class="language-switch" role="group" aria-label="Language"><button type="button" data-language="ko" aria-label="한국어" aria-pressed="false">KR</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-label="English" aria-pressed="true">EN</button></div><button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div></div></header>
@@ -648,6 +652,16 @@ function listFor(source,c,key){
  if(c?.mode==='pinned')return [...chosen,...source.filter(r=>!ids.includes(String(key(r))))].slice(0,count(c));
  return source.slice(0,count(c))
 }
+function selectHomeNews(source,c={}){
+ const mode=c?.mode||'balanced',n=count(c),isHighlight=r=>r.category==='highlight';
+ if(mode==='highlight')return source.filter(isHighlight).slice(0,n);
+ if(mode==='lab')return source.filter(r=>!isHighlight(r)).slice(0,n);
+ if(mode!=='balanced')return listFor(source,c,newsKey);
+ const h=Math.max(0,Math.min(n,Number.isInteger(c.highlightCount)?c.highlightCount:1));
+ const chosen=[...source.filter(isHighlight).slice(0,h),...source.filter(r=>!isHighlight(r)).slice(0,n-h)];
+ const remaining=source.filter(r=>!chosen.includes(r));
+ return [...chosen,...remaining.slice(0,Math.max(0,n-chosen.length))].slice(0,n);
+}
 function paperLink(p,cls=''){const a=make('a',cls);a.href=typeof p.url==='string'&&/^https?:\/\//i.test(p.url)?p.url:'section.html?view=paper#paper-'+p.num;a.target='_blank';a.rel='noopener noreferrer';return a}
 function homePaperAuthors(p,cls){
  const text=String(p.authors||'').trim();
@@ -665,10 +679,15 @@ function renderList(target,rows,type){
  target.replaceChildren();
  for(const r of rows){const item=make('article','item'),h=make('h3');
  if(type==='paper'){const a=paperLink(r);ANMLContent.renderTitle(a,r);h.append(a);item.append(h);const authors=homePaperAuthors(r,'recent-paper-authors');if(authors)item.append(authors);item.append(make('small','',[r.journal,r.citation,r.status==='in press'?'In press':null,ANMLContent.paperDate(r)||String(r.year)].filter(Boolean).join(' · ')))}
- else{h.textContent=r.title;h.dataset.ko=r.ko||r.title;item.append(make('small','',ANMLContent.formatArchiveRange(r.date,r.endDate)),h)}
+ else{
+  h.textContent=r.title;h.dataset.ko=r.ko||r.title;
+  const meta=make('div','home-news-meta');meta.append(make('small','',ANMLContent.formatArchiveRange(r.date,r.endDate)));
+  if(r.category==='highlight'){const label=make('span','home-news-highlight','Highlights');label.dataset.ko='주요 소식';meta.append(label)}
+  item.append(meta,h)
+ }
  target.append(item)}
 }
-const recent=listFor(latestPapers,homeConfig.recent,p=>p.num),notices=listFor(latestNews,homeConfig.news,newsKey);
+const recent=listFor(latestPapers,homeConfig.recent,p=>p.num),notices=selectHomeNews(latestNews,homeConfig.news);
 renderList(document.getElementById('recent-publications'),recent,'paper');
 renderList(document.getElementById('recent-news'),notices,'news');
 document.getElementById('home-paper-count').textContent=papers.filter(p=>p.status==='published').length.toLocaleString('en-US');
