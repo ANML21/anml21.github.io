@@ -14,7 +14,23 @@
   img.addEventListener('error',()=>{img.classList.remove('custom-brand-symbol');if(original)img.src=original},{once:true});
   img.src=path;
  };
- window.ANMLBrandReady=fetch('data/professor.json',{cache:'no-cache',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Brand settings unavailable');return r.json()}).then(p=>p?.homepage?.logos||{}).catch(()=>({}));
+ const bases={display:43.2,heading:28.8,item:18,body:17.1,meta:15.3,nav:14.4};
+ const legacy={display:['display',49.68],heading:['heading',28.8],item:['item',15.84],body:['body',14.4],meta:['meta',14.4],nav:['link',14.4]};
+ const readSettings=async()=>{
+  for(const url of ['https://raw.githubusercontent.com/ANML21/anml21.github.io/main/data/professor.json','data/professor.json']){
+   try{const response=await fetch(url,{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(5000)});if(!response.ok)continue;const data=await response.json();if(data&&typeof data==='object'&&!Array.isArray(data))return data.homepage||{};}catch{}
+  }
+  return {};
+ };
+ const settings=readSettings();
+ settings.then(config=>{
+  for(const [key,base] of Object.entries(bases)){
+   const v=config.fontSitePx?.[key], [oldKey,oldBase]=legacy[key],oldPx=config.fontPx?.[oldKey],oldPercent=config.font?.[oldKey];
+   const scale=Number.isFinite(v)&&v>=8&&v<=100?v/base:Number.isFinite(oldPx)&&oldPx>=8&&oldPx<=100?oldPx/oldBase:Number.isInteger(oldPercent)&&oldPercent>=85&&oldPercent<=115?oldPercent/100:1;
+   document.documentElement.style.setProperty('--site-font-'+key,String(scale));
+  }
+ });
+ window.ANMLBrandReady=settings.then(config=>config.logos||{});
  window.ANMLBrandReady.then(logos=>document.querySelectorAll('img[data-brand-logo]').forEach(img=>window.ANMLApplyBrandLogo(img,logos)));
 })();
 (()=>{const files={"publications":"data/papers.json","patent":"data/patents.json","international":"data/international-conferences.json","local":"data/local-conferences.json","book":"data/books.json","members":"data/members.json","professor":"data/professor.json","news":"data/news.json","gallery":"data/gallery.json","seminars":"data/seminars.json"};
