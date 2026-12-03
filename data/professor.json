@@ -432,21 +432,21 @@
   "sitePages": {
     "introduction": {
       "lead": {
-        "en": "Designing functional nanomaterials for advanced energy storage and conversion",
-        "ko": "기능성 나노소재 설계를 통한 차세대 에너지 저장 및 전환"
+        "en": "Defect and electronic structure engineering for advanced energy materials",
+        "ko": "결함 및 전자구조 제어를 통한 차세대 에너지 소재 개발"
       },
       "sections": [
         {
           "en": "Materials design",
           "ko": "나노소재 설계",
-          "bodyEn": "The Advanced Nano-energy Materials Laboratory (ANML21) develops functional materials, including nanohybrids, nanoporous materials and heterostructured multilayer films, using low-dimensional metal compounds and carbon nanostructures as building blocks. A major research direction is the synthesis of nanohybrids based on two-dimensional nanosheets, with strong interfacial chemical bonding and electronic coupling to achieve tailored functionalities.",
-          "bodyKo": "본 연구실은 다양한 저차원 나노구조 금속화합물과 탄소 나노구조체를 빌딩블록으로 활용하여 나노혼성체, 나노다공체 및 헤테로구조 다층막 등의 기능성 신소재를 개발합니다. 특히 이차원 나노시트를 기반으로 강한 계면 화학결합과 전자구조 커플링을 갖는 나노혼성체를 합성하여 소재의 기능성을 최적화하는 연구를 수행하고 있습니다."
+          "bodyEn": "ANML21 develops functional materials using low-dimensional inorganic nanostructures and carbon nanomaterials as building blocks, with particular emphasis on atomically thin inorganic nanosheets. We investigate how precisely controlled lattice defects, local coordination environments and interfacial chemical bonds govern electronic structure and material functionality. By integrating defect engineering with strong interfacial electronic coupling, we design functional nanohybrids, nanoporous materials and heterostructured multilayer films.",
+          "bodyKo": "ANML21은 저차원 무기 나노구조체와 탄소 나노소재를 빌딩블록으로 활용하여 기능성 신소재를 개발하며, 특히 원자층 두께의 무기 나노시트 연구에 주력하고 있습니다. 격자결함, 국소 배위환경 및 계면 화학결합의 정밀 제어를 통해 전자구조와 소재 기능성의 상관관계를 규명하고, 결함 제어와 강한 계면 전자 커플링을 결합하여 나노혼성체, 나노다공체 및 헤테로구조 다층막을 설계합니다."
         },
         {
           "en": "Energy applications",
           "ko": "에너지 소재 응용",
-          "bodyEn": "We apply these materials to a broad range of energy storage and conversion systems, including rechargeable batteries, supercapacitors, photocatalysis, electrocatalysis and solar cells.",
-          "bodyKo": "이러한 소재 설계 전략을 바탕으로 이차전지, 슈퍼커패시터, 광촉매, 전기화학 촉매 및 태양전지 등 다양한 에너지 저장·전환 시스템에 적용할 기능성 소재를 개발하고 있습니다.",
+          "bodyEn": "We apply these materials design strategies to rechargeable batteries, supercapacitors, photocatalysis, electrocatalysis and solar-energy conversion. A major research direction is to optimize catalytic activity and selectivity by investigating the interactions of engineered lattice defects with hybrid interfaces, external stimuli, chirality and radicals, while extending defect and interface engineering to energy storage materials.",
+          "bodyKo": "이러한 소재 설계 전략을 이차전지, 슈퍼커패시터, 광촉매, 전기화학 촉매 및 태양에너지 전환에 적용합니다. 격자결함과 혼성계면, 외부자극, 카이랄성 및 라디칼 간 상호작용을 규명하여 촉매 활성과 선택성을 최적화하는 연구에 주력하며, 결함 및 계면 제어 전략을 에너지 저장 소재에도 확장하고 있습니다.",
           "cards": [
             {
               "en": "Energy storage",
@@ -465,53 +465,105 @@
         {
           "en": "Structure–property relationships",
           "ko": "구조–물성 상관관계 규명",
-          "bodyEn": "To establish a foundation for rational materials design, we investigate the relationships between chemical bonding, electronic structure and material functionality using X-ray absorption spectroscopy (XAS), X-ray diffraction and pair distribution function (PDF) analysis, Rietveld refinement and electron microscopy.",
-          "bodyKo": "신소재 설계의 과학적 기반을 마련하기 위해 X선 흡수분광법(XAS), X선 회절 및 원자쌍 분포함수(PDF) 분석, 리트벨트 구조분석법, 전자현미경 분석법 등을 활용하여 나노구조 소재의 화학결합, 전자구조 및 기능성 간의 상관관계를 규명합니다."
+          "bodyEn": "We investigate the relationships among local atomic structure, chemical bonding, electronic structure and material functionality through advanced spectroscopic and structural analyses, including X-ray absorption spectroscopy (XAS), X-ray diffraction and pair distribution function (PDF) analysis, Rietveld refinement and electron microscopy. By combining in-situ and operando analyses with theoretical calculations, we aim to understand dynamic active-site evolution and establish mechanistically grounded design principles for high-performance energy materials.",
+          "bodyKo": "X선 흡수분광법(XAS), X선 회절 및 원자쌍 분포함수(PDF) 분석, 리트벨트 구조분석법, 전자현미경 분석법 등 첨단 분석기법을 활용하여 국소 원자구조, 화학결합, 전자구조와 소재 기능성 간의 상관관계를 규명합니다. In-situ 및 operando 분석과 이론계산을 연계하여 작동 중 활성점의 구조 변화를 이해하고, 메커니즘에 기반한 고성능 에너지 소재 설계 원리를 확립하고자 합니다."
         }
-      ]
+      ],
+      "program": {
+        "name": "Research Institute for Defectronics Energy Materials",
+        "period": "2026–2035",
+        "en": "Leader Research Program",
+        "ko": "리더연구사업",
+        "bodyEn": "Development of highly active and selective heterogeneous catalysts through defectronics-based precision control of lattice defects and their interactions with external stimuli, chirality and radicals.",
+        "bodyKo": "디펙트로닉스 기반 격자결함과 외부자극, 카이랄성 및 라디칼 간 상호작용의 정밀 제어를 통한 고활성·고선택성 불균일 촉매 소재 개발"
+      }
     },
     "research": {
       "overview": {
-        "en": "From low-dimensional nanomaterials to energy applications and structure–property relationships.",
-        "ko": "저차원 나노소재 설계부터 에너지 저장·전환 응용 및 구조–물성 상관관계 규명까지 연구합니다."
+        "en": "We develop advanced energy materials through defectronics-guided control of lattice defects, electronic structure and interfacial interactions, from the synthesis of low-dimensional nanomaterials to energy storage and conversion and mechanistic analysis.",
+        "ko": "격자결함과 전자구조의 상관관계에 기반한 디펙트로닉스 연구를 중심으로 저차원 나노소재 설계, 에너지 저장·전환 소재 개발 및 작동 메커니즘 규명을 수행합니다."
       },
       "fields": [
         {
-          "en": "Functional Nanomaterials",
-          "ko": "기능성 나노소재",
+          "en": "Defect Engineering & Functional Nanomaterials",
+          "ko": "결함 제어 및 기능성 나노소재",
           "img": "covers/research-admin-4c5a13ca-5bdd-4af7-9b18-e6ee5251cd5d.webp",
-          "enText": "We design and synthesize low-dimensional inorganic nanostructures, including 0D quantum dots, 1D nanowires and nanotubes, and 2D nanosheets. Soft-chemical approaches such as exfoliation, hydrothermal reactions, crystal growth and templating enable control of composition, crystal structure and morphology. These nanostructures serve as versatile building blocks for functional nanohybrids.",
-          "koText": "0차원 양자점, 1차원 나노와이어·나노튜브 및 2차원 나노시트 등 저차원 무기 나노소재를 설계하고 합성합니다. 박리, 수열합성, 결정 성장 및 주형법 등 연화학적 합성법을 통해 조성, 결정구조 및 형태를 제어하며, 이를 빌딩블록으로 활용하여 기능성 나노혼성체를 개발합니다."
+          "enText": "We design low-dimensional inorganic nanomaterials, including atomically thin nanosheets, nanowires and quantum dots. Chemical synthesis, exfoliation, controlled substitution and selective etching are used to tailor composition and structure. We aim to establish precision control of Schottky, Frenkel and interstitial defects, including cationic and anionic defects and defect architectures from 0D to 3D. Defect-assisted hybridization with inorganic nanostructures, single atoms and nanoclusters provides a platform for strong interfacial bonding, electronic coupling and enhanced material functionality.",
+          "koText": "원자층 두께의 무기 나노시트, 나노와이어 및 양자점 등 저차원 무기 나노소재를 설계하고 합성합니다. 연화학적 합성, 박리, 조성 치환 및 선택적 에칭 등을 통해 소재의 조성과 구조를 제어하며, Schottky·Frenkel·Interstitial 결함의 종류와 이온종, 0차원부터 3차원까지의 결함 구조를 정밀하게 제어하는 합성 전략을 개발하고자 합니다. 결함 기반 나노구조체·단일원자·나노클러스터 혼성화를 통해 강한 계면 화학결합과 전자 커플링을 유도하여 소재의 기능성을 최적화합니다."
         },
         {
           "en": "Energy Storage",
           "ko": "에너지 저장 소재",
           "img": "covers/research-admin-0076e548-4a88-4baf-9d19-0e525cb7d015.webp",
-          "enText": "We develop electrode materials for metal-ion (Li⁺, Na⁺, Mg²⁺), metal–sulfur and metal–air batteries, as well as supercapacitors. Nanostructure and porosity control can shorten ion diffusion pathways, increase accessible surface area and facilitate ion insertion, adsorption and electrochemical reactions.",
-          "koText": "리튬·나트륨·마그네슘 이온전지, 금속–황 및 금속–공기 전지와 슈퍼커패시터용 전극 소재를 개발합니다. 나노구조 및 기공 제어를 통해 이온 확산 경로를 단축하고 유효 표면적을 확대하여 이온 삽입·흡착과 전기화학 반응을 촉진하는 소재를 연구합니다."
+          "enText": "We develop electrodes for metal-ion (Li⁺, Na⁺, Mg²⁺), metal–sulfur and metal–air batteries, as well as supercapacitors. Defect engineering, porosity control and nanosheet-based hybridization are employed to regulate local electronic structure, ion and electron transport, and interfacial reactions. These strategies aim to enhance electrochemical reversibility, reaction kinetics and long-term stability.",
+          "koText": "리튬·나트륨·마그네슘 이온전지, 금속–황 및 금속–공기 전지와 슈퍼커패시터용 전극 소재를 개발합니다. 격자결함과 기공 구조 제어, 나노시트 기반 혼성화 전략을 활용하여 국소 전자구조, 이온·전자 수송 및 계면 반응을 조절하고 전기화학적 가역성, 반응속도 및 장기 안정성을 향상시키는 소재를 연구합니다."
         },
         {
           "en": "Photocatalysis",
           "ko": "광촉매 소재",
           "img": "covers/research-admin-25924c54-1e20-4b02-9be0-3382327a501f.webp",
-          "enText": "We develop photocatalytic nanohybrids for water splitting, artificial photosynthesis and photocatalytic removal of volatile organic compounds (VOCs). Hybridization of inorganic nanostructures with semiconductors is used to extend light absorption, suppress electron–hole recombination and facilitate charge transfer to surface reaction sites.",
-          "koText": "물분해, 인공광합성 및 휘발성 유기화합물(VOCs)의 광촉매 제거를 위한 나노혼성체를 개발합니다. 무기 나노구조체와 반도체의 혼성화를 통해 광흡수 영역을 확장하고 전자–정공 재결합을 억제하며 표면 반응 활성점으로의 전하 전달을 촉진합니다."
+          "enText": "We develop photocatalytic and photoelectrochemical materials for water splitting, artificial photosynthesis and solar-driven chemical transformations. Defect engineering and semiconductor hybridization enable modulation of band structure, light absorption, interfacial charge transfer and surface reaction sites. We investigate how defect concentration and interfacial electronic coupling influence charge separation, reactant activation and catalytic selectivity.",
+          "koText": "물분해, 인공광합성 및 태양광 기반 화학반응을 위한 광촉매 및 광전기화학 소재를 개발합니다. 격자결함 제어와 반도체 혼성화를 통해 밴드구조, 광흡수, 계면 전하전달 및 표면 활성점을 조절하고, 결함 농도와 계면 전자 커플링이 전하 분리, 반응물 활성화 및 촉매 선택성에 미치는 영향을 규명합니다."
         },
         {
           "en": "Electrocatalysis",
           "ko": "전기화학 촉매 소재",
           "img": "covers/research-admin-5016009e-ce1a-4fc3-885c-e87a5ce7e401.webp",
-          "enText": "We develop hybrid electrocatalysts for the oxygen reduction reaction (ORR), oxygen evolution reaction (OER), hydrogen evolution reaction (HER) and CO₂ reduction. Surface structure, accessible catalytic sites and porous architectures are controlled to optimize catalytic activity and reactant and product transport.",
-          "koText": "산소환원반응(ORR), 산소발생반응(OER), 수소발생반응(HER) 및 이산화탄소 환원반응을 위한 혼성형 전기화학 촉매를 개발합니다. 표면구조와 활성점, 다공성 구조를 제어하여 촉매 활성 및 반응물·생성물의 물질전달을 최적화하는 연구를 수행합니다."
+          "enText": "We develop defect-engineered heterogeneous catalysts for hydrogen and oxygen evolution (HER, OER), oxygen reduction (ORR), nitrogen and nitrate reduction (NRR, NO₃RR), and CO₂ reduction. Beyond conventional control of active sites and porous structures, we aim to tune electronic structure, spin states and reaction pathways by coupling lattice defects with external stimuli (strain, magnetic fields and ultrasonication), chirality and radical species. These studies seek to establish design principles for highly active, selective and stable catalysts.",
+          "koText": "수소발생반응(HER), 산소발생반응(OER), 산소환원반응(ORR), 질소 및 질산염 환원반응(NRR, NO₃RR), 이산화탄소 환원반응을 위한 결함 기반 불균일 촉매를 개발합니다. 기존의 활성점과 다공성 구조 제어를 넘어 격자결함과 외부자극(격자 변형·자기장·초음파), 카이랄성 및 라디칼의 상호작용을 활용하여 전자구조, 스핀 상태 및 반응 경로를 정밀하게 조절하고, 고활성·고선택성·고안정성 촉매의 설계 원리를 확립하고자 합니다."
         },
         {
-          "en": "Advanced Characterization",
-          "ko": "첨단 소재 분석",
+          "en": "Advanced Characterization & Mechanistic Analysis",
+          "ko": "첨단 소재 분석 및 메커니즘 규명",
           "img": "covers/research-admin-b090629c-3097-4156-a017-7c7804522ac1.webp",
-          "enText": "We investigate the electronic structure, local atomic arrangements and chemical bonding of nanostructured materials using X-ray absorption spectroscopy (XANES and EXAFS), X-ray diffraction–pair distribution function (XRD–PDF) analysis, Rietveld refinement and complementary vibrational spectroscopy. These insights help establish structure–property relationships for rational materials design.",
-          "koText": "X선 흡수분광법(XANES 및 EXAFS), X선 회절–원자쌍 분포함수(XRD–PDF) 분석, 리트벨트 구조분석 및 진동분광법 등을 활용하여 나노구조 소재의 전자구조, 국소 원자 배열 및 화학결합 특성을 규명합니다. 이를 통해 구조–물성 상관관계를 이해하고 합리적인 소재 설계의 기반을 마련합니다."
+          "enText": "We investigate local coordination, chemical bonding, electronic structure and spin states using XANES/EXAFS, XRD–PDF, Rietveld refinement, Raman spectroscopy, EPR and electron microscopy. In-situ and operando spectroscopy, together with intermediate and product analysis, are integrated with theoretical calculations (DFT and MD) to elucidate dynamic structure–reactivity relationships. We aim to identify activity and selectivity descriptors and explore data-driven materials design using machine learning.",
+          "koText": "XANES/EXAFS, XRD–PDF, 리트벨트 구조분석, Raman 분광법, EPR 및 전자현미경 분석을 활용하여 국소 배위구조, 화학결합, 전자구조 및 스핀 상태를 규명합니다. In-situ·operando 분광분석과 반응 중간체·생성물 분석을 이론계산(DFT·MD)과 연계하여 동적인 구조–반응성 상관관계를 이해하고, 활성 및 선택성 결정 인자를 도출하며 머신러닝 기반 소재 설계로 확장하고자 합니다."
         }
-      ]
+      ],
+      "approach": {
+        "en": "Defectronics-based Materials Design",
+        "ko": "디펙트로닉스 기반 소재 설계",
+        "foundation": {
+          "en": "Precision control of lattice defects and local structures",
+          "ko": "격자결함 및 국소구조 정밀 제어"
+        },
+        "strategies": [
+          {
+            "en": "Hybridization",
+            "ko": "혼성화 및 계면결합"
+          },
+          {
+            "en": "External Stimuli",
+            "ko": "외부자극 응답"
+          },
+          {
+            "en": "Chirality",
+            "ko": "카이랄성 및 스핀"
+          },
+          {
+            "en": "Radicals",
+            "ko": "라디칼 상호작용"
+          }
+        ],
+        "outcome": {
+          "en": "Electronic structure and functionality optimization",
+          "ko": "전자구조 및 소재 기능성 최적화"
+        },
+        "applications": [
+          {
+            "en": "Energy Conversion",
+            "ko": "에너지 전환"
+          },
+          {
+            "en": "Energy Storage",
+            "ko": "에너지 저장"
+          }
+        ],
+        "analysis": {
+          "en": "Advanced spectroscopy and theoretical calculations",
+          "ko": "첨단 분광분석 및 이론계산"
+        }
+      }
     },
     "facilities": {
       "equipment": [
