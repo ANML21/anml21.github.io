@@ -877,7 +877,10 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>apply(btn.dataset.language
  function mark(el,delay){
   if(!(el instanceof Element)||el.matches('[hidden],[aria-hidden="true"]'))return;
   if(delay!==undefined)el.style.setProperty('--scroll-reveal-delay',Math.min(delay,400)+'ms');
-  if(el.hasAttribute('data-scroll-reveal'))return;
+  if(el.hasAttribute('data-scroll-reveal')){
+   if(!el.classList.contains('is-visible'))observer.observe(el);
+   return;
+  }
   el.setAttribute('data-scroll-reveal','fade-up');
   observer.observe(el);
  }
@@ -900,10 +903,28 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>apply(btn.dataset.language
  }
  document.documentElement.classList.add('scroll-reveal-enabled');
  scan(document);
+ function release(root){
+  if(!(root instanceof Element))return;
+  const nodes=[root,...root.querySelectorAll('[data-scroll-reveal]')];
+  nodes.forEach(el=>{if(!el.isConnected)observer.unobserve(el)});
+ }
  const mutations=new MutationObserver(records=>{
-  records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType===1)scan(node)}));
+  records.forEach(record=>{
+   if(record.type==='childList'){
+    record.removedNodes.forEach(release);
+    record.addedNodes.forEach(node=>{
+     if(node.nodeType===1)scan(node);
+     else if(node.nodeType===3&&node.parentElement)scan(node.parentElement);
+    });
+    if(record.target instanceof Element)scan(record.target);
+   }else if(record.type==='attributes'){
+    scan(record.target);
+   }else if(record.type==='characterData'&&record.target.parentElement){
+    scan(record.target.parentElement);
+   }
+  });
  });
- mutations.observe(document.body,{childList:true,subtree:true});
+ mutations.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden','aria-hidden'],characterData:true});
 })();
 </script>
 </body></html>
