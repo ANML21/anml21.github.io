@@ -622,7 +622,7 @@ if (page.items.length > 1) {
 document.querySelectorAll('.top .links a').forEach(a=>{if(a.getAttribute('href')==='section.html?view='+key){a.setAttribute('aria-current','page');const g=a.closest('.nav-group');if(g)g.querySelector('.nav-parent').classList.add('is-current')}});
 if(['introduction','research','facilities'].includes(key)){group.textContent='ANML21';delete group.dataset.ko}
 if(key==='research'){title.textContent='Research Fields';title.dataset.ko='연구 분야'}
-window.ANMLPageContext={pages,id,key,page,main,group,title,translated};
+window.ANMLPageContext={pages,id,key,page,main,group,title,translated,renderLeaderProgram,renderResearchApproach};
 })();
 window.ANMLLanguage.initialize();
 </script>
@@ -630,7 +630,7 @@ window.ANMLLanguage.initialize();
 <script>
 (async()=>{try{await window.ANMLContentReady;
 
-(()=>{const {pages,id,key,page,main,group,title,translated}=window.ANMLPageContext;
+(()=>{const {pages,id,key,page,main,group,title,translated,renderLeaderProgram,renderResearchApproach}=window.ANMLPageContext;
 function renderPublicationAuthors(className, text = '') {
   const authors = document.createElement('p');
   authors.className = className;
