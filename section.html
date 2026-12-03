@@ -1068,6 +1068,7 @@ const personal=section(5);p.personal.forEach(row=>personal.append(translated('p'
  select(initial());window.addEventListener('popstate',()=>select(initial()));window.addEventListener('hashchange',()=>select(initial()));if(location.hash.match(/^#(?:leader|research)-field-\d+$/)){const target=document.getElementById(location.hash.slice(1));if(target)requestAnimationFrame(()=>target.scrollIntoView())}
  const next=document.createElement('div');next.className='intro-next';const a=translated('a','View our publications →','연구 논문 보기 →');a.href='section.html?view=paper';a.className='textlink';next.append(a);main.append(next);
 }else if(key==='introduction'){
+ const make=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el};
  document.querySelector('.detail-page').classList.add('introduction-page');
  group.textContent='ANML21';delete group.dataset.ko;
  const intro=window.ANMLContent.professor.sitePages.introduction;
