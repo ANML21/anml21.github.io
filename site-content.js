@@ -1,4 +1,21 @@
 /* ANML21 public data loader */
+/* Public branding: optional local, versioned raster assets; built-in SVGs remain the fallback. */
+(()=>{
+ const safe=path=>typeof path==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(?:png|webp|jpe?g)$/i.test(path)?path:'';
+ window.ANMLApplyBrandLogo=(img,logos={})=>{
+  const key=img.dataset.brandLogo;
+  if(!['lab','dem','symbol'].includes(key))return;
+  const original=img.getAttribute('src');
+  const explicit=safe(logos?.[key]?.img);
+  const path=explicit||(key==='symbol'?safe(logos?.dem?.img):'');
+  if(!path)return;
+  if(key==='symbol'&&explicit)img.classList.add('custom-brand-symbol');
+  img.addEventListener('error',()=>{img.classList.remove('custom-brand-symbol');if(original)img.src=original},{once:true});
+  img.src=path;
+ };
+ window.ANMLBrandReady=fetch('data/professor.json',{cache:'no-cache',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Brand settings unavailable');return r.json()}).then(p=>p?.homepage?.logos||{}).catch(()=>({}));
+ window.ANMLBrandReady.then(logos=>document.querySelectorAll('img[data-brand-logo]').forEach(img=>window.ANMLApplyBrandLogo(img,logos)));
+})();
 (()=>{const files={"publications":"data/papers.json","patent":"data/patents.json","international":"data/international-conferences.json","local":"data/local-conferences.json","book":"data/books.json","members":"data/members.json","professor":"data/professor.json","news":"data/news.json","gallery":"data/gallery.json","seminars":"data/seminars.json"};
 const isHome=document.currentScript?.dataset.page==='home';const view=new URLSearchParams(location.search).get('view')||'introduction';const pageKeys={'paper':['publications'],'patent':['patent'],'international-conference':['international'],'local-conference':['local'],'book':['book'],'professor':['professor','publications','patent','international','local'],'news':['news'],'gallery':['gallery'],'seminar':['seminars'],'lecture':['professor'],'introduction':['professor'],'research':['professor'],'facilities':['professor'],'research-professor':['members'],'postdoc':['members'],'student':['members'],'researcher':['members'],'alumni':['members']};const keys=isHome?['publications','news']:(pageKeys[view]||[]);const records={};
 /* GitHub Actions commits made with GITHUB_TOKEN do not initiate a branch Pages build.
