@@ -3,14 +3,14 @@
 (()=>{
  const safe=path=>typeof path==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(?:png|webp|jpe?g)$/i.test(path)?path:'';
  window.ANMLApplyBrandLogo=(img,logos={})=>{
-  const key=img.dataset.brandLogo;
-  if(!['lab','dem','symbol','homeSymbol'].includes(key))return;
+  const key=img.dataset.brandLogo==='homeSymbol'?'symbol':img.dataset.brandLogo;
+  if(!['lab','dem','symbol'].includes(key))return;
   const original=img.getAttribute('src');
-  const explicit=safe(logos?.[key]?.img);
-  const path=explicit||(key==='symbol'?safe(logos?.dem?.img):'');
+  const explicit=key==='symbol'?(safe(logos?.symbol?.img)||safe(logos?.homeSymbol?.img)):safe(logos?.[key]?.img);
+  const path=explicit;
   if(!path||img.dataset.brandApplied===path)return;
   img.dataset.brandApplied=path;
-  if((key==='symbol'||key==='homeSymbol')&&explicit)img.classList.add('custom-brand-symbol');
+  if(key==='symbol'&&explicit)img.classList.add('custom-brand-symbol');
   img.addEventListener('error',()=>{img.classList.remove('custom-brand-symbol');if(original)img.src=original},{once:true});
   img.src=path;
  };
