@@ -1140,9 +1140,9 @@ function renderHomeContent(root){
  homeInput(rf,'연구단 명칭 (영문 공통)',r.title,v=>r.title=v);
  r.areas.forEach((v,i)=>{const box=el('div','home-config-feature');rb.append(box);homeRow(box,r.areas,i,'연구 분야 '+(i+1),r.areas.length>1);const f=el('div','fields');box.append(f);for(const [k,label,area] of [['titleKo','제목 (한글)',false],['titleEn','제목 (영문)',false],['descriptionKo','설명 (한글)',true],['descriptionEn','설명 (영문)',true]])homeInput(f,label,v[k],x=>v[k]=x,area)});
  rb.append(homeButton('+ 연구 분야 추가',()=>{if(r.areas.length<6){r.areas.push({titleKo:'',titleEn:'',descriptionKo:'',descriptionEn:''});renderHome()}},r.areas.length>=6),homeButton('연구 비전 기본값 복원',()=>{if(confirm('연구 비전과 분야를 기본값으로 되돌릴까요?')){homeDraft.research=JSON.parse(JSON.stringify(homeResearchDefaults));renderHome()}}));
- const fb=homeBlock(root,'전체 홈페이지 글자 크기 (px)','메인 및 모든 상세 페이지에 공통 적용합니다. 6개 글꼴 위계의 기준 크기를 직접 입력하면 같은 그룹의 다른 요소도 함께 변경됩니다. PC·모바일의 상대 크기, 기본값, 굵기·색상·자간은 유지됩니다.');
+ const fb=homeBlock(root,'전체 홈페이지 글자 크기 (px)','메인 및 모든 상세 페이지에 공통 적용합니다. 동일 위계는 동일한 PC px 값과 공통 모바일 규격을 사용합니다. 메인 배너 대제목(×1.15), 메인 실적 숫자(×1.55), 아이콘·윗첨자·아래첨자는 예외입니다. 굵기·색상·자간은 유지됩니다.');
  for(const [key,label] of homeFontGroups){
-  const row=el('div','home-config-row'),desc=el('div','home-grow');desc.append(el('strong','',label),el('p','hint',homeFontReferences[key]+' · 기본 '+homeFontBasePx[key]+' px'));row.append(desc);
+  const row=el('div','home-config-row'),desc=el('div','home-grow');desc.append(el('strong','',label),el('p','hint',homeFontReferences[key]+' · 기본 '+homeFontBasePx[key]+' px (PC)'));row.append(desc);
   const input=el('input');input.type='number';input.min='8';input.max='100';input.step='any';input.style.width='90px';input.value=String(homeDraft.fontSitePx[key]);input.setAttribute('aria-label',label+' 글자 크기 (px)');
   const preview=el('span','','Aa 가나');preview.style.fontSize=homeDraft.fontSitePx[key]+'px';preview.style.overflowWrap='anywhere';
   input.addEventListener('input',()=>{const v=input.valueAsNumber;homeDraft.fontSitePx[key]=Number.isFinite(v)?v:null;if(Number.isFinite(v)&&v>=8&&v<=100)preview.style.fontSize=v+'px';homeStatus()});
