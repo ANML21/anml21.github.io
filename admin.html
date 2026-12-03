@@ -1048,10 +1048,13 @@ const homePapers=()=>records.publications.filter(p=>['published','in press'].inc
 const homeNews=()=>records.news.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 const homeAlbums=()=>records.gallery.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 function clearHome(){homeDraft=null;homeBaseline='';homeImages.clear();homeGalleryAlbum='';homeGalleryImage='';$('homeFields').replaceChildren()}
+const homeHeroDefaults={"eyebrowEn":"YONSEI UNIVERSITY","eyebrowKo":"연세대학교","titleEn":"Advanced Nano-energy Materials Laboratory 21","titleKo":"나노에너지신소재연구실","taglineEn":"Engineering materials at the atomic scale.","taglineKo":"원자 수준의 구조 제어로 에너지 소재를 설계합니다.","linkEn":"Explore our research","linkKo":"연구 분야 살펴보기","image":"covers/hero-defectronics.webp"},homeResearchDefaults={"kickerEn":"LEADING RESEARCH PROGRAM","kickerKo":"리더연구과제 수행 연구단","title":"Research Institute for Defectronics Energy Materials","leadEn":"Defect and electronic structure engineering for advanced energy materials.","leadKo":"결함 및 전자구조 제어를 통한 차세대 에너지 소재 연구","descriptionEn":"From the design of low-dimensional nanomaterials and the understanding of structure–property relationships to materials for energy storage and conversion.","descriptionKo":"저차원 나노소재의 설계와 구조–물성 상관관계 규명을 기반으로 에너지 저장 및 전환 소재를 개발합니다.","areas":[{"titleEn":"Energy Storage","titleKo":"에너지 저장 소재","descriptionEn":"Electrode and interfacial materials for rechargeable batteries and other electrochemical energy storage systems.","descriptionKo":"이차전지 및 전기화학 에너지 저장 시스템을 위한 전극·계면 소재를 연구합니다."},{"titleEn":"Energy Conversion","titleKo":"에너지 전환 소재","descriptionEn":"Photocatalytic and electrocatalytic materials for sustainable chemical transformations and energy conversion.","descriptionKo":"지속 가능한 화학 반응과 에너지 전환을 위한 광촉매 및 전기화학 촉매 소재를 연구합니다."},{"titleEn":"Functional Nanomaterials","titleKo":"기능성 나노소재","descriptionEn":"Two-dimensional nanosheets, hybrid materials, and structure–property relationships in functional nanostructures.","descriptionKo":"이차원 나노시트, 나노혼성체 및 기능성 나노구조체의 구조–물성 상관관계를 연구합니다."}]},homeFontGroups=[["display","메인 연구실·연구단 명칭"],["heading","섹션 제목·교수 이름"],["item","대표 논문·최근 논문·소식·연구 분야 제목"],["lead","메인 슬로건·핵심 연구 비전"],["body","연구 설명·교수 소속"],["label","섹션 번호·직함·소속 상단 문구"],["meta","저널명·날짜·논문 서지정보·사진 설명"],["link","이동 링크"],["metric","연구 실적 숫자"],["metricLabel","연구 실적 항목명"]];
+function homeTextDefaults(base,saved){return Object.fromEntries(Object.entries(base).filter(([,v])=>typeof v==='string').map(([k,v])=>[k,typeof saved?.[k]==='string'&&saved[k].trim()?saved[k]:v]))}
+function homeContentDefaults(saved){const hero=homeTextDefaults(homeHeroDefaults,saved.hero),research=homeTextDefaults(homeResearchDefaults,saved.research);hero.image=safeCover(hero.image)||homeHeroDefaults.image;research.areas=(Array.isArray(saved.research?.areas)&&saved.research.areas.length?saved.research.areas:homeResearchDefaults.areas).slice(0,6).map(v=>homeTextDefaults({titleEn:'',titleKo:'',descriptionEn:'',descriptionKo:''},v));const font=Object.fromEntries(homeFontGroups.map(([k])=>[k,Number.isInteger(saved.font?.[k])&&saved.font[k]>=85&&saved.font[k]<=115?saved.font[k]:100]));return {hero,research,font}}
 function homeDefaults(saved={}){
  const order=[...new Set([...(Array.isArray(saved.order)?saved.order.filter(x=>homeDefaultOrder.includes(x)):[]),...homeDefaultOrder])];
  const list=(c={})=>({mode:['auto','manual','pinned'].includes(c?.mode)?c.mode:'auto',count:Math.max(1,Math.min(6,Number.isInteger(c?.count)?c.count:3)),ids:Array.isArray(c?.ids)?[...new Set(c.ids.map(String))]:[],enabled:c?.enabled!==false});
- return {version:1,order,hidden:Array.isArray(saved.hidden)?saved.hidden.filter(x=>homeDefaultOrder.includes(x)):[],featured:Array.isArray(saved.featured)?saved.featured.slice(0,3).map(x=>({num:Number(x.num),image:x.image||'',titleEn:x.titleEn||'',titleKo:x.titleKo||'',noteEn:x.noteEn||'',noteKo:x.noteKo||''})):null,news:list(saved.news),recent:list(saved.recent),gallery:{enabled:saved.gallery?.enabled!==false,photos:Array.isArray(saved.gallery?.photos)?saved.gallery.photos.slice(0,10).map(r=>({albumId:String(r.albumId||''),image:r.image||''})):saved.gallery?.albumId?[{albumId:String(saved.gallery.albumId),image:saved.gallery.image||homeAlbums().find(a=>String(a.id)===String(saved.gallery.albumId))?.images?.[0]||''}]:[]}}
+ return {version:1,...homeContentDefaults(saved),order,hidden:Array.isArray(saved.hidden)?saved.hidden.filter(x=>homeDefaultOrder.includes(x)):[],featured:Array.isArray(saved.featured)?saved.featured.slice(0,3).map(x=>({num:Number(x.num),image:x.image||'',titleEn:x.titleEn||'',titleKo:x.titleKo||'',noteEn:x.noteEn||'',noteKo:x.noteKo||''})):null,news:list(saved.news),recent:list(saved.recent),gallery:{enabled:saved.gallery?.enabled!==false,photos:Array.isArray(saved.gallery?.photos)?saved.gallery.photos.slice(0,10).map(r=>({albumId:String(r.albumId||''),image:r.image||''})):saved.gallery?.albumId?[{albumId:String(saved.gallery.albumId),image:saved.gallery.image||homeAlbums().find(a=>String(a.id)===String(saved.gallery.albumId))?.images?.[0]||''}]:[]}}
 }
 function homeChanged(){return !!homeDraft&&JSON.stringify(homeDraft)!==homeBaseline}
 function homeStatus(){if(module!=='home')return;$('homeDirty').textContent=homeChanged()?'저장되지 않은 변경사항':'';$('homeSave').disabled=busy||!homeChanged()}
@@ -1067,9 +1070,26 @@ function homePaperLabel(p){return '#'+p.num+' · '+p.year+' · '+p.journal+' · 
 function homeNewsLabel(n){return n.date+' · '+(n.ko||n.title)}
 function homeAlbumLabel(a){return a.date+' · '+(a.titleKo||a.titleEn||'앨범')}
 function loadHome(){if(!records)return;homeImages.clear();homeGalleryAlbum='';homeGalleryImage='';homeDraft=homeDefaults(records.professor.homepage||{});homeBaseline=JSON.stringify(homeDraft);$('stats').textContent='메인 페이지 표시 설정';renderHome()}
+function renderHomeContent(root){
+ const h=homeDraft.hero,b=homeBlock(root,'메인 배너','한글·영문을 각각 편집합니다. 배경 이미지는 기존 오버레이와 반응형 배치를 유지합니다.');
+ const fields=el('div','fields');b.append(fields);
+ for(const [key,label,area] of [['eyebrow','상단 소속',false],['title','연구실 명칭',false],['tagline','슬로건',true],['link','연구 분야 이동 링크',false]])for(const [lang,langName] of [['Ko','한글'],['En','영문']])homeInput(fields,label+' ('+langName+')',h[key+lang],v=>h[key+lang]=v,area);
+ const img=el('img','home-config-preview');img.alt='메인 배너 배경 미리보기';img.src=homeImages.get(h.image)?.data||h.image;b.append(img);
+ const file=el('input');file.type='file';file.accept='image/*';const lab=el('label','','배경 이미지 변경 (WebP 자동 변환)');lab.append(file);b.append(lab);
+ file.addEventListener('change',async()=>{const f=file.files[0];if(!f||busy)return;setBusy(true);try{const data=await optimizeUpload(f,'facility'),path='covers/research-admin-'+crypto.randomUUID()+'.webp';homeImages.set(path,{path,data});h.image=path;notify('배너 WebP 이미지 준비 완료','success')}catch(e){notify(e.message,'error')}finally{setBusy(false);renderHome()}});
+ b.append(homeButton('배너 기본값 복원',()=>{if(confirm('배너 문구와 이미지를 기본값으로 되돌릴까요?')){homeDraft.hero={...homeHeroDefaults};renderHome()}}));
+ const r=homeDraft.research,rb=homeBlock(root,'연구 비전 및 분야','메인 페이지 요약 전용입니다. 상세 연구 페이지와 기존 연구단 심볼은 변경하지 않습니다.'),rf=el('div','fields');rb.append(rf);
+ for(const [key,label,area] of [['kicker','연구단 유형',false],['lead','핵심 연구 비전',true],['description','상세 설명',true]])for(const [lang,langName] of [['Ko','한글'],['En','영문']])homeInput(rf,label+' ('+langName+')',r[key+lang],v=>r[key+lang]=v,area);
+ homeInput(rf,'연구단 명칭 (영문 공통)',r.title,v=>r.title=v);
+ r.areas.forEach((v,i)=>{const box=el('div','home-config-feature');rb.append(box);homeRow(box,r.areas,i,'연구 분야 '+(i+1),r.areas.length>1);const f=el('div','fields');box.append(f);for(const [k,label,area] of [['titleKo','제목 (한글)',false],['titleEn','제목 (영문)',false],['descriptionKo','설명 (한글)',true],['descriptionEn','설명 (영문)',true]])homeInput(f,label,v[k],x=>v[k]=x,area)});
+ rb.append(homeButton('+ 연구 분야 추가',()=>{if(r.areas.length<6){r.areas.push({titleKo:'',titleEn:'',descriptionKo:'',descriptionEn:''});renderHome()}},r.areas.length>=6),homeButton('연구 비전 기본값 복원',()=>{if(confirm('연구 비전과 분야를 기본값으로 되돌릴까요?')){homeDraft.research=JSON.parse(JSON.stringify(homeResearchDefaults));renderHome()}}));
+ const fb=homeBlock(root,'메인 페이지 글자 크기','같은 위계의 요소를 함께 조절합니다. 100%는 현재 디자인이며, 85~115% 범위에서 PC·모바일의 기존 상대 크기를 유지합니다. 굵기·색상·자간은 바뀌지 않습니다.');
+ for(const [key,label] of homeFontGroups){const row=el('div','home-config-row');row.append(el('strong','',label));const sel=el('select');sel.style.width='100px';sel.setAttribute('aria-label',label+' 글자 크기');for(let n=85;n<=115;n+=5){const o=el('option','',n+'%');o.value=String(n);sel.append(o)}sel.value=String(homeDraft.font[key]);const preview=el('span','','Aa 가나');preview.style.fontSize=(homeDraft.font[key]/100*18)+'px';sel.addEventListener('change',()=>{homeDraft.font[key]=Number(sel.value);preview.style.fontSize=(homeDraft.font[key]/100*18)+'px';homeStatus()});row.append(sel,preview);fb.append(row)}
+ fb.append(homeButton('글자 크기 전체 기본값 복원',()=>{for(const [k] of homeFontGroups)homeDraft.font[k]=100;renderHome()}));
+}
 function renderHome(){
- if(!homeDraft)return;const root=$('homeFields');root.replaceChildren();
- const orderBlock=homeBlock(root,'섹션 표시 및 순서','파란 메인 배너는 고정입니다. 연구 분야 내용은 기존대로 유지됩니다. 소식과 최근 논문은 한 섹션 안에서 각각 표시 여부를 설정합니다.');
+ if(!homeDraft)return;const root=$('homeFields');root.replaceChildren();renderHomeContent(root);
+ const orderBlock=homeBlock(root,'섹션 표시 및 순서','메인 배너 위치는 고정입니다. 소식과 최근 논문은 한 섹션 안에서 각각 표시 여부를 설정합니다.');
  homeDraft.order.forEach((key,i)=>{const row=homeRow(orderBlock,homeDraft.order,i,homeSectionNames[key],false);homeCheck(row,'표시',!homeDraft.hidden.includes(key),checked=>{homeDraft.hidden=homeDraft.hidden.filter(x=>x!==key);if(!checked)homeDraft.hidden.push(key)})});
  const feature=homeBlock(root,'대표 연구 성과','출판 완료 및 In press 논문 중 최대 3개를 선택합니다. 첫 번째 논문이 왼쪽 대표 영역에 표시됩니다. 전용 연구 이미지는 표지 이미지와 별도로 저장됩니다.');
  if(homeDraft.featured===null){feature.append(el('p','hint','현재: 기존 자동 표시(표지 이미지 등록 논문). 직접 설정을 시작하면 전용 이미지로 변경할 수 있습니다.'),homeButton('직접 선택 시작',()=>{homeDraft.featured=[];renderHome()}))}
@@ -1127,12 +1147,20 @@ async function saveHome(){
  if(busy||module!=='home'||!homeChanged())return;
  const draft=JSON.parse(JSON.stringify(homeDraft));
  try{
+  const checkText=(obj,keys,label)=>{for(const k of keys){obj[k]=String(obj[k]||'').trim();if(!obj[k])throw Error(label+'의 한글·영문 필수 문구를 입력하세요.');if(obj[k].length>1200)throw Error(label+' 문구는 1200자 이내로 입력하세요.')}};
+  checkText(draft.hero,Object.keys(homeHeroDefaults).filter(k=>k!=='image'),'메인 배너');
+  if(!safeCover(draft.hero.image))throw Error('배너 이미지를 확인하세요.');
+  checkText(draft.research,Object.keys(homeResearchDefaults).filter(k=>k!=='areas'),'연구 비전');
+  if(!draft.research.areas.length||draft.research.areas.length>6)throw Error('연구 분야는 1~6개로 설정하세요.');
+  for(const v of draft.research.areas)checkText(v,['titleKo','titleEn','descriptionKo','descriptionEn'],'연구 분야');
+  for(const [key] of homeFontGroups)if(!Number.isInteger(draft.font[key])||draft.font[key]<85||draft.font[key]>115||draft.font[key]%5!==0)throw Error('글자 크기는 85~115% 범위에서 선택하세요.');
+
   if(Array.isArray(draft.featured))for(const r of draft.featured){if(!homePapers().some(p=>p.num===r.num))throw Error('대표 연구의 원본 논문을 다시 선택하세요.');if(!safeCover(r.image)||!r.image.startsWith('covers/research-admin-'))throw Error('선택한 대표 연구마다 메인 전용 이미지를 업로드하세요.');for(const k of ['titleEn','titleKo','noteEn','noteKo'])r[k]=r[k].trim()}
   for(const [key,source,id] of [['news',homeNews(),homeNewsKey],['recent',homePapers(),p=>p.num]]){const c=draft[key];if(c.mode!=='auto'&&c.ids.some(v=>!source.some(r=>String(id(r))===v)))throw Error('삭제되거나 상태가 변경된 '+(key==='news'?'소식':'논문')+' 선택을 제거하세요.');if(c.mode==='pinned'&&c.ids.length>c.count)throw Error('고정 소식 수가 표시 개수보다 많습니다.')}
   if(draft.gallery.photos.length>10||new Set(draft.gallery.photos.map(r=>r.image)).size!==draft.gallery.photos.length)throw Error('슬라이드 사진은 중복 없이 최대 10장 선택하세요.');for(const r of draft.gallery.photos){const album=homeAlbums().find(a=>String(a.id)===String(r.albumId));if(!album||!safeCover(r.image)||!album.images.includes(r.image))throw Error('삭제된 갤러리 사진을 제거하거나 다시 선택하세요.')}
  }catch(e){notify(e.message,'error');return}
  if(!confirm('메인 페이지 표시 설정을 공개 홈페이지에 반영할까요?'))return;
- const used=new Set((draft.featured||[]).map(r=>r.image)),images=[...homeImages.values()].filter(x=>used.has(x.path));
+ const used=new Set([draft.hero.image,...(draft.featured||[]).map(r=>r.image)]),images=[...homeImages.values()].filter(x=>used.has(x.path));
  let commit='';setBusy(true);siteSaveBegin('메인 페이지 · 저장 중',images.length+3,'최신 데이터 확인 중');
  try{
   const latest=await readLatest();if(latest.sha!==sourceSha)throw Error('다른 관리자가 데이터를 변경했습니다. 최신 데이터를 불러오세요.');
