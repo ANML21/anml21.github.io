@@ -821,6 +821,105 @@ html.scroll-reveal-enabled [data-scroll-reveal].is-visible{opacity:1;translate:0
  .album-card:not([open]){transition:none!important}
 }
 </style>
+<style id="laboratory-research-compact-layout">
+/* General laboratory research: compact visual framework and research-card gallery. */
+.research-page #research-panel-general .research-general-heading{margin-bottom:14px}
+.research-page #research-panel-general .research-general-heading .research-overview{line-height:1.6}
+.research-page #research-panel-general .lab-framework{margin:16px 0 22px;padding:16px 18px 18px}
+.research-page #research-panel-general .lab-framework h2{margin-bottom:14px}
+.research-page #research-panel-general .research-topic-heading{margin:18px 0 10px}
+.research-page #research-panel-general .research-jump{
+ gap:7px 9px;padding:0 0 12px;margin-bottom:14px;border-bottom:1px solid #dce5e5
+}
+.research-page #research-panel-general .research-jump a{
+ display:inline-flex;align-items:center;padding:6px 11px;border:1px solid #dce5e5;border-radius:4px;
+ background:#f5f9f8;color:#246d6b;text-decoration:none;line-height:1.35
+}
+.research-page #research-panel-general .research-jump a:hover,
+.research-page #research-panel-general .research-jump a:focus-visible{background:#e7f1ef;border-color:#9bbfba}
+.research-page #research-panel-general .research-field-list{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;
+ margin-top:12px;border:0
+}
+.research-page #research-panel-general .research-field-block{
+ display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;min-height:100%;
+ padding:0;border:1px solid #dce5e5;border-radius:7px;overflow:hidden;
+ background:#fff;box-shadow:0 2px 8px rgba(16,41,70,.035)
+}
+.research-page #research-panel-general .research-field-copy{
+ order:2;display:flex;flex-direction:column;min-width:0;padding:14px 16px 17px
+}
+.research-page #research-panel-general .research-field-heading{
+ display:flex;align-items:baseline;gap:10px;margin:0 0 8px
+}
+.research-page #research-panel-general .research-field-number{
+ flex:none;color:#167c7a;font-size:var(--site-size-meta);font-weight:700;font-variant-numeric:tabular-nums
+}
+.research-page #research-panel-general .research-field-heading h2{
+ min-width:0;margin:0;color:#0f3140;font-size:var(--site-size-item);font-weight:700;line-height:1.35;overflow-wrap:anywhere
+}
+.research-page #research-panel-general .research-field-copy p{
+ margin:0;color:#485d70;font-size:var(--site-size-body);line-height:1.65;overflow-wrap:anywhere
+}
+.research-page #research-panel-general .research-field-image{
+ order:1;align-self:stretch;width:100%;max-width:none;height:150px;aspect-ratio:auto;
+ margin:0;padding:8px;border:0;border-bottom:1px solid #e3ebea;background:#f7faf9;
+ display:grid;place-items:center;overflow:hidden
+}
+.research-page #research-panel-general .research-field-image img{
+ display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain
+}
+.research-page #research-panel-general .research-field-text-only .research-field-copy{min-height:150px}
+@media(min-width:1150px){
+ .research-page #research-panel-general .research-field-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ .research-page #research-panel-general .research-field-image{height:138px}
+}
+@media(min-width:980px){
+ .research-page #research-panel-general .lab-framework-graph{
+  grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr);
+  grid-template-rows:auto;gap:14px;align-items:stretch
+ }
+ .research-page #research-panel-general .lab-framework-graph>.lab-framework-design{grid-column:1;grid-row:1;position:relative}
+ .research-page #research-panel-general .lab-framework-graph>.lab-framework-apps{
+  grid-column:2;grid-row:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative
+ }
+ .research-page #research-panel-general .lab-framework-graph>.lab-framework-analysis{grid-column:3;grid-row:1;position:relative}
+ .research-page #research-panel-general .lab-framework-graph>.lab-framework-connector{display:none}
+ .research-page #research-panel-general .lab-framework-graph>.lab-framework-design::after,
+ .research-page #research-panel-general .lab-framework-graph>.lab-framework-apps::after{
+  content:"→";position:absolute;right:-17px;top:50%;transform:translate(50%,-50%);
+  color:#167c7a;font-size:20px;font-weight:500;pointer-events:none
+ }
+ .research-page #research-panel-general .lab-framework-design,
+ .research-page #research-panel-general .lab-framework-analysis{min-height:96px;padding:12px 10px;gap:8px}
+ .research-page #research-panel-general .lab-framework-design .lab-framework-icon,
+ .research-page #research-panel-general .lab-framework-analysis .lab-framework-icon{width:27px;height:27px;flex-basis:27px}
+ .research-page #research-panel-general .lab-framework-app{min-height:96px;padding:10px 6px;gap:7px}
+ .research-page #research-panel-general .lab-framework-app .lab-framework-icon{width:23px;height:23px;flex-basis:23px}
+}
+@media(max-width:979px){
+ .research-page #research-panel-general .lab-framework-graph{grid-template-rows:auto 14px auto 14px auto}
+ .research-page #research-panel-general .lab-framework-design,
+ .research-page #research-panel-general .lab-framework-analysis{min-height:64px;padding:10px 14px}
+ .research-page #research-panel-general .lab-framework-app{min-height:78px;padding:9px 5px}
+}
+@media(max-width:760px){
+ .research-page #research-panel-general .lab-framework{margin:14px 0 18px;padding:15px 12px}
+ .research-page #research-panel-general .research-field-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .research-page #research-panel-general .research-field-image{height:125px;padding:6px}
+ .research-page #research-panel-general .research-field-copy{padding:12px 12px 14px}
+ .research-page #research-panel-general .research-field-copy p{line-height:1.58}
+}
+@media(max-width:560px){
+ .research-page #research-panel-general .research-field-list{grid-template-columns:minmax(0,1fr);gap:13px}
+ .research-page #research-panel-general .research-field-image{height:170px}
+ .research-page #research-panel-general .research-field-copy{padding:13px 14px 15px}
+ .research-page #research-panel-general .lab-framework-graph{grid-template-rows:auto 10px auto 10px auto}
+ .research-page #research-panel-general .lab-framework-apps{gap:5px}
+ .research-page #research-panel-general .lab-framework-app{min-height:84px;padding:8px 4px}
+ .research-page #research-panel-general .lab-framework-app .lab-framework-name{font-size:var(--site-size-meta)}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><a class="brand brand-dual" href="index.html" aria-label="ANML21 · Defectronics Energy Materials — Home"><img class="brand-lockup" data-brand-logo="lab" src="anml21-logo-refined.svg" width="2048" height="570" alt=""><span class="brand-divider" aria-hidden="true"></span><img class="brand-dem" data-brand-logo="dem" src="dem-logo-raleway.svg?v=2" width="2442" height="724" alt="Defectronics Energy Materials"></a><nav class="links" id="nav-links" aria-label="Main navigation"><a class="nav-single" href="section.html?view=introduction" data-ko="연구실 소개">Introduction</a><a class="nav-single" href="section.html?view=research" data-ko="연구 분야">Research field</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-2"><span data-ko="구성원">Members</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-2" hidden><a href="section.html?view=professor" data-ko="교수">Professor</a><a href="section.html?view=research-professor" data-ko="연구교수">Research professor</a><a href="section.html?view=postdoc" data-ko="박사후연구원">Postdoc</a><a href="section.html?view=student" data-ko="학생">Student</a><a href="section.html?view=researcher" data-ko="연구원">Researcher</a><a href="section.html?view=alumni" data-ko="졸업생">Alumni</a></div></div><a class="nav-single" href="section.html?view=facilities" data-ko="연구 시설">Facilities</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-4"><span data-ko="연구 실적">Publication</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-4" hidden><a href="section.html?view=paper" data-ko="논문">Paper</a><a href="section.html?view=patent" data-ko="특허">Patent</a><a href="section.html?view=international-conference" data-ko="국제 학회">International conference</a><a href="section.html?view=local-conference" data-ko="국내 학회">Local conference</a><a href="section.html?view=book" data-ko="저서">Book</a></div></div><a class="nav-single" href="section.html?view=lecture" data-ko="강의">Teaching</a><div class="nav-group"><button class="nav-parent" type="button" aria-expanded="false" aria-controls="submenu-6"><span data-ko="게시판">Board</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="submenu" id="submenu-6" hidden><a href="section.html?view=news" data-ko="공지 및 소식">News</a><a href="section.html?view=gallery" data-ko="갤러리">Gallery</a><a href="section.html?view=seminar" data-ko="세미나 일정">Seminar schedule</a></div></div></nav><div class="nav-tools"><div class="language-switch" role="group" aria-label="Language"><button type="button" data-language="ko" aria-label="한국어" aria-pressed="false">KR</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-label="English" aria-pressed="true">EN</button></div><button type="button" class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button></div></div></header><main class="detail-page"><div class="detail-hero"><div class="wrap"><div class="eyebrow" id="detail-group">ANML21</div><h1 id="detail-title">Laboratory</h1></div></div><div class="wrap detail-layout"><nav class="detail-side" id="detail-side" aria-labelledby="detail-side-title" hidden></nav><article class="detail-content" id="detail-content"><noscript>JavaScript is required for this preview. <a href="index.html">Return to the homepage.</a></noscript></article></div></main><footer id="contact"><div class="wrap"><div class="foot"><div><h3>ANML21</h3><p><span class="en-only">Advanced Nano-energy Materials Laboratory 21<br>Department of Materials Science and Engineering<br>Yonsei University</span><span class="ko-only" lang="ko">나노에너지신소재연구실<br>연세대학교 신소재공학과</span></p></div><div><h3 data-ko="연락처">Contact</h3><p><span class="en-only">Engineering Building B, Room 212<br>50 Yonsei-ro, Seodaemun-gu<br>Seoul 03722, Republic of Korea</span><span class="ko-only" lang="ko">서울특별시 서대문구 연세로 50<br>연세대학교 공학관 B동 212호<br>우편번호 03722</span></p></div></div><nav class="footer-related" aria-label="Related links"><h3 data-ko="관련 사이트">Related Links</h3><div class="footer-related-links"><a href="https://www.yonsei.ac.kr/" target="_blank" rel="noopener noreferrer" data-ko="연세대학교 ↗">Yonsei University ↗</a><a href="https://mse.yonsei.ac.kr/mse/index.do" target="_blank" rel="noopener noreferrer" data-ko="연세대학교 신소재공학과 ↗">Yonsei Materials Science and Engineering ↗</a><a href="http://ymsebk.yonsei.ac.kr/index.php?mid=bk21&amp;m=0" target="_blank" rel="noopener noreferrer" data-ko="신소재공학과 BK21 사업단 ↗">MSE BK21 Program ↗</a></div></nav><div class="copyright" data-ko="ANML21 · 연세대학교">ANML21 · Yonsei University</div></div></footer><script>
