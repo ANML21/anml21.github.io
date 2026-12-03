@@ -1288,6 +1288,69 @@
   },
   "homepage": {
     "version": 1,
+    "hero": {
+      "eyebrowEn": "YONSEI UNIVERSITY",
+      "eyebrowKo": "연세대학교",
+      "titleEn": "Advanced Nano-energy Materials Laboratory 21",
+      "titleKo": "나노에너지신소재연구실",
+      "taglineEn": "Engineering materials at the atomic scale.",
+      "taglineKo": "원자 수준의 구조 제어로 에너지 소재를 설계합니다.",
+      "linkEn": "Explore our research",
+      "linkKo": "연구 분야 살펴보기",
+      "image": "covers/hero-defectronics.webp"
+    },
+    "research": {
+      "kickerEn": "LEADING RESEARCH PROGRAM",
+      "kickerKo": "리더연구과제 수행 연구단",
+      "title": "Research Institute for Defectronics Energy Materials",
+      "leadEn": "Defect and electronic structure engineering for advanced energy materials.",
+      "leadKo": "결함 및 전자구조 제어를 통한 차세대 에너지 소재 연구",
+      "descriptionEn": "From the design of low-dimensional nanomaterials and the understanding of structure–property relationships to materials for energy storage and conversion.",
+      "descriptionKo": "저차원 나노소재의 설계와 구조–물성 상관관계 규명을 기반으로 에너지 저장 및 전환 소재를 개발합니다.",
+      "areas": [
+        {
+          "titleEn": "Energy Storage",
+          "titleKo": "에너지 저장 소재",
+          "descriptionEn": "Electrode and interfacial materials for rechargeable batteries and other electrochemical energy storage systems.",
+          "descriptionKo": "이차전지 및 전기화학 에너지 저장 시스템을 위한 전극·계면 소재를 연구합니다."
+        },
+        {
+          "titleEn": "Energy Conversion",
+          "titleKo": "에너지 전환 소재",
+          "descriptionEn": "Photocatalytic and electrocatalytic materials for sustainable chemical transformations and energy conversion.",
+          "descriptionKo": "지속 가능한 화학 반응과 에너지 전환을 위한 광촉매 및 전기화학 촉매 소재를 연구합니다."
+        },
+        {
+          "titleEn": "Functional Nanomaterials",
+          "titleKo": "기능성 나노소재",
+          "descriptionEn": "Two-dimensional nanosheets, hybrid materials, and structure–property relationships in functional nanostructures.",
+          "descriptionKo": "이차원 나노시트, 나노혼성체 및 기능성 나노구조체의 구조–물성 상관관계를 연구합니다."
+        }
+      ]
+    },
+    "fontPx": {
+      "display": 49.68,
+      "heading": 28.8,
+      "item": 15.84,
+      "lead": 20.88,
+      "body": 14.4,
+      "label": 14.4,
+      "meta": 14.4,
+      "link": 14.4,
+      "metric": 44.64,
+      "metricLabel": 15.84
+    },
+    "logos": {
+      "lab": {
+        "img": ""
+      },
+      "dem": {
+        "img": ""
+      },
+      "symbol": {
+        "img": "covers/research-admin-b570e1a4-48b6-4a34-959b-275831801b1d.png"
+      }
+    },
     "order": [
       "research",
       "featured",
