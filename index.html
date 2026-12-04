@@ -598,6 +598,31 @@ html.scroll-reveal-enabled [data-scroll-reveal].is-visible{opacity:1;translate:0
 #home .home-news-title-link{color:inherit;text-decoration:none}
 #home .home-news-title-link:hover,#home .home-news-title-link:focus-visible{text-decoration:underline;text-underline-offset:3px}
 </style>
+<script id="hero-first-visit-init">
+(()=> {
+ const root=document.documentElement,key='anml21-hero-intro-v1';
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||performance.getEntriesByType('navigation')[0]?.type==='reload')return;
+ try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){}
+ root.classList.add('hero-intro-pending');
+ let timer;
+ const start=()=>{if(!root.classList.contains('hero-intro-pending'))return;clearTimeout(timer);root.classList.replace('hero-intro-pending','hero-intro-playing');setTimeout(()=>root.classList.remove('hero-intro-playing'),1200)};
+ window.ANMLHeroIntroStart=start;
+ timer=setTimeout(start,1000);
+})();
+</script>
+<style id="hero-first-visit-style">
+@keyframes anml-hero-entry{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+ html.hero-intro-pending #home .hero-copy > :is(.hero-affiliation,.hero-main-title,.hero-intro,.hero-actions),html.hero-intro-pending #home .hero-scroll-cue{opacity:0}
+ html.hero-intro-playing #home .hero-copy > :is(.hero-affiliation,.hero-main-title,.hero-intro,.hero-actions),html.hero-intro-playing #home .hero-scroll-cue{animation:anml-hero-entry 650ms cubic-bezier(.22,.7,.28,1) both;animation-delay:var(--hero-intro-delay,0ms)}
+ #home .hero-affiliation{--hero-intro-delay:0ms}
+ #home .hero-main-title{--hero-intro-delay:100ms}
+ #home .hero-intro{--hero-intro-delay:210ms}
+ #home .hero-actions{--hero-intro-delay:320ms}
+ #home .hero-scroll-cue{--hero-intro-delay:420ms}
+ html.hero-intro-pending #home .hero-copy > :focus-within,html.hero-intro-pending #home .hero-scroll-cue:focus-visible,html.hero-intro-playing #home .hero-copy > :focus-within,html.hero-intro-playing #home .hero-scroll-cue:focus-visible{opacity:1;translate:none;animation:none}
+}
+</style>
 <style id="hero-academic-minimal-style">
 #home .hero{isolation:isolate;background:#102f4c}
 #home .hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,rgba(5,21,40,.80),rgba(5,21,40,.43) 56%,rgba(5,21,40,.10)),var(--home-hero-image,url("covers/hero-defectronics.webp"));background-position:center;background-size:cover;transform:translateY(var(--hero-depth,0px)) scale(1.035);transform-origin:center}
@@ -691,6 +716,18 @@ window.ANMLLanguage.initialize();
 </script>
 <script src="site-content.js?v=16" data-page="home"></script>
 <script>
+/* Prepare the hero independently of the publications/news fetch. */
+window.ANMLHomeHeroReady=Promise.resolve(window.ANMLProfessorSettingsReady).then(p=>{
+ const hero=p?.homepage?.hero||{};
+ for(const [selector,key] of [['.hero .hero-university','eyebrow'],['.hero-main-title','title'],['.hero-intro','intro']])for(const [lang,suffix] of [['en','En'],['ko','Ko']]){
+  const v=hero[key+suffix],node=document.querySelector(selector+' .hero-lang-'+lang);
+  if(typeof v==='string'&&v.trim()&&v.trim().length<=1200&&node)renderInline(node,v.trim());
+ }
+ if(typeof hero.image==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(webp|png|jpe?g)$/i.test(hero.image))document.getElementById('home').style.setProperty('--home-hero-image','url("'+hero.image+'")');
+}).catch(()=>{});
+Promise.allSettled([window.ANMLHomeHeroReady,window.ANMLTypographyReady,window.ANMLLatinFontsReady]).then(()=>window.ANMLHeroIntroStart?.());
+</script>
+<script>
 (async()=>{try{await window.ANMLContentReady;
 if(window.ANMLContent){
 const papers=ANMLContent.publications||[],news=ANMLContent.news||[];
@@ -714,9 +751,7 @@ const homeConfig=await window.ANMLProfessorSettingsReady.then(p=>p.homepage||{})
 // Editable homepage content. Static HTML remains the default if settings are absent.
 const homeText=(v)=>typeof v==='string'&&v.trim()&&v.length<=1200?v.trim():null;
 const textPair=(selector,en,ko)=>{const node=document.querySelector(selector);if(!node)return;const e=homeText(en),k=homeText(ko);if(e)node.dataset.en=e;if(k)node.dataset.ko=k;renderInline(node,document.documentElement.lang==='ko'?node.dataset.ko:node.dataset.en)};
-const heroSettings=homeConfig.hero||{},researchSettings=homeConfig.research||{};
-for(const [selector,key] of [['.hero .hero-university','eyebrow'],['.hero-main-title','title'],['.hero-intro','intro']])for(const [lang,suffix] of [['en','En'],['ko','Ko']]){const v=homeText(heroSettings[key+suffix]),node=document.querySelector(selector+' .hero-lang-'+lang);if(v&&node)renderInline(node,v)}
-if(safeImage(heroSettings.image))document.getElementById('home').style.setProperty('--home-hero-image','url("'+heroSettings.image+'")');
+const researchSettings=homeConfig.research||{};
 for(const [selector,key] of [['.research-mission .institute-kicker','kicker'],['.research-mission-lead','lead']])textPair(selector,researchSettings[key+'En'],researchSettings[key+'Ko']);
 textPair('.research-mission h2',researchSettings.title,researchSettings.titleKo);
 if(Array.isArray(researchSettings.areas)&&researchSettings.areas.length>=1&&researchSettings.areas.length<=6&&researchSettings.areas.every(v=>v&&['titleEn','titleKo','descriptionEn','descriptionKo'].every(k=>homeText(v[k])))){
