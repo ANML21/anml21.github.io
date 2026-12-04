@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v12';
+const BUILD = 'anml-auth-v13-unified';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const REPO = 'ANML21/anml21.github.io';
@@ -312,10 +312,58 @@ async function maintenanceDelete(request,env,user){
  return json({sha:commit.sha,deleted:b.paths.length});
 }
 
+// Public website proxy: never forward the browser session, authorization, or body.
+// Only known public documents and static assets may be served on this origin.
+function publicPath(path){
+ let p;try{p=decodeURIComponent(path)}catch{return false}
+ if(!p.startsWith('/')||/[\\%\x00-\x1f\x7f?#]/.test(p)||/%2f|%5c/i.test(path))return false;
+ if(p==='/'||p==='/index.html'||p==='/section.html')return true;
+ if(p.split('/').slice(1).some(x=>!x||x.startsWith('.')))return false;
+ if(p.split('/').some(x=>/^admin(?:[-_.]|$)/i.test(x)))return false;
+ return /\.(?:css|js|json|woff2?|ttf|otf|jpe?g|png|webp|gif|svg|ico|avif|pdf|txt|xml|webmanifest)$/i.test(p);
+}
+async function publicSite(request,url){
+ if(!['GET','HEAD'].includes(request.method))return response('Method not allowed',405,'text/plain; charset=utf-8',{'Allow':'GET, HEAD'});
+ if(!publicPath(url.pathname))return response('Not found',404);
+ const upstream=new URL(SITE);upstream.pathname=url.pathname;upstream.search=url.search;
+ // New, minimal headers (not a copy of the inbound request).
+ const headers=new Headers();
+ for(const name of ['Accept','Accept-Language','If-None-Match','If-Modified-Since','Range']){
+  const value=request.headers.get(name);if(value!==null)headers.set(name,value);
+ }
+ const r=await fetch(upstream.toString(),{method:request.method,headers,redirect:'manual'});
+ const h=new Headers();
+ for(const name of ['Content-Type','Cache-Control','ETag','Last-Modified','Content-Range','Accept-Ranges','Content-Disposition']){
+  const value=r.headers.get(name);if(value!==null)h.set(name,value);
+ }
+ h.set('X-Robots-Tag','noindex, nofollow');
+ h.set('X-Content-Type-Options','nosniff');
+ h.set('Referrer-Policy','strict-origin-when-cross-origin');
+ h.set('X-Frame-Options','DENY');
+ h.set('X-ANML-Auth-Version',BUILD);
+ if([301,302,303,307,308].includes(r.status)){
+  const loc=r.headers.get('Location');if(!loc)return response('Invalid website redirect',502);
+  const target=new URL(loc,upstream);
+  if(target.origin!==SITE||!publicPath(target.pathname))return response('Unexpected website redirect',502);
+  return new Response(null,{status:r.status,headers:{'Location':target.pathname+target.search+target.hash,'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
+ }
+ // Treat HTML from missing assets as an error, not as executable public content.
+ const isDoc=['/','/index.html','/section.html'].includes(url.pathname);
+ const type=h.get('Content-Type')||'';
+ if(!isDoc&&/^text\/html(?:;|$)/i.test(type))return response('Not found',404);
+ if(isDoc)h.set('Cache-Control','no-cache');
+ if(/\.svg$/i.test(url.pathname))h.set('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; sandbox");
+ return new Response(request.method==='HEAD'||[204,205,304].includes(r.status)?null:r.body,{status:r.status,headers:h});
+}
+
 export default {async fetch(request,env){
  const url=new URL(request.url), path=url.pathname, method=request.method;
  if(url.origin!==HOST)return response('Unknown host',404);
  if(method==='GET'&&path==='/version')return json({version:BUILD});
+ // Public requests must not depend on OAuth configuration or trigger GitHub identity calls.
+ const reserved=['/login','/callback','/logout','/signed-out','/admin','/admin.html','/session','/version','/api','/admin-assets'];
+ const isAuth=reserved.includes(path)||path.startsWith('/api/')||path.startsWith('/admin-assets/');
+ if(!isAuth){try{return await publicSite(request,url)}catch{return response('Public website temporarily unavailable',502)}}
  if(!env.GITHUB_CLIENT_ID||!env.GITHUB_CLIENT_SECRET||!env.SESSION_SECRET||env.SESSION_SECRET.length<32)return errorPage('인증 서버 설정이 완료되지 않았습니다.',503);
  let stage='request';
  try{
@@ -359,9 +407,9 @@ export default {async fetch(request,env){
    return response(null,204,'text/plain',{'Set-Cookie':cookie(SESSION,'',0)});
   }
   if(method==='GET'&&path==='/signed-out')return loginPage();
-  if(method==='GET'&&path==='/section.html')return redirect(SITE+'/section.html?view=paper');
+  if(method==='GET'&&path==='/admin')return redirect('/admin.html'+url.search);
   const session=await openSession(request,env);
-  if(method==='GET'&&(path==='/'||path==='/admin.html')){
+  if(method==='GET'&&path==='/admin.html'){
    if(!session)return loginPage();
    stage='A1';
    if(!await identity(session.token,env))return errorPage('홈페이지 관리자 권한이 없습니다.',403);
@@ -378,18 +426,20 @@ export default {async fetch(request,env){
    if(!user)return json({message:'로그인이 만료되었거나 관리자 권한이 없습니다.'},401);
    return json(user);
   }
-  if(method==='GET'&&/^\/covers\/[A-Za-z0-9_.-]+\.(jpg|jpeg|png|webp)$/i.test(path)){
+  // Latest-commit image previews retain their previous access controls under a dedicated path.
+  const asset=path.startsWith('/admin-assets/')?path.slice('/admin-assets/'.length):'';
+  if(method==='GET'&&/^covers\/[A-Za-z0-9_.-]+\.(jpg|jpeg|png|webp)$/i.test(asset)){
    if(!session||!await identity(session.token,env))return response('Unauthorized',401);
-   const r=await fetch(RAW+path.slice(1),{redirect:'manual'});
+   const r=await fetch(RAW+asset,{redirect:'manual'});
    if(!r.ok)return response('Not found',404);
    const type=r.headers.get('Content-Type')||'application/octet-stream';
    if(!/^image\/(jpeg|png|webp)(;|$)/i.test(type))return response('Invalid image',415);
    return response(r.body,200,type);
   }
-  if(method==='GET'&&ROOT_IMAGE.test(path.slice(1))){
+  if(method==='GET'&&ROOT_IMAGE.test(asset)){
    const user=session?await identity(session.token,env):null;
    if(user?.role!=='owner')return response('Forbidden',403);
-   const r=await fetch(RAW+path.slice(1),{redirect:'manual',cf:{cacheTtl:0}});
+   const r=await fetch(RAW+asset,{redirect:'manual',cf:{cacheTtl:0}});
    if(!r.ok)return response('Not found',404);
    const type=r.headers.get('Content-Type')||'application/octet-stream';
    if(!/^image\/(?:jpeg|png|webp)(?:;|$)/i.test(type))return response('Invalid image',415);
