@@ -6,7 +6,7 @@
 <title>Research Laboratory | ANML21 · Yonsei University</title>
 <script>
 /* Restore language before the first paint, independently of data requests. */
-(()=>{const root=document.documentElement;let lang='en';try{if(localStorage.getItem('anml21-language')==='ko')lang='ko'}catch(e){}root.lang=lang;root.setAttribute('data-anml-language-init','');
+(()=>{const root=document.documentElement;let lang='en';try{if(localStorage.getItem('anml21-language')==='ko')lang='ko'}catch(e){}root.lang=lang;root.setAttribute('data-anml-language-init','');const route=new URLSearchParams(location.search);if(route.get('view')==='research'&&route.get('topic'))root.setAttribute('data-research-topic-pending','');
 window.ANMLLanguage={initialize(){try{const ko=root.lang==='ko';document.querySelectorAll('[data-ko]').forEach(el=>{if(!Object.hasOwn(el.dataset,'en'))el.dataset.en=el.textContent;renderInline(el,ko?el.dataset.ko:el.dataset.en)});document.querySelectorAll('[data-language]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.language===root.lang)));const menu=document.querySelector('.menu'),nav=document.getElementById('nav-links');if(menu)menu.setAttribute('aria-label',ko?'메뉴 열기 또는 닫기':'Toggle navigation');if(nav)nav.setAttribute('aria-label',ko?'주 메뉴':'Main navigation')}finally{root.removeAttribute('data-anml-language-init')}}};
 })();
 </script>
@@ -14,7 +14,8 @@ window.ANMLLanguage={initialize(){try{const ko=root.lang==='ko';document.querySe
 /* Conceal only not-yet-translated labels while static HTML is being parsed. */
 html[lang="ko"][data-anml-language-init] [data-ko]:not([data-en]),
 html[data-anml-language-init] #detail-group,
-html[data-anml-language-init] #detail-title{visibility:hidden}
+html[data-anml-language-init] #detail-title,
+html[data-research-topic-pending] #detail-title{visibility:hidden}
 </style>
 <script src="seo.js?v=3"></script>
 <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1496,7 +1497,7 @@ const personal=section(5);p.personal.forEach(row=>personal.append(translated('p'
 if(['paper','professor','facilities'].includes(key)){window.addEventListener('hashchange',revealAccordionHash);main.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)revealAccordionHash()});revealAccordionHash()}
 })();
 
-}catch(error){console.error(error);const e=document.getElementById('detail-content');if(e)e.textContent='Unable to load records. Please refresh.'}
+}catch(error){console.error(error);const e=document.getElementById('detail-content');if(e)e.textContent='Unable to load records. Please refresh.'}finally{document.documentElement.removeAttribute('data-research-topic-pending')}
 
 (()=>{const menu=document.querySelector('.menu'),nav=document.getElementById('nav-links'),buttons=[...document.querySelectorAll('[data-language]')],strings=[...document.querySelectorAll('[data-ko]')],groups=[...nav.querySelectorAll('.nav-group')],desktop=window.matchMedia('(min-width:821px) and (hover:hover)');strings.forEach(el=>{if(!Object.hasOwn(el.dataset,'en'))el.dataset.en=el.textContent});
 function setGroup(group,open){const b=group.querySelector('.nav-parent');b.setAttribute('aria-expanded',String(open));group.querySelector('.submenu').hidden=!open;}
