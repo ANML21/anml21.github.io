@@ -499,17 +499,7 @@
           "topicId": "materials",
           "summaryEn": "Low-dimensional inorganic nanostructures and nanosheet-based functional hybrids.",
           "summaryKo": "저차원 무기 나노소재와 나노시트 기반 기능성 나노혼성체.",
-          "paperNums": [
-            260,
-            311,
-            227,
-            340,
-            234,
-            285,
-            286,
-            290,
-            282
-          ],
+          "paperNums": [],
           "detailSections": [
             {
               "en": "Dimensionality, morphology and porosity",
@@ -534,8 +524,8 @@
             {
               "en": "Lattice defects and stacking structures",
               "ko": "격자결함 및 적층 구조 제어",
-              "bodyEn": "Vacancies and local lattice distortion alter coordination number, bond strength and electronic states. Their influence depends on the defect type, concentration and neighboring chemical environment; maximizing the defect density is not necessarily the optimal strategy. Restacking exfoliated nanosheets also determines interlayer distance, pore accessibility and the number of exposed surfaces. In our LDH study, the elastic deformation and chemical interactions during restacking were adjusted to regulate defect formation and porosity together. A separate study demonstrates that the type and composition of intercalants and the reaction temperature can be used to regulate layer-by-layer assembly. These approaches provide independent handles for optimizing active-site chemistry, mass transport and structural organization.",
-              "bodyKo": "격자결함과 국소 격자 변형은 배위수, 화학결합 세기 및 전자 상태를 변화시킵니다. 그 효과는 결함의 종류와 농도, 주변 화학환경에 따라 달라지므로 결함을 많이 도입하는 것 자체가 최적의 설계는 아닙니다. 박리된 나노시트의 재적층 구조 또한 층간 거리, 기공 접근성 및 표면 노출 정도를 결정합니다. Layered double hydroxide (LDH) 연구에서는 재적층 과정의 탄성 변형과 화학적 상호작용을 조절하여 격자결함과 기공 구조를 동시에 제어하였습니다. 또한 층간 삽입 이온의 종류·조성 및 반응 온도를 조절하여 나노시트의 층별 적층 거동을 제어하는 합성법을 개발하였습니다. 이러한 접근을 통해 활성점의 화학적 특성, 물질전달 및 구조 배열을 조절할 수 있습니다.",
+              "bodyEn": "Vacancies and local lattice distortion alter coordination number, bond strength and electronic states. Their influence depends on the defect type, concentration and neighboring chemical environment; maximizing the defect density is not necessarily the optimal strategy. Restacking exfoliated nanosheets also determines interlayer distance, pore accessibility and the number of exposed surfaces. In our LDH study, the elastic deformation and chemical interactions during restacking were adjusted to regulate defect formation and porosity together. The defect-rich, thinly stacked Co–Al-LDH/nitrate hybrid exhibited a specific capacitance of approximately 2,230 F g⁻¹ at 1 A g⁻¹, demonstrating the functional significance of simultaneous control of defects and stacking. A separate study demonstrates that the type and composition of intercalants and the reaction temperature can be used to regulate layer-by-layer assembly. These approaches provide independent handles for optimizing active-site chemistry, mass transport and structural organization.",
+              "bodyKo": "격자결함과 국소 격자 변형은 배위수, 화학결합 세기 및 전자 상태를 변화시킵니다. 그 효과는 결함의 종류와 농도, 주변 화학환경에 따라 달라지므로 결함을 많이 도입하는 것 자체가 최적의 설계는 아닙니다. 박리된 나노시트의 재적층 구조 또한 층간 거리, 기공 접근성 및 표면 노출 정도를 결정합니다. Layered double hydroxide (LDH) 연구에서는 재적층 과정의 탄성 변형과 화학적 상호작용을 조절하여 격자결함과 기공 구조를 동시에 제어하였습니다. 결함이 풍부하고 적층수가 적은 Co–Al-LDH/nitrate 나노혼성체는 1 A g⁻¹에서 약 2,230 F g⁻¹의 비정전용량을 나타내어, 격자결함 및 적층 구조의 동시 제어가 에너지 저장 성능에 미치는 영향을 보여주었습니다. 또한 층간 삽입 이온의 종류·조성 및 반응 온도를 조절하여 나노시트의 층별 적층 거동을 제어하는 합성법을 개발하였습니다. 이러한 접근을 통해 활성점의 화학적 특성, 물질전달 및 구조 배열을 조절할 수 있습니다.",
               "paperNums": [
                 234,
                 285
@@ -564,16 +554,7 @@
           "topicId": "storage",
           "summaryEn": "Electrode and interface design for rechargeable batteries and supercapacitors.",
           "summaryKo": "이차전지와 슈퍼커패시터용 전극 및 계면 설계.",
-          "paperNums": [
-            317,
-            304,
-            252,
-            241,
-            309,
-            341,
-            349,
-            345
-          ],
+          "paperNums": [],
           "detailSections": [
             {
               "en": "Ion/electron transport and reversible charge storage",
@@ -619,16 +600,7 @@
           "topicId": "photo",
           "summaryEn": "Photocatalytic nanohybrids for solar-driven chemical transformations.",
           "summaryKo": "태양광 기반 화학반응을 위한 광촉매 나노혼성체.",
-          "paperNums": [
-            187,
-            212,
-            210,
-            282,
-            284,
-            307,
-            327,
-            333
-          ],
+          "paperNums": [],
           "detailSections": [
             {
               "en": "Electronic structure and light absorption",
@@ -644,8 +616,8 @@
             {
               "en": "Interfacial charge separation and transfer",
               "ko": "계면 전하 분리 및 전달",
-              "bodyEn": "Photogenerated electrons and holes may recombine before reaching reaction sites. Hybridization of semiconducting materials with conductive nanosheets or other functional components provides ways to regulate charge separation, carrier transport and surface reactions. Interfacial distance is a chemical design parameter: in restacked TiO₂/rGO nanosheets, changing interlayer spacing led to different optimal photocatalytic responses under visible and UV–visible irradiation. This finding illustrates why the optimum hybrid structure depends on the excitation and reaction conditions, and why strong electronic coupling alone is not a universal design criterion.",
-              "bodyKo": "광여기된 전자와 정공은 반응 활성점에 도달하기 전에 재결합할 수 있습니다. 반도체 소재를 전도성 나노시트 등과 혼성화하여 전하 분리, 전하 수송 및 표면 반응을 제어합니다. 구성 성분 간 거리는 중요한 계면 설계 변수입니다. TiO₂/rGO 나노시트의 재적층 과정에서 층간 거리를 정밀하게 조절한 연구에서는 가시광과 자외선–가시광 조건에 따라 최적의 층간 거리가 달라지는 결과가 나타났습니다. 이는 전자 커플링의 크기만으로 최적 구조를 정할 수 없으며, 광여기 조건과 반응 특성을 함께 고려해야 함을 보여줍니다.",
+              "bodyEn": "Photogenerated electrons and holes may recombine before reaching reaction sites. Hybridization of semiconducting materials with conductive nanosheets or other functional components provides ways to regulate charge separation, carrier transport and surface reactions. Interfacial distance is a chemical design parameter: in restacked TiO₂/rGO nanosheets, changing interlayer spacing led to different optimal photocatalytic responses under visible and UV–visible irradiation. The shortest spacing was most favorable under visible light, whereas an intermediate spacing was optimal under UV–visible irradiation. This finding illustrates why the optimum hybrid structure depends on the excitation and reaction conditions, and why strong electronic coupling alone is not a universal design criterion.",
+              "bodyKo": "광여기된 전자와 정공은 반응 활성점에 도달하기 전에 재결합할 수 있습니다. 반도체 소재를 전도성 나노시트 등과 혼성화하여 전하 분리, 전하 수송 및 표면 반응을 제어합니다. 구성 성분 간 거리는 중요한 계면 설계 변수입니다. TiO₂/rGO 나노시트의 재적층 과정에서 층간 거리를 정밀하게 조절한 연구에서는 가시광과 자외선–가시광 조건에 따라 최적의 층간 거리가 달라지는 결과가 나타났습니다. 가시광 조건에서는 가장 짧은 층간 거리, 자외선–가시광 조건에서는 중간 정도의 층간 거리에서 가장 높은 광촉매 성능이 나타났습니다. 이는 전자 커플링의 크기만으로 최적 구조를 정할 수 없으며, 광여기 조건과 반응 특성을 함께 고려해야 함을 보여줍니다.",
               "paperNums": [
                 282,
                 284
@@ -674,22 +646,13 @@
           "topicId": "electro",
           "summaryEn": "Hybrid electrocatalysts with controlled active sites and interfacial electronic structures.",
           "summaryKo": "활성점과 계면 전자구조가 제어된 혼성형 전기화학 촉매.",
-          "paperNums": [
-            313,
-            347,
-            288,
-            289,
-            324,
-            291,
-            316,
-            339
-          ],
+          "paperNums": [],
           "detailSections": [
             {
               "en": "Local coordination and intrinsic catalytic activity",
               "ko": "국소 배위환경과 고유 촉매 활성",
-              "bodyEn": "Changing coordination number, ligand identity and local electronic structure can alter adsorption of reactants and intermediates, thereby influencing activation barriers and the rate of individual elementary steps. Defect engineering offers a way to tune these environments in atomically thin materials. In holey Ru nanosheets, our study links metal coordination number to HER activity, showing the importance of optimizing local coordination rather than simply maximizing exposed sites. Studies of nitrogen-vacancy engineering around dual-metal sites further explore the role of the local coordination environment in bifunctional oxygen electrocatalysis.",
-              "bodyKo": "활성점의 배위수, 배위 원소 종류 및 국소 전자구조를 변화시키면 반응물과 중간체의 흡착 특성이 변화하여 각 단위 반응의 활성화 에너지 및 반응속도에 영향을 줄 수 있습니다. 원자층 두께 소재의 격자결함을 이용하면 이러한 배위환경을 조절할 수 있습니다. 다공성 Ru 나노시트 연구에서는 금속 배위수와 수소발생반응(HER) 활성 간의 관계를 규명하여 단순한 활성점 노출 증가보다 국소 배위환경 최적화가 중요함을 보여주었습니다. 이중원자 활성점 주변의 질소 결함 제어를 통해 산소발생 및 환원반응에 적합한 국소 배위환경을 설계하는 연구도 수행합니다.",
+              "bodyEn": "Changing coordination number, ligand identity and local electronic structure can alter adsorption of reactants and intermediates, thereby influencing activation barriers and the rate of individual elementary steps. Defect engineering offers a way to tune these environments in atomically thin materials. In holey Ru nanosheets, our study links metal coordination number to HER activity, showing the importance of optimizing local coordination rather than simply maximizing exposed sites. The optimized Ru nanosheet had a Ru coordination number of approximately 10.2 and showed a low HER overpotential in 1 M KOH. Studies of nitrogen-vacancy engineering around dual-metal sites further explore the role of the local coordination environment in bifunctional oxygen electrocatalysis.",
+              "bodyKo": "활성점의 배위수, 배위 원소 종류 및 국소 전자구조를 변화시키면 반응물과 중간체의 흡착 특성이 변화하여 각 단위 반응의 활성화 에너지 및 반응속도에 영향을 줄 수 있습니다. 원자층 두께 소재의 격자결함을 이용하면 이러한 배위환경을 조절할 수 있습니다. 다공성 Ru 나노시트 연구에서는 금속 배위수와 수소발생반응(HER) 활성 간의 관계를 규명하여 단순한 활성점 노출 증가보다 국소 배위환경 최적화가 중요함을 보여주었습니다. 최적화된 Ru 나노시트는 약 10.2의 Ru 배위수를 나타냈으며 1 M KOH에서 낮은 HER 과전압을 보였습니다. 이중원자 활성점 주변의 질소 결함 제어를 통해 산소발생 및 환원반응에 적합한 국소 배위환경을 설계하는 연구도 수행합니다.",
               "paperNums": [
                 313,
                 347
@@ -729,16 +692,7 @@
           "topicId": "analysis",
           "summaryEn": "Local structure and electronic structure analysis to elucidate reaction mechanisms.",
           "summaryKo": "반응 메커니즘 규명을 위한 국소구조 및 전자구조 분석.",
-          "paperNums": [
-            285,
-            340,
-            313,
-            289,
-            337,
-            327,
-            282,
-            317
-          ],
+          "paperNums": [],
           "detailSections": [
             {
               "en": "Fundamental physicochemical characterization",
@@ -754,8 +708,8 @@
             {
               "en": "In situ and operando analysis of dynamic mechanisms",
               "ko": "In situ·operando 분석을 통한 작동 메커니즘 규명",
-              "bodyEn": "The initial structure of an electrode or catalyst may differ substantially from the structure responsible for its operation. Under electrochemical bias or illumination, changes in oxidation state, coordination, phase and adsorbed intermediates can occur. In situ and operando measurements are used alongside electrochemical or photocatalytic measurements to investigate these processes. In holey TiN/LDH electrocatalysts, spectroscopic studies and calculations associate interfacial charge transfer with feedback formation of nitrogen vacancies and enhanced cationic redox activity. Research on highly disordered RuO₂ nanosheets investigates how local disorder gives rise to pH-dependent oxygen evolution mechanisms. Such studies emphasize identifying the active structure and reaction pathway under relevant conditions.",
-              "bodyKo": "초기 전극 또는 촉매의 구조가 실제 작동 중 반응을 담당하는 구조와 동일하지 않을 수 있습니다. 전기화학적 전위 또는 광조사 조건에서 산화 상태, 배위환경, 결정상 및 흡착 중간체가 변화할 수 있으므로, in situ 및 operando 분석을 반응 성능 평가와 연계하여 이러한 변화를 조사합니다. 다공성 TiN/LDH 전기화학 촉매 연구에서는 분광 분석 및 이론계산을 통해 계면 전하전달과 질소 결함의 추가 형성, 양이온 산화환원 활성의 변화를 연결하였습니다. 무질서도가 높은 RuO₂ 나노시트 연구에서는 국소 구조의 무질서도가 pH에 따른 산소발생반응 메커니즘에 미치는 영향을 조사합니다. 초기 구조를 확인하는 것을 넘어 실제 반응 환경에서의 활성 구조와 반응 경로를 규명하는 접근입니다.",
+              "bodyEn": "The initial structure of an electrode or catalyst may differ substantially from the structure responsible for its operation. Under electrochemical bias or illumination, changes in oxidation state, coordination, phase and adsorbed intermediates can occur. In situ and operando measurements are used alongside electrochemical or photocatalytic measurements to investigate these processes. In holey TiN/LDH electrocatalysts, spectroscopic studies and calculations associate interfacial charge transfer with feedback formation of nitrogen vacancies and enhanced cationic redox activity. Research on highly disordered RuO₂ nanosheets investigates how local disorder gives rise to pH-dependent oxygen evolution mechanisms. The study identifies a stronger contribution of lattice oxygen participation in acidic media than in alkaline media, linking structural disorder to a change in reaction pathway. Such studies emphasize identifying the active structure and reaction pathway under relevant conditions.",
+              "bodyKo": "초기 전극 또는 촉매의 구조가 실제 작동 중 반응을 담당하는 구조와 동일하지 않을 수 있습니다. 전기화학적 전위 또는 광조사 조건에서 산화 상태, 배위환경, 결정상 및 흡착 중간체가 변화할 수 있으므로, in situ 및 operando 분석을 반응 성능 평가와 연계하여 이러한 변화를 조사합니다. 다공성 TiN/LDH 전기화학 촉매 연구에서는 분광 분석 및 이론계산을 통해 계면 전하전달과 질소 결함의 추가 형성, 양이온 산화환원 활성의 변화를 연결하였습니다. 무질서도가 높은 RuO₂ 나노시트 연구에서는 국소 구조의 무질서도가 pH에 따른 산소발생반응 메커니즘에 미치는 영향을 조사합니다. 산성 전해질에서 알칼리 전해질보다 격자산소 참여 메커니즘의 기여도가 높게 나타나며, 구조적 무질서와 반응 경로의 변화를 연결하였습니다. 초기 구조를 확인하는 것을 넘어 실제 반응 환경에서의 활성 구조와 반응 경로를 규명하는 접근입니다.",
               "paperNums": [
                 289,
                 337,
