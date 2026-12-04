@@ -199,7 +199,7 @@
   .weekly-schedule thead th, .weekly-schedule thead .weekly-research-subhead,
   .alumni-table th, .lecture-page .detail-content .lecture-empty,
   #home .home-updates .item small, #home .hero .eyebrow,
-  .foot p, .footer-related h3, .footer-related-links a {
+  .foot p, .footer-related-links a {
     font-size:var(--site-size-meta);
   }
 
@@ -217,5 +217,5 @@
 
 @media(min-width:901px){
   .professor-jump,.facility-jump,.research-page .research-jump,.detail-page .detail-content .intro-next .textlink,.lecture-page .lecture-section .textlink {font-size:var(--site-size-nav)}
-  .detail-content :is(.paper-controls,.news-controls)>div:not(.archive-invited-filter)>label,.detail-content :is(.paper-controls,.news-controls) :is(input[type="search"],select),.paper-control input,.paper-control select,.news-controls input,.news-controls select,.member-filters button,.footer-related-links a {font-size:var(--site-size-nav)}
+  .detail-content :is(.paper-controls,.news-controls)>div:not(.archive-invited-filter)>label,.detail-content :is(.paper-controls,.news-controls) :is(input[type="search"],select),.paper-control input,.paper-control select,.news-controls input,.news-controls select,.member-filters button {font-size:var(--site-size-nav)}
 }
