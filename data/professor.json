@@ -781,31 +781,47 @@
         },
         "fields": [
           {
-            "en": "Lattice Defects",
-            "ko": "격자결함",
-            "enText": "Atomically thin inorganic nanosheets and other low-dimensional nanomaterials offer a platform for investigating Schottky, Frenkel and interstitial defects. We study how defect type, ionic species, concentration and dimensionality (0D–3D) influence local coordination, electronic structure and catalytic reactivity.\n\nRather than assuming that increasing defect concentration is always beneficial, this research examines the role of defect identity, distribution and local structural distortion. Low-dimensional materials allow us to relate these variables to coordination chemistry and surface reactivity.\n\nDefects can alter chemical bonding, charge compensation and the distribution of electronic states over neighboring lattice sites. Their dimensionality and spatial arrangement may also influence carrier transport and the availability of reactive surface environments. We seek to distinguish the effects of individual defects from collective defect interactions and structural disorder, establishing relationships between defect chemistry and catalytic functionality.",
-            "koText": "원자층 두께의 무기 나노시트와 저차원 나노소재를 기반으로 Schottky defect, Frenkel defect 및 interstitial defect을 연구합니다. 결함의 종류, 이온종, 농도 및 차원(0D–3D)에 따른 국소 배위환경, 전자구조 및 촉매 반응성의 변화를 탐구합니다.\n\n결함 농도를 단순히 증가시키기보다 결함의 종류, 공간적 분포 및 국소 구조 왜곡이 각각 수행하는 역할을 규명하는 데 초점을 둡니다. 저차원 소재의 구조적 특성을 활용하여 이러한 인자를 배위화학 및 표면 반응성과 연계합니다.\n\n결함은 주변 격자 원자의 화학결합, 전하 보상 및 전자 상태의 분포를 변화시킬 수 있습니다. 결함의 차원과 공간적 배열 또한 전하 수송과 반응에 참여할 수 있는 표면 화학환경에 영향을 미칩니다. 개별 결함의 효과와 결함 사이의 집단적 상호작용 및 구조적 무질서의 효과를 구분하여 결함 화학과 촉매 기능 사이의 상관관계를 확립하고자 합니다.",
+            "en": "Lattice Defect & Interface Engineering",
+            "ko": "격자결함 및 혼성계면 제어",
+            "enText": "Precision control of lattice defects and interfacial structures forms the materials-design foundation of defectronics. We investigate the effects of defect type, concentration and spatial distribution on local coordination and electronic structure, and use defects to establish chemically and electronically coupled interfaces. Mechanistic analysis connects these controlled properties to catalytic activity and selectivity and guides subsequent materials design.",
+            "koText": "격자결함 및 계면 구조의 정밀 제어는 디펙트로닉스 연구의 소재 설계 기반입니다. 결함의 종류, 농도 및 공간적 분포가 국소 배위환경과 전자구조에 미치는 영향을 규명하고, 격자결함을 매개로 화학적·전자적으로 결합된 혼성계면을 설계합니다. 이러한 물성 변화와 촉매 활성 및 반응 선택성의 관계를 메커니즘 분석을 통해 규명하고 후속 소재 설계에 반영합니다.",
             "img": "",
             "topicId": "lattice-defects",
-            "summaryEn": "Defect type, concentration and dimensionality in low-dimensional materials.",
-            "summaryKo": "저차원 소재에서 결함의 종류, 농도 및 차원 제어.",
-            "paperNums": [
-              285,
-              340
-            ]
-          },
-          {
-            "en": "Defects & Hybrid Interfaces",
-            "ko": "결함과 혼성계면",
-            "enText": "Lattice defects provide sites for interfacial coordination and electronic coupling among inorganic nanostructures, single atoms and nanoclusters. We investigate how these interactions affect catalytic activity and structural stability.\n\nThe central question is how lattice defects mediate chemical bonding and electronic interactions at heterogeneous interfaces. We consider the coordination environment of interfacial sites and the structural compatibility of the interacting components.\n\nDefect-mediated anchoring can affect the dispersion, coordination and migration of supported catalytic species. Interfacial charge redistribution and changes in local bonding may in turn modify the chemical environment of both the support and the active component. We aim to understand how these coupled processes influence adsorption, charge transfer and resistance to structural degradation.",
-            "koText": "격자결함은 무기 나노구조체, 단일원자 및 나노클러스터 사이의 계면 배위결합과 전자 커플링에 관여합니다. 이러한 상호작용이 촉매 활성과 구조 안정성에 미치는 영향을 연구합니다.\n\n핵심 연구 질문은 격자결함이 서로 다른 소재 사이의 계면 화학결합과 전자적 상호작용을 어떻게 매개하는가입니다. 계면 활성점의 배위환경과 구성 소재 사이의 구조적 정합성을 함께 고려합니다.\n\n결함을 매개로 한 활성 성분의 고정은 촉매 성분의 분산, 배위환경 및 이동에 영향을 줄 수 있습니다. 계면 전하 재분포와 국소 화학결합의 변화는 지지체와 활성 성분 양쪽의 화학환경을 조절할 수 있습니다. 이러한 상호작용이 흡착, 전하전달 및 구조적 열화에 대한 안정성에 미치는 영향을 규명하고자 합니다.",
-            "img": "",
-            "topicId": "hybrid-interfaces",
-            "summaryEn": "Interfacial coordination and electronic coupling at lattice defects.",
-            "summaryKo": "격자결함을 매개로 한 계면 배위결합 및 전자 커플링.",
-            "paperNums": [
-              350,
-              331
+            "summaryEn": "Precision control of lattice defects and hybrid interfaces to regulate catalytic activity and stability.",
+            "summaryKo": "격자결함과 혼성계면의 정밀 제어를 통한 촉매 활성 및 안정성 조절.",
+            "paperNums": [],
+            "detailSections": [
+              {
+                "en": "Precision Control of Lattice Defects",
+                "ko": "격자결함의 정밀 제어",
+                "bodyEn": "Atomically thin inorganic nanosheets and other low-dimensional nanomaterials offer a platform for investigating Schottky, Frenkel and interstitial defects. We study how defect type, ionic species, concentration and dimensionality (0D–3D) influence local coordination, electronic structure and catalytic reactivity.\n\nRather than assuming that increasing defect concentration is always beneficial, this research examines the role of defect identity, distribution and local structural distortion. Low-dimensional materials allow us to relate these variables to coordination chemistry and surface reactivity.\n\nDefects can alter chemical bonding, charge compensation and the distribution of electronic states over neighboring lattice sites. Their dimensionality and spatial arrangement may also influence carrier transport and the availability of reactive surface environments. We seek to distinguish the effects of individual defects from collective defect interactions and structural disorder, establishing relationships between defect chemistry and catalytic functionality.",
+                "bodyKo": "원자층 두께의 무기 나노시트와 저차원 나노소재를 기반으로 Schottky defect, Frenkel defect 및 interstitial defect를 연구합니다. 결함의 종류, 이온종, 농도 및 차원(0D–3D)에 따른 국소 배위환경, 전자구조 및 촉매 반응성의 변화를 탐구합니다.\n\n결함 농도를 단순히 증가시키기보다 결함의 종류, 공간적 분포 및 국소 구조 왜곡이 각각 수행하는 역할을 규명하는 데 초점을 둡니다. 저차원 소재의 구조적 특성을 활용하여 이러한 인자를 배위화학 및 표면 반응성과 연계합니다.\n\n결함은 주변 격자 원자의 화학결합, 전하 보상 및 전자 상태의 분포를 변화시킬 수 있습니다. 결함의 차원과 공간적 배열 또한 전하 수송과 반응에 참여할 수 있는 표면 화학환경에 영향을 미칩니다. 개별 결함의 효과와 결함 사이의 집단적 상호작용 및 구조적 무질서의 효과를 구분하여 결함 화학과 촉매 기능 사이의 상관관계를 확립하고자 합니다.",
+                "paperNums": [
+                  285,
+                  340
+                ]
+              },
+              {
+                "en": "Defect-Mediated Hybrid Interfaces",
+                "ko": "격자결함을 매개로 한 혼성계면",
+                "bodyEn": "Lattice defects provide sites for interfacial coordination and electronic coupling among inorganic nanostructures, single atoms and nanoclusters. We investigate how these interactions affect catalytic activity and structural stability.\n\nThe central question is how lattice defects mediate chemical bonding and electronic interactions at heterogeneous interfaces. We consider the coordination environment of interfacial sites and the structural compatibility of the interacting components.\n\nDefect-mediated anchoring can affect the dispersion, coordination and migration of supported catalytic species. Interfacial charge redistribution and changes in local bonding may in turn modify the chemical environment of both the support and the active component. We aim to understand how these coupled processes influence adsorption, charge transfer and resistance to structural degradation.",
+                "bodyKo": "격자결함은 무기 나노구조체, 단일원자 및 나노클러스터 사이의 계면 배위결합과 전자 커플링에 관여합니다. 이러한 상호작용이 촉매 활성과 구조 안정성에 미치는 영향을 연구합니다.\n\n핵심 연구 질문은 격자결함이 서로 다른 소재 사이의 계면 화학결합과 전자적 상호작용을 어떻게 매개하는가입니다. 계면 활성점의 배위환경과 구성 소재 사이의 구조적 정합성을 함께 고려합니다.\n\n결함을 매개로 한 활성 성분의 고정은 촉매 성분의 분산, 배위환경 및 이동에 영향을 줄 수 있습니다. 계면 전하 재분포와 국소 화학결합의 변화는 지지체와 활성 성분 양쪽의 화학환경을 조절할 수 있습니다. 이러한 상호작용이 흡착, 전하전달 및 구조적 열화에 대한 안정성에 미치는 영향을 규명하고자 합니다.",
+                "paperNums": [
+                  350,
+                  331
+                ]
+              },
+              {
+                "en": "Catalytic Mechanisms",
+                "ko": "촉매 작동 메커니즘",
+                "bodyEn": "In-situ and operando spectroscopy, intermediate and product analysis, and theoretical calculations complement one another in the study of catalytic mechanisms. We examine dynamic structure–reactivity relationships and the descriptors of catalytic activity and selectivity.\n\nA central objective is to identify the structures and chemical states that are relevant under actual catalytic operating conditions, rather than relying only on the initial catalyst structure. Spectroscopic measurements, intermediate and product analysis, and theoretical calculations are combined to relate dynamic structural changes to reaction pathways.\n\nThe role of defects is examined through changes in active-site coordination, electronic states, adsorbed species and local structural evolution. Comparing catalyst behavior across reaction environments helps determine whether changes in performance originate from altered intrinsic activity, active-site populations, transport or competing pathways. Mechanistic understanding provides the basis for subsequent control of defect structures and interfacial chemistry.",
+                "bodyKo": "In-situ 및 operando 분광분석, 반응 중간체·생성물 분석과 이론계산을 연계하여 촉매 작동 메커니즘을 연구합니다. 작동 중 구조–반응성 상관관계와 촉매 활성 및 선택성 결정 인자를 탐구합니다.\n\n초기 촉매 구조만으로 반응을 해석하기보다 실제 촉매 작동 조건에서 반응에 관여하는 구조와 화학적 상태를 규명하는 것이 핵심입니다. 분광 분석, 반응 중간체 및 생성물 분석, 이론계산을 연계하여 동적 구조 변화와 반응 경로를 연결합니다.\n\n활성점의 배위환경, 전자 상태, 흡착종 및 국소구조의 변화를 통해 결함의 역할을 조사합니다. 다양한 반응 환경에서 촉매의 작동 거동을 비교하여 성능 변화가 고유 활성, 활성점의 수, 물질 수송 또는 경쟁 반응 경로의 변화 중 어떤 인자에 기인하는지 구분하고자 합니다. 이를 통해 확보한 메커니즘에 대한 이해는 후속 결함 구조와 계면 화학의 설계에 활용됩니다.",
+                "paperNums": [
+                  337,
+                  338,
+                  350
+                ]
+              }
             ]
           },
           {
@@ -820,42 +836,32 @@
             "paperNums": []
           },
           {
-            "en": "Chirality & Spin Selectivity",
-            "ko": "카이랄성과 스핀 선택성",
-            "enText": "Chiral components coupled with defect-engineered nanomaterials provide a platform for exploring chiral-induced spin selectivity (CISS). Our research examines the relationship between spin-selective charge transport and catalytic reaction selectivity.\n\nThe relationship between spin polarization and reaction pathways is investigated in the context of defect-engineered catalytic materials. We aim to clarify how chiral components, interfacial interactions and the local structure of active sites influence spin-dependent electron transfer.\n\nSpin-dependent processes may influence the relative accessibility of competing reaction pathways, particularly for reactions involving spin-sensitive intermediates. The design of chiral interfaces requires consideration of molecular organization, electronic coupling, spin relaxation and the chemical stability of the active environment. We investigate these parameters to clarify the relationship between chirality, spin-dependent electron transport and reaction selectivity.",
-            "koText": "격자결함이 제어된 나노소재와 카이랄성의 결합을 기반으로 카이랄 유도 스핀 선택성(CISS)을 탐구합니다. 스핀 선택적 전하 수송과 촉매 반응 선택성의 상관관계를 연구합니다.\n\n격자결함이 제어된 촉매 소재에서 스핀 분극과 반응 경로의 상관관계를 연구합니다. 카이랄 성분, 계면 상호작용 및 활성점의 국소구조가 스핀 의존적 전자전달에 미치는 영향을 규명하는 것이 목표입니다.\n\n스핀 의존적 반응 과정은 특히 스핀 상태에 민감한 중간체가 관여하는 반응에서 경쟁 반응 경로의 상대적 가능성에 영향을 줄 수 있습니다. 카이랄 계면의 설계에는 분자의 배열, 전자 커플링, 스핀 완화 및 활성점 주변의 화학적 안정성을 함께 고려해야 합니다. 이러한 인자를 제어하여 카이랄성, 스핀 의존적 전자 수송 및 반응 선택성 사이의 관계를 규명하고자 합니다.",
+            "en": "Chirality, Radicals & Reaction Selectivity",
+            "ko": "카이랄성·라디칼과 반응 선택성",
+            "enText": "Chirality and radical chemistry provide complementary perspectives for investigating catalytic reaction selectivity beyond conventional considerations of adsorption and charge transfer. We study how chiral interfaces influence spin-dependent electron transport, and how defect environments affect the formation, stabilization and conversion of reactive radical intermediates. These research directions are connected through their effects on the relative accessibility of competing reaction pathways.",
+            "koText": "카이랄성과 라디칼 화학은 기존의 흡착 및 전하전달 특성에 더하여 촉매 반응 선택성을 이해하기 위한 상호 보완적인 연구 방향입니다. 카이랄 계면이 스핀 의존적 전자 수송에 미치는 영향과 격자결함의 국소 화학환경이 반응성 라디칼 중간체의 형성, 안정화 및 전환에 미치는 영향을 연구합니다. 두 연구 방향을 경쟁 반응 경로의 제어라는 관점에서 연계하고자 합니다.",
             "img": "",
             "topicId": "chirality-spin",
-            "summaryEn": "Spin-selective charge transport and catalytic selectivity.",
-            "summaryKo": "스핀 선택적 전하 수송과 촉매 선택성.",
-            "paperNums": [
-              343
-            ]
-          },
-          {
-            "en": "Radicals & Lattice Defects",
-            "ko": "라디칼과 격자결함",
-            "enText": "We investigate how radical species interact with lattice defects, focusing on radical stabilization, charge redistribution, spin states and their relationship to catalytic reaction pathways.\n\nWe seek to understand how defect sites interact with reactive radical species and alter their local chemical environments. The research focuses on the relationship between radical stabilization, electron transfer and competing reaction pathways. Identifying such relationships is intended to support the rational design of catalysts with controlled reaction selectivity.\n\nThe chemical environment around a defect may influence the generation, lifetime and reactivity of radical intermediates. Stabilizing a radical can favor its participation in a desired pathway, but excessive stabilization may impede subsequent reactions. We aim to distinguish the formation and consumption of reactive species from nonproductive processes through controlled material design and mechanistic analysis.",
-            "koText": "라디칼 종과 격자결함 사이의 상호작용을 연구하며, 라디칼 안정화, 전하 재분포 및 스핀 상태와 촉매 반응 경로의 상관관계에 주목합니다.\n\n격자결함 활성점이 반응성 라디칼 종과 상호작용하여 국소 화학환경을 어떻게 변화시키는지 탐구합니다. 라디칼 안정화, 전자전달 및 경쟁 반응 경로 사이의 관계를 주요 연구 대상으로 삼습니다. 이를 규명하여 반응 선택성을 제어할 수 있는 촉매의 합리적 설계에 활용하고자 합니다.\n\n결함 주변의 화학환경은 라디칼 중간체의 생성, 수명 및 반응성에 영향을 줄 수 있습니다. 라디칼의 적절한 안정화는 목표 반응 경로의 진행에 유리할 수 있지만 지나친 안정화는 후속 반응을 저해할 수 있습니다. 소재의 물성 제어와 메커니즘 분석을 통해 반응성 종의 생성 및 소비 과정을 비생산적 반응 과정과 구분하고자 합니다.",
-            "img": "",
-            "topicId": "radicals",
-            "summaryEn": "Radical stabilization and reaction pathways at lattice defects.",
-            "summaryKo": "격자결함에서의 라디칼 안정화 및 반응 경로.",
-            "paperNums": []
-          },
-          {
-            "en": "Catalytic Mechanisms",
-            "ko": "촉매 작동 메커니즘",
-            "enText": "In-situ and operando spectroscopy, intermediate and product analysis, and theoretical calculations complement one another in the study of catalytic mechanisms. We examine dynamic structure–reactivity relationships and the descriptors of catalytic activity and selectivity.\n\nA central objective is to identify the structures and chemical states that are relevant under actual catalytic operating conditions, rather than relying only on the initial catalyst structure. Spectroscopic measurements, intermediate and product analysis, and theoretical calculations are combined to relate dynamic structural changes to reaction pathways.\n\nThe role of defects is examined through changes in active-site coordination, electronic states, adsorbed species and local structural evolution. Comparing catalyst behavior across reaction environments helps determine whether changes in performance originate from altered intrinsic activity, active-site populations, transport or competing pathways. Mechanistic understanding provides the basis for subsequent control of defect structures and interfacial chemistry.",
-            "koText": "In-situ 및 operando 분광분석, 반응 중간체·생성물 분석과 이론계산을 연계하여 촉매 작동 메커니즘을 연구합니다. 작동 중 구조–반응성 상관관계와 촉매 활성 및 선택성 결정 인자를 탐구합니다.\n\n초기 촉매 구조만으로 반응을 해석하기보다 실제 촉매 작동 조건에서 반응에 관여하는 구조와 화학적 상태를 규명하는 것이 핵심입니다. 분광 분석, 반응 중간체 및 생성물 분석, 이론계산을 연계하여 동적 구조 변화와 반응 경로를 연결합니다.\n\n활성점의 배위환경, 전자 상태, 흡착종 및 국소구조의 변화를 통해 결함의 역할을 조사합니다. 다양한 반응 환경에서 촉매의 작동 거동을 비교하여 성능 변화가 고유 활성, 활성점의 수, 물질 수송 또는 경쟁 반응 경로의 변화 중 어떤 인자에 기인하는지 구분하고자 합니다. 이를 통해 확보한 메커니즘에 대한 이해는 후속 결함 구조와 계면 화학의 설계에 활용됩니다.",
-            "img": "",
-            "topicId": "mechanisms",
-            "summaryEn": "Dynamic structure–reactivity relationships in catalytic reactions.",
-            "summaryKo": "촉매 반응 중 동적 구조–반응성 상관관계.",
-            "paperNums": [
-              337,
-              338,
-              350
+            "summaryEn": "Spin-dependent charge transfer and radical chemistry at lattice defects for control of catalytic reaction pathways.",
+            "summaryKo": "격자결함에서의 스핀 의존적 전하전달 및 라디칼 화학을 통한 반응 경로 제어.",
+            "paperNums": [],
+            "detailSections": [
+              {
+                "en": "Chirality & Spin Selectivity",
+                "ko": "카이랄성과 스핀 선택성",
+                "bodyEn": "Chiral components coupled with defect-engineered nanomaterials provide a platform for exploring chiral-induced spin selectivity (CISS). Our research examines the relationship between spin-selective charge transport and catalytic reaction selectivity.\n\nThe relationship between spin polarization and reaction pathways is investigated in the context of defect-engineered catalytic materials. We aim to clarify how chiral components, interfacial interactions and the local structure of active sites influence spin-dependent electron transfer.\n\nSpin-dependent processes may influence the relative accessibility of competing reaction pathways, particularly for reactions involving spin-sensitive intermediates. The design of chiral interfaces requires consideration of molecular organization, electronic coupling, spin relaxation and the chemical stability of the active environment. We investigate these parameters to clarify the relationship between chirality, spin-dependent electron transport and reaction selectivity.",
+                "bodyKo": "격자결함이 제어된 나노소재와 카이랄성의 결합을 기반으로 카이랄 유도 스핀 선택성(CISS)을 탐구합니다. 스핀 선택적 전하 수송과 촉매 반응 선택성의 상관관계를 연구합니다.\n\n격자결함이 제어된 촉매 소재에서 스핀 분극과 반응 경로의 상관관계를 연구합니다. 카이랄 성분, 계면 상호작용 및 활성점의 국소구조가 스핀 의존적 전자전달에 미치는 영향을 규명하는 것이 목표입니다.\n\n스핀 의존적 반응 과정은 특히 스핀 상태에 민감한 중간체가 관여하는 반응에서 경쟁 반응 경로의 상대적 가능성에 영향을 줄 수 있습니다. 카이랄 계면의 설계에는 분자의 배열, 전자 커플링, 스핀 완화 및 활성점 주변의 화학적 안정성을 함께 고려해야 합니다. 이러한 인자를 제어하여 카이랄성, 스핀 의존적 전자 수송 및 반응 선택성 사이의 관계를 규명하고자 합니다.",
+                "paperNums": [
+                  343
+                ]
+              },
+              {
+                "en": "Radicals & Lattice Defects",
+                "ko": "라디칼과 격자결함",
+                "bodyEn": "We investigate how radical species interact with lattice defects, focusing on radical stabilization, charge redistribution, spin states and their relationship to catalytic reaction pathways.\n\nWe seek to understand how defect sites interact with reactive radical species and alter their local chemical environments. The research focuses on the relationship between radical stabilization, electron transfer and competing reaction pathways. Identifying such relationships is intended to support the rational design of catalysts with controlled reaction selectivity.\n\nThe chemical environment around a defect may influence the generation, lifetime and reactivity of radical intermediates. Stabilizing a radical can favor its participation in a desired pathway, but excessive stabilization may impede subsequent reactions. We aim to distinguish the formation and consumption of reactive species from nonproductive processes through controlled material design and mechanistic analysis.",
+                "bodyKo": "라디칼 종과 격자결함 사이의 상호작용을 연구하며, 라디칼 안정화, 전하 재분포 및 스핀 상태와 촉매 반응 경로의 상관관계에 주목합니다.\n\n격자결함 활성점이 반응성 라디칼 종과 상호작용하여 국소 화학환경을 어떻게 변화시키는지 탐구합니다. 라디칼 안정화, 전자전달 및 경쟁 반응 경로 사이의 관계를 주요 연구 대상으로 삼습니다. 이를 규명하여 반응 선택성을 제어할 수 있는 촉매의 합리적 설계에 활용하고자 합니다.\n\n결함 주변의 화학환경은 라디칼 중간체의 생성, 수명 및 반응성에 영향을 줄 수 있습니다. 라디칼의 적절한 안정화는 목표 반응 경로의 진행에 유리할 수 있지만 지나친 안정화는 후속 반응을 저해할 수 있습니다. 소재의 물성 제어와 메커니즘 분석을 통해 반응성 종의 생성 및 소비 과정을 비생산적 반응 과정과 구분하고자 합니다.",
+                "paperNums": []
+              }
             ]
           }
         ]
