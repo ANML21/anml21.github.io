@@ -315,13 +315,12 @@ header.top .brand-divider{display:block;width:1px;height:44px;background:#d8e0e5
 #home .featured-read{color:#167c7a}
 #home .research{background:#fff;padding-top:8px;padding-bottom:42px}
 #home .research-editorial-list{border-top:1px solid #b7c9cc}
-#home .research-editorial-row{display:grid;grid-template-columns:42px minmax(0,1fr) 40px;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:20px 0}
+#home .research-editorial-row{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:20px 0}
 #home .research-index{color:#167c7a;font-size:var(--site-size-meta);font-weight:650}
 #home .research-editorial-row .card-body{display:grid;grid-template-columns:minmax(170px,.9fr) minmax(0,1.65fr);align-items:center;gap:22px;padding:0}
 #home .research-editorial-row h3,#home .research-editorial-row p{margin:0;line-height:1.55}
 #home .research-editorial-row h3{font-size:var(--site-size-item);font-weight:650;color:#0f3140}
 #home .research-editorial-row p{color:var(--muted)}
-#home .research-row-link{font-size:calc(var(--site-size-nav) * 1.25);text-align:center;color:#167c7a}
 #home .home-updates-section{padding:32px 0 42px}
 @media(min-width:821px){
  #home .home-updates-section:not(.single-update) #news{padding-right:35px;border-right:1px solid var(--line)}
@@ -346,7 +345,7 @@ header.top .brand-divider{display:block;width:1px;height:44px;background:#d8e0e5
  #home .featured-paper:not(:first-child){grid-template-columns:minmax(90px,.72fr) minmax(0,1.28fr)}
  #home .featured-paper:not(:first-child) .featured-image{height:138px}
  #home .featured-paper:nth-child(3){padding-top:0}
- #home .research-editorial-row{grid-template-columns:27px minmax(0,1fr) 22px;gap:12px;padding:15px 0}
+ #home .research-editorial-row{grid-template-columns:27px minmax(0,1fr);gap:12px;padding:15px 0}
  #home .research-editorial-row .card-body{grid-template-columns:minmax(0,1fr);gap:5px}
  #home .research{padding-bottom:28px}
  #home .home-impact{padding:28px 0}
@@ -381,11 +380,10 @@ header.top .brand-divider{display:block;width:1px;height:44px;background:#d8e0e5
 #home .research-integrated-areas .section-head{margin:0 0 12px;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
 #home .research-integrated-areas .section-head h3{font-size:var(--site-size-heading);color:#0f3140;margin:0;font-weight:700}
 #home .research-integrated-areas .research-editorial-list{border-top:1px solid #b7c9cc}
-#home .research-integrated-areas .research-editorial-row{grid-template-columns:29px minmax(0,1fr) 23px;gap:12px;padding:15px 0;border-color:#d1dfdf}
+#home .research-integrated-areas .research-editorial-row{grid-template-columns:29px minmax(0,1fr);gap:12px;padding:15px 0;border-color:#d1dfdf}
 #home .research-integrated-areas .card-body{grid-template-columns:minmax(0,1fr);gap:4px}
 #home .research-integrated-areas .research-editorial-row h3{font-size:var(--site-size-item)}
 #home .research-integrated-areas .research-editorial-row p{font-size:var(--site-size-body);line-height:1.5}
-#home .research-integrated-areas .research-row-link{font-size:calc(var(--site-size-nav) * 1.25)}
 #home .research-integrated-areas .research-index{font-size:var(--site-size-meta)}
 @media(max-width:820px){
 #home .home-research-integrated{padding:30px 0 32px}
@@ -596,9 +594,9 @@ html.scroll-reveal-enabled [data-scroll-reveal].is-visible{opacity:1;translate:0
 </div>
 </figure></div></section>
 <section id="research" class="section research home-research-integrated"><div class="wrap"><div class="editorial-kicker" data-ko="01 / 연구 비전 및 분야">01 / RESEARCH</div><div class="research-integrated-grid"><div class="research-mission" id="research-institute"><div class="research-mission-label"><img class="institute-mark" data-brand-logo="symbol" src="dem-logo-raleway.svg" alt="" aria-hidden="true"><p class="institute-kicker" data-ko="리더연구과제 수행 연구단">LEADING RESEARCH PROGRAM</p></div><h2 lang="en">Research Institute for Defectronics Energy Materials</h2><p class="research-mission-lead" data-ko="결함 및 전자구조 제어를 통한 차세대 에너지 소재 연구">Defect and electronic structure engineering for advanced energy materials.</p><p class="research-mission-description" data-ko="저차원 나노소재의 설계와 구조–물성 상관관계 규명을 기반으로 에너지 저장 및 전환 소재를 개발합니다.">From the design of low-dimensional nanomaterials and the understanding of structure–property relationships to materials for energy storage and conversion.</p><a class="section-more" href="section.html?view=introduction" data-ko="연구실 소개 →">About the laboratory →</a></div><div class="research-integrated-areas"><div class="section-head"><h3 data-ko="연구 분야">Research Areas</h3><a class="section-more" href="section.html?view=research&amp;tab=general" data-ko="전체 연구 분야 →">All research →</a></div><div class="research-editorial-list">
-<article class="research-editorial-row"><span class="research-index" aria-hidden="true">01</span><div class="card-body"><h3 data-ko="에너지 저장 소재">Energy Storage</h3><p data-ko="이차전지 및 전기화학 에너지 저장 시스템을 위한 전극·계면 소재를 연구합니다.">Electrode and interfacial materials for rechargeable batteries and other electrochemical energy storage systems.</p></div><a class="research-row-link" href="section.html?view=research&amp;tab=general" aria-label="Explore research"><span aria-hidden="true">↗</span></a></article>
-<article class="research-editorial-row"><span class="research-index" aria-hidden="true">02</span><div class="card-body"><h3 data-ko="에너지 전환 소재">Energy Conversion</h3><p data-ko="지속 가능한 화학 반응과 에너지 전환을 위한 광촉매 및 전기화학 촉매 소재를 연구합니다.">Photocatalytic and electrocatalytic materials for sustainable chemical transformations and energy conversion.</p></div><a class="research-row-link" href="section.html?view=research&amp;tab=general" aria-label="Explore research"><span aria-hidden="true">↗</span></a></article>
-<article class="research-editorial-row"><span class="research-index" aria-hidden="true">03</span><div class="card-body"><h3 data-ko="기능성 나노소재">Functional Nanomaterials</h3><p data-ko="이차원 나노시트, 나노혼성체 및 기능성 나노구조체의 구조–물성 상관관계를 연구합니다.">Two-dimensional nanosheets, hybrid materials, and structure–property relationships in functional nanostructures.</p></div><a class="research-row-link" href="section.html?view=research&amp;tab=general" aria-label="Explore research"><span aria-hidden="true">↗</span></a></article>
+<article class="research-editorial-row"><span class="research-index" aria-hidden="true">01</span><div class="card-body"><h3 data-ko="에너지 저장 소재">Energy Storage</h3><p data-ko="이차전지 및 전기화학 에너지 저장 시스템을 위한 전극·계면 소재를 연구합니다.">Electrode and interfacial materials for rechargeable batteries and other electrochemical energy storage systems.</p></div></article>
+<article class="research-editorial-row"><span class="research-index" aria-hidden="true">02</span><div class="card-body"><h3 data-ko="에너지 전환 소재">Energy Conversion</h3><p data-ko="지속 가능한 화학 반응과 에너지 전환을 위한 광촉매 및 전기화학 촉매 소재를 연구합니다.">Photocatalytic and electrocatalytic materials for sustainable chemical transformations and energy conversion.</p></div></article>
+<article class="research-editorial-row"><span class="research-index" aria-hidden="true">03</span><div class="card-body"><h3 data-ko="기능성 나노소재">Functional Nanomaterials</h3><p data-ko="이차원 나노시트, 나노혼성체 및 기능성 나노구조체의 구조–물성 상관관계를 연구합니다.">Two-dimensional nanosheets, hybrid materials, and structure–property relationships in functional nanostructures.</p></div></article>
 </div></div></div></div></section>
 <section class="section home-featured" id="featured-research"><div class="wrap"><div class="editorial-kicker" data-ko="02 / 대표 연구">02 / SELECTED RESEARCH</div><div class="section-head"><h2 data-ko="대표 연구 성과">Research Highlights</h2><a class="section-more" href="section.html?view=paper" data-ko="전체 논문 →">All publications →</a></div><div class="featured-grid" id="home-featured-papers" aria-live="polite"><p class="editorial-loading" data-ko="연구 성과를 불러오는 중입니다.">Loading research highlights.</p></div></div></section>
 
@@ -641,7 +639,7 @@ for(const [selector,key] of [['.research-mission .institute-kicker','kicker'],['
 if(homeText(researchSettings.title))document.querySelector('.research-mission h2').textContent=homeText(researchSettings.title);
 if(Array.isArray(researchSettings.areas)&&researchSettings.areas.length>=1&&researchSettings.areas.length<=6&&researchSettings.areas.every(v=>v&&['titleEn','titleKo','descriptionEn','descriptionKo'].every(k=>homeText(v[k])))){
  const list=document.querySelector('.research-editorial-list');list.replaceChildren();
- researchSettings.areas.forEach((v,i)=>{const row=make('article','research-editorial-row'),n=make('span','research-index',String(i+1).padStart(2,'0')),copy=make('div','card-body'),title=bilingual('h3','',v.titleEn,v.titleKo),description=bilingual('p','',v.descriptionEn,v.descriptionKo),link=make('a','research-row-link'),arrow=make('span','','↗');n.setAttribute('aria-hidden','true');arrow.setAttribute('aria-hidden','true');link.href='section.html?view=research&tab=general';link.setAttribute('aria-label','Explore research');link.append(arrow);copy.append(title,description);row.append(n,copy,link);list.append(row)})
+ researchSettings.areas.forEach((v,i)=>{const row=make('article','research-editorial-row'),n=make('span','research-index',String(i+1).padStart(2,'0')),copy=make('div','card-body'),title=bilingual('h3','',v.titleEn,v.titleKo),description=bilingual('p','',v.descriptionEn,v.descriptionKo);n.setAttribute('aria-hidden','true');copy.append(title,description);row.append(n,copy);list.append(row)})
 }
 
 const latestPapers=papers.filter(eligible).sort((a,b)=>b.num-a.num);
