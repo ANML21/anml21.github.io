@@ -1094,6 +1094,13 @@ html.scroll-reveal-enabled [data-scroll-reveal].is-visible{opacity:1;translate:0
 .facilities-page .facility-info h3,.facilities-page .facility-model-heading{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;text-overflow:clip;overflow:visible;height:auto;max-height:none}
 @media(max-width:650px){.facilities-page .facility-info h3,.facilities-page .facility-model-heading{line-height:1.4;-webkit-line-clamp:unset;line-clamp:unset}.facilities-page .facility-info{padding:11px 9px 13px}.facilities-page .facility-heading{min-width:0}.facilities-page .facility-heading h2{min-width:0;white-space:normal;overflow-wrap:anywhere}}
 </style>
+<style id="paper-record-scroll-motion">
+@media(prefers-reduced-motion:no-preference){
+ .paper-page .paper-list .paper-item.paper-scroll-pending{opacity:0;transform:translateY(14px)}
+ .paper-page .paper-list .paper-item.paper-scroll-entered{opacity:1;transform:translateY(0);transition:opacity 550ms cubic-bezier(.22,.61,.36,1),transform 550ms cubic-bezier(.22,.61,.36,1);transition-delay:var(--paper-scroll-delay,0ms)}
+ .paper-page .paper-list .paper-item:focus-within{opacity:1;transform:none;transition:none}
+}
+</style>
 <style id="archive-immediate-visibility">
 /* Records and year groups must remain readable at every viewport height. */
 html.scroll-reveal-enabled .detail-content :is(.archive-records,.paper-year-group,.paper-item,.archive-entry,.news-year) [data-scroll-reveal],
@@ -1708,6 +1715,49 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>apply(btn.dataset.language
   if(!['paper','leader-paper','patent','leader-patent','international-conference','local-conference','book'].includes(key)||typeof Element.prototype.animate!=='function')return;
   const main=document.getElementById('detail-content');
   if(!main)return;
+  if(key==='paper'||key==='leader-paper'){
+   const records=[...main.querySelectorAll('.paper-list .paper-item')];
+   const pending=new Set();
+   const available=el=>!el.closest('[hidden],details:not([open]),[aria-hidden="true"]')&&el.getClientRects().length>0;
+   let frame=0;
+   const observer=new IntersectionObserver(()=>schedule(),{threshold:0,rootMargin:'0px 0px -4% 0px'});
+   function show(el,animate,index=0){
+    if(!pending.delete(el))return;
+    observer.unobserve(el);
+    if(animate&&!reduce?.matches&&!el.contains(document.activeElement)){
+     el.style.setProperty('--paper-scroll-delay',Math.min(index*60,180)+'ms');
+     el.classList.add('paper-scroll-entered');
+    }
+    el.classList.remove('paper-scroll-pending');
+   }
+   function check(){
+    frame=0;
+    const edge=window.innerHeight*.96;let index=0;
+    for(const el of pending){
+     if(!available(el))continue;
+     const r=el.getBoundingClientRect();
+     if(r.bottom<=0)show(el,false);
+     else if(r.top<edge)show(el,true,index++);
+    }
+   }
+   function schedule(){if(!frame)frame=requestAnimationFrame(check)}
+   for(const el of records){
+    const r=el.getBoundingClientRect();
+    if(immediate.has(el)||(available(el)&&r.top<window.innerHeight))continue;
+    pending.add(el);el.classList.add('paper-scroll-pending');observer.observe(el);
+   }
+   // Scroll and disclosure events also check geometry, including late-loading cover images.
+   window.addEventListener('scroll',schedule,{passive:true});
+   window.addEventListener('resize',schedule,{passive:true});
+   main.addEventListener('toggle',schedule,true);
+   main.addEventListener('load',schedule,true);
+   main.addEventListener('input',schedule);
+   main.addEventListener('change',schedule);
+   main.addEventListener('focusin',e=>{const el=e.target.closest('.paper-item');if(el)show(el,false)});
+   reduce?.addEventListener?.('change',()=>{if(reduce.matches)for(const el of pending)show(el,false)});
+   schedule();
+   return;
+  }
   const records=[...main.querySelectorAll('.paper-list .paper-item,.archive-records .archive-entry')];
   const seen=new WeakSet(),active=new Map();
   const visible=el=>!el.closest('[hidden],details:not([open]),[aria-hidden="true"]')&&el.getClientRects().length;
