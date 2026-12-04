@@ -138,7 +138,7 @@ body.admin-saving-bar .site-save-progress,body.admin-saving-bar .maintenance-pro
  .weekly-table input,.weekly-table select{min-width:0;width:100%;font-size:14px}
 }
 </style><style id="admin-public-navigation-style">
-#adminVisualOpen{font-size:13px;min-height:36px;margin:5px 0 0}
+#adminVisualOpen[hidden]{display:none!important}#adminVisualOpen{font-size:13px;min-height:36px;margin:5px 0 0}
 .admin-visual-actions{display:flex;align-items:center;gap:8px;margin:0 0 13px;flex-wrap:wrap}
 .admin-visual-actions button{font-size:12px;padding:7px 11px;background:#eef4f8;color:#204666;border-color:#bacbd9}
 .admin-visual-actions small{font-size:12px;color:#617486}
@@ -1795,7 +1795,7 @@ function renderAdminDashboard(){
  $('stats').textContent='관리할 작업을 선택하세요.';
 }
 function updateAdminContext(){
- $('adminVisualOpen').hidden=module==='system';
+ $('adminVisualOpen').hidden=module==='system'||module==='dashboard';
  const link=$('adminPublicLink'),help=$('adminHelp');
  let view=adminPublicViews[module];
  if(module==='archive')view=({patent:'patent',international:'international-conference',local:'local-conference',book:'book'})[archiveKind];
