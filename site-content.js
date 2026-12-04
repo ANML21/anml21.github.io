@@ -18,11 +18,13 @@
  const legacy={display:['display',49.68],heading:['heading',28.8],item:['item',15.84],body:['body',14.4],meta:['meta',14.4],nav:['link',14.4]};
  const readSettings=async()=>{
   for(const url of ['https://raw.githubusercontent.com/ANML21/anml21.github.io/main/data/professor.json','data/professor.json']){
-   try{const response=await fetch(url,{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(5000)});if(!response.ok)continue;const data=await response.json();if(data&&typeof data==='object'&&!Array.isArray(data))return data.homepage||{};}catch{}
+   try{const response=await fetch(url,{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(5000)});if(!response.ok)continue;const data=await response.json();if(data&&typeof data==='object'&&!Array.isArray(data))return data;}catch{}
   }
   return {};
  };
- const settings=readSettings();
+ const professorSettings=readSettings();
+ const settings=professorSettings.then(data=>data.homepage||{});
+ window.ANMLProfessorSettingsReady=professorSettings;
  settings.then(config=>{
   for(const [key,base] of Object.entries(bases)){
    const v=config.fontSitePx?.[key], [oldKey,oldBase]=legacy[key],oldPx=config.fontPx?.[oldKey],oldPercent=config.font?.[oldKey];
@@ -68,3 +70,65 @@ function render(target,type,limit){if(!target)return;let list=type==='publicatio
 function professorMetrics(){return records.professor.stats.map(r=>{if(r.key==='paper')return {...r,value:String(records.publications.filter(p=>p.status==='published').length)};const entries=records[r.key];if(!Array.isArray(entries))return r;const count=entries.length;if(r.key==='international'||r.key==='local'){const invited=entries.filter(p=>p.invited===true).length;return {...r,value:String(count),sub:invited+' invited talks',subko:'초청 발표 '+invited+'건'}}return {...r,value:String(count)}})}
 window.ANMLContent={professorMetrics,render,renderTitle,formatArchiveDate,formatArchiveRange,paperDate,conferenceDate,bookDetails,publications:records.publications,members:records.members,news:records.news,professor:records.professor,patent:records.patent,international:records.international,local:records.local,book:records.book,gallery:records.gallery,seminars:records.seminars};
 return window.ANMLContent});})();
+
+
+/* Shared bilingual classification labels. Stable routes and record data are unaffected. */
+(()=>{
+ const defaults={"introduction":{"en":"Introduction","ko":"연구실 소개"},"research":{"en":"Research Fields","ko":"연구 분야"},"members":{"en":"Members","ko":"구성원"},"facilities":{"en":"Facilities","ko":"연구 시설"},"publication":{"en":"Publication","ko":"연구 실적"},"lecture":{"en":"Teaching","ko":"강의"},"board":{"en":"Board","ko":"게시판"},"professor":{"en":"Professor","ko":"교수"},"research-professor":{"en":"Research professor","ko":"연구교수"},"postdoc":{"en":"Postdoc","ko":"박사후연구원"},"student":{"en":"Student","ko":"학생"},"researcher":{"en":"Researcher","ko":"연구원"},"alumni":{"en":"Alumni","ko":"졸업생"},"paper":{"en":"Paper","ko":"논문"},"patent":{"en":"Patent","ko":"특허"},"international-conference":{"en":"International conference","ko":"국제 학회"},"local-conference":{"en":"Local conference","ko":"국내 학회"},"book":{"en":"Book","ko":"저서"},"outcomes":{"en":"Leader Project Outcomes","ko":"리더과제성과"},"leader-paper":{"en":"Leader Project Publications","ko":"리더과제 논문"},"leader-patent":{"en":"Leader Project Patents","ko":"리더과제 특허"},"under-review":{"en":"Under Review","ko":"심사 중"},"news":{"en":"News","ko":"공지 및 소식"},"gallery":{"en":"Gallery","ko":"갤러리"},"seminar":{"en":"Seminar schedule","ko":"세미나 일정"},"news.highlight":{"en":"Highlights","ko":"주요 소식"},"news.lab":{"en":"Lab News","ko":"연구실 소식"},"seminar.next":{"en":"NEXT SEMINAR","ko":"다음 세미나"},"seminar.research":{"en":"Research Presentations","ko":"연구발표"},"seminar.journal":{"en":"Journal Review","ko":"논문소개 발표"},"seminar.upcoming":{"en":"Upcoming Schedule","ko":"예정된 일정"},"seminar.past":{"en":"Past Seminars · Last 4 Months","ko":"지난 일정 · 최근 4개월"},"research.leader":{"en":"Leader Research Program","ko":"리더연구과제"},"research.general":{"en":"Laboratory Research","ko":"연구실 연구 분야"},"research.framework":{"en":"Research Framework","ko":"연구 체계"},"research.frameworkTitle":{"en":"Materials Design, Applications & Mechanistic Understanding","ko":"소재 설계·응용·메커니즘 규명"},"research.leaderThemes":{"en":"Research Themes","ko":"주요 연구 주제"},"research.areas":{"en":"Research Areas","ko":"주요 연구 분야"},"research.overview":{"en":"Research overview","ko":"연구 소개"},"research.related":{"en":"Related publications","ko":"관련 논문"},"research.selected":{"en":"Selected publications","ko":"대표 논문"},"research.other":{"en":"Other research areas","ko":"다른 연구 분야"},"pi.education":{"en":"Education","ko":"학력"},"pi.career":{"en":"Professional and Academic Careers","ko":"주요 경력"},"pi.awards":{"en":"Honors and Awards","ko":"수상 및 영예"},"pi.interests":{"en":"Research Interests","ko":"연구 관심 분야"},"pi.publications":{"en":"Publications","ko":"연구 실적"},"pi.personal":{"en":"Nonacademic Topics of Interest","ko":"기타 관심사"},"lecture.undergraduate":{"en":"Undergraduate Courses","ko":"학부 강의"},"lecture.graduate":{"en":"Graduate Courses","ko":"대학원 강의"},"lecture.spring":{"en":"Spring Semester","ko":"1학기"},"lecture.fall":{"en":"Fall Semester","ko":"2학기"},"home.researchKicker":{"en":"01 / RESEARCH","ko":"01 / 연구단 및 연구 분야"},"home.research":{"en":"Research Areas","ko":"연구 분야"},"home.featureKicker":{"en":"02 / SELECTED RESEARCH","ko":"02 / 대표 연구"},"home.feature":{"en":"Research Highlights","ko":"대표 연구 성과"},"home.newsKicker":{"en":"03 / UPDATES","ko":"03 / 소식"},"home.news":{"en":"Latest news","ko":"연구실 소식"},"home.paperKicker":{"en":"04 / PUBLICATIONS","ko":"04 / 논문"},"home.paper":{"en":"Recent publications","ko":"최근 논문"},"home.impactKicker":{"en":"RESEARCH IMPACT","ko":"연구 실적"},"home.impact":{"en":"Research in Numbers","ko":"연구 실적"},"home.peopleKicker":{"en":"05 / OUR PEOPLE","ko":"05 / 구성원"},"home.people":{"en":"Our People","ko":"연구실 구성원"},"home.programLink":{"en":"Explore the research program →","ko":"리더연구과제 소개 →"},"footer.contact":{"en":"Contact","ko":"연락처"},"footer.related":{"en":"Related Links","ko":"관련 사이트"}};
+ let data={},labels=defaults,ready=false;
+ const pair=(key)=>labels[key]||defaults[key];
+ const applyPair=(node,value)=>{if(!node||!value||typeof value.en!=='string'||typeof value.ko!=='string'||!value.en.trim()||!value.ko.trim())return;node.dataset.en=value.en;node.dataset.ko=value.ko;const text=document.documentElement.lang==='ko'?value.ko:value.en;if(node.textContent!==text)node.textContent=text};
+ const set=(selector,key)=>{const v=pair(key);if(v)document.querySelectorAll(selector).forEach(n=>applyPair(n,v))};
+ const linked=(selector,key,suffix='')=>{const p=pair(key);if(p)document.querySelectorAll(selector).forEach(n=>applyPair(n,{en:p.en+suffix,ko:p.ko+suffix}))};
+ const navGroups={'submenu-research':'research','submenu-2':'members','submenu-4':'publication','submenu-6':'board'};
+ function rebuildResearchNav(){
+  const research=data.sitePages?.research;if(!research)return;
+  const nav=document.getElementById('submenu-research');if(!nav)return;
+  const children=[];
+  for(const [tab,fields,key] of [['leader',research.leader?.fields,'research.leader'],['general',research.fields,'research.general']]){
+   if(!Array.isArray(fields))continue;
+   const cat=document.createElement('div');cat.className='research-nav-category';
+   const overview=document.createElement('a');overview.className='research-nav-overview';overview.href='section.html?view=research&tab='+tab;applyPair(overview,pair(key));
+   const topics=document.createElement('div');topics.className='research-nav-topics';
+   fields.forEach((f,i)=>{const a=document.createElement('a');a.href='section.html?view=research&tab='+tab+'&topic='+encodeURIComponent(f.topicId||f.frameworkRole||'field-'+(i+1));applyPair(a,f);topics.append(a)});
+   cat.append(overview,topics);children.push(cat)
+  }
+  if(children.length)nav.replaceChildren(...children);
+ }
+ function syncResearchCurrent(){
+  const q=new URLSearchParams(location.search);if(q.get('view')!=='research')return;
+  const tab=q.get('tab')||(location.hash.startsWith('#research-field-')?'general':'leader'),topic=q.get('topic')||'';
+  document.querySelectorAll('#submenu-research a').forEach(a=>{const p=new URL(a.href,location.href).searchParams;if(p.get('tab')===tab&&(p.get('topic')||'')===topic)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ }
+ function apply(){
+  if(!ready)return;
+  const q=new URLSearchParams(location.search),ctx=window.ANMLPageContext,view=ctx?.key||q.get('view')||'introduction';
+  for(const [id,key] of Object.entries(navGroups))set('#nav-links [aria-controls="'+id+'"] > span',key);
+  document.querySelectorAll('#nav-links a,.detail-side a').forEach(a=>{const p=new URL(a.href,location.href).searchParams,k=p.get('view');if(k==='research'&&p.has('topic'))return;if(k==='research'&&p.has('tab'))applyPair(a,pair('research.'+p.get('tab')));else applyPair(a,pair(k))});
+  set('.publication-outcomes-label','outcomes');
+  const groupKey=ctx?.page?.groupKo==='구성원'?'members':ctx?.page?.groupKo==='연구 실적'?'publication':ctx?.page?.groupKo==='게시판'?'board':view;
+  if(ctx){set('#detail-side-title',groupKey);if(!['introduction','research','facilities'].includes(view))set('#detail-group',groupKey);if(view==='research'&&q.has('topic')){const tab=q.get('tab')==='leader'?'leader':'general';const fs=tab==='leader'?data.sitePages?.research?.leader?.fields:data.sitePages?.research?.fields;const f=fs?.find((r,i)=>(r.topicId||r.frameworkRole||'field-'+(i+1))===q.get('topic'));if(f)applyPair(ctx.title,f)}else set('#detail-title',view)}
+  set('#research-tab-leader','research.leader');set('#research-tab-general','research.general');
+  set('#research-panel-leader .research-topic-heading','research.leaderThemes');set('#research-panel-general .research-topic-heading','research.areas');
+  set('.lab-framework .defect-approach-kicker','research.framework');set('.lab-framework > h2','research.frameworkTitle');
+  set('.research-topic-description > h2','research.overview');set('.research-topic-subsection .research-topic-publications > h3','research.related');set('.research-topic-detail > .research-topic-publications > h2','research.selected');set('.research-topic-navigation > h2','research.other');
+  set('.paper-review-group .paper-year-heading > span','under-review');
+  ['education','career','awards','interests','publications','personal'].forEach((k,i)=>{set('#professor-section-'+(i+1)+' > details > summary > h2','pi.'+k);set('#professor-section-'+(i+1)+' > h2','pi.'+k);set('.professor-jump a[href="#professor-section-'+(i+1)+'"]','pi.'+k)});
+  set('.news-category-tabs .news-category-tab:first-child > span:first-child','news.highlight');set('.news-category-tabs .news-category-tab:nth-child(2) > span:first-child','news.lab');
+  set('.weekly-next > small','seminar.next');set('.weekly-research-group > h3,.weekly-research-head','seminar.research');set('.weekly-journal-group > h3,.weekly-journal-head','seminar.journal');set('.weekly-upcoming > h2','seminar.upcoming');set('.weekly-history > summary','seminar.past');
+  for(const level of ['undergraduate','graduate'])set('.lecture-level[data-level="'+level+'"] > h2','lecture.'+level);
+  set('.lecture-level .lecture-card:first-child > h3','lecture.spring');set('.lecture-level .lecture-card:nth-child(2) > h3','lecture.fall');
+  for(const [selector,key] of Object.entries({'#home .home-research-integrated > .wrap > .editorial-kicker':'home.researchKicker','#home .research-integrated-areas .section-head > h3':'home.research','#featured-research .editorial-kicker':'home.featureKicker','#featured-research .section-head h2':'home.feature','#news > .editorial-kicker':'home.newsKicker','#news > .section-head h2':'home.news','#publications > .editorial-kicker':'home.paperKicker','#publications > .section-head h2':'home.paper','#home .home-impact .editorial-kicker':'home.impactKicker','#home .home-impact h2':'home.impact','#people > .wrap > .editorial-kicker':'home.peopleKicker','#people .section-head h2':'home.people','#home .research-mission-links a:first-child':'home.programLink','footer .foot > div:nth-child(2) > h3':'footer.contact','footer .footer-related > h3':'footer.related'}))set(selector,key);
+  linked('#home .research-mission-links a[href="section.html?view=leader-paper"]','outcomes',' →');
+  linked('#research-panel-leader .intro-next a[href="section.html?view=leader-paper"]','leader-paper',' →');linked('#research-panel-leader .intro-next a[href="section.html?view=leader-patent"]','leader-patent',' →');
+  if(ctx&&ctx.title?.textContent&&window.ANMLSEO?.apply)window.ANMLSEO.apply(document.documentElement.lang);
+  syncResearchCurrent();
+ }
+ window.ANMLApplySiteLabels=apply;
+ window.ANMLProfessorSettingsReady.then(p=>{
+  data=p||{};labels={...defaults};for(const k of Object.keys(defaults)){const v=data.siteLabels?.[k];if(typeof v?.en==='string'&&v.en.trim()&&typeof v?.ko==='string'&&v.ko.trim())labels[k]=v}ready=true;rebuildResearchNav();apply();
+ }).catch(()=>{});
+ window.ANMLContentReady?.then(()=>requestAnimationFrame(apply)).catch(()=>{});
+ document.addEventListener('DOMContentLoaded',apply,{once:true});
+ window.addEventListener('research-tab-change',syncResearchCurrent);
+})();
