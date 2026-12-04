@@ -2348,7 +2348,7 @@ function visualDraftPayload(key){
   if(t==='program'){const p=sitePageDraft.program;if(p){f.name=visualText(p.name);f.period=visualText(p.period);f.title=visualText(p.en,p.ko);f.body=visualText(p.bodyEn,p.bodyKo)}}
  }else if(m==='research'&&sitePageDraft){
   const data=t==='leader'?sitePageDraft.leader:sitePageDraft;
-  if(t==='general'&&k==='framework'){for(const [key,field] of [['research.framework','kicker'],['research.frameworkTitle','title'],['research.frameworkDesign','design'],['research.frameworkAnalysis','analysis']]){const v=sitePageDraft._frameworkLabels?.[key];if(v)f[field]=visualText(v.en,v.ko)}labFrameworkRows().forEach(({role,row})=>{if(row)f[role]=visualText(row.en,row.ko)})}
+  if(t==='general'&&k==='framework'){for(const [key,field] of [['research.framework','kicker'],['research.frameworkTitle','title'],['research.frameworkDesign','design'],['research.frameworkAnalysis','analysisRole']]){const v=sitePageDraft._frameworkLabels?.[key];if(v)f[field]=visualText(v.en,v.ko)}labFrameworkRows().forEach(({role,row})=>{if(row)f[role]=visualText(row.en,row.ko)})}
   else if(k==='overview'&&data?.overview)f.body=visualText(data.overview.en,data.overview.ko);
   else if(k==='topic'){const row=data?.fields?.find((r,n)=>(r.topicId||r.frameworkRole||'field-'+(n+1))===id);
    if(row&&sub==='sub'){const v=row.detailSections?.[Number(j)];if(v){f.title=visualText(v.en,v.ko);f.body=visualText(v.bodyEn,v.bodyKo)}}
