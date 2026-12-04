@@ -9,6 +9,60 @@ function renderInline(target,value){if(!target)return;const src=String(value??''
 function plainInline(value){return inlineTokens(value).map(r=>r.text).join('')}
 
 window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
+/* Bind the public header as soon as its markup is available. */
+(()=>{
+ const menu=document.querySelector('.menu'),nav=document.getElementById('nav-links');
+ if(!menu||!nav)return;
+ const groups=[...nav.querySelectorAll('.nav-group')];
+ const veil=document.createElement('div');
+ veil.className='nav-veil';
+ veil.setAttribute('aria-hidden','true');
+ nav.before(veil);
+ Array.from(nav.children).forEach((el,i)=>el.style.setProperty('--nav-index',i));
+ nav.inert=true;
+
+ function setGroup(group,open){
+  group.querySelector('.nav-parent').setAttribute('aria-expanded',String(open));
+  group.querySelector('.submenu').hidden=!open;
+ }
+ function closeGroups(except){
+  groups.forEach(group=>{if(group!==except)setGroup(group,false)});
+ }
+ function setMenu(open,restore=false){
+  if(!open&&(restore||nav.contains(document.activeElement)))menu.focus();
+  nav.classList.toggle('open',open);
+  veil.classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',String(open));
+  nav.inert=!open;
+  if(open)nav.scrollTop=0;
+  else closeGroups();
+ }
+
+ groups.forEach(group=>{
+  const button=group.querySelector('.nav-parent');
+  button.addEventListener('click',()=>{
+   const open=button.getAttribute('aria-expanded')!=='true';
+   closeGroups(group);
+   setGroup(group,open);
+  });
+ });
+ menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+ veil.addEventListener('click',()=>setMenu(false,true));
+ nav.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false)});
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&nav.classList.contains('open'))setMenu(false,true);
+ });
+ window.addEventListener('pageshow',()=>setMenu(false));
+
+ document.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>{
+  const lang=button.dataset.language;
+  document.documentElement.lang=lang;
+  window.ANMLLanguage.initialize();
+  window.ANMLSEO?.apply(lang);
+  try{localStorage.setItem('anml21-language',lang)}catch{}
+ }));
+})();
+
 /* ANML21 public data loader */
 /* Public branding: optional local, versioned raster assets; built-in SVGs remain the fallback. */
 (()=>{
@@ -51,7 +105,7 @@ window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
  window.ANMLBrandReady.then(logos=>document.querySelectorAll('img[data-brand-logo]').forEach(img=>window.ANMLApplyBrandLogo(img,logos)));
 })();
 (()=>{const files={"publications":"data/papers.json","patent":"data/patents.json","international":"data/international-conferences.json","local":"data/local-conferences.json","book":"data/books.json","members":"data/members.json","professor":"data/professor.json","news":"data/news.json","gallery":"data/gallery.json","seminars":"data/seminars.json"};
-const isHome=document.currentScript?.dataset.page==='home';const view=new URLSearchParams(location.search).get('view')||'introduction';const pageKeys={'leader-paper':['publications'],'leader-patent':['patent'],'paper':['publications'],'patent':['patent'],'international-conference':['international'],'local-conference':['local'],'book':['book'],'professor':['professor','publications','patent','international','local'],'news':['news'],'gallery':['gallery'],'seminar':['seminars'],'lecture':['professor'],'introduction':['professor'],'research':['professor','publications'],'facilities':['professor'],'research-professor':['members'],'postdoc':['members'],'student':['members'],'researcher':['members'],'alumni':['members']};const keys=isHome?['publications','news']:(pageKeys[view]||[]);const records={};
+const isHome=document.currentScript?.dataset.page==='home';const view=new URLSearchParams(location.search).get('view')||'introduction';const pageKeys={'leader-paper':['publications'],'leader-patent':['patent'],'paper':['publications'],'patent':['patent'],'international-conference':['international'],'local-conference':['local'],'book':['book'],'professor':['professor','publications','patent','international','local'],'news':['news'],'gallery':['gallery'],'seminar':['seminars'],'lecture':['professor'],'introduction':['professor'],'research':['professor'],'facilities':['professor'],'research-professor':['members'],'postdoc':['members'],'student':['members'],'researcher':['members'],'alumni':['members']};const keys=isHome?['publications','news']:(pageKeys[view]||[]);const records={};
 /* GitHub Actions commits made with GITHUB_TOKEN do not initiate a branch Pages build.
    Publication records are therefore read from main, with a local deployed fallback. */
 function formatPaperCitation(value){return String(value??'').replace(/^(\d+)\s+\(/,'$1(').replace(/(^|,\s*)pp?(?:\.\s*|\s+)(?=\d)/gi,'$1')}
@@ -67,7 +121,18 @@ async function readPublicData(k){
  }
  const r=await fetch(files[k],{cache:'default'});if(!r.ok)throw Error('Unable to load '+files[k]);return r.json();
 }
-window.ANMLContentReady=Promise.all([window.ANMLTypographyReady,window.ANMLLatinFontsReady,...keys.map(async k=>{const value=await readPublicData(k);if(['members','professor'].includes(k)?!value||typeof value!=='object'||Array.isArray(value):!Array.isArray(value))throw Error('Invalid data: '+files[k]);records[k]=k==='publications'?value.map(p=>({...p,citation:formatPaperCitation(p.citation)})):value})]).then(()=>{function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.date))}
+async function loadPublications(){
+ const papers=await readPublicData('publications');
+ if(!Array.isArray(papers))throw Error('Invalid data: '+files.publications);
+ return papers.map(p=>({...p,citation:formatPaperCitation(p.citation)}));
+}
+const layoutReady=!isHome&&view==='research'?[]:[window.ANMLTypographyReady,window.ANMLLatinFontsReady];
+const dataReady=keys.map(async k=>{
+ const value=k==='publications'?await loadPublications():await readPublicData(k);
+ if(['members','professor'].includes(k)?!value||typeof value!=='object'||Array.isArray(value):!Array.isArray(value))throw Error('Invalid data: '+files[k]);
+ records[k]=value;
+});
+window.ANMLContentReady=Promise.all([...layoutReady,...dataReady]).then(()=>{function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.date))}
 function node(tag,text,ko){const e=document.createElement(tag);e.textContent=text;if(ko)e.dataset.ko=ko;return e}
 const titleScriptChars=new Map();
 for(const [tag,chars,plain] of [['sub','₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₔₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ','0123456789+-=()aeoxəhklmnpstijruv'],['sup','⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁱⁿ','0123456789+-=()in']]){Array.from(chars).forEach((ch,i)=>titleScriptChars.set(ch,{tag,text:Array.from(plain)[i]}))}
@@ -83,7 +148,7 @@ function conferenceDate(r){if(r.startDate)return formatArchiveRange(r.startDate,
 function bookDetails(r){return String(r.details||'').replace(/\b\d{4}[-./]\d{1,2}(?:[-./]\d{1,2})?\b/g,formatArchiveDate)}
 function render(target,type,limit){if(!target)return;let list=type==='publications'?records.publications.filter(r=>r.status==='published'||r.status==='in press').sort((a,b)=>b.num-a.num):ordered(records[type]);if(limit)list=list.slice(0,limit);const fragment=document.createDocumentFragment();for(const r of list){const item=document.createElement('article');item.className='item';const h=node('h3','');if(type==='publications'){const a=node('a','');renderTitle(a,r);a.href=r.url||('section.html?view=paper#paper-'+r.num);a.target='_blank';a.rel='noopener noreferrer';h.append(a);item.append(h,node('small',[r.journal,r.citation,r.status==='in press'?'In press':null,paperDate(r)||String(r.year)].filter(Boolean).join(' · ')));}else{item.append(node('small',formatArchiveRange(r.date,r.endDate)));window.ANMLRenderInline(h,r.title);h.dataset.en=r.title;h.dataset.ko=r.ko;item.append(h);}fragment.append(item)}target.replaceChildren(fragment)}
 function professorMetrics(){return records.professor.stats.map(r=>{if(r.key==='paper')return {...r,value:String(records.publications.filter(p=>p.status==='published').length)};const entries=records[r.key];if(!Array.isArray(entries))return r;const count=entries.length;if(r.key==='international'||r.key==='local'){const invited=entries.filter(p=>p.invited===true).length;return {...r,value:String(count),sub:invited+' invited talks',subko:'초청 발표 '+invited+'건'}}return {...r,value:String(count)}})}
-window.ANMLContent={professorMetrics,render,renderTitle,formatArchiveDate,formatArchiveRange,paperDate,conferenceDate,bookDetails,publications:records.publications,members:records.members,news:records.news,professor:records.professor,patent:records.patent,international:records.international,local:records.local,book:records.book,gallery:records.gallery,seminars:records.seminars};
+window.ANMLContent={professorMetrics,render,renderTitle,loadPublications,formatArchiveDate,formatArchiveRange,paperDate,conferenceDate,bookDetails,publications:records.publications,members:records.members,news:records.news,professor:records.professor,patent:records.patent,international:records.international,local:records.local,book:records.book,gallery:records.gallery,seminars:records.seminars};
 return window.ANMLContent});})();
 
 

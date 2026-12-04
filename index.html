@@ -733,7 +733,7 @@ header.top #nav-links>.nav-group{flex-shrink:0}
 <script>
 window.ANMLLanguage.initialize();
 </script>
-<script src="site-content.js?v=18" data-page="home"></script>
+<script src="site-content.js?v=19" data-page="home"></script>
 <script>
 /* Prepare the hero independently of the publications/news fetch. */
 window.ANMLHomeHeroReady=Promise.resolve(window.ANMLProfessorSettingsReady).then(p=>{
@@ -925,24 +925,6 @@ fetch('https://raw.githubusercontent.com/ANML21/anml21.github.io/main/scholar-me
 }
 }catch(error){console.error(error);for(const id of ['recent-publications','recent-news']){const e=document.getElementById(id);if(e)e.textContent='Unable to load records. Please refresh.'}}
 window.ANMLApplySiteLabels?.();
-
-(()=>{const menu=document.querySelector('.menu'),nav=document.getElementById('nav-links'),buttons=[...document.querySelectorAll('[data-language]')],strings=[...document.querySelectorAll('[data-ko]')],groups=[...nav.querySelectorAll('.nav-group')],desktop=window.matchMedia('(min-width:821px) and (hover:hover)');strings.forEach(el=>{if(!Object.hasOwn(el.dataset,'en'))el.dataset.en=el.textContent});
-function setGroup(group,open){const b=group.querySelector('.nav-parent');b.setAttribute('aria-expanded',String(open));group.querySelector('.submenu').hidden=!open;}
-function closeGroups(except){groups.forEach(g=>{if(g!==except)setGroup(g,false)});}
-const veil=document.createElement('div');veil.className='nav-veil';veil.setAttribute('aria-hidden','true');nav.before(veil);
-Array.from(nav.children).forEach((el,i)=>el.style.setProperty('--nav-index',i));
-nav.inert=true;
-function setMenu(open,restore=false){if(!open&&nav.contains(document.activeElement))menu.focus();nav.classList.toggle('open',open);veil.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));nav.inert=!open;if(!open){closeGroups();if(restore)menu.focus()}else{nav.scrollTop=0}}
-function closeMenu(){setMenu(false)}
-groups.forEach(g=>{const b=g.querySelector('.nav-parent');b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';closeGroups(g);setGroup(g,open)})});
-menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
-veil.addEventListener('click',()=>setMenu(false,true));
-nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open'))setMenu(false,true)});
-window.addEventListener('pageshow',()=>closeMenu());
-function apply(lang){if(document.documentElement.lang!==lang)document.documentElement.lang=lang;document.querySelectorAll('[data-ko]').forEach(el=>{if(!Object.hasOwn(el.dataset,'en'))el.dataset.en=el.textContent;renderInline(el,lang==='ko'?el.dataset.ko:el.dataset.en)});buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.language===lang)));menu.setAttribute('aria-label',lang==='ko'?'메뉴 열기 또는 닫기':'Toggle navigation');nav.setAttribute('aria-label',lang==='ko'?'주 메뉴':'Main navigation');if(window.ANMLSEO){window.ANMLSEO.apply(lang)}else{const title=document.querySelector('.detail-hero h1');document.title=title?title.textContent+' | ANML21':lang==='ko'?'나노에너지신소재연구실 | 연세대학교':'ANML21 | Yonsei University';}try{localStorage.setItem('anml21-language',lang)}catch(e){}}
-buttons.forEach(btn=>btn.addEventListener('click',()=>apply(btn.dataset.language)));let initial='en';try{const saved=localStorage.getItem('anml21-language');if(saved==='ko'||saved==='en')initial=saved}catch(e){}apply(initial);
-})();
 
 })();
 </script>
