@@ -4,7 +4,8 @@
  const params=new URLSearchParams(location.search);
  const admin='https://anml21-auth.mseanml21.workers.dev';
  const unified=location.origin===admin;
- const related=params.get('anml-edit')==='1'&&!!window.opener;
+ const requestedEntry=unified&&params.get('anml-admin-entry')==='1';
+ const related=!requestedEntry&&params.get('anml-edit')==='1'&&!!window.opener;
  const historyKey='anml21-admin-visited-v1',returnKey='anml21-admin-return-v1';
  const remembered=()=>{try{return localStorage.getItem(historyKey)==='1'}catch{return false}};
  const remember=()=>{try{localStorage.setItem(historyKey,'1');return true}catch{return false}};
@@ -31,7 +32,7 @@
   return authorized;
  }
  if(unified){
-  const entry=params.get('anml-admin-entry')==='1';
+  const entry=requestedEntry;
   if(entry)history.replaceState(history.state,'',publicRoute());
   const ok=await verify();
   if(!ok){
@@ -90,7 +91,8 @@
  const select=document.createElement('button');select.type='button';select.textContent='영역 선택';select.setAttribute('aria-pressed','false');
  const edit=document.createElement('button');edit.type='button';edit.textContent='선택 영역 편집';
  const exit=document.createElement('button');exit.type='button';exit.textContent='편집 모드 종료';bar.append(status,select,edit,exit);document.body.append(bar);
- if(standalone){launch=document.createElement('button');launch.type='button';launch.className='anml-visual-edit-float';launch.style.cssText='bottom:20px;left:18px;z-index:2147483000';launch.textContent='관리자 편집 모드';document.body.append(launch);launch.addEventListener('click',async()=>{if(!await verify()){beginLogin();return}enabled=true;launch.hidden=true;bar.hidden=false;bar.style.display='flex';document.body.classList.add('anml-visual-active');focused=false;schedule()});}
+ function activateStandalone(){if(!standalone||!authorized)return;enabled=true;launch.hidden=true;bar.hidden=false;bar.style.display='flex';document.body.classList.add('anml-visual-active');focused=false;schedule()}
+ if(standalone){launch=document.createElement('button');launch.type='button';launch.className='anml-visual-edit-float';launch.style.cssText='bottom:20px;left:18px;z-index:2147483000';launch.textContent='관리자 편집 시작';launch.hidden=requestedEntry;document.body.append(launch);launch.addEventListener('click',async()=>{if(!await verify()){beginLogin();return}activateStandalone()});}
  const float=document.createElement('button');float.type='button';float.className='anml-visual-edit-float';float.hidden=true;float.textContent='이 영역 편집';document.body.append(float);
  let picking=false;
  const find=key=>all('[data-visual-target]').find(n=>n.dataset.visualTarget===key);
@@ -162,10 +164,10 @@
   };discover();if(standalone){window.addEventListener('focus',discover);setInterval(()=>{if(!document.hidden&&authorized)discover()},10000)}}catch{}
  }
  if(unified){
-  const refreshAuth=async()=>{if(document.hidden||Date.now()-lastCheck<1200)return;const ok=await verify();if(!ok){stop();if(launch){launch.textContent='관리자 인증';launch.hidden=!remembered();}}else if(launch&&!enabled){launch.textContent='관리자 편집 모드';launch.hidden=false;}};
+  const refreshAuth=async()=>{if(document.hidden||Date.now()-lastCheck<1200)return;const ok=await verify();if(!ok){stop();if(launch){launch.textContent='관리자 인증';launch.hidden=!remembered();}}else if(launch&&!enabled){launch.textContent='관리자 편집 시작';launch.hidden=false;}};
   window.addEventListener('focus',refreshAuth);document.addEventListener('visibilitychange',refreshAuth);
  }
- exit.addEventListener('click',()=>{if(standalone){stop();if(launch){launch.textContent=authorized?'관리자 편집 모드':'관리자 인증';launch.hidden=!authorized&&!remembered()}return}adminTab?.postMessage({type:'ANML_VISUAL_DISABLE'},admin);const u=new URL(location.href);u.searchParams.delete('anml-edit');u.searchParams.delete('anml-focus');location.replace(u.href)});
+ exit.addEventListener('click',()=>{if(standalone){stop();if(launch){launch.textContent=authorized?'관리자 편집 시작':'관리자 인증';launch.hidden=!authorized&&!remembered()}return}adminTab?.postMessage({type:'ANML_VISUAL_DISABLE'},admin);const u=new URL(location.href);u.searchParams.delete('anml-edit');u.searchParams.delete('anml-focus');location.replace(u.href)});
  window.addEventListener('message',e=>{
   if(e.origin!==admin||e.source!==adminTab||!e.data||standalone)return;
   const d=e.data;
@@ -179,5 +181,6 @@
  window.addEventListener('research-tab-change',()=>{focused=true;choose(pageTarget());schedule()});
  if(typeof MutationObserver==='function'){new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','lang']});new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
  function ready(){try{adminTab?.postMessage({type:'ANML_VISUAL_READY'},admin)}catch{}}
+ if(requestedEntry&&standalone)activateStandalone();
  if(related){ready();let attempts=0;readyTimer=setInterval(()=>{if(++attempts>15)clearInterval(readyTimer);else ready()},1000);}Promise.resolve(window.ANMLContentReady).then(schedule,schedule);window.addEventListener('load',schedule,{once:true});
 })();
