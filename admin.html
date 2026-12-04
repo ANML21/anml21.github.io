@@ -153,10 +153,14 @@ body.admin-saving-bar .site-save-progress,body.admin-saving-bar .maintenance-pro
 .home-feature-source h4,.home-feature-preview h4{margin:0 0 10px;font-size:14px;color:#204666}
 .home-feature-source dl{display:grid;grid-template-columns:95px minmax(0,1fr);gap:7px 12px;margin:0;font-size:13px}
 .home-feature-source dt{font-weight:650;color:#52687a}.home-feature-source dd{margin:0;min-width:0}
-.home-feature-preview .preview-title{font-size:17px;font-weight:700;line-height:1.45;margin:8px 0}
-.home-feature-preview .preview-meta{font-size:13px;font-weight:650;color:#204666}
-.home-feature-preview .preview-note{white-space:pre-line;margin:8px 0}
-.home-feature-preview .preview-authors{font-size:13px;line-height:1.5}
+.home-feature-preview .preview-copy{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.home-feature-preview .preview-copy>*{margin:0;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.home-feature-preview .preview-title{font-size:17px;font-weight:700;line-height:1.45}
+.home-feature-preview .preview-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:13px;font-weight:700;color:#80334f;line-height:1.45}
+.home-feature-preview .preview-date{color:#485d70;font-weight:500}
+.home-feature-preview .preview-note{white-space:pre-line;color:#485d70;line-height:1.5}
+.home-feature-preview .preview-authors{font-size:13px;line-height:1.55;color:#485d70}
+.home-feature-preview .preview-copy>a{display:inline-block;margin-top:2px}
 .home-feature-preview .preview-image{display:block;max-width:100%;max-height:200px;object-fit:contain;margin:10px 0}
 .home-feature-preview .preview-image[hidden],.home-feature-preview [hidden]{display:none!important}
 .home-feature-overrides>summary{font-weight:650;cursor:pointer}
@@ -1516,9 +1520,10 @@ function homeFeatureSource(box,p){
 function homeFeaturePreview(box,p,r,data){
  const panel=el('section','home-feature-preview'),head=el('div','row'),lang=el('select'),img=el('img','preview-image'),meta=el('div','preview-meta'),title=el('div','preview-title'),authors=el('div','preview-authors'),note=el('p','preview-note'),a=el('a','','논문 보기 ↗');
  for(const [v,label] of [['en','English'],['ko','한국어']]){const o=el('option','',label);o.value=v;lang.append(o)}lang.setAttribute('aria-label','미리보기 언어');head.append(el('h4','','메인페이지 표시 미리보기'),lang);img.alt='대표 연구 이미지';img.hidden=!data;if(data)img.src=previewAsset(data);
- meta.textContent=[p.journal?(p.impact?p.journal+' (IF='+p.impact+')':p.journal):'',homeFeatureDate(p)].filter(Boolean).join(' · ');
+ const journal=String(p.journal??'').trim(),impact=String(p.impact??'').trim(),date=homeFeatureDate(p).trim(),journalLine=[journal,impact?(journal?'(IF='+impact+')':'IF='+impact):''].filter(Boolean).join(' ');
+ if(journalLine)meta.append(el('span','',journalLine));if(date)meta.append(el('span','preview-date',date));meta.hidden=!meta.childElementCount;
  let pos=0;const names=String(p.authors||'');for(const m of names.matchAll(/(?<![\p{L}\p{N}])(?:S\.?\s*[-‐‑‒–—−]?\s*J\.?\s*Hwang|Seong\s*[-‐‑‒–—−]?\s*Ju\s+Hwang|황\s*성\s*주)(?![\p{L}\p{N}])/giu)){authors.append(document.createTextNode(names.slice(pos,m.index)),el('strong','',m[0]));pos=m.index+m[0].length}authors.append(document.createTextNode(names.slice(pos)));authors.hidden=!names;
- a.href=homeFeatureLink(p);a.target='_blank';a.rel='noopener noreferrer';panel.append(head,img,meta,title,authors,note,a);box.append(panel);
+ a.href=homeFeatureLink(p);a.target='_blank';a.rel='noopener noreferrer';const copy=el('div','preview-copy');copy.append(meta,title,authors,note,a);panel.append(head,img,copy);box.append(panel);
  const refresh=()=>{const ko=lang.value==='ko',custom=ko?(r.titleKo.trim()||r.titleEn.trim()):r.titleEn.trim();if(custom)renderInline(title,custom);else renderTitle(title,p);const en=r.noteEn.trim(),kr=r.noteKo.trim(),value=ko?(kr||en||p.note||''):(en||kr||p.note||'');note.hidden=!value;renderInline(note,value);a.textContent=ko?'논문 보기 ↗':'Read publication ↗'};lang.addEventListener('change',refresh);refresh();return refresh
 }
 function homeNewsLabel(n){return (n.category==='highlight'?'[주요 소식] ':'[연구실 소식] ')+n.date+' · '+(n.ko||n.title)}
