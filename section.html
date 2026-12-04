@@ -1004,6 +1004,7 @@ html.scroll-reveal-enabled [data-scroll-reveal].is-visible{opacity:1;translate:0
 <style id="research-overview-detail-distinction">
 /* Compact overview, spacious research article. */
 .research-page #research-panel-general .research-field-list,.research-page #research-panel-leader .research-field-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(26px,4vw,52px);margin:0}
+@media(min-width:821px){.research-page #research-panel-leader .research-field-list{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(20px,3vw,36px);align-items:start}}
 .research-page #research-panel-general .research-field-block,.research-page #research-panel-leader .research-field-block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,32%);column-gap:18px;row-gap:0;align-items:center;padding:21px 0 23px;min-height:0}
 .research-page #research-panel-general .research-field-block.research-field-text-only,.research-page #research-panel-leader .research-field-block.research-field-text-only{grid-template-columns:minmax(0,1fr)}
 .research-page #research-panel-general .research-field-heading,.research-page #research-panel-leader .research-field-heading{margin:0 0 8px}
