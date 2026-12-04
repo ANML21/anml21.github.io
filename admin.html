@@ -2312,6 +2312,7 @@ function visualRoute(key){
  if(view){url.pathname='/section.html';url.searchParams.set('view',view)}
  url.searchParams.set('anml-edit','1');url.searchParams.set('anml-focus',key);return url.href;
 }
+$('adminDirectSite').addEventListener('click',event=>{if(workerVersion<13||!sessionRole)return;event.preventDefault();openVisualEditor('home',false)});
 function openVisualEditor(key,preview){
  if(busy||!sessionRole)return;
  const target=String(key||visualModuleTarget());visualTarget=target;visualPreview=!!preview&&Object.keys(visualDraftPayload(target)).length>0;visualLastPayload='';
@@ -2384,6 +2385,10 @@ $('workspace').addEventListener('change',scheduleVisualUpdate,true);
 window.addEventListener('message',event=>{
  if(event.origin!==visualSite||!sessionRole)return;
  const d=event.data;if(!d||typeof d!=='object')return;
+ if(d.type==='ANML_ADMIN_DIRECT_EDIT'&&workerVersion>=13&&event.origin===location.origin&&event.source&&!$('workspace').hidden&&typeof d.target==='string'&&d.target.length<200&&typeof d.request==='string'){
+  let ok=false;try{ok=navigateVisualAdmin(d.target)}catch(e){notify('편집 위치를 열지 못했습니다. '+e.message,'error')}
+  try{event.source.postMessage({type:'ANML_ADMIN_DIRECT_RESULT',request:d.request,ok},location.origin)}catch{}return;
+ }
  if(d.type==='ANML_VISUAL_RECONNECT'&&event.source===window.opener&&typeof d.target==='string'&&d.target.length<200){
   visualWindow=event.source;visualPreview=false;visualTarget=d.target;visualLastPayload='';
   const ok=navigateVisualAdmin(d.target);visualWindow.postMessage({type:'ANML_VISUAL_RESULT',ok},visualSite);return;
