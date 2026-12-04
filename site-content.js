@@ -96,7 +96,7 @@ return window.ANMLContent});})();
   const research=data.sitePages?.research;if(!research)return;
   const nav=document.getElementById('submenu-research');if(!nav)return;
   const children=[];
-  for(const [tab,fields,key] of [['leader',research.leader?.fields,'research.leader'],['general',research.fields,'research.general']]){
+  for(const [tab,fields,key] of [['general',research.fields,'research.general'],['leader',research.leader?.fields,'research.leader']]){
    if(!Array.isArray(fields))continue;
    const cat=document.createElement('div');cat.className='research-nav-category';
    const overview=document.createElement('a');overview.className='research-nav-overview';overview.href='section.html?view=research&tab='+tab;applyPair(overview,pair(key));
@@ -109,7 +109,7 @@ return window.ANMLContent});})();
  function syncResearchCurrent(){
   const q=new URLSearchParams(location.search);if(q.get('view')!=='research')return;
   const tab=q.get('tab')||(location.hash.startsWith('#research-field-')?'general':'leader'),topic=q.get('topic')||'';
-  document.querySelectorAll('#submenu-research a').forEach(a=>{const p=new URL(a.href,location.href).searchParams;if(p.get('tab')===tab&&(p.get('topic')||'')===topic)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('#submenu-research a,.research-topic-sidebar a').forEach(a=>{const p=new URL(a.href,location.href).searchParams;if(p.get('tab')===tab&&(p.get('topic')||'')===topic)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  }
  function apply(){
   if(!ready)return;
@@ -118,7 +118,7 @@ return window.ANMLContent});})();
   document.querySelectorAll('#nav-links a,.detail-side a').forEach(a=>{const p=new URL(a.href,location.href).searchParams,k=p.get('view');if(k==='research'&&p.has('topic'))return;if(k==='research'&&p.has('tab'))applyPair(a,pair('research.'+p.get('tab')));else applyPair(a,pair(k))});
   set('.publication-outcomes-label','outcomes');
   const groupKey=ctx?.page?.groupKo==='구성원'?'members':ctx?.page?.groupKo==='연구 실적'?'publication':ctx?.page?.groupKo==='게시판'?'board':view;
-  if(ctx){set('#detail-side-title',groupKey);if(!['introduction','research','facilities'].includes(view))set('#detail-group',['leader-paper','leader-patent'].includes(view)?'outcomes':groupKey);if(view==='research'&&q.has('topic')){const tab=q.get('tab')==='leader'?'leader':'general';const fs=tab==='leader'?data.sitePages?.research?.leader?.fields:data.sitePages?.research?.fields;const f=fs?.find((r,i)=>(r.topicId||r.frameworkRole||'field-'+(i+1))===q.get('topic'));if(f)applyPair(ctx.title,f)}else set('#detail-title',view)}
+  if(ctx){set('#detail-side-title',view==='research'?'research.general':groupKey);set('#detail-side-research-leader','research.leader');if(!['introduction','research','facilities'].includes(view))set('#detail-group',['leader-paper','leader-patent'].includes(view)?'outcomes':groupKey);if(view==='research'&&q.has('topic')){const tab=q.get('tab')==='leader'?'leader':'general';const fs=tab==='leader'?data.sitePages?.research?.leader?.fields:data.sitePages?.research?.fields;const f=fs?.find((r,i)=>(r.topicId||r.frameworkRole||'field-'+(i+1))===q.get('topic'));if(f)applyPair(ctx.title,f)}else set('#detail-title',view)}
   set('#research-tab-leader','research.leader');set('#research-tab-general','research.general');
   set('#research-panel-leader .research-topic-heading','research.leaderThemes');set('#research-panel-general .research-topic-heading','research.areas');
   set('.lab-framework .defect-approach-kicker','research.framework');set('.lab-framework > h2','research.frameworkTitle');
