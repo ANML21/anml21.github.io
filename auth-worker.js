@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v10';
+const BUILD = 'anml-auth-v12';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const REPO = 'ANML21/anml21.github.io';
@@ -418,6 +418,13 @@ export default {async fetch(request,env){
    if(endpoint==='/maintenance/delete'&&method==='POST'&&!url.search){
     if(user.role!=='owner'||request.headers.get('Origin')!==HOST)return json({message:'총괄 관리자 전용 기능입니다.'},403);
     return await maintenanceDelete(request,env,user);
+   }
+   // Deployment tracking: fixed read-only paths; use the authenticated user session.
+   if(method==='GET'&&((endpoint==='/actions/runs'&&url.search==='?branch=main&per_page=20')||(/^\/compare\/[a-f0-9]{40}\.\.\.[a-f0-9]{40}$/.test(endpoint)&&!url.search))){
+    const r=await githubFetch(API+endpoint+url.search,{headers:ghHeaders(session.token)});
+    const limits={};
+    for(const name of ['X-RateLimit-Limit','X-RateLimit-Remaining','X-RateLimit-Reset','Retry-After']){const value=r.headers.get(name);if(value!==null)limits[name]=value}
+    return response(await r.text(),r.status,'application/json; charset=utf-8',limits);
    }
    if(method==='GET'&&readPermitted(endpoint,url.search)){
     const r=await githubFetch(API+endpoint+url.search,{headers:ghHeaders(session.token)});

@@ -274,16 +274,47 @@ function trackDeploy(sha,started=Date.now()){
  deployShow('GitHub 저장 완료 · 배포 확인 중','저장된 커밋의 GitHub Pages 배포를 확인합니다.');
  checkDeploy();
 }
+let deployCooldownUntil=0,deployCooldownTimer=null;
+const deployRateKey='anml21-deploy-rate-until-v12';
+function deployRateUntil(){try{return Math.max(deployCooldownUntil,Number(localStorage.getItem(deployRateKey))||0)}catch{return deployCooldownUntil}}
+function updateDeployRefresh(){
+ clearTimeout(deployCooldownTimer);
+ const until=deployRateUntil(),wait=until-Date.now();
+ const b=$('deployRefresh');b.disabled=!!deployRequest||wait>0;
+ b.textContent=wait>0?'조회 대기 중':'상태 새로고침';
+ if(wait>0)deployCooldownTimer=setTimeout(updateDeployRefresh,Math.min(wait+100,60000));
+}
+function pauseDeployRate(until){deployCooldownUntil=Math.max(deployCooldownUntil,until);try{localStorage.setItem(deployRateKey,String(until))}catch{}updateDeployRefresh()}
 async function checkDeploy(manual=false){
  const watch=deployWatch;if(!watch||deployRequest)return;
+ if(workerVersion<12){deployShow('GitHub 저장 완료 · 배포 확인 준비 필요','Cloudflare Worker v12를 배포하면 인증된 배포 상태 조회를 사용할 수 있습니다. 현재는 GitHub 배포 이력을 확인하세요.');return}
+ if(!manual&&document.hidden){clearTimeout(deployTimer);deployTimer=null;return}
+ if(manual&&Date.now()-(watch.lastManual||0)<10000)return;
+ if(deployRateUntil()>Date.now()){
+  const when=new Date(deployRateUntil()).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+  deployShow('GitHub 저장 완료 · API 조회 대기',when+' 이후 다시 조회할 수 있습니다. 저장에는 영향이 없습니다.');updateDeployRefresh();return
+ }
+ if(manual)watch.lastManual=Date.now();
  clearTimeout(deployTimer);deployTimer=null;
  if(manual){watch.attempts=0;watch.failures=0;watch.started=Date.now();deployRemember()}
- const controller=new AbortController();deployRequest=controller;
- const timeout=setTimeout(()=>controller.abort(),12000);let nextDelay=30000,terminal=false;
+ const controller=new AbortController();deployRequest=controller;updateDeployRefresh();
+ const timeout=setTimeout(()=>controller.abort(),15000);let nextDelay=30000,terminal=false;
  async function api(path){
-  const res=await fetch('https://api.github.com/repos/'+repo+path,{headers:{Accept:'application/vnd.github+json'},cache:'no-cache',credentials:'omit',signal:controller.signal});
-  if(!res.ok){if(res.status===403||res.status===429)throw Error('GitHub API 조회 한도 또는 접근 제한');throw Error('GitHub API HTTP '+res.status)}
-  return res.json()
+  const res=await fetch('/api'+path,{headers:{Accept:'application/vnd.github+json'},cache:'no-store',credentials:'same-origin',signal:controller.signal});
+  let data;try{data=await res.json()}catch{data={}}
+  if(!res.ok){
+   const remaining=res.headers.get('X-RateLimit-Remaining'),retry=res.headers.get('Retry-After'),reset=Number(res.headers.get('X-RateLimit-Reset'))*1000;
+   const msg=String(data.message||'');
+   if(res.status===429||(res.status===403&&(remaining==='0'||retry!==null||/rate.limit|secondary rate|abuse detection/i.test(msg)))){
+    const seconds=retry!==null&&/^\d+$/.test(retry)?Number(retry):0;
+    const until=Math.max(Date.now()+60000,seconds?Date.now()+seconds*1000:0,remaining==='0'?reset:0);
+    pauseDeployRate(until);const e=Error('GitHub API 조회 한도에 도달했습니다. '+new Date(until).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' 이후 재조회하세요.');e.stopDeploy=true;throw e
+   }
+   if(res.status===401){const e=Error('GitHub 로그인이 만료되었거나 관리자 권한이 변경되었습니다. 다시 로그인하세요.');e.stopDeploy=true;throw e}
+   if(res.status===403){const e=Error('배포 조회 권한이 없습니다. GitHub App의 Actions: Read-only 권한 승인 및 설치 상태를 확인한 뒤 다시 로그인하세요.');e.stopDeploy=true;throw e}
+   throw Error('GitHub 배포 조회 HTTP '+res.status)
+  }
+  return data
  }
  async function includesCommit(sha){
   if(!isCommitSHA(sha))return false;if(sha===watch.sha)return true;
@@ -326,10 +357,10 @@ async function checkDeploy(manual=false){
   if(deployWatch!==watch)return;
   nextDelay=60000;watch.failures++;
   const reason=controller.signal.aborted?'조회 시간이 초과되었습니다.':e instanceof TypeError?'네트워크 또는 브라우저 보안 정책으로 배포 상태를 조회할 수 없습니다.':String(e.message);
-  if(watch.failures>=3){terminal=true;deployShow('GitHub 저장 완료 · 자동 확인 종료',reason+' 저장은 정상입니다. 배포 이력을 확인하거나 상태 새로고침을 누르세요.','running')}else{deployShow('GitHub 저장 완료 · 배포 상태 확인 불가',reason+' · 자동으로 다시 조회합니다.','running')}
+  if(e.stopDeploy||watch.failures>=3){terminal=true;deployShow('GitHub 저장 완료 · 자동 확인 종료',reason+' 저장은 정상입니다. 배포 이력을 확인하거나 상태 새로고침을 누르세요.','running')}else{deployShow('GitHub 저장 완료 · 배포 상태 확인 불가',reason+' · 자동으로 다시 조회합니다.','running')}
  }finally{
   clearTimeout(timeout);
-  if(deployRequest===controller)deployRequest=null;
+  if(deployRequest===controller)deployRequest=null;updateDeployRefresh();
   if(deployWatch===watch){
    if(terminal){try{sessionStorage.removeItem(deployStorageKey)}catch{}}
    else if(watch.attempts<30&&Date.now()-watch.started<15*60*1000){deployTimer=setTimeout(checkDeploy,nextDelay)}
@@ -338,6 +369,8 @@ async function checkDeploy(manual=false){
  }
 }
 $('deployRefresh').addEventListener('click',()=>checkDeploy(true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&deployWatch&&!deployRequest&&deployWatch.attempts<30&&Date.now()-deployWatch.started<15*60*1000){try{if(sessionStorage.getItem(deployStorageKey))checkDeploy()}catch{}}});
+window.addEventListener('storage',event=>{if(event.key===deployRateKey)updateDeployRefresh()});
 $('deployDismiss').addEventListener('click',()=>{stopDeployWatch();deployWatch=null;deployRemember();$('deployProgress').hidden=true});
 function resumeDeploymentCheck(){try{const item=JSON.parse(sessionStorage.getItem(deployStorageKey)||'null');if(item&&isCommitSHA(item.sha)&&Number.isFinite(Number(item.started))&&Date.now()-Number(item.started)<15*60*1000)trackDeploy(item.sha,Number(item.started));else sessionStorage.removeItem(deployStorageKey)}catch{}}
 
@@ -455,7 +488,7 @@ async function logout(){
  records=null;source='';sourceSha='';baseline=null;selected=null;
  resetCover();setTitle({title:''});$('list').replaceChildren();clearExtra();setModule('paper',true);
  $('workspace').hidden=true;$('login').hidden=false;$('editor').hidden=true;$('empty').hidden=false;sessionRole='';showAuthState('login');
- notify('연결 해제 완료.','success');
+ stopDeployWatch();deployWatch=null;deployRemember();$('deployProgress').hidden=true;notify('연결 해제 완료.','success');
 }
 async function optimizeUpload(file,kind){
  const limits={gallery:[1600,350000,10000000,.86],cover:[900,250000,15000000,.92],portrait:[900,200000,15000000,.92],facility:[1600,350000,15000000,.9],research:[4000,2500000,15000000,.96]};
