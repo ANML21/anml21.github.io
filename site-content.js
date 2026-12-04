@@ -5,7 +5,7 @@ function inlineTokens(value){
  const add=t=>{if(t)out.push({text:t.replace(/&(?:amp|lt|gt);/g,v=>({'&amp;':'&','&lt;':'<','&gt;':'>'}[v])),tags:[...new Set(stack)]})};
  while((m=re.exec(src))){add(src.slice(pos,m.index));const tag=m[0].replace(/[<>/]/g,'');if(m[0][1]==='/'){const k=stack.lastIndexOf(tag);if(k>=0)stack.splice(k,1);else add(m[0])}else stack.push(tag);pos=re.lastIndex}add(src.slice(pos));return out
 }
-function renderInline(target,value){if(!target)return;const src=String(value??'');if(!/<\/?(?:sub|sup|i)>|&(?:amp|lt|gt);/.test(src)){target.textContent=src;return}target.replaceChildren();for(const r of inlineTokens(src)){let parent=target;for(const tag of ['sub','sup','i'])if(r.tags.includes(tag)){const e=document.createElement(tag);parent.append(e);parent=e}parent.append(document.createTextNode(r.text))}}
+function renderInline(target,value){if(!target)return;const src=String(value??'');if(!/<\/?(?:sub|sup|i)>|&(?:amp|lt|gt);/.test(src)){if(target.childElementCount===0&&target.textContent===src)return;target.textContent=src;return}const fragment=document.createDocumentFragment();for(const r of inlineTokens(src)){let parent=fragment;for(const tag of ['sub','sup','i'])if(r.tags.includes(tag)){const e=document.createElement(tag);parent.append(e);parent=e}parent.append(document.createTextNode(r.text))}const old=target.childNodes,next=fragment.childNodes;if(old.length===next.length&&Array.from(old).every((n,i)=>n.isEqualNode(next[i])))return;target.replaceChildren(fragment)}
 function plainInline(value){return inlineTokens(value).map(r=>r.text).join('')}
 
 window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
@@ -36,13 +36,17 @@ window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
  const professorSettings=readSettings();
  const settings=professorSettings.then(data=>data.homepage||{});
  window.ANMLProfessorSettingsReady=professorSettings;
- settings.then(config=>{
+ window.ANMLTypographyReady=settings.then(config=>{
+  const root=document.documentElement,computed=getComputedStyle(root),values={};
   for(const [key,base] of Object.entries(bases)){
    const v=config.fontSitePx?.[key], [oldKey,oldBase]=legacy[key],oldPx=config.fontPx?.[oldKey],oldPercent=config.font?.[oldKey];
    const scale=Number.isFinite(v)&&v>=8&&v<=100?v/base:Number.isFinite(oldPx)&&oldPx>=8&&oldPx<=100?oldPx/oldBase:Number.isInteger(oldPercent)&&oldPercent>=85&&oldPercent<=115?oldPercent/100:1;
-   document.documentElement.style.setProperty('--site-px-'+key,Number((base*scale).toFixed(4))+'px');
+   const prop='--site-px-'+key,px=Number((base*scale).toFixed(4)),value=px+'px';values[key]=px;
+   if(computed.getPropertyValue(prop).trim()!==value)root.style.setProperty(prop,value);
   }
+  try{localStorage.setItem('anml21-font-px-v1',JSON.stringify(values))}catch(e){}
  });
+ window.ANMLLatinFontsReady=document.fonts?Promise.allSettled([400,500,600,650,700,750,800].map(weight=>document.fonts.load(weight+' 16px "Manrope Refined"','Aa0123'))):Promise.resolve();
  window.ANMLBrandReady=settings.then(config=>config.logos||{});
  window.ANMLBrandReady.then(logos=>document.querySelectorAll('img[data-brand-logo]').forEach(img=>window.ANMLApplyBrandLogo(img,logos)));
 })();
@@ -63,7 +67,7 @@ async function readPublicData(k){
  }
  const r=await fetch(files[k],{cache:'default'});if(!r.ok)throw Error('Unable to load '+files[k]);return r.json();
 }
-window.ANMLContentReady=Promise.all(keys.map(async k=>{const value=await readPublicData(k);if(['members','professor'].includes(k)?!value||typeof value!=='object'||Array.isArray(value):!Array.isArray(value))throw Error('Invalid data: '+files[k]);records[k]=k==='publications'?value.map(p=>({...p,citation:formatPaperCitation(p.citation)})):value})).then(()=>{function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.date))}
+window.ANMLContentReady=Promise.all([window.ANMLTypographyReady,window.ANMLLatinFontsReady,...keys.map(async k=>{const value=await readPublicData(k);if(['members','professor'].includes(k)?!value||typeof value!=='object'||Array.isArray(value):!Array.isArray(value))throw Error('Invalid data: '+files[k]);records[k]=k==='publications'?value.map(p=>({...p,citation:formatPaperCitation(p.citation)})):value})]).then(()=>{function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.date))}
 function node(tag,text,ko){const e=document.createElement(tag);e.textContent=text;if(ko)e.dataset.ko=ko;return e}
 const titleScriptChars=new Map();
 for(const [tag,chars,plain] of [['sub','₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₔₕₖₗₘₙₚₛₜᵢⱼᵣᵤᵥ','0123456789+-=()aeoxəhklmnpstijruv'],['sup','⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁱⁿ','0123456789+-=()in']]){Array.from(chars).forEach((ch,i)=>titleScriptChars.set(ch,{tag,text:Array.from(plain)[i]}))}
@@ -139,7 +143,6 @@ return window.ANMLContent});})();
  window.ANMLProfessorSettingsReady.then(p=>{
   data=p||{};labels={...defaults};for(const k of Object.keys(defaults)){const v=data.siteLabels?.[k];if(typeof v?.en==='string'&&v.en.trim()&&typeof v?.ko==='string'&&v.ko.trim())labels[k]=v}ready=true;rebuildResearchNav();apply();
  }).catch(()=>{});
- window.ANMLContentReady?.then(()=>requestAnimationFrame(apply)).catch(()=>{});
- document.addEventListener('DOMContentLoaded',apply,{once:true});
+ // The page calls apply synchronously after it builds its dynamic content.
  window.addEventListener('research-tab-change',syncResearchCurrent);
 })();
