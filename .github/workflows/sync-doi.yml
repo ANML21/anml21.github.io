@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: anml-doi-sync
   cancel-in-progress: false
@@ -34,3 +35,16 @@ jobs:
           git add data/papers.json
           git commit -m "Sync DOI publication metadata"
           git push origin HEAD:main
+      - name: Publish latest main to GitHub Pages if needed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          head="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '[.commit, .status] | @tsv' 2>/dev/null || true)"
+          if [[ "$latest" == "$head"$'\t'built || "$latest" == "$head"$'\t'building || "$latest" == "$head"$'\t'queued ]]; then
+            echo "Pages build already covers latest main."
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '.status'
+          fi

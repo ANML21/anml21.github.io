@@ -733,7 +733,7 @@ header.top #nav-links>.nav-group{flex-shrink:0}
 <script>
 window.ANMLLanguage.initialize();
 </script>
-<script src="site-content.js?v=19" data-page="home"></script>
+<script src="site-content.js?v=20" data-page="home"></script>
 <script>
 /* Prepare the hero independently of the publications/news fetch. */
 window.ANMLHomeHeroReady=Promise.resolve(window.ANMLProfessorSettingsReady).then(p=>{
@@ -755,15 +755,9 @@ const safeImage=v=>typeof v==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(webp|png|jpe
 const make=(tag,cls='',value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e};
 const bilingual=(tag,cls,en,ko)=>{const e=make(tag,cls);e.dataset.en=en;e.dataset.ko=ko||en;renderInline(e,document.documentElement.lang==='ko'?e.dataset.ko:en);return e};
 const read=async(path)=>{
- // CMS edits may not trigger a Pages rebuild immediately. Read current main data first,
- // just as the publication loader does, and retain the deployed copy as a fallback.
- const urls=['https://raw.githubusercontent.com/ANML21/anml21.github.io/main/'+path,path];
- for(const url of urls){
-  try{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
-   try{const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(path==='data/gallery.json'&&!Array.isArray(data))throw Error('Invalid gallery');if(path==='data/professor.json'&&(!data||typeof data!=='object'||Array.isArray(data)))throw Error('Invalid professor data');return data}finally{clearTimeout(timer)}
-  }catch(error){console.warn('Homepage data fallback:',url,error)}
- }
- throw Error('Cannot load '+path)
+ const data=await window.ANMLReadPublishedJSON(path);
+ if(path==='data/gallery.json'&&!Array.isArray(data))throw Error('Invalid gallery');
+ return data;
 };
 const homeConfig=await window.ANMLProfessorSettingsReady.then(p=>p.homepage||{}).catch(()=>({}));
 
@@ -921,7 +915,7 @@ newsPanel.hidden=homeConfig.news?.enabled===false||!notices.length;recentPanel.h
 const updates=document.querySelector('#home > .home-updates-section');if(newsPanel.hidden&&recentPanel.hidden)updates.hidden=true;
 if(newsPanel.hidden!==recentPanel.hidden)updates.classList.add('single-update');
 if(document.querySelector('.home-gallery-preview')?.hidden)document.querySelector('.people-editorial')?.classList.add('no-gallery');
-fetch('https://raw.githubusercontent.com/ANML21/anml21.github.io/main/scholar-metrics.json',{cache:'no-cache',credentials:'omit'}).then(r=>{if(!r.ok)throw Error('Metrics unavailable');return r.json()}).then(d=>{if(d.author_id!=='W7ATlgIAAAAJ'||!Number.isSafeInteger(d.citations)||!Number.isSafeInteger(d.h_index)||d.h_index<=0||d.citations<d.h_index)throw Error('Invalid metrics');document.getElementById('home-citations').textContent=d.citations.toLocaleString('en-US');document.getElementById('home-h-index').textContent=d.h_index.toLocaleString('en-US')}).catch(()=>{document.getElementById('home-citations').title=document.getElementById('home-h-index').title='Google Scholar metrics not available'});
+window.ANMLReadPublishedJSON('scholar-metrics.json').then(d=>{if(d.author_id!=='W7ATlgIAAAAJ'||!Number.isSafeInteger(d.citations)||!Number.isSafeInteger(d.h_index)||d.h_index<=0||d.citations<d.h_index)throw Error('Invalid metrics');document.getElementById('home-citations').textContent=d.citations.toLocaleString('en-US');document.getElementById('home-h-index').textContent=d.h_index.toLocaleString('en-US')}).catch(()=>{document.getElementById('home-citations').title=document.getElementById('home-h-index').title='Google Scholar metrics not available'});
 }
 }catch(error){console.error(error);for(const id of ['recent-publications','recent-news']){const e=document.getElementById(id);if(e)e.textContent='Unable to load records. Please refresh.'}}
 window.ANMLApplySiteLabels?.();

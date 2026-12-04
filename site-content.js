@@ -63,7 +63,22 @@ window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
  }));
 })();
 
-/* ANML21 public data loader */
+/* ANML21 public data loader: read only the published site's own files.
+   Never combine unpublished main-branch data with deployed assets. */
+(()=>{
+ const requests=new Map();
+ window.ANMLReadPublishedJSON=path=>{
+  if(!/^(?:data\/[a-z-]+\.json|scholar-metrics\.json)$/.test(path))return Promise.reject(Error('Invalid public data path'));
+  if(requests.has(path))return requests.get(path);
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  const request=fetch(path,{cache:'no-cache',credentials:'omit',signal:controller.signal}).then(r=>{
+   if(!r.ok)throw Error('Unable to load '+path+' (HTTP '+r.status+')');
+   return r.json();
+  }).catch(error=>{requests.delete(path);throw error}).finally(()=>clearTimeout(timer));
+  requests.set(path,request);
+  return request;
+ };
+})();
 /* Public branding: optional local, versioned raster assets; built-in SVGs remain the fallback. */
 (()=>{
  const safe=path=>typeof path==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(?:png|webp|jpe?g)$/i.test(path)?path:'';
@@ -82,9 +97,7 @@ window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
  const bases={display:43.2,heading:28.8,item:18,body:17.1,meta:15.3,nav:14.4};
  const legacy={display:['display',49.68],heading:['heading',28.8],item:['item',15.84],body:['body',14.4],meta:['meta',14.4],nav:['link',14.4]};
  const readSettings=async()=>{
-  for(const url of ['https://raw.githubusercontent.com/ANML21/anml21.github.io/main/data/professor.json','data/professor.json']){
-   try{const response=await fetch(url,{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(5000)});if(!response.ok)continue;const data=await response.json();if(data&&typeof data==='object'&&!Array.isArray(data))return data;}catch{}
-  }
+  try{const data=await window.ANMLReadPublishedJSON('data/professor.json');if(data&&typeof data==='object'&&!Array.isArray(data))return data}catch{}
   return {};
  };
  const professorSettings=readSettings();
@@ -106,20 +119,12 @@ window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
 })();
 (()=>{const files={"publications":"data/papers.json","patent":"data/patents.json","international":"data/international-conferences.json","local":"data/local-conferences.json","book":"data/books.json","members":"data/members.json","professor":"data/professor.json","news":"data/news.json","gallery":"data/gallery.json","seminars":"data/seminars.json"};
 const isHome=document.currentScript?.dataset.page==='home';const view=new URLSearchParams(location.search).get('view')||'introduction';const pageKeys={'leader-paper':['publications'],'leader-patent':['patent'],'paper':['publications'],'patent':['patent'],'international-conference':['international'],'local-conference':['local'],'book':['book'],'professor':['professor','publications','patent','international','local'],'news':['news'],'gallery':['gallery'],'seminar':['seminars'],'lecture':['professor'],'introduction':['professor'],'research':['professor'],'facilities':['professor'],'research-professor':['members'],'postdoc':['members'],'student':['members'],'researcher':['members'],'alumni':['members']};const keys=isHome?['publications','news']:(pageKeys[view]||[]);const records={};
-/* GitHub Actions commits made with GITHUB_TOKEN do not initiate a branch Pages build.
-   Publication records are therefore read from main, with a local deployed fallback. */
+/* Automation requests a Pages build after updating publication or Scholar data. */
 function formatPaperCitation(value){return String(value??'').replace(/^(\d+)\s+\(/,'$1(').replace(/(^|,\s*)pp?(?:\.\s*|\s+)(?=\d)/gi,'$1')}
 async function readPublicData(k){
- if(k==='publications'){
-  try{
-   const r=await fetch('https://raw.githubusercontent.com/ANML21/anml21.github.io/main/'+files[k],{cache:'no-cache',credentials:'omit',signal:AbortSignal.timeout(5000)});
-   if(!r.ok)throw Error('HTTP '+r.status);
-   const data=await r.json();
-   if(!Array.isArray(data)||!data.every(p=>p&&Number.isInteger(p.num)))throw Error('Invalid publications');
-   return data;
-  }catch(e){console.warn('Latest publication data unavailable; using deployed copy.',e)}
- }
- const r=await fetch(files[k],{cache:'default'});if(!r.ok)throw Error('Unable to load '+files[k]);return r.json();
+ const data=await window.ANMLReadPublishedJSON(files[k]);
+ if(k==='publications'&&(!Array.isArray(data)||!data.every(p=>p&&Number.isInteger(p.num))))throw Error('Invalid publications');
+ return data;
 }
 async function loadPublications(){
  const papers=await readPublicData('publications');
