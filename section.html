@@ -594,6 +594,7 @@ header.top .brand-divider{display:block;width:1px;height:44px;background:#d8e0e5
 .introduction-page .leader-program-panel{margin:24px 0 4px;background:#eef5f4;border-left:3px solid #167c7a;padding:26px 30px}
 .leader-program-head{display:flex;align-items:center;gap:18px}
 .leader-program-mark{width:58px;height:58px;flex:0 0 58px;object-fit:cover;object-position:left center}
+.leader-program-mark:not([src]){visibility:hidden}
 .leader-program-mark.custom-brand-symbol{object-fit:contain;object-position:center}
 .leader-program-heading{min-width:0}
 .leader-program-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px;margin:0 0 5px}
@@ -1126,8 +1127,8 @@ header.top #nav-links>.nav-group{flex-shrink:0}
  for(const lang of ['en','ko']){
   const box=document.createElement('section');box.className='leader-program-panel';box.lang=lang;
   const head=document.createElement('div');head.className='leader-program-head';
-  const logo=document.createElement('img');logo.src='dem-logo-raleway.svg';logo.alt='';logo.setAttribute('aria-hidden','true');logo.classList.add('leader-program-mark');logo.dataset.brandLogo='symbol';
-  window.ANMLBrandReady?.then(logos=>window.ANMLApplyBrandLogo?.(logo,logos));
+  const logo=document.createElement('img');logo.dataset.brandFallback='dem-logo-raleway.svg';logo.alt='';logo.setAttribute('aria-hidden','true');logo.classList.add('leader-program-mark');logo.dataset.brandLogo='symbol';
+  if(window.ANMLBrandReady)window.ANMLBrandReady.then(logos=>window.ANMLApplyBrandLogo(logo,logos));else logo.src=logo.dataset.brandFallback;
   const copy=document.createElement('div');copy.className='leader-program-heading';
   const meta=document.createElement('div');meta.className='leader-program-meta';
   const kicker=document.createElement('span');kicker.className='leader-program-kicker';renderInline(kicker,lang==='ko'?data.ko:data.en);
@@ -1188,7 +1189,7 @@ window.ANMLPageContext={pages,id,key,page,main,group,title,translated,renderLead
 })();
 window.ANMLLanguage.initialize();
 </script>
-<script src="site-content.js?v=17" data-page="section"></script>
+<script src="site-content.js?v=18" data-page="section"></script>
 <script>
 (async()=>{try{await window.ANMLContentReady;
 

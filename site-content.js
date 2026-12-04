@@ -16,13 +16,13 @@ window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
  window.ANMLApplyBrandLogo=(img,logos={})=>{
   const key=img.dataset.brandLogo==='homeSymbol'?'symbol':img.dataset.brandLogo;
   if(!['lab','dem','symbol'].includes(key))return;
-  const original=img.getAttribute('src');
+  const original=img.dataset.brandFallback||img.getAttribute('src');
   const explicit=key==='symbol'?(safe(logos?.symbol?.img)||safe(logos?.homeSymbol?.img)):safe(logos?.[key]?.img);
-  const path=explicit;
+  const path=explicit||(img.dataset.brandFallback?original:'');
   if(!path||img.dataset.brandApplied===path)return;
   img.dataset.brandApplied=path;
   if(key==='symbol'&&explicit)img.classList.add('custom-brand-symbol');
-  img.addEventListener('error',()=>{img.classList.remove('custom-brand-symbol');if(original)img.src=original},{once:true});
+  if(original&&path!==original)img.addEventListener('error',()=>{img.classList.remove('custom-brand-symbol');img.src=original},{once:true});
   img.src=path;
  };
  const bases={display:43.2,heading:28.8,item:18,body:17.1,meta:15.3,nav:14.4};
