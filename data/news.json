@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12",
+    "title": "The December 2026 issue of Chemistry World featured the Research Institute for Defectronics Energy Materials, introducing its defect engineering research and the new Leading Researcher Program.",
+    "ko": "화학세계 2026년 12월호에 디펙트로닉스 에너지소재 연구단의 결함 제어 기반 연구 성과와 리더연구 신규과제가 소개되었습니다.",
+    "id": "chemworld-dem-202612",
+    "endDate": "",
+    "category": "highlight",
+    "url": "https://chemworld.kcsnet.or.kr/post/디펙트로닉스-에너지소재-연구단-research-institute-for-defectronics-energy-materials-2026년-12월호"
+  },
+  {
     "date": "2026-11-20",
     "title": "Professor Seong-Ju Hwang was featured in Yonsei University's interview series, introducing his research philosophy and defect engineering of energy materials.",
     "ko": "연세대학교 인터뷰 시리즈 ‘여기 연세인’에 황성주 교수님의 연구 철학과 결함 제어 기반 에너지 소재 연구가 소개되었습니다.",
@@ -79,7 +88,8 @@
       "title": "Professor Seong-Ju Hwang was selected for the Ministry of Science and ICT Leading Researcher Program.",
       "ko": "황성주 교수님, 과학기술정보통신부 기초연구사업 리더연구자 선정."
     },
-    "category": "highlight"
+    "category": "highlight",
+    "url": "https://news.yonsei.ac.kr/kr/academia/detail?bbSeq=35911"
   },
   {
     "date": "2026-04-01",
