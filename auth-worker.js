@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v14-unified-validation';
+const BUILD = 'anml-auth-v15-unified-maintenance';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const REPO = 'ANML21/anml21.github.io';
@@ -309,41 +309,91 @@ async function maintenanceRestore(request,env,user){
  return json({sha:commit.sha,previous:b.head});
 }
 
-async function maintenanceScan(token){
+/* Authenticated immutable data manifest: no arbitrary repository access. */
+async function dataManifest(token){
+ const ref=await apiJSON(token,'/git/ref/heads/main'),head=ref.object?.sha;
+ requireOK(SHA.test(head),'저장소 버전 확인 실패',502);
+ const commit=await apiJSON(token,'/git/commits/'+head);
+ const tree=await apiJSON(token,'/git/trees/'+commit.tree.sha+'?recursive=1');
+ requireOK(!tree.truncated&&Array.isArray(tree.tree),'데이터 목록을 안전하게 읽을 수 없습니다.',409);
+ const files={};for(const path of ['content.js',...DATA_PATHS]){
+  const b=tree.tree.find(x=>x.path===path&&x.type==='blob');
+  requireOK(b&&SHA.test(b.sha)&&b.size<1000000,'데이터 파일 확인 실패: '+path,409);
+  files[path]={sha:b.sha,size:b.size};
+ }
+ return json({head,files,version:BUILD});
+}
+/* Cache only immutable public source text, never credentials or private requests. */
+const scanTextCache=new Map();
+let scanCacheBytes=0;
+function rememberScanText(sha,text){
+ if(scanTextCache.has(sha))return;
+ const size=enc.encode(text).length;
+ while(scanTextCache.size&&scanCacheBytes+size>6*1024*1024){const key=scanTextCache.keys().next().value;scanCacheBytes-=scanTextCache.get(key).size;scanTextCache.delete(key)}
+ if(size<=6*1024*1024){scanTextCache.set(sha,{text,size});scanCacheBytes+=size}
+}
+const managedDeletionPath=path=>/^covers\/(?:(?:pi-admin|member-admin|research-admin|facility-admin|gallery|paper-admin|restored)-[a-f0-9-]{36}|paper-admin-\d+|thumb-(?:news-)?[a-f0-9-]{36}|thumb-gallery-[a-f0-9-]{36})\.(?:jpe?g|png|webp)$/i.test(path);
+async function maintenanceScan(token,forDelete=false){
  const ref=await apiJSON(token,'/git/ref/heads/main'),head=ref.object?.sha;
  requireOK(SHA.test(head),'저장소 버전 확인 실패',502);
  const commit=await apiJSON(token,'/git/commits/'+head);
  const tree=await apiJSON(token,'/git/trees/'+commit.tree.sha+'?recursive=1');
  requireOK(!tree.truncated&&Array.isArray(tree.tree),'파일 목록이 너무 커서 안전하게 검사할 수 없습니다.',409);
  const blobs=tree.tree.filter(x=>x.type==='blob');
- const texts=blobs.filter(x=>/\.(?:html?|js|json|md|txt|css|ya?ml|xml|svg)$/i.test(x.path));
- requireOK(texts.length<=38&&texts.every(x=>x.size<=1000000),'텍스트 파일이 너무 많거나 커서 안전하게 검사할 수 없습니다.',409);
- const contents=await Promise.all(texts.map(async x=>{
-  const r=await fetch('https://raw.githubusercontent.com/'+REPO+'/'+head+'/'+x.path.split('/').map(encodeURIComponent).join('/'),{redirect:'manual',cf:{cacheTtl:0}});
-  requireOK(r.ok,'참조 파일 확인 실패: '+x.path,502);
-  return {path:x.path,text:await r.text()};
- }));
+ // Include scripts, config, markup and documentation; unknown binary formats are not
+ // interpreted as evidence that an image is unused. Non-managed images stay protected.
+ const texts=blobs.filter(x=>/\.(?:html?|[cm]?js|json|md|txt|css|ya?ml|xml|svg|webmanifest|toml|ini|csv|tsx?|jsx|py|sh|php|vue|svelte)$/i.test(x.path)||/\/(?:README|Dockerfile|Makefile)$/i.test(x.path));
+ requireOK(texts.every(x=>Number.isSafeInteger(x.size)&&x.size<=1000000&&SHA.test(x.sha)),'참조 파일이 너무 커서 안전하게 검사할 수 없습니다.',409);
+ const contents=[],missing=[];
+ for(const x of texts){const cached=scanTextCache.get(x.sha);if(cached)contents.push({path:x.path,text:cached.text});else missing.push(x)}
+ // Fetch bounded batches. If the Worker subrequest budget cannot cover all files,
+ // cache a prefix and fail closed; retrying may reuse immutable cached text.
+ const limit=forDelete?38:42;
+ for(let i=0;i<Math.min(missing.length,limit);i+=6){
+  const batch=missing.slice(i,Math.min(i+6,limit));
+  const rows=await Promise.all(batch.map(async x=>{
+   const r=await fetch('https://raw.githubusercontent.com/'+REPO+'/'+head+'/'+x.path.split('/').map(encodeURIComponent).join('/'),{redirect:'manual',cf:{cacheTtl:0}});
+   requireOK(r.ok,'참조 파일 확인 실패: '+x.path,502);
+   const text=await r.text();
+   requireOK(enc.encode(text).length===x.size,'참조 파일 크기 불일치: '+x.path,409);
+   // Verify Git blob SHA for the pinned source before caching.
+   const bytes=enc.encode(text),prefix=enc.encode('blob '+bytes.length+'\0');
+   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',concatBytes(prefix,bytes))),v=>v.toString(16).padStart(2,'0')).join('');
+   requireOK(digest===x.sha,'참조 파일 검증 실패: '+x.path,409);
+   rememberScanText(x.sha,text);return {path:x.path,text};
+  }));
+  contents.push(...rows);
+ }
+ requireOK(contents.length===texts.length,'참조 검사가 요청 한도에 도달했습니다. 삭제하지 않았습니다. 다시 검사하세요.',409);
+ const protectedText=contents.map(c=>{
+  let text=c.text.replace(/\\\//g,'/').replace(/&amp;/g,'&');
+  try{text+='\n'+decodeURIComponent(text)}catch{}
+  return text.toLowerCase();
+ });
  const groups={images:0,data:0,other:0,thumbnails:0};
  for(const b of blobs){const size=b.size||0;if(/^covers\/thumb-/.test(b.path))groups.thumbnails+=size;else if(IMAGE_EXT.test(b.path))groups.images+=size;else if(b.path.startsWith('data/'))groups.data+=size;else groups.other+=size}
  const candidates=blobs.filter(b=>COVER_FILE.test(b.path)||ROOT_IMAGE.test(b.path));
- const unused=candidates.filter(b=>!contents.some(c=>{return c.text.includes(b.path)||c.text.includes(b.path.split('/').pop())})).map(b=>({path:b.path,size:b.size,sha:b.sha})).sort((a,b)=>b.size-a.size);
+ const unused=candidates.filter(b=>managedDeletionPath(b.path)&&!protectedText.some(t=>t.includes(b.path.toLowerCase())||t.includes(b.path.split('/').pop().toLowerCase()))).map(b=>({path:b.path,size:b.size,sha:b.sha})).sort((a,b)=>b.size-a.size);
+ const protectedCount=candidates.filter(b=>!managedDeletionPath(b.path)).length;
  const usedData=new Map();
  const category=(path)=>/^covers\/gallery-/.test(path)?'gallery':/^covers\/paper-/.test(path)?'cover':/^covers\/thumb-/.test(path)?'gallery':/^Figure[1-5]\./i.test(path)||/^covers\/research-/.test(path)?'research':/^facility-/.test(path)||/^covers\/facility-/.test(path)?'facility':'portrait';
  function collect(v){if(typeof v==='string'){if(/^(?:covers\/)?[A-Za-z0-9_.-]+\.(?:jpe?g|png)$/i.test(v))usedData.set(v,category(v));}else if(Array.isArray(v))v.forEach(collect);else if(v&&typeof v==='object')Object.values(v).forEach(collect)}
  for(const c of contents)if(DATA_PATHS.has(c.path))collect(JSON.parse(c.text));
  const legacy=candidates.filter(b=>usedData.has(b.path)).map(b=>({path:b.path,size:b.size,kind:usedData.get(b.path)})).sort((a,b)=>b.size-a.size);
  const largest=blobs.filter(b=>IMAGE_EXT.test(b.path)).sort((a,b)=>b.size-a.size).slice(0,12).map(b=>({path:b.path,size:b.size}));
- return {head,groups,total:blobs.reduce((sum,b)=>sum+(b.size||0),0),count:blobs.length,unused,legacy,largest};
+ return {head,treeSHA:commit.tree.sha,groups,total:blobs.reduce((sum,b)=>sum+(b.size||0),0),count:blobs.length,unused,legacy,largest,protectedCount,scannedFiles:texts.length,scanComplete:true};
 }
 async function maintenanceDelete(request,env,user){
  const b=await readBody(request,128000);
  requireOK(SHA.test(b.head||'')&&Array.isArray(b.paths)&&b.paths.length>0&&b.paths.length<=100&&b.paths.every(p=>typeof p==='string')&&new Set(b.paths).size===b.paths.length,'삭제 요청 형식 오류');
- const token=await installationToken(env),scan=await maintenanceScan(token);
+ const token=await installationToken(env),scan=await maintenanceScan(token,true);
  requireOK(scan.head===b.head,'저장소가 변경되었습니다. 다시 검사하세요.',409);
  const allowed=new Set(scan.unused.map(x=>x.path));
  requireOK(b.paths.every(p=>allowed.has(p)),'현재 참조 중이거나 보호된 파일은 삭제할 수 없습니다.',403);
- const current=await apiJSON(token,'/git/commits/'+scan.head);
- const tr=await apiJSON(token,'/git/trees','POST',{base_tree:current.tree.sha,tree:b.paths.map(path=>({path,mode:'100644',type:'blob',sha:null}))});
+ requireOK(scan.scanComplete&&SHA.test(scan.treeSHA),'참조 검사가 완료되지 않았습니다.',409);
+ const ref=await apiJSON(token,'/git/ref/heads/main');
+ requireOK(ref.object?.sha===scan.head,'삭제 직전에 저장소가 변경되었습니다. 다시 검사하세요.',409);
+ const tr=await apiJSON(token,'/git/trees','POST',{base_tree:scan.treeSHA,tree:b.paths.map(path=>({path,mode:'100644',type:'blob',sha:null}))});
  const commit=await apiJSON(token,'/git/commits','POST',{message:'Remove '+b.paths.length+' unreferenced image files\n\nEditor: '+user.login+' (GitHub ID '+user.id+')',tree:tr.sha,parents:[scan.head]});
  await apiJSON(token,'/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});
  return json({sha:commit.sha,deleted:b.paths.length});
@@ -486,6 +536,9 @@ export default {async fetch(request,env){
    const user=session?await identity(session.token,env):null;
    if(!user)return json({message:'로그인이 만료되었거나 관리자 권한이 없습니다.'},401);
    const endpoint=path.slice(4);
+   if(endpoint==='/data-manifest'&&method==='GET'&&!url.search){
+    return await dataManifest(session.token);
+   }
    if(endpoint==='/maintenance/history'&&method==='GET'){
     if(user.role!=='owner')return json({message:'총괄 관리자 전용 기능입니다.'},403);
     return await maintenanceHistory(await installationToken(env),url.searchParams);

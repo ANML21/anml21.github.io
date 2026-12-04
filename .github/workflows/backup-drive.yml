@@ -21,9 +21,9 @@ jobs:
         run: |
           if [[ -z "$RCLONE_CONFIG" ]]; then
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Google Drive backup is not configured. Add the RCLONE_CONFIG repository secret."
+            echo "::error::Google Drive backup is not configured. Add the RCLONE_CONFIG repository secret."
             echo "Google Drive backup not configured." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            exit 1
           fi
           echo "ready=true" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
@@ -57,8 +57,25 @@ jobs:
           rc mkdir "$root"
           # A verified completion marker prevents duplicate backups of unchanged main.
           completed="$(rc lsf "$root" --recursive --files-only --include "*/complete-$sha.txt")"
+          verify_backup() {
+            local remote="$1" check="$work/verify"
+            mkdir -p "$check"
+            for file in website.zip main-history.bundle manifest.txt SHA256SUMS; do
+              rc copyto "$remote/$file" "$check/$file" --retries 3
+            done
+            (cd "$check" && sha256sum --strict -c SHA256SUMS)
+            grep -Fx "Commit: $sha" "$check/manifest.txt"
+            unzip -tq "$check/website.zip"
+            git bundle verify "$check/main-history.bundle"
+            [[ "$(git bundle list-heads "$check/main-history.bundle" refs/heads/main)" == "$sha refs/heads/main" ]]
+            rm -rf "$check"
+          }
           if [[ -n "$completed" ]]; then
-            echo "A verified backup already exists for $sha." >> "$GITHUB_STEP_SUMMARY"
+            marker="$(printf '%s\n' "$completed" | head -n 1)"
+            [[ "$marker" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}_[a-f0-9]{12}/complete-[a-f0-9]{40}\.txt$ ]]
+            [[ "$(rc cat "$root/$marker")" == "$sha" ]]
+            verify_backup "$root/${marker%/*}"
+            echo "Existing backup reverified: $sha." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           dest="$root/${stamp}_${sha:0:12}"
@@ -70,6 +87,13 @@ jobs:
           (cd "$work" && sha256sum website.zip main-history.bundle manifest.txt > SHA256SUMS)
           rc copy "$work" "$dest" --checksum --retries 3
           rc check "$work" "$dest" --one-way
+          verify_backup "$dest"
           printf '%s\n' "$sha" > "$work/complete-$sha.txt"
           rc copyto "$work/complete-$sha.txt" "$dest/complete-$sha.txt" --checksum
+          [[ "$(rc cat "$dest/complete-$sha.txt")" == "$sha" ]]
           echo "Verified backup: ANML21-Backups/${stamp}_${sha:0:12}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Report backup failure
+        if: failure()
+        run: |
+          echo "::error::Backup failed. Check configuration, Drive access, or archive integrity."
+          echo "Backup failed. Do not treat this run as a verified recovery point." >> "$GITHUB_STEP_SUMMARY"

@@ -801,15 +801,32 @@ function validateANMLData(path,content){
 function validateData(d){if(d.professor?.sitePages!==undefined)validateSitePages(d.professor.sitePages);if(d.professor?.lectures!==undefined)validateLectures(d.professor.lectures);if(!Array.isArray(d.gallery)||!Array.isArray(d.seminars))throw Error('갤러리·세미나 데이터 구조를 확인해 주세요.');if(!['patent','international','local','book'].every(k=>Array.isArray(d[k]))||!Array.isArray(d.publications)||!Array.isArray(d.news)||!d.professor||!d.professor.cv||!['education','career','awards'].every(k=>Array.isArray(d.professor.cv[k]))||!d.members||!['research-professor','postdoc','student','researcher','alumni'].every(k=>Array.isArray(d.members[k]))||d.publications.some(p=>!Number.isInteger(p.num))||new Set(d.publications.map(p=>p.num)).size!==d.publications.length)throw Error('논문 데이터 구조를 확인해 주세요.');if([...d.publications,...d.patent].some(p=>p.leaderProject!==undefined&&typeof p.leaderProject!=='boolean'))throw Error('리더과제성과 분류값을 확인하세요.');return d}
 function encodeData(v){return Array.isArray(v)?'[\n'+v.map(r=>JSON.stringify(r)).join(',\n')+'\n]\n':JSON.stringify(v,null,2)+'\n'}
 function serialize(s,d){const json='{\n'+Object.entries(d).map(([k,v])=>JSON.stringify(k)+':'+(Array.isArray(v)?'[\n'+v.map(r=>JSON.stringify(r)).join(',\n')+'\n]':JSON.stringify(v))).join(',\n')+'\n}';const out=s.replace(pattern,()=> 'const legacyRecords='+json+';');if(new TextEncoder().encode(out).length>=990000)throw Error('호환 데이터 파일 한도에 도달했습니다. Worker v6를 배포하고 데이터 분리 전환을 완료하세요.');return out}
+/* Cache immutable JSON source by Git blob SHA only; never cache a mutable draft. */
+const adminReadCache=new Map();
+let adminReadCacheAccount='';
 async function readLatest(signal){
- const ref=await gh('/git/ref/heads/'+branch,'GET',undefined,signal),head=ref.object.sha;
- const read=async path=>{const file=await gh('/contents/'+path+'?ref='+encodeURIComponent(head),'GET',undefined,signal);if(file.encoding!=='base64'||!file.content)throw Error(path+'을 읽을 수 없습니다.');return {sha:file.sha,text:decode(file.content)}};
- const marker=await read('content.js'),legacy=marker.text.match(pattern);
  const versionResponse=await fetch('/version',{cache:'no-store',signal});
  if(!versionResponse.ok)throw Error('Worker 버전을 확인할 수 없습니다.');
  const versionInfo=await versionResponse.json();
  workerVersion=Number(String(versionInfo.version||'').match(/^anml-auth-v(\d+)(?:-[a-z0-9]+)*$/i)?.[1]);
- const supportsSplit=workerVersion>=6;
+ if(adminReadCacheAccount!==adminDraftAccount){adminReadCache.clear();adminReadCacheAccount=adminDraftAccount}
+ let head,manifest=null;
+ if(workerVersion>=15){
+  const response=await gh('/data-manifest','GET',undefined,signal);
+  head=response.head;manifest=response.files;
+  if(!isCommitSHA(head)||!manifest||!['content.js',...Object.values(dataFiles)].every(p=>isCommitSHA(manifest[p]?.sha)))throw Error('데이터 목록 검증 실패');
+ }else{
+  const ref=await gh('/git/ref/heads/'+branch,'GET',undefined,signal);head=ref.object.sha;
+ }
+ const read=async path=>{
+  const expected=manifest?.[path]?.sha,cached=adminReadCache.get(path);
+  if(expected&&cached?.sha===expected)return cached;
+  const file=await gh('/contents/'+path+'?ref='+encodeURIComponent(head),'GET',undefined,signal);
+  if(file.encoding!=='base64'||!file.content||!isCommitSHA(file.sha)||(expected&&expected!==file.sha))throw Error(path+'을 읽을 수 없습니다.');
+  const value={sha:file.sha,text:decode(file.content)};
+  if(manifest)adminReadCache.set(path,value);return value;
+ };
+ const marker=await read('content.js'),legacy=marker.text.match(pattern),supportsSplit=workerVersion>=6;
  const active=marker.text.includes('ANML_SPLIT_ACTIVE_V2');
  if(!legacy&&!active)throw Error('데이터 저장 방식이 일치하지 않습니다. 최신 관리자 페이지를 새로고침하세요.');
  if(active&&!supportsSplit)throw Error('데이터가 분리되었습니다. Cloudflare Worker v6 이상으로 업데이트하세요.');
@@ -905,7 +922,7 @@ async function logout(){
  }finally{
   setBusy(false);
  }
- records=null;source='';sourceSha='';baseline=null;selected=null;
+ records=null;source='';sourceSha='';installedHead='';adminReadCache.clear();baseline=null;selected=null;
  resetCover();setTitle({title:''});$('list').replaceChildren();clearExtra();setModule('paper',true);
  $('workspace').hidden=true;$('login').hidden=false;$('editor').hidden=true;$('empty').hidden=false;sessionRole='';showAuthState('login');
  stopDeployWatch();deployWatch=null;deployRemember();$('deployProgress').hidden=true;pendingAdminDraft=null;adminDraftReadError='';clearActiveAdminDraft();adminDraftAccount='';$('adminDraftRecovery').hidden=true;if(visualWindow&&!visualWindow.closed){visualWindow.postMessage({type:'ANML_VISUAL_END'},visualSite)}if(adminChannel){adminChannel.postMessage({type:'logout',id:adminTabId});adminChannel.close();adminChannel=null}visualWindow=null;visualPreview=false;clearTimeout(visualReadyTimer);notify('로그아웃 완료.','success');
@@ -1437,7 +1454,9 @@ function renderMaintenance(){
   maintenanceButton(conversion,'기존 이미지 전체 WebP 변환',convertLegacyImages,'primary')
  }
  const unused=maintenanceSection($('systemUnused'),'미사용 이미지 후보');
- unused.append(el('p','hint','현재 HTML·JS·JSON 등에서 경로 또는 파일명이 확인되지 않는 이미지입니다. 사진을 클릭하면 원본을 새 탭에서 볼 수 있습니다. 외부 직접 링크가 있다면 삭제하지 마세요. Git 이력은 유지됩니다.'));
+ unused.append(el('p','hint',workerVersion>=15?'관리자 생성 이미지 중 전체 참조 검사에서 연결이 확인되지 않은 후보입니다. 원본·외부 직접 링크·수동 생성 이미지는 보호하거나 별도 확인해야 합니다. Git 이력은 유지됩니다.':'안전한 삭제를 위해 Worker v15 배포가 필요합니다.'));
+ if(workerVersion>=15)unused.append(el('p','hint','검사 파일 '+(r.scannedFiles??0)+'개 · 보호 이미지 '+(r.protectedCount??0)+'개'));
+ if(workerVersion<15||!r.scanComplete){unused.append(el('p','hint','참조 검사가 완료된 v15 이상에서만 삭제할 수 있습니다.'));return}
  if(!r.unused.length){unused.append(el('p','hint','삭제 후보가 없습니다.'));return}
  unused.append(el('p','','후보 '+r.unused.length+'개 · '+storageSize(r.unused.reduce((n,x)=>n+x.size,0))));
  const list=el('div','maintenance-image-grid'),selected=new Set(),actions=el('div','maintenance-action');
@@ -1496,6 +1515,7 @@ async function convertLegacyImages(){
 }
 async function deleteMaintenance(paths){
  if(busy||sessionRole!=='owner'||!maintenanceResult||!paths.length)return;
+ if(workerVersion<15||!maintenanceResult.scanComplete){notify('Worker v15 이상에서 참조 검사를 완료한 후 삭제하세요.','error');return}
  if(figureDraft.length){notify('도식 변환을 저장 또는 취소한 후 삭제하세요.','error');return}
  if(!confirm('선택한 미사용 이미지 '+paths.length+'개를 현재 저장소에서 삭제할까요? 외부 직접 링크도 끊길 수 있습니다. Git 이력은 유지됩니다.'))return;
  setBusy(true);maintenanceBegin('미사용 이미지 삭제',paths.length);let commit='',deleted=0,error='';
