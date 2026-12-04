@@ -1396,7 +1396,7 @@ async function deleteMaintenance(paths){
 }
 const historyFileLabels={
  publications:'논문',patent:'특허',international:'국제 학회',local:'국내 학회',book:'저서',
- members:'구성원·졸업생',professor:'PI·연구실 정보·강의',news:'공지·소식',gallery:'갤러리',seminars:'세미나 일정'
+ members:'구성원·졸업생',professor:'PI·메인·메뉴·연구실 정보·강의',news:'공지·소식',gallery:'갤러리',seminars:'세미나 일정'
 };
 const historyDate=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
 const historySha=/^[a-f0-9]{40}$/;
@@ -1461,6 +1461,10 @@ async function loadFileHistory(append=false){
 function historyRecordName(row){
  return String(row?.titleKo||row?.titleEn||row?.title||row?.ko||row?.en||row?.date||row?.code||'이름 없는 항목');
 }
+const historyPIFields=['name','position','affiliation','photo','tel','fax','email','scholar','cv','interests','stats','personal'];
+function historyPIProfile(value){
+ return Object.fromEntries(historyPIFields.filter(key=>Object.hasOwn(value,key)).map(key=>[key,value[key]]));
+}
 function historyRecords(key,value){
  const list=[];
  function rows(items,path,identify,labelOf=historyRecordName){
@@ -1469,8 +1473,10 @@ function historyRecords(key,value){
  }
  function section(id,path,value,label){if(value!==undefined)list.push({id,path,index:null,value,label});}
  if(key==='professor'){
-  const {lectures,sitePages,...profile}=value;
-  section('profile',[],profile,'PI 프로필');
+  const {lectures,sitePages,homepage,siteLabels}=value;
+  section('profile',[],historyPIProfile(value),'PI 프로필');
+  section('homepage',['homepage'],homepage,'메인 페이지 설정');
+  section('siteLabels',['siteLabels'],siteLabels,'메뉴·제목 설정');
   if(lectures!==undefined)rows(lectures,['lectures'],r=>[r.level,r.semester,r.code||historyRecordName(r)]);
   for(const page of ['introduction','research','facilities'])section(page,['sitePages',page],sitePages?.[page],moduleNames[page].replace(/ 관리$/,''));
  }else if(key==='members'){
@@ -1480,7 +1486,7 @@ function historyRecords(key,value){
  }else{
   const identify={
    publications:r=>r.num,
-   news:r=>r.legacyId||[r.date,r.ko||r.title],
+   news:r=>r.legacyId||r.id||[r.date,r.ko||r.title],
    seminars:r=>r.date,
   }[key]||(r=>r.id??r.num);
   rows(value,[],identify,r=>r.num===undefined?historyRecordName(r):'#'+r.num+' '+historyRecordName(r));
@@ -1544,7 +1550,7 @@ function applyHistoryItem(current,change,value){
  const {before,after}=change,result=structuredClone(current);
  if((after||before).index===null){
   const path=(after||before).path;
-  if(!path.length)return {...value,lectures:result.lectures,sitePages:result.sitePages};
+  if(!path.length)return Object.assign(result,historyPIProfile(value));
   const target=path.slice(0,-1).reduce((obj,key)=>obj[key],result),key=path.at(-1);
   if(after)target[key]=value;else delete target[key];
   return result;
@@ -1564,7 +1570,7 @@ function historyImages(value){
   if(Array.isArray(item)){item.forEach(scan);return}
   if(!item||typeof item!=='object')return;
   for(const [field,child] of Object.entries(item)){
-   if(['img','photo','cover','thumbnail'].includes(field))add(child);
+   if(['img','image','photo','cover','thumbnail'].includes(field))add(child);
    else if(field==='images'&&Array.isArray(child))child.forEach(add);
    else scan(child);
   }
