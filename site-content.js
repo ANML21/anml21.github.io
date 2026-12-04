@@ -61,7 +61,7 @@ async function readPublicData(k){
    return data;
   }catch(e){console.warn('Latest publication data unavailable; using deployed copy.',e)}
  }
- const r=await fetch(files[k],{cache:'no-cache'});if(!r.ok)throw Error('Unable to load '+files[k]);return r.json();
+ const r=await fetch(files[k],{cache:'default'});if(!r.ok)throw Error('Unable to load '+files[k]);return r.json();
 }
 window.ANMLContentReady=Promise.all(keys.map(async k=>{const value=await readPublicData(k);if(['members','professor'].includes(k)?!value||typeof value!=='object'||Array.isArray(value):!Array.isArray(value))throw Error('Invalid data: '+files[k]);records[k]=k==='publications'?value.map(p=>({...p,citation:formatPaperCitation(p.citation)})):value})).then(()=>{function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.date))}
 function node(tag,text,ko){const e=document.createElement(tag);e.textContent=text;if(ko)e.dataset.ko=ko;return e}
