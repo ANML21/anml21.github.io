@@ -16,7 +16,7 @@ html[lang="ko"][data-anml-language-init] [data-ko]:not([data-en]),
 html[data-anml-language-init] #detail-group,
 html[data-anml-language-init] #detail-title{visibility:hidden}
 </style>
-<script src="seo.js"></script>
+<script src="seo.js?v=2"></script>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap">
 <style id="manrope-weight-refinement">
@@ -671,7 +671,7 @@ header.top #nav-links>.nav-group{flex-shrink:0}
 <script>
 window.ANMLLanguage.initialize();
 </script>
-<script src="site-content.js?v=7" data-page="home"></script>
+<script src="site-content.js?v=10" data-page="home"></script>
 <script>
 (async()=>{try{await window.ANMLContentReady;
 if(window.ANMLContent){
@@ -853,7 +853,7 @@ veil.addEventListener('click',()=>setMenu(false,true));
 nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open'))setMenu(false,true)});
 window.addEventListener('pageshow',()=>closeMenu());
-function apply(lang){document.documentElement.lang=lang;strings.forEach(el=>el.textContent=lang==='ko'?el.dataset.ko:el.dataset.en);buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.language===lang)));menu.setAttribute('aria-label',lang==='ko'?'메뉴 열기 또는 닫기':'Toggle navigation');nav.setAttribute('aria-label',lang==='ko'?'주 메뉴':'Main navigation');if(window.ANMLSEO){window.ANMLSEO.apply(lang)}else{const title=document.querySelector('.detail-hero h1');document.title=title?title.textContent+' | ANML21':lang==='ko'?'나노에너지신소재연구실 | 연세대학교':'ANML21 | Yonsei University';}try{localStorage.setItem('anml21-language',lang)}catch(e){}}
+function apply(lang){document.documentElement.lang=lang;document.querySelectorAll('[data-ko]').forEach(el=>{if(!Object.hasOwn(el.dataset,'en'))el.dataset.en=el.textContent;el.textContent=lang==='ko'?el.dataset.ko:el.dataset.en});buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.language===lang)));menu.setAttribute('aria-label',lang==='ko'?'메뉴 열기 또는 닫기':'Toggle navigation');nav.setAttribute('aria-label',lang==='ko'?'주 메뉴':'Main navigation');if(window.ANMLSEO){window.ANMLSEO.apply(lang)}else{const title=document.querySelector('.detail-hero h1');document.title=title?title.textContent+' | ANML21':lang==='ko'?'나노에너지신소재연구실 | 연세대학교':'ANML21 | Yonsei University';}try{localStorage.setItem('anml21-language',lang)}catch(e){}}
 buttons.forEach(btn=>btn.addEventListener('click',()=>apply(btn.dataset.language)));let initial='en';try{const saved=localStorage.getItem('anml21-language');if(saved==='ko'||saved==='en')initial=saved}catch(e){}apply(initial);
 })();
 
