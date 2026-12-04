@@ -1244,11 +1244,14 @@ function updateResearchLocation(){
  bar.title=parent+' / '+current+' · 클릭하면 항목 처음으로 이동';
  researchLocationTarget=target;
 }
-$('researchEditorLocation').addEventListener('click',()=>{
- const target=researchLocationTarget;if(!target?.isConnected)return;
- const offset=$('researchEditorLocation').getBoundingClientRect().height+20;
+function scrollToAdminItem(target){
+ if(!target?.isConnected)return;
+ const bar=$('researchEditorLocation'),hasBar=!bar.hidden&&bar.getBoundingClientRect().height>0;
+ const stickyTop=hasBar?Math.max(0,parseFloat(getComputedStyle(bar).top)||0):0;
+ const offset=hasBar?stickyTop+bar.getBoundingClientRect().height+10:18;
  window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-});
+}
+$('researchEditorLocation').addEventListener('click',()=>scrollToAdminItem(researchLocationTarget));
 window.addEventListener('scroll',scheduleResearchLocation,{passive:true});
 window.addEventListener('resize',scheduleResearchLocation,{passive:true});
 $('workspace').addEventListener('toggle',scheduleResearchLocation,true);
@@ -2390,7 +2393,7 @@ function navigateVisualAdmin(key){
 function openVisualAdminNode(node){
  for(let n=node;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;
  $('workspace').querySelectorAll('.admin-visual-highlight').forEach(n=>n.classList.remove('admin-visual-highlight'));
- node.classList.add('admin-visual-highlight');requestAnimationFrame(()=>node.scrollIntoView({block:'start',behavior:'smooth'}));scheduleResearchLocation();
+ node.classList.add('admin-visual-highlight');requestAnimationFrame(()=>scrollToAdminItem(node));scheduleResearchLocation();
  try{window.focus()}catch{}
 }
 $('adminVisualOpen').addEventListener('click',()=>openVisualEditor(visualModuleTarget(),false));
