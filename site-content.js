@@ -233,7 +233,7 @@ async function loadPublications(){
  if(!Array.isArray(papers))throw Error('Invalid data: '+files.publications);
  return papers.map(p=>({...p,citation:formatPaperCitation(p.citation)}));
 }
-const layoutReady=!isHome&&view==='research'?[]:[window.ANMLTypographyReady,window.ANMLLatinFontsReady];
+const layoutReady=!isHome&&view==='research'?[]:[window.ANMLTypographyReady];
 const dataReady=keys.map(async k=>{
  const value=k==='publications'?await loadPublications():await readPublicData(k);
  if(['members','professor'].includes(k)?!value||typeof value!=='object'||Array.isArray(value):!Array.isArray(value))throw Error('Invalid data: '+files[k]);

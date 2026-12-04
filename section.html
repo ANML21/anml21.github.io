@@ -25,7 +25,7 @@ html[data-research-topic-pending] #detail-title{visibility:hidden}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://anml21.github.io/covers/anml21-share-symbol.png">
 <meta name="twitter:image:alt" content="ANML21 — Advanced Nano-energy Materials Laboratory 21">
-<script src="seo.js?v=4"></script>
+<script src="seo.js?v=5"></script>
 <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 if(document.documentElement.lang==='ko'){for(const subset of [91,90,89]){const preload=document.createElement('link');preload.rel='preload';preload.as='font';preload.type='font/woff2';preload.crossOrigin='anonymous';preload.href='fonts/woff2-dynamic-subset/PretendardVariable.subset.'+subset+'.woff2';document.head.append(preload)}}
@@ -1127,6 +1127,7 @@ header.top #nav-links>.nav-group{flex-shrink:0}
 </style>
 <style id="search-match-highlight">::highlight(anml-search-match){background-color:#FFF09A}</style>
 <style id="public-accessibility-w03-w04">
+.route-notice{font-size:var(--site-size-meta);color:#485d70;background:#f2f6f8;border-left:3px solid #26717d;padding:10px 14px;margin:0 0 18px}
 .skip-link{position:fixed;left:12px;top:10px;z-index:1000;padding:10px 16px;background:#102946;color:white;font-weight:700;border-radius:4px;transform:translateY(-160%);text-decoration:none}
 .skip-link:focus{transform:none;outline:2px solid #fff;outline-offset:2px}
 main[tabindex="-1"]{scroll-margin-top:90px}
@@ -1140,7 +1141,7 @@ main[tabindex="-1"]{scroll-margin-top:90px}
  for(const lang of ['en','ko']){
   const box=document.createElement('section');box.className='leader-program-panel';box.lang=lang;
   const head=document.createElement('div');head.className='leader-program-head';
-  const logo=document.createElement('img');logo.dataset.brandFallback='dem-logo-raleway.svg';logo.alt='';logo.setAttribute('aria-hidden','true');logo.classList.add('leader-program-mark');logo.dataset.brandLogo='symbol';
+  const logo=document.createElement('img');logo.dataset.brandFallback='dem-logo-raleway.svg?v=2';logo.alt='';logo.setAttribute('aria-hidden','true');logo.classList.add('leader-program-mark');logo.dataset.brandLogo='symbol';
   if(window.ANMLBrandReady)window.ANMLBrandReady.then(logos=>window.ANMLApplyBrandLogo(logo,logos));else logo.src=logo.dataset.brandFallback;
   const copy=document.createElement('div');copy.className='leader-program-heading';
   const meta=document.createElement('div');meta.className='leader-program-meta';
@@ -1202,7 +1203,7 @@ window.ANMLPageContext={pages,id,key,page,main,group,title,translated,renderLead
 })();
 window.ANMLLanguage.initialize();
 </script>
-<script src="site-content.js?v=22" data-page="section"></script>
+<script src="site-content.js?v=23" data-page="section"></script>
 <script>
 (async()=>{try{await window.ANMLContentReady;
 
@@ -1453,14 +1454,14 @@ main.classList.add('alumni-content');const alumniGroups=alumni;const historyDate
 const table=make('table','alumni-table'),thead=make('thead'),head=make('tr');[['Name','이름'],['Completion / degree','졸업·수료 시기 / 과정'],['Affiliation / destination','소속 및 진로']].forEach(x=>{const th=translated('th',...x);th.scope='col';head.append(th)});thead.append(head);table.append(thead);const body=make('tbody');
 const terms={'doctor':'박사','master':'석사','research professor':'연구교수','postdoctoral fellowship':'박사후연구원','postdoctoral fellow':'박사후연구원','researcher':'연구원'};
 const historyLabels={master:'Master',doctor:'Doctor',combined:'Combined M.S. & Ph.D.',postdoc:'Postdoctoral Fellow','research professor':'Research Professor',researcher:'Researcher'};const historyKo={master:'석사',doctor:'박사',combined:'석박사통합과정',postdoc:'박사후연구원','research professor':'연구교수',researcher:'연구원'};
-const alumniRows=[];alumniGroups.forEach(r=>{const tr=make('tr');const nameCell=make('td');nameCell.textContent=r.ko||r.en;nameCell.className='alumni-name';const d=make('td');(r.history||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(h=>{const date=h.date+' ('+(h.label||historyLabels[h.role]||h.role)+')';const dateKo=h.date+' ('+(historyKo[h.role]||h.role)+')';d.append(translated('div',date,dateKo))});const j=make('td');j.textContent=r.destination||'—';const degreeLabel=translated('span','Completion / degree','졸업·수료 시기 / 과정'),destinationLabel=translated('span','Affiliation / destination','소속 및 진로');degreeLabel.className=destinationLabel.className='alumni-mobile-label';d.prepend(degreeLabel);j.prepend(destinationLabel);tr.append(nameCell,d,j);alumniRows.push({r,tr})});table.append(body);const wrap=make('div','alumni-table-wrap');wrap.append(table);const tools=make('div','news-controls'),sw=make('div'),yw=make('div'),search=make('input'),year=make('select');search.type='search';search.id='alumni-search';year.id='alumni-year';const sl=translated('label','Search alumni','졸업생 검색'),yl=translated('label','Year','졸업 연도');sl.htmlFor=search.id;yl.htmlFor=year.id;const all=translated('option','All years','전체 연도');all.value='';year.append(all);for(const y of [...new Set(historyDates)].reverse()){const opt=make('option');opt.value=opt.textContent=y;year.append(opt)}sw.append(sl,search);yw.append(yl,year);tools.append(sw,yw);main.append(tools,wrap);const noAlumni=translated('p','No matching alumni.','검색 결과가 없습니다.');main.append(noAlumni);const alumniPager=pager(wrap,20,()=>draw(false));function draw(reset=true){if(reset)alumniPager.reset();const q=search.value.trim().normalize('NFKC').toLowerCase(),filtered=alumniRows.filter(({r})=>(!year.value||(r.history||[]).some(h=>h.date.startsWith(year.value)))&&[r.ko,r.en,r.destination,...(r.history||[]).map(h=>h.date+' '+h.role+' '+(h.label||''))].join(' ').normalize('NFKC').toLowerCase().includes(q));body.replaceChildren(...alumniPager.slice(filtered).map(x=>syncRowLanguage(x.tr)));noAlumni.hidden=!!filtered.length}bindListFilters({q:search,year});search.addEventListener('input',draw);year.addEventListener('change',draw);draw(false);
+const alumniRows=[];alumniGroups.forEach(r=>{const tr=make('tr');const nameCell=translated('td',r.en?.trim()||r.ko||'',r.ko?.trim()||r.en||'');nameCell.className='alumni-name';const d=make('td');(r.history||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(h=>{const date=h.date+' ('+(h.label||historyLabels[h.role]||h.role)+')';const dateKo=h.date+' ('+(historyKo[h.role]||h.role)+')';d.append(translated('div',date,dateKo))});const j=make('td');j.textContent=r.destination||'—';const degreeLabel=translated('span','Completion / degree','졸업·수료 시기 / 과정'),destinationLabel=translated('span','Affiliation / destination','소속 및 진로');degreeLabel.className=destinationLabel.className='alumni-mobile-label';d.prepend(degreeLabel);j.prepend(destinationLabel);tr.append(nameCell,d,j);alumniRows.push({r,tr})});table.append(body);const wrap=make('div','alumni-table-wrap');wrap.append(table);const tools=make('div','news-controls'),sw=make('div'),yw=make('div'),search=make('input'),year=make('select');search.type='search';search.id='alumni-search';year.id='alumni-year';const sl=translated('label','Search alumni','졸업생 검색'),yl=translated('label','Year','졸업 연도');sl.htmlFor=search.id;yl.htmlFor=year.id;const all=translated('option','All years','전체 연도');all.value='';year.append(all);for(const y of [...new Set(historyDates)].reverse()){const opt=make('option');opt.value=opt.textContent=y;year.append(opt)}sw.append(sl,search);yw.append(yl,year);tools.append(sw,yw);main.append(tools,wrap);const noAlumni=translated('p','No matching alumni.','검색 결과가 없습니다.');main.append(noAlumni);const alumniPager=pager(wrap,20,()=>draw(false));function draw(reset=true){if(reset)alumniPager.reset();const q=search.value.trim().normalize('NFKC').toLowerCase(),filtered=alumniRows.filter(({r})=>(!year.value||(r.history||[]).some(h=>h.date.startsWith(year.value)))&&[r.ko,r.en,r.destination,...(r.history||[]).map(h=>h.date+' '+h.role+' '+(h.label||''))].join(' ').normalize('NFKC').toLowerCase().includes(q));body.replaceChildren(...alumniPager.slice(filtered).map(x=>syncRowLanguage(x.tr)));noAlumni.hidden=!!filtered.length}bindListFilters({q:search,year});search.addEventListener('input',draw);year.addEventListener('change',draw);draw(false);
 }else{
 const records=people[key]||[];const grid=make('div','member-grid');if(!records.length){const p=translated('p','No current members listed.','등록된 구성원이 없습니다.');p.className='members-note';main.append(p)}
 if(key==='student'){const filters=make('div','member-filters');filters.setAttribute('aria-label','Degree filters');[['','All','전체'],['PH.D','Ph.D.','박사과정'],['Combined M.S & PH.D','Combined M.S. & Ph.D.','석박사통합과정'],['M.S.','M.S.','석사과정']].forEach(([value,en,ko],i)=>{const b=translated('button',en,ko);b.type='button';b.dataset.filter=value;b.setAttribute('aria-pressed',String(i===0));b.addEventListener('click',()=>{filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));grid.querySelectorAll('.member-card').forEach(c=>c.hidden=!!value&&c.dataset.degree!==value)});filters.append(b)});main.append(filters)}
 records.forEach(r=>{const card=make('article','member-card');card.dataset.degree=r.role;
 const frame=make('div','member-photo-frame');const placeholder=make('div','member-photo-placeholder');placeholder.setAttribute('aria-hidden','true');placeholder.innerHTML='<svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="22" r="11"/><path d="M11 55c0-12 9-21 21-21s21 9 21 21"/></svg>';
 const img=make('img','member-photo');img.alt=r.en;img.width=135;img.height=180;img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>{img.hidden=true});if(r.img)img.src=r.img;else img.hidden=true;frame.append(placeholder,img);
-const info=make('div','member-info');const name=translated('h2',r.en,r.ko);info.append(name);
+const info=make('div','member-info');const name=translated('h2',r.en?.trim()||r.ko||'',r.ko?.trim()||r.en||'');info.append(name);
 if(r.role){const d=degrees[r.role]||[r.role,r.role];info.append(Object.assign(translated('p',...d),{className:'member-degree'}))}
 r.details.forEach(([label,value])=>{const row=make('div','member-detail');if(label==='E-mail'){const a=make('a');a.href='mailto:'+value;a.textContent=value;row.append(a)}else{const koValue=value==='China'?'중국':value==='4th term'?'4학기':value==='3rd term'?'3학기':value;row.append(translated('span',label+': '+value,(labels[label]||label)+': '+koValue))}info.append(row)});
 card.append(frame,info);grid.append(card)});main.append(grid);
@@ -1592,6 +1593,7 @@ const personal=section(5);p.personal.forEach(row=>personal.append(translated('p'
  if(requestedTopic!==oldTopic){topicParams.set('topic',requestedTopic);history.replaceState(history.state,'',location.pathname+'?'+topicParams.toString()+location.hash);window.dispatchEvent(new Event('research-tab-change'))}
  const requestedFields=requestedTab==='leader'?research.leader?.fields:research.fields;
  const topic=requestedTopic&&requestedFields?.find((r,i)=>topicId(r,i)===requestedTopic);
+ if(requestedTopic&&!topic){const url=new URL(location.href);url.searchParams.delete('topic');url.searchParams.set('tab',requestedTab==='leader'&&!research.leader?'general':requestedTab);url.hash='';history.replaceState(history.state,'',url.href);window.ANMLRouteNotice='topic';window.dispatchEvent(new Event('research-tab-change'))}
  if(topic){
  const side=document.getElementById('detail-side');side.replaceChildren();side.classList.add('research-topic-sidebar');side.hidden=false;
  for(const [tab,en,ko,fields] of [['general','Laboratory Research','연구실 연구 분야',research.fields],['leader','Leader Research Program','리더연구과제',research.leader?.fields]]){
@@ -1678,7 +1680,7 @@ if(['paper','professor','facilities'].includes(key)){window.addEventListener('ha
  console.error(error);
  const {main,translated}=window.ANMLPageContext;
  main.replaceChildren(translated('p','Unable to load records. Please refresh.','자료를 불러오지 못했습니다. 새로고침해 주세요.'));
-}finally{window.ANMLApplySiteLabels?.();document.documentElement.removeAttribute('data-research-topic-pending');window.ANMLDetailRendered=true;document.dispatchEvent(new Event('anml-detail-rendered'))}
+}finally{if(window.ANMLRouteNotice&&window.ANMLPageContext){const {main,translated}=window.ANMLPageContext;const notice=translated('p','The requested address was not found. Showing the closest available page.','요청한 주소를 찾을 수 없어 관련 페이지를 표시합니다.');notice.className='route-notice';notice.setAttribute('role','status');main.prepend(notice)}window.ANMLApplySiteLabels?.();document.documentElement.removeAttribute('data-research-topic-pending');window.ANMLDetailRendered=true;document.dispatchEvent(new Event('anml-detail-rendered'))}
 
 })();
 </script>

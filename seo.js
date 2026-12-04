@@ -197,8 +197,14 @@ const pages={
 const root=new URL('./',location.href).href;
 const labName='Advanced Nano-energy Materials Laboratory',alt=['ANML21','나노에너지신소재연구실'];
 const isSection=location.pathname.endsWith('/section.html');
-const requested=new URLSearchParams(location.search).get('view')||'introduction';
+const route=new URL(location.href),requested=route.searchParams.get('view')||'introduction';
 const key=Object.hasOwn(pages,requested)?requested:'introduction';
+if(isSection){
+ let changed=false;
+ if(requested!==key){route.searchParams.set('view',key);route.searchParams.delete('tab');route.searchParams.delete('topic');route.hash='';window.ANMLRouteNotice='view';changed=true}
+ if(key==='research'&&route.searchParams.has('tab')&&!['general','leader'].includes(route.searchParams.get('tab'))){route.searchParams.set('tab','general');changed=true;window.ANMLRouteNotice='tab'}
+ if(changed)history.replaceState(history.state,'',route.href);
+}
 const current=isSection?new URL('section.html?view='+encodeURIComponent(key),root).href:root;
 function meta(name,value,property=false){const attr=property?'property':'name';let tag=document.querySelector('meta['+attr+'="'+name+'"]');if(!tag){tag=document.createElement('meta');tag.setAttribute(attr,name);document.head.append(tag)}tag.content=value}
 function apply(lang='en'){const ko=lang==='ko',i=ko?1:0;let [title,description]=home[ko?'ko':'en'];if(isSection){const entry=pages[key];const heading=document.getElementById('detail-title');const custom=heading?.dataset[ko?'ko':'en'];title=(window.ANMLPlainInline?.(custom||entry[0][i])||custom||entry[0][i])+(ko?' | ANML21 · 연세대학교':' | ANML21 · Yonsei University');description=entry[1][i]}document.title=title;meta('description',description);meta('og:title',title,true);meta('og:description',description,true);meta('og:site_name','ANML21',true);meta('og:type','website',true);meta('og:url',current,true);meta('twitter:card','summary_large_image');}
