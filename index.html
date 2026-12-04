@@ -605,21 +605,24 @@ html.scroll-reveal-enabled [data-scroll-reveal].is-visible{opacity:1;translate:0
  try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){}
  root.classList.add('hero-intro-pending');
  let timer;
- const start=()=>{if(!root.classList.contains('hero-intro-pending'))return;clearTimeout(timer);root.classList.replace('hero-intro-pending','hero-intro-playing');setTimeout(()=>root.classList.remove('hero-intro-playing'),1200)};
+ const start=()=>{if(!root.classList.contains('hero-intro-pending'))return;clearTimeout(timer);root.classList.replace('hero-intro-pending','hero-intro-playing');setTimeout(()=>root.classList.remove('hero-intro-playing'),1550)};
  window.ANMLHeroIntroStart=start;
  timer=setTimeout(start,1000);
 })();
 </script>
 <style id="hero-first-visit-style">
-@keyframes anml-hero-entry{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+/* A masked title reveal, distinct from the ordinary scroll fade-up. */
+@keyframes anml-hero-fade{from{opacity:0}to{opacity:1}}
+@keyframes anml-hero-title-reveal{from{translate:0 108%}to{translate:0 0}}
 @media(prefers-reduced-motion:no-preference){
  html.hero-intro-pending #home .hero-copy > :is(.hero-affiliation,.hero-main-title,.hero-intro,.hero-actions),html.hero-intro-pending #home .hero-scroll-cue{opacity:0}
- html.hero-intro-playing #home .hero-copy > :is(.hero-affiliation,.hero-main-title,.hero-intro,.hero-actions),html.hero-intro-playing #home .hero-scroll-cue{animation:anml-hero-entry 650ms cubic-bezier(.22,.7,.28,1) both;animation-delay:var(--hero-intro-delay,0ms)}
+ html.hero-intro-playing #home .hero-copy > :is(.hero-affiliation,.hero-intro,.hero-actions),html.hero-intro-playing #home .hero-scroll-cue{animation:anml-hero-fade var(--hero-intro-duration,650ms) ease-out both;animation-delay:var(--hero-intro-delay,0ms)}
+ html.hero-intro-playing #home .hero-main-title{clip-path:inset(-.08em -.12em -.08em -.12em)}
+ html.hero-intro-playing #home .hero-main-title > .hero-lang-en{display:block;animation:anml-hero-title-reveal 900ms cubic-bezier(.22,.75,.24,1) 130ms both}
  #home .hero-affiliation{--hero-intro-delay:0ms}
- #home .hero-main-title{--hero-intro-delay:100ms}
- #home .hero-intro{--hero-intro-delay:210ms}
- #home .hero-actions{--hero-intro-delay:320ms}
- #home .hero-scroll-cue{--hero-intro-delay:420ms}
+ #home .hero-intro{--hero-intro-delay:470ms}
+ #home .hero-actions{--hero-intro-delay:680ms;--hero-intro-duration:600ms}
+ #home .hero-scroll-cue{--hero-intro-delay:820ms;--hero-intro-duration:600ms}
  html.hero-intro-pending #home .hero-copy > :focus-within,html.hero-intro-pending #home .hero-scroll-cue:focus-visible,html.hero-intro-playing #home .hero-copy > :focus-within,html.hero-intro-playing #home .hero-scroll-cue:focus-visible{opacity:1;translate:none;animation:none}
 }
 </style>
