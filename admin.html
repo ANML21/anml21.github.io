@@ -842,7 +842,7 @@ async function logout(){
  records=null;source='';sourceSha='';baseline=null;selected=null;
  resetCover();setTitle({title:''});$('list').replaceChildren();clearExtra();setModule('paper',true);
  $('workspace').hidden=true;$('login').hidden=false;$('editor').hidden=true;$('empty').hidden=false;sessionRole='';showAuthState('login');
- stopDeployWatch();deployWatch=null;deployRemember();$('deployProgress').hidden=true;clearActiveAdminDraft();pendingAdminDraft=null;adminDraftAccount='';$('adminDraftRecovery').hidden=true;if(visualWindow&&!visualWindow.closed){visualWindow.postMessage({type:'ANML_VISUAL_END'},visualSite)}if(adminChannel){adminChannel.postMessage({type:'logout',id:adminTabId});adminChannel.close();adminChannel=null}visualWindow=null;visualPreview=false;clearTimeout(visualReadyTimer);notify('로그아웃 완료.','success');
+ stopDeployWatch();deployWatch=null;deployRemember();$('deployProgress').hidden=true;pendingAdminDraft=null;adminDraftReadError='';clearActiveAdminDraft();adminDraftAccount='';$('adminDraftRecovery').hidden=true;if(visualWindow&&!visualWindow.closed){visualWindow.postMessage({type:'ANML_VISUAL_END'},visualSite)}if(adminChannel){adminChannel.postMessage({type:'logout',id:adminTabId});adminChannel.close();adminChannel=null}visualWindow=null;visualPreview=false;clearTimeout(visualReadyTimer);notify('로그아웃 완료.','success');
 }
 async function optimizeUpload(file,kind){
  const limits={gallery:[1600,350000,10000000,.86],cover:[900,250000,15000000,.92],portrait:[900,200000,15000000,.92],facility:[1600,350000,15000000,.9],research:[4000,2500000,15000000,.96]};
@@ -2143,7 +2143,7 @@ async function checkAdminSession(){
   $('repoAccessLink').hidden=sessionRole!=='owner';
   $('orgMembersLink').hidden=sessionRole!=='owner';
   setModule('dashboard',true);
-  $('login').hidden=true;$('workspace').hidden=false;loadAdminDraftOffer();
+  await loadAdminDraftOffer();$('login').hidden=true;$('workspace').hidden=false;
   notify('GitHub 로그인 완료: '+user.login+(sessionRole==='owner'?' · 저장소 관리자':' · 콘텐츠 관리자'),'success');
   resumeDeploymentCheck();
  }catch(error){
@@ -2256,8 +2256,88 @@ function assertAdminWriteScope(latest){
  persistAdminDraft();
  throw Error('같은 데이터 또는 관련 데이터가 다른 관리자에 의해 변경되었습니다. 현재 입력은 유지됩니다. 작성 백업 후 최신 데이터를 확인하고 다시 편집하세요.');
 }
-/* Recovery is deliberately tab-local and keyed to the authenticated account. */
+/* Drafts remain account/tab scoped. Image bytes use IndexedDB instead of Web Storage. */
 let adminDraftAccount='',pendingAdminDraft=null,adminDraftTimer=0,adminDraftStatus='',lastDraftJSON='';
+let adminDraftRevision=0,queuedDraftJSON='',adminDraftQueue=Promise.resolve(),adminDraftDB=null,adminDraftReadError='';
+const adminDraftDBName='anml21-admin-draft-images-v1',adminDraftStore='drafts',adminDraftTTL=7*86400000;
+function adminDraftSlotKey(account=adminDraftAccount){return 'anml21-admin-draft-slot-v1:'+account}
+function adminDraftSlot(create=false,account=adminDraftAccount){
+ const key=adminDraftSlotKey(account);let id=sessionStorage.getItem(key);
+ if(!id&&create){id=crypto.randomUUID();sessionStorage.setItem(key,id)}
+ return id?account+':'+id:'';
+}
+function openAdminDraftDB(){
+ if(adminDraftDB)return adminDraftDB;
+ adminDraftDB=new Promise((resolve,reject)=>{
+  if(!window.indexedDB){reject(Error('IndexedDB 미지원'));return}
+  const req=indexedDB.open(adminDraftDBName,1);let settled=false;
+  const fail=()=>{if(settled)return;settled=true;clearTimeout(timer);reject(req.error||Error('이미지 임시저장소에 접근할 수 없습니다.'))};
+  const timer=setTimeout(()=>{if(!settled){settled=true;reject(Error('이미지 임시저장소 연결 시간 초과'))}},4000);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(adminDraftStore))req.result.createObjectStore(adminDraftStore)};
+  req.onerror=fail;
+  req.onsuccess=()=>{
+   const db=req.result;if(settled){db.close();return}settled=true;clearTimeout(timer);
+   db.onversionchange=()=>{db.close();adminDraftDB=null};
+   resolve(db);
+   // Remove abandoned records when this database is next opened.
+   try{const tx=db.transaction(adminDraftStore,'readwrite'),cursor=tx.objectStore(adminDraftStore).openCursor();
+    cursor.onsuccess=()=>{const c=cursor.result;if(!c)return;if(Number(c.value?.time)<Date.now()-adminDraftTTL)c.delete();c.continue()};
+   }catch{}
+  };
+ }).catch(e=>{adminDraftDB=null;throw e});
+ return adminDraftDB;
+}
+async function adminDraftDBAction(mode,operation){
+ const db=await openAdminDraftDB();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(adminDraftStore,mode);let req;
+  tx.oncomplete=()=>resolve(req?.result);
+  tx.onabort=tx.onerror=()=>reject(tx.error||Error('이미지 임시저장소 작업 실패'));
+  try{req=operation(tx.objectStore(adminDraftStore))}catch(e){try{tx.abort()}catch{}reject(e)}
+ });
+}
+function queueAdminDraftTask(task){
+ adminDraftQueue=adminDraftQueue.catch(()=>{}).then(task);
+ return adminDraftQueue;
+}
+function packAdminDraft(draft){
+ const images=[];
+ const json=JSON.stringify(draft,(_key,value)=>{
+  if(typeof value!=='string'||!/^data:image\/[a-z0-9.+-]+;base64,/i.test(value))return value;
+  const comma=value.indexOf(','),type=value.slice(5,comma).split(';')[0],raw=atob(value.slice(comma+1)),bytes=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  const index=images.push(new Blob([bytes],{type}))-1;
+  return {__anmlDraftImage:index};
+ });
+ return {json,images,time:draft.time};
+}
+async function unpackAdminDraft(record){
+ if(!record||typeof record.json!=='string'||!Array.isArray(record.images))throw Error('저장된 이미지 정보가 없습니다.');
+ if(Number(record.time)<Date.now()-adminDraftTTL)throw Error('이미지 임시 보관 기간이 지났습니다.');
+ const urls=await Promise.all(record.images.map(blob=>new Promise((resolve,reject)=>{
+  if(!(blob instanceof Blob)){reject(Error('이미지 데이터가 손상되었습니다.'));return}
+  const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob);
+ })));
+ return JSON.parse(record.json,(_key,value)=>{
+  if(value&&typeof value==='object'&&Object.hasOwn(value,'__anmlDraftImage')){
+   const i=value.__anmlDraftImage;
+   if(!Number.isInteger(i)||i<0||i>=urls.length)throw Error('임시 이미지가 누락되었습니다.');
+   return urls[i];
+  }
+  return value;
+ });
+}
+function setAdminDraftStatus(status){
+ adminDraftStatus=status;
+ if(!$('adminSaveBar').hidden)$('adminSaveContext').textContent=moduleNames[module]+' · '+status;
+}
+function removeAdminDraftImages(account){
+ try{
+  const slot=adminDraftSlot(false,account);
+  sessionStorage.removeItem(adminDraftSlotKey(account));
+  if(slot)queueAdminDraftTask(()=>adminDraftDBAction('readwrite',store=>store.delete(slot))).catch(()=>{});
+ }catch{}
+}
 function adminDraftKey(){return 'anml21-admin-draft-v1:'+adminDraftAccount}
 function captureAdminDraft(){
  if(!adminDraftAccount||!adminSaveIds[module]||!changed())return null;
@@ -2277,35 +2357,81 @@ function captureAdminDraft(){
 }
 function persistAdminDraft(){
  clearTimeout(adminDraftTimer);adminDraftTimer=0;
- if(pendingAdminDraft||!adminDraftAccount)return;
+ if(pendingAdminDraft||adminDraftReadError||!adminDraftAccount)return;
  try{
   const draft=captureAdminDraft();if(!draft)return;
   const stable=JSON.stringify({...draft,time:0});
-  if(stable===lastDraftJSON)return;
-  sessionStorage.setItem(adminDraftKey(),JSON.stringify(draft));
-  lastDraftJSON=stable;adminDraftStatus='이 탭에 임시 보관됨';
- }catch{adminDraftStatus='임시 보관 실패 · 작성 백업 권장'}
- if(!$('adminSaveBar').hidden)$('adminSaveContext').textContent=moduleNames[module]+' · '+adminDraftStatus;
+  if(stable===queuedDraftJSON)return;
+  if(stable===lastDraftJSON&&!queuedDraftJSON&&adminDraftStatus.startsWith('이 탭'))return;
+  const revision=++adminDraftRevision,account=adminDraftAccount,key=adminDraftKey();
+  const snapshot=JSON.parse(stable);snapshot.time=draft.time;
+  const hasImages=/data:image\/[a-z0-9.+-]+;base64,/i.test(stable);
+  if(!hasImages){
+   queuedDraftJSON='';
+   sessionStorage.setItem(key,JSON.stringify(snapshot));
+   lastDraftJSON=stable;
+   removeAdminDraftImages(account);
+   setAdminDraftStatus('이 탭에 임시 보관됨');
+   return;
+  }
+  // Store a single atomic snapshot with JSON metadata and binary image blobs.
+  queuedDraftJSON=stable;setAdminDraftStatus('이미지 포함 임시 보관 중… 완료 후 새로고침하세요');
+  queueAdminDraftTask(async()=>{
+   if(revision!==adminDraftRevision||account!==adminDraftAccount)return;
+   try{
+    const slot=adminDraftSlot(true,account),packed=packAdminDraft(snapshot);
+    await adminDraftDBAction('readwrite',store=>store.put(packed,slot));
+    if(revision!==adminDraftRevision||account!==adminDraftAccount)return;
+    sessionStorage.setItem(key,JSON.stringify({version:2,account,slot,time:snapshot.time}));
+    lastDraftJSON=stable;
+    setAdminDraftStatus('이 탭에 이미지 포함 임시 보관됨');
+   }catch{
+    if(revision!==adminDraftRevision||account!==adminDraftAccount)return;
+    // A small draft can still be saved in the original storage if IndexedDB is unavailable.
+    try{
+     sessionStorage.setItem(key,JSON.stringify(snapshot));lastDraftJSON=stable;
+     removeAdminDraftImages(account);
+     setAdminDraftStatus('이 탭에 임시 보관됨 (기존 저장소)');
+    }catch{
+     setAdminDraftStatus('최신 작성 내용 임시 보관 실패 · 기존 백업이 최신 상태가 아닐 수 있습니다. 작성 백업을 내려받으세요');
+    }
+   }finally{if(revision===adminDraftRevision&&account===adminDraftAccount)queuedDraftJSON=''}
+  }).catch(()=>{});
+ }catch{queuedDraftJSON='';setAdminDraftStatus('최신 작성 내용 임시 보관 실패 · 작성 백업을 내려받으세요')}
 }
 function scheduleAdminDraft(){
- if(adminDraftTimer||pendingAdminDraft||!adminDraftAccount||busy)return;
+ if(adminDraftTimer||pendingAdminDraft||adminDraftReadError||!adminDraftAccount||busy)return;
  adminDraftTimer=setTimeout(persistAdminDraft,650);
 }
 function clearActiveAdminDraft(){
- clearTimeout(adminDraftTimer);adminDraftTimer=0;lastDraftJSON='';adminDraftStatus='';
- if(adminDraftAccount&&!pendingAdminDraft)try{sessionStorage.removeItem(adminDraftKey())}catch{}
+ clearTimeout(adminDraftTimer);adminDraftTimer=0;
+ if(pendingAdminDraft||adminDraftReadError)return;
+ adminDraftRevision++;queuedDraftJSON='';lastDraftJSON='';adminDraftStatus='';
+ if(adminDraftAccount){
+  try{sessionStorage.removeItem(adminDraftKey())}catch{}
+  removeAdminDraftImages(adminDraftAccount);
+ }
 }
 function draftMatches(d){
  return !!d&&d.version===1&&d.account===adminDraftAccount&&adminSaveIds[d.module]&&adminScopeMatches(d.base,sourceSha,adminScope(d.module,d.content?.kind));
 }
-function loadAdminDraftOffer(){
- pendingAdminDraft=null;lastDraftJSON='';adminDraftStatus='';
- try{const d=JSON.parse(sessionStorage.getItem(adminDraftKey())||'null');if(d?.version===1&&d.account===adminDraftAccount&&adminSaveIds[d.module]&&d.content)pendingAdminDraft=d}catch{}
+async function loadAdminDraftOffer(){
+ pendingAdminDraft=null;lastDraftJSON='';queuedDraftJSON='';adminDraftStatus='';adminDraftReadError='';
+ try{
+  let d=JSON.parse(sessionStorage.getItem(adminDraftKey())||'null');
+  if(d?.version===2){
+   if(d.account!==adminDraftAccount||d.slot!==adminDraftSlot(false))throw Error('현재 탭의 이미지 임시 보관 정보와 일치하지 않습니다.');
+   d=await unpackAdminDraft(await adminDraftDBAction('readonly',store=>store.get(d.slot)));
+   if(d?.version!==1||d.account!==adminDraftAccount||!adminSaveIds[d.module]||!d.content)throw Error('저장된 작성 내용이 올바르지 않습니다.');
+  }
+  if(d?.version===1&&d.account===adminDraftAccount&&adminSaveIds[d.module]&&d.content)pendingAdminDraft=d;
+ }catch(e){adminDraftReadError='임시 작성 내용을 불러오지 못했습니다. '+e.message+' 새로고침하여 다시 시도하거나 기존 임시 내용을 삭제하세요.'}
  showAdminDraftOffer();
 }
 function showAdminDraftOffer(){
- const d=pendingAdminDraft;$('adminDraftRecovery').hidden=!d;
- if(!d)return;
+ const d=pendingAdminDraft;$('adminDraftRecovery').hidden=!d&&!adminDraftReadError;
+ $('adminDraftDownload').disabled=!d;
+ if(!d){$('adminDraftRestore').disabled=true;if(adminDraftReadError)$('adminDraftInfo').textContent=adminDraftReadError;return;}
  const safe=draftMatches(d);
  $('adminDraftInfo').textContent=(moduleNames[d.module]||d.module)+' · '+new Date(d.time).toLocaleString('ko-KR')+(safe?' · 이어서 편집할 수 있습니다.':' · 원본 또는 관련 데이터가 변경되어 자동 복구할 수 없습니다. 백업을 내려받아 변경 내용을 확인하세요.');
  $('adminDraftRestore').disabled=!safe;
@@ -2349,7 +2475,7 @@ function restoreAdminDraft(){
 $('adminDraftRestore').addEventListener('click',restoreAdminDraft);
 $('adminDraftDownload').addEventListener('click',()=>downloadAdminDraft(pendingAdminDraft));
 $('adminDraftBackup').addEventListener('click',()=>downloadAdminDraft(captureAdminDraft()));
-$('adminDraftDiscard').addEventListener('click',()=>{if(!confirm('임시 작성 내용을 삭제할까요?'))return;pendingAdminDraft=null;clearActiveAdminDraft();showAdminDraftOffer();scheduleAdminDraft()});
+$('adminDraftDiscard').addEventListener('click',()=>{if(!confirm('임시 작성 내용을 삭제할까요?'))return;pendingAdminDraft=null;adminDraftReadError='';clearActiveAdminDraft();showAdminDraftOffer();scheduleAdminDraft()});
 window.addEventListener('beforeunload',persistAdminDraft);
 window.addEventListener('pagehide',persistAdminDraft);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)persistAdminDraft()});
