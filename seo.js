@@ -101,6 +101,8 @@ const pages={
       "나노소재 합성, 전기화학 평가 및 첨단 소재 분석 연구 장비를 소개합니다."
     ]
   ],
+  "leader-paper": [["Leader Project Publications","리더과제성과 논문"],["Publications registered as outcomes of the Leader Research Program at ANML21.","ANML21 리더연구과제의 등록 논문 성과를 확인할 수 있습니다."]],
+  "leader-patent": [["Leader Project Patents","리더과제성과 특허"],["Patents registered as outcomes of the Leader Research Program at ANML21.","ANML21 리더연구과제의 등록 특허 성과를 확인할 수 있습니다."]],
   "paper": [
     [
       "Research Publications",
