@@ -1569,7 +1569,7 @@ const personal=section(5);p.personal.forEach(row=>personal.append(translated('p'
 if(['paper','professor','facilities'].includes(key)){window.addEventListener('hashchange',revealAccordionHash);main.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)revealAccordionHash()});revealAccordionHash()}
 })();
 
-}catch(error){console.error(error);const e=document.getElementById('detail-content');if(e)e.textContent='Unable to load records. Please refresh.'}finally{window.ANMLApplySiteLabels?.();document.documentElement.removeAttribute('data-research-topic-pending')}
+}catch(error){console.error(error);const e=document.getElementById('detail-content');if(e)e.textContent='Unable to load records. Please refresh.'}finally{window.ANMLApplySiteLabels?.();document.documentElement.removeAttribute('data-research-topic-pending');window.ANMLDetailRendered=true;document.dispatchEvent(new Event('anml-detail-rendered'))}
 
 (()=>{const menu=document.querySelector('.menu'),nav=document.getElementById('nav-links'),buttons=[...document.querySelectorAll('[data-language]')],strings=[...document.querySelectorAll('[data-ko]')],groups=[...nav.querySelectorAll('.nav-group')],desktop=window.matchMedia('(min-width:821px) and (hover:hover)');strings.forEach(el=>{if(!Object.hasOwn(el.dataset,'en'))el.dataset.en=el.textContent});
 function setGroup(group,open){const b=group.querySelector('.nav-parent');b.setAttribute('aria-expanded',String(open));group.querySelector('.submenu').hidden=!open;}
@@ -1658,6 +1658,49 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>apply(btn.dataset.language
  }
  document.documentElement.classList.add('scroll-reveal-enabled');
  scan(document);
+ // One initial viewport entrance, independent of subsequent scroll reveals.
+ // The top bar, title, side navigation and below-fold archive policy stay unchanged.
+ let entranceDone=false;
+ function initialContentEntrance(){
+  if(entranceDone)return;
+  entranceDone=true;
+  const main=document.getElementById('detail-content');
+  if(!main||reduce?.matches||typeof Element.prototype.animate!=='function'||location.hash||window.scrollY>8||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
+  const viewport=window.innerHeight, candidates=[];
+  const skip='.accordion-controls,.paper-controls,.news-controls,.news-category-tabs,.record-pagination,nav,.gallery-scroll-room,script,style,[aria-hidden="true"],[hidden]';
+  const split='.archive-records,.paper-list,.paper-year-group,.news-year,.section-accordion,.section-accordion-body,.album-grid,.gallery-grid,.member-grid,.facility-grid,.facility-model-grid,.intro-editorial-chapters,.research-field-list,.lecture-grid,[role="tabpanel"]';
+  const records='.paper-item,.archive-entry,.album-card,.member-card,.facility-card,.research-field-block,.intro-editorial-chapter,.lecture-card,.news-record';
+  function visible(el){if(el.closest('[hidden],[aria-hidden="true"]')||!el.getClientRects().length)return false;const r=el.getBoundingClientRect();return r.height>0&&r.bottom>0&&r.top<viewport}
+  function collect(el){
+   if(el.matches(skip)||!visible(el))return;
+   if(el.matches('.news-record'))return; // News already has its own viewport entrance.
+   if(el.matches(records)){candidates.push(el);return}
+   if(el.matches('details:not([open])')){const summary=el.querySelector(':scope > summary');if(summary&&visible(summary))candidates.push(summary);return}
+   if(el.matches(split)||el.querySelector(records)||el.querySelector(selector)){
+    // A semantic section with only text should still enter as one unit.
+    if(el.matches('.intro-editorial-lead,.intro-campus-figure,.research-leader-heading,.research-general-heading,.defect-approach,.lab-framework')){candidates.push(el);return}
+    for(const child of el.children)collect(child);
+    return;
+   }
+   candidates.push(el);
+  }
+  [...main.children].forEach(collect);
+  const running=new Set();
+  candidates.forEach((el,index)=>{
+   if(el.contains(document.activeElement))return;
+   // Do not reanimate the initial candidates or their nested, already visible targets.
+   immediate.add(el);
+   el.querySelectorAll(selector).forEach(child=>{if(visible(child))immediate.add(child)});
+   const animation=el.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:420,delay:Math.min(index*60,180),easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'});
+   running.add(animation);
+   animation.onfinish=animation.oncancel=()=>running.delete(animation);
+   el.addEventListener('focusin',()=>animation.cancel(),{once:true});
+  });
+  reduce?.addEventListener?.('change',()=>{if(reduce.matches)for(const animation of running)animation.cancel()},{once:true});
+ }
+ document.addEventListener('anml-detail-rendered',initialContentEntrance,{once:true});
+ if(window.ANMLDetailRendered)initialContentEntrance();
+
  function release(root){
   if(!(root instanceof Element))return;
   const nodes=[root,...root.querySelectorAll('[data-scroll-reveal]')];
