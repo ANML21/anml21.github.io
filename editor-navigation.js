@@ -72,6 +72,11 @@
     field(q('.lab-framework-analysis .lab-framework-name'),'analysis');
     for(const n of all('.research-leader-heading,.research-general-heading'))bindFields(n,{body:'.research-overview'});
     const panel=q('#research-panel-leader');if(panel){const overview=q('.research-leader-heading',panel),approach=Array.from(panel.children).find(n=>n.tagName==='SECTION'&&n!==overview&&!n.classList.contains('research-field-list'));if(approach)mark(approach,'research:leader:framework')}
+    for(const tab of ['general','leader']){
+     const panel=q('#research-panel-'+tab);if(!panel)continue;
+     const heading=q('.research-topic-heading',panel),list=q('.research-field-list',panel);
+     mark(heading,'research:'+tab+':overview-list');field(heading,'title');mark(list,'research:'+tab+':overview-list-body');
+    }
     for(const n of all('.research-field-block[data-visual-target]'))bindFields(n,{title:'.research-field-heading h2 a',body:'.research-field-copy > p'});
    }
   }else if(view==='professor'){
@@ -120,6 +125,7 @@
   if(!payload||!preview)return;const node=find(payload.target);if(!node)return;
   const lang=document.documentElement.lang==='ko'?'ko':'en';
   const nodes=all('[data-visual-field]',node).filter(n=>n.closest('[data-visual-target]')===node);
+  if(node.dataset.visualField)nodes.push(node);
   if(view==='research'&&topic&&payload.target==='research:'+tab+':topic:'+topic){const t=q('#detail-title');if(t)nodes.push(t)}
   for(const n of nodes){const v=payload.fields[n.dataset.visualField];if(!v||typeof v.en!=='string'||typeof v.ko!=='string')continue;
    const l=n.classList.contains('hero-lang-ko')||n.closest('.leader-program-panel[lang="ko"]')?'ko':n.classList.contains('hero-lang-en')||n.closest('.leader-program-panel[lang="en"]')?'en':lang;
