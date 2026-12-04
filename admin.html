@@ -503,7 +503,7 @@ async function readLatest(signal){
  const versionResponse=await fetch('/version',{cache:'no-store',signal});
  if(!versionResponse.ok)throw Error('Worker 버전을 확인할 수 없습니다.');
  const versionInfo=await versionResponse.json();
- workerVersion=Number(String(versionInfo.version||'').match(/^anml-auth-v(\d+)$/)?.[1]);
+ workerVersion=Number(String(versionInfo.version||'').match(/^anml-auth-v(\d+)(?:-[a-z0-9]+)*$/i)?.[1]);
  const supportsSplit=workerVersion>=6;
  const active=marker.text.includes('ANML_SPLIT_ACTIVE_V2');
  if(!legacy&&!active)throw Error('데이터 저장 방식이 일치하지 않습니다. 최신 관리자 페이지를 새로고침하세요.');
