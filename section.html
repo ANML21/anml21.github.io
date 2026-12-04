@@ -6,7 +6,7 @@
 <title>Research Laboratory | ANML21 · Yonsei University</title>
 <script>
 /* Restore language before the first paint, independently of data requests. */
-(()=>{const root=document.documentElement;let lang='en';try{if(localStorage.getItem('anml21-language')==='ko')lang='ko'}catch(e){}root.lang=lang;root.setAttribute('data-anml-language-init','');const route=new URLSearchParams(location.search);if(route.get('view')==='research'&&route.get('topic'))root.setAttribute('data-research-topic-pending','');
+(()=>{const root=document.documentElement;let lang='en';try{if(localStorage.getItem('anml21-language')==='ko')lang='ko'}catch(e){}root.lang=lang;root.setAttribute('data-anml-language-init','');try{const saved=JSON.parse(localStorage.getItem('anml21-font-px-v1')||'null');for(const key of ['display','heading','item','body','meta','nav']){const px=saved?.[key];if(Number.isFinite(px)&&px>=8&&px<=100)root.style.setProperty('--site-px-'+key,px+'px')}}catch(e){}const route=new URLSearchParams(location.search);if(route.get('view')==='research'&&route.get('topic'))root.setAttribute('data-research-topic-pending','');
 window.ANMLLanguage={initialize(){try{const ko=root.lang==='ko';document.querySelectorAll('[data-ko]').forEach(el=>{if(!Object.hasOwn(el.dataset,'en'))el.dataset.en=el.textContent;renderInline(el,ko?el.dataset.ko:el.dataset.en)});document.querySelectorAll('[data-language]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.language===root.lang)));const menu=document.querySelector('.menu'),nav=document.getElementById('nav-links');if(menu)menu.setAttribute('aria-label',ko?'메뉴 열기 또는 닫기':'Toggle navigation');if(nav)nav.setAttribute('aria-label',ko?'주 메뉴':'Main navigation')}finally{root.removeAttribute('data-anml-language-init')}}};
 })();
 </script>
@@ -1139,7 +1139,7 @@ window.ANMLPageContext={pages,id,key,page,main,group,title,translated,renderLead
 })();
 window.ANMLLanguage.initialize();
 </script>
-<script src="site-content.js?v=15" data-page="section"></script>
+<script src="site-content.js?v=16" data-page="section"></script>
 <script>
 (async()=>{try{await window.ANMLContentReady;
 
@@ -1500,7 +1500,7 @@ const personal=section(5);p.personal.forEach(row=>personal.append(translated('p'
 if(['paper','professor','facilities'].includes(key)){window.addEventListener('hashchange',revealAccordionHash);main.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)revealAccordionHash()});revealAccordionHash()}
 })();
 
-}catch(error){console.error(error);const e=document.getElementById('detail-content');if(e)e.textContent='Unable to load records. Please refresh.'}finally{document.documentElement.removeAttribute('data-research-topic-pending')}
+}catch(error){console.error(error);const e=document.getElementById('detail-content');if(e)e.textContent='Unable to load records. Please refresh.'}finally{window.ANMLApplySiteLabels?.();document.documentElement.removeAttribute('data-research-topic-pending')}
 
 (()=>{const menu=document.querySelector('.menu'),nav=document.getElementById('nav-links'),buttons=[...document.querySelectorAll('[data-language]')],strings=[...document.querySelectorAll('[data-ko]')],groups=[...nav.querySelectorAll('.nav-group')],desktop=window.matchMedia('(min-width:821px) and (hover:hover)');strings.forEach(el=>{if(!Object.hasOwn(el.dataset,'en'))el.dataset.en=el.textContent});
 function setGroup(group,open){const b=group.querySelector('.nav-parent');b.setAttribute('aria-expanded',String(open));group.querySelector('.submenu').hidden=!open;}
@@ -1516,7 +1516,7 @@ veil.addEventListener('click',()=>setMenu(false,true));
 nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open'))setMenu(false,true)});
 window.addEventListener('pageshow',()=>closeMenu());
-function apply(lang){document.documentElement.lang=lang;document.querySelectorAll('[data-ko]').forEach(el=>{if(!Object.hasOwn(el.dataset,'en'))el.dataset.en=el.textContent;renderInline(el,lang==='ko'?el.dataset.ko:el.dataset.en)});buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.language===lang)));menu.setAttribute('aria-label',lang==='ko'?'메뉴 열기 또는 닫기':'Toggle navigation');nav.setAttribute('aria-label',lang==='ko'?'주 메뉴':'Main navigation');if(window.ANMLSEO){window.ANMLSEO.apply(lang)}else{const title=document.querySelector('.detail-hero h1');document.title=title?title.textContent+' | ANML21':lang==='ko'?'나노에너지신소재연구실 | 연세대학교':'ANML21 | Yonsei University';}try{localStorage.setItem('anml21-language',lang)}catch(e){}}
+function apply(lang){if(document.documentElement.lang!==lang)document.documentElement.lang=lang;document.querySelectorAll('[data-ko]').forEach(el=>{if(!Object.hasOwn(el.dataset,'en'))el.dataset.en=el.textContent;renderInline(el,lang==='ko'?el.dataset.ko:el.dataset.en)});buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.language===lang)));menu.setAttribute('aria-label',lang==='ko'?'메뉴 열기 또는 닫기':'Toggle navigation');nav.setAttribute('aria-label',lang==='ko'?'주 메뉴':'Main navigation');if(window.ANMLSEO){window.ANMLSEO.apply(lang)}else{const title=document.querySelector('.detail-hero h1');document.title=title?title.textContent+' | ANML21':lang==='ko'?'나노에너지신소재연구실 | 연세대학교':'ANML21 | Yonsei University';}try{localStorage.setItem('anml21-language',lang)}catch(e){}}
 buttons.forEach(btn=>btn.addEventListener('click',()=>apply(btn.dataset.language)));let initial='en';try{const saved=localStorage.getItem('anml21-language');if(saved==='ko'||saved==='en')initial=saved}catch(e){}apply(initial);
 })();
 
