@@ -334,7 +334,55 @@ body.admin-saving-bar .site-save-progress,body.admin-saving-bar .maintenance-pro
  #workspace .admin-accordion-count{font-size:13px}
  #adminSaveBar small,.site-save-progress small,.maintenance-progress small{font-size:13px}
 }
-</style></head><body>
+</style><style id="admin-responsive-a01">
+/* A01: allow intrinsic content to shrink without clipping the document. */
+@media (max-width:900px){
+  #workspace .layout{grid-template-columns:minmax(0,1fr);min-width:0}
+  #workspace .layout>*,
+  #workspace .panel,
+  #workspace .fields>*,
+  #workspace .site-page-field-grid>*,
+  #workspace .pi-entry,
+  #workspace .admin-form-group,
+  #workspace .list-tools,
+  #workspace .list,
+  #workspace .weekly-scroll{min-width:0;max-width:100%}
+  #workspace .list-tools .row{flex-wrap:wrap}
+  #workspace .list-tools .row>select{flex:1 1 140px;width:auto;min-width:0;max-width:100%}
+  #workspace .list-tools .row>button{flex:0 0 auto;max-width:100%}
+  #workspace :is(button,label,.paper-row,.meta,.hint,.muted,.editor-head,.preview,.pi-entry-header,.admin-accordion-title){overflow-wrap:anywhere}
+  #workspace .meta{flex-wrap:wrap}
+  #workspace input[type=file]{min-width:0;max-width:100%;width:100%}
+  #workspace .cover-area>.grow,#workspace .preview>div{min-width:0;max-width:100%}
+  #workspace .weekly-scroll{overflow-x:auto}
+  #workspace .weekly-table td:nth-child(5) select,
+  #workspace .weekly-table td:nth-child(6) input{min-width:0}
+}
+@media (max-width:530px){
+  header{flex-wrap:wrap;overflow-wrap:anywhere}
+  #workspace>.toolbar>div{min-width:0;max-width:100%}
+  #workspace .row,#workspace .pi-entry-header,#workspace .cover-area,#workspace .preview{flex-wrap:wrap}
+  #workspace .fields{grid-template-columns:minmax(0,1fr)}
+  #workspace .list-tools{padding:12px}
+  #workspace .list-tools .row>select{flex:1 1 100%;width:100%}
+  #workspace .list-tools .row>button{flex:0 1 auto;white-space:normal}
+  #workspace .history-row{grid-template-columns:minmax(0,1fr) auto}
+  #workspace .history-row>:first-child{grid-column:1/-1}
+  #workspace .history-row>*{min-width:0;max-width:100%}
+  #workspace .cover-area>.grow{flex:1 1 100%}
+  #workspace .preview>div{flex:1 1 100%}
+  #workspace .pi-entry,#workspace .admin-form-group{padding:12px}
+  #workspace .pi-entry-header strong{flex:1 1 100%;min-width:0}
+  #workspace #boardPhotoList{grid-template-columns:repeat(auto-fill,minmax(min(145px,100%),1fr))}
+  #workspace .maintenance-image-grid{grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr))}
+  #workspace .weekly-filter{flex-wrap:wrap}
+  #workspace .weekly-filter select{min-width:0;max-width:100%}
+  #workspace .weekly-tools>div{min-width:0;max-width:100%}
+  #workspace .weekly-tools button{white-space:normal}
+  #adminSaveBar button{flex:1 1 0;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}
+</style>
+</head><body>
 <header><div><h1>ANML21 · Admin</h1><small>Website content management</small></div><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">연구실 홈페이지 ↗</a></header>
 <main class="wrap"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section id="deployProgress" class="site-save-progress" hidden aria-label="홈페이지 배포 상태"><div class="maintenance-progress-head"><strong id="deployTitle">GitHub Pages 배포 상태</strong><button id="deployDismiss" type="button">닫기</button></div><p id="deployMessage" role="status" aria-live="polite" style="margin:8px 0"></p><div class="row"><small id="deployMeta" class="muted"></small><button id="deployRefresh" type="button">상태 새로고침</button><a id="deployActions" href="https://github.com/ANML21/anml21.github.io/actions" target="_blank" rel="noopener noreferrer">GitHub 배포 이력 ↗</a><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">공개 홈페이지 ↗</a></div></section><div id="siteSaveProgress" class="site-save-progress" hidden><div class="maintenance-progress-head"><strong id="siteSaveTitle">저장 진행 상황</strong><button id="siteSaveDismiss" type="button" hidden>닫기</button></div><div id="siteSaveStep" role="status" aria-live="polite"></div><progress id="siteSaveBar" max="1" value="0" aria-label="완료된 저장 단계"></progress><div class="maintenance-progress-head"><small id="siteSaveCount"></small><small id="siteSaveElapsed"></small></div></div>
 <section id="login" class="panel login" aria-labelledby="authHeading">
