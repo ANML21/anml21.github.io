@@ -1895,6 +1895,33 @@ $('homeSave').addEventListener('click',saveHome);
 
 const siteLabelCatalog=[["메인 메뉴","introduction","Introduction","연구실 소개"],["메인 메뉴","research","Research Fields","연구 분야"],["메인 메뉴","members","Members","구성원"],["메인 메뉴","facilities","Facilities","연구 시설"],["메인 메뉴","publication","Publication","연구 실적"],["메인 메뉴","lecture","Teaching","강의"],["메인 메뉴","board","Board","게시판"],["구성원","professor","Professor","교수"],["구성원","research-professor","Research professor","연구교수"],["구성원","postdoc","Postdoc","박사후연구원"],["구성원","student","Student","학생"],["구성원","researcher","Researcher","연구원"],["구성원","alumni","Alumni","졸업생"],["연구 실적","paper","Paper","논문"],["연구 실적","patent","Patent","특허"],["연구 실적","international-conference","International conference","국제 학회"],["연구 실적","local-conference","Local conference","국내 학회"],["연구 실적","book","Book","저서"],["연구 실적","outcomes","Leader Project Outcomes","리더과제성과"],["리더과제성과","leader-paper","Paper","논문"],["리더과제성과","leader-patent","Patent","특허"],["연구 실적","under-review","Under Review","심사 중"],["게시판","news","News","공지 및 소식"],["게시판","gallery","Gallery","갤러리"],["게시판","seminar","Seminar schedule","세미나 일정"],["게시판","news.highlight","Highlights","주요 소식"],["게시판","news.lab","Lab News","연구실 소식"],["게시판","seminar.next","NEXT SEMINAR","다음 세미나"],["게시판","seminar.research","Research Presentations","연구발표"],["게시판","seminar.journal","Journal Review","논문소개 발표"],["게시판","seminar.upcoming","Upcoming Schedule","예정된 일정"],["게시판","seminar.past","Past Seminars · Last 4 Months","지난 일정 · 최근 4개월"],["연구 분야","research.leader","Leader Research Program","리더연구과제"],["연구 분야","research.general","Laboratory Research","연구실 연구 분야"],["연구 분야","research.framework","Research Framework","연구 체계"],["연구 분야","research.frameworkTitle","Materials Design, Applications & Mechanistic Understanding","소재 설계·응용·메커니즘 규명"],["연구 분야","research.leaderThemes","Research Themes","주요 연구 주제"],["연구 분야","research.areas","Research Areas","주요 연구 분야"],["연구 분야","research.overview","Research overview","연구 소개"],["연구 분야","research.related","Related publications","관련 논문"],["연구 분야","research.selected","Selected publications","대표 논문"],["연구 분야","research.other","Other research areas","다른 연구 분야"],["교수 상세","pi.education","Education","학력"],["교수 상세","pi.career","Professional and Academic Careers","주요 경력"],["교수 상세","pi.awards","Honors and Awards","수상 및 영예"],["교수 상세","pi.interests","Research Interests","연구 관심 분야"],["교수 상세","pi.publications","Publications","연구 실적"],["교수 상세","pi.personal","Nonacademic Topics of Interest","기타 관심사"],["강의","lecture.undergraduate","Undergraduate Courses","학부 강의"],["강의","lecture.graduate","Graduate Courses","대학원 강의"],["강의","lecture.spring","Spring Semester","1학기"],["강의","lecture.fall","Fall Semester","2학기"],["메인 페이지","home.researchKicker","01 / RESEARCH","01 / 연구단 및 연구 분야"],["메인 페이지","home.research","Research Areas","연구 분야"],["메인 페이지","home.featureKicker","02 / SELECTED RESEARCH","02 / 대표 연구"],["메인 페이지","home.feature","Research Highlights","대표 연구 성과"],["메인 페이지","home.newsKicker","03 / UPDATES","03 / 소식"],["메인 페이지","home.news","Latest news","연구실 소식"],["메인 페이지","home.paperKicker","04 / PUBLICATIONS","04 / 논문"],["메인 페이지","home.paper","Recent publications","최근 논문"],["메인 페이지","home.impactKicker","RESEARCH IMPACT","연구 실적"],["메인 페이지","home.impact","Research in Numbers","연구 실적"],["메인 페이지","home.peopleKicker","05 / OUR PEOPLE","05 / 구성원"],["메인 페이지","home.people","Our People","연구실 구성원"],["메인 페이지","home.programLink","Explore the research program →","리더연구과제 소개 →"],["공통","footer.contact","Contact","연락처"],["공통","footer.related","Related Links","관련 사이트"]];
 let labelsDraft=null,labelsBaseline='';
+const labelNavFallback={main:['introduction','research','members','facilities','publication','lecture','board'],children:['research.general','research.leader','professor','research-professor','postdoc','student','researcher','alumni','paper','patent','international-conference','local-conference','book','outcomes','leader-paper','leader-patent','news','gallery','seminar']};
+let labelNavOrder=labelNavFallback;
+function labelNavigationKey(a){const q=new URL(a.getAttribute('href')||'',location.origin).searchParams,view=q.get('view');return view==='research'&&q.has('tab')&&!q.has('topic')?'research.'+q.get('tab'):view}
+function labelNavigationFromHTML(html){
+ const doc=new DOMParser().parseFromString(html,'text/html'),nav=doc.querySelector('#nav-links');if(!nav)return null;
+ const parentKeys={'submenu-research':'research','submenu-2':'members','submenu-4':'publication','submenu-6':'board'},main=[],children=[];
+ for(const node of nav.children){
+  if(node.matches('a')){const key=labelNavigationKey(node);if(key)main.push(key);continue}
+  const button=node.querySelector(':scope > button[aria-controls]'),parent=parentKeys[button?.getAttribute('aria-controls')];if(!parent)continue;main.push(parent);
+  for(const entry of node.querySelectorAll('.submenu a,.submenu .publication-outcomes-label')){if(entry.matches('.publication-outcomes-label')){children.push('outcomes');continue}const q=new URL(entry.getAttribute('href')||'',location.origin).searchParams;if(q.has('topic'))continue;const key=labelNavigationKey(entry);if(key)children.push(key)}
+ }
+ return main.length>=7?{main:[...new Set(main)],children:[...new Set(children)]}:null;
+}
+async function refreshLabelNavigation(draft){
+ try{const res=await fetch('/index.html',{credentials:'same-origin',cache:'no-store'});if(!res.ok)return;const next=labelNavigationFromHTML(await res.text());if(!next||module!=='labels'||labelsDraft!==draft)return;const before=JSON.stringify(labelNavOrder);labelNavOrder=next;if(before!==JSON.stringify(next)&&!labelsChanged()&&!$('labelsFields').contains(document.activeElement))renderLabels()}catch{}
+}
+function orderedLabelCatalog(){
+ const order=(list,key)=>{const i=list.indexOf(key);return i<0?1000:i};
+ return siteLabelCatalog.map((v,i)=>({v,i})).sort((a,b)=>a.v[0]===b.v[0]?(order(a.v[0]==='메인 메뉴'?labelNavOrder.main:labelNavOrder.children,a.v[1])-order(b.v[0]==='메인 메뉴'?labelNavOrder.main:labelNavOrder.children,b.v[1])||a.i-b.i):0).map(x=>x.v)
+}
+function orderedLabelGroups(groups){
+ const researchTabs=labelNavOrder.children.filter(k=>k==='research.general'||k==='research.leader');
+ const researchGroups=researchTabs.flatMap(k=>k==='research.general'?['일반 연구 분야 세부 주제','일반 연구 분야 세부 주제 — 상세 본문 소제목']:['리더연구과제 연구 체계','리더연구과제 세부 주제','리더연구과제 세부 주제 — 상세 본문 소제목']);
+ const byNav={introduction:['연구실 소개'],research:['연구 분야',...researchGroups],members:['구성원','교수 상세'],facilities:['연구 시설 장비 분류'],publication:['연구 실적','리더과제성과'],lecture:['강의'],board:['게시판']};
+ const order=['메인 메뉴',...labelNavOrder.main.flatMap(k=>byNav[k]||[]),'공통'];
+ return new Map([...order.filter(k=>groups.has(k)).map(k=>[k,groups.get(k)]),...[...groups].filter(([k])=>!order.includes(k))]);
+}
 function clearLabels(){labelsDraft=null;labelsBaseline='';$('labelsFields').replaceChildren()}
 function labelsChanged(){return !!labelsDraft&&JSON.stringify(labelsDraft)!==labelsBaseline}
 function labelsStatus(){$('labelsDirty').textContent=labelsChanged()?'저장되지 않은 변경사항':'';$('labelsSave').disabled=busy||!labelsChanged()}
@@ -1902,23 +1929,33 @@ function loadLabels(){
  if(!records?.professor)return;
  labelsDraft=JSON.parse(JSON.stringify(records.professor));labelsDraft.siteLabels=labelsDraft.siteLabels||{};
  for(const [group,key,en,ko] of siteLabelCatalog){if(group==='메인 페이지')continue;const v=labelsDraft.siteLabels[key];labelsDraft.siteLabels[key]={en:typeof v?.en==='string'&&v.en.trim()?v.en:en,ko:typeof v?.ko==='string'&&v.ko.trim()?v.ko:ko}}
- labelsBaseline=JSON.stringify(labelsDraft);$('labelsFields').replaceChildren();renderLabels();
+ labelsBaseline=JSON.stringify(labelsDraft);$('labelsFields').replaceChildren();renderLabels();refreshLabelNavigation(labelsDraft);
 }
 function labelRows(){
- const groups=new Map();function add(group,name,obj,enKey='en',koKey='ko',fallback=null){if(!obj)return;if(!groups.has(group))groups.set(group,[]);groups.get(group).push({name,obj,enKey,koKey,fallback})}
- for(const [group,key,en,ko] of siteLabelCatalog)if(group!=='메인 페이지')add(group,ko+' / '+en,labelsDraft.siteLabels[key],'en','ko',{en,ko});
+ const groups=new Map();function add(group,name,obj,enKey='en',koKey='ko',fallback=null){if(!obj)return;if(!groups.has(group))groups.set(group,[]);const nameFn=typeof name==='function'?name:()=>name;groups.get(group).push({name:nameFn(),nameFn,obj,enKey,koKey,fallback})}
+ const named=(prefix,obj)=>()=>prefix+' · '+(plainInline(obj.ko||obj.en||'').trim()||'제목 미입력');
+ for(const [group,key,en,ko] of orderedLabelCatalog())if(group!=='메인 페이지'){const obj=labelsDraft.siteLabels[key];if(obj)add(group,()=>[plainInline(obj.ko||'').trim()||'한글 제목 미입력',plainInline(obj.en||'').trim()||'영문 제목 미입력'].join(' / '),obj,'en','ko',{en,ko})}
  const pages=labelsDraft.sitePages||{},research=pages.research||{};
- for(const [tab,rows] of [['리더연구과제 세부 주제',research.leader?.fields],['일반 연구 분야 세부 주제',research.fields]])for(const [i,r] of (rows||[]).entries()){add(tab,(i+1)+' · '+r.ko,r);for(const [j,v] of (r.detailSections||[]).entries())add(tab+' — 상세 본문 소제목',(i+1)+'-'+(j+1)+' · '+v.ko,v)}
- add('연구실 소개','대표 소개 제목',pages.introduction?.lead);
- for(const [i,r] of (pages.introduction?.sections||[]).entries()){add('연구실 소개',(i+1)+' · '+r.ko,r);for(const [j,v] of (r.cards||[]).entries())add('연구실 소개',(i+1)+'-'+(j+1)+' · '+v.ko,v)}
- for(const [i,c] of (pages.facilities?.categories||[]).entries())add('연구 시설 장비 분류',(i+1)+' · '+c.ko,c);
- const ap=research.approach;if(ap){add('리더연구과제 연구 체계','연구 체계 제목',ap);for(const [name,v] of [['기반 전략',ap.foundation],...(ap.strategies||[]).map((v,i)=>['세부 전략 '+(i+1),v]),['연구 목표',ap.outcome],...(ap.applications||[]).map((v,i)=>['응용 분야 '+(i+1),v]),['분석 전략',ap.analysis]])add('리더연구과제 연구 체계',name,v)}
-
- return groups;
+ for(const [tab,rows] of [['일반 연구 분야 세부 주제',research.fields],['리더연구과제 세부 주제',research.leader?.fields]])for(const [i,r] of (rows||[]).entries()){add(tab,named(i+1,r),r);for(const [j,v] of (r.detailSections||[]).entries())add(tab+' — 상세 본문 소제목',named((i+1)+'-'+(j+1),v),v)}
+ if(pages.introduction?.lead)add('연구실 소개',named('대표 소개 제목',pages.introduction.lead),pages.introduction.lead);
+ for(const [i,r] of (pages.introduction?.sections||[]).entries()){add('연구실 소개',named(i+1,r),r);for(const [j,v] of (r.cards||[]).entries())add('연구실 소개',named((i+1)+'-'+(j+1),v),v)}
+ for(const [i,c] of (pages.facilities?.categories||[]).entries())add('연구 시설 장비 분류',named(i+1,c),c);
+ const ap=research.approach;if(ap){add('리더연구과제 연구 체계',named('연구 체계 제목',ap),ap);for(const [name,v] of [['기반 전략',ap.foundation],...(ap.strategies||[]).map((v,i)=>['세부 전략 '+(i+1),v]),['연구 목표',ap.outcome],...(ap.applications||[]).map((v,i)=>['응용 분야 '+(i+1),v]),['분석 전략',ap.analysis]])if(v)add('리더연구과제 연구 체계',named(name,v),v)}
+ return orderedLabelGroups(groups);
 }
 function renderLabels(){
  const root=$('labelsFields'),opened=captureAccordionState(root);root.replaceChildren();const groups=labelRows();$('stats').textContent=[...groups.values()].reduce((n,rows)=>n+rows.length,0)+'개 제목·분류';
- for(const [group,rows] of groups){const section=siteDetails(root,group+' ('+rows.length+'개)');for(const row of rows){const box=el('div','pi-entry'),heading=el('strong','',row.name),g=el('div','site-page-field-grid');box.dataset.editorLocation=row.name;box.append(heading,g);for(const [key,label] of [[row.koKey,'한글 제목'],[row.enKey,'영문 제목']]){const wrap=el('div'),lab=el('label','',label),input=el('input');input.value=row.obj[key]||'';input.dataset.adminRequired='1';input.maxLength=240;lab.append(input);wrap.append(lab);g.append(wrap);input.addEventListener('input',()=>{row.obj[key]=input.value;labelsStatus()});attachInlineEditor(input,false)}if(row.fallback)box.append(siteButton('기본값 복원',()=>{row.obj[row.enKey]=row.fallback.en;row.obj[row.koKey]=row.fallback.ko;renderLabels()}));section.inner.append(box)}}restoreAccordionState(root,opened);labelsStatus();syncEditorLocation();
+ for(const [group,rows] of groups){
+  const section=siteDetails(root,group+' ('+rows.length+'개)');
+  for(const row of rows){
+   const box=el('div','pi-entry'),heading=el('strong','',row.name),g=el('div','site-page-field-grid');
+   const updateHeading=()=>{const name=row.nameFn();heading.textContent=name;box.dataset.editorLocation=name;scheduleResearchLocation()};
+   box.dataset.editorLocation=row.name;box.append(heading,g);
+   for(const [key,label] of [[row.koKey,'한글 제목'],[row.enKey,'영문 제목']]){const wrap=el('div'),lab=el('label','',label),input=el('input');input.value=row.obj[key]||'';input.dataset.adminRequired='1';input.maxLength=240;lab.append(input);wrap.append(lab);g.append(wrap);input.addEventListener('input',()=>{row.obj[key]=input.value;updateHeading();labelsStatus()});attachInlineEditor(input,false)}
+   if(row.fallback)box.append(siteButton('기본값 복원',()=>{row.obj[row.enKey]=row.fallback.en;row.obj[row.koKey]=row.fallback.ko;renderLabels()}));section.inner.append(box)
+  }
+ }
+ restoreAccordionState(root,opened);labelsStatus();syncEditorLocation();
 }
 async function saveLabels(){
  if(busy||module!=='labels'||!labelsChanged())return;
