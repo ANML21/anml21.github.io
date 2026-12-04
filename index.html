@@ -681,7 +681,7 @@ function renderList(target,rows,type){
  if(type==='paper'){const a=paperLink(r);ANMLContent.renderTitle(a,r);h.append(a);item.append(h);const authors=homePaperAuthors(r,'recent-paper-authors');if(authors)item.append(authors);item.append(make('small','',[r.journal,r.citation,r.status==='in press'?'In press':null,ANMLContent.paperDate(r)||String(r.year)].filter(Boolean).join(' · ')))}
  else{
   h.textContent=r.title;h.dataset.ko=r.ko||r.title;
-  const meta=make('div','home-news-meta');meta.append(make('small','',ANMLContent.formatArchiveRange(r.date,r.endDate)));
+  const meta=make('div','home-news-meta');meta.append(make('small','',String(r.date).slice(0,7).replace(/-/g,'.')));
   if(r.category==='highlight'){const label=make('span','home-news-highlight','Highlights');label.dataset.ko='주요 소식';meta.append(label)}
   item.append(meta,h)
  }
