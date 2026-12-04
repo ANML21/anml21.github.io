@@ -308,6 +308,32 @@ body.admin-saving-bar .site-save-progress,body.admin-saving-bar .maintenance-pro
 #workspace button.danger,#workspace button.admin-danger-action{background:#ffd9d6;border:2px solid #b42318;color:#891b14}
 #workspace button.danger:hover,#workspace button.admin-danger-action:hover{background:#ffc2bd}
 @media(max-width:700px){#workspace .home-feature-source>h4,#workspace .home-feature-image-group>h4,#workspace .home-feature-display>h4,#workspace .home-feature-preview>.row h4{font-size:16px}}
+</style><style id="admin-readable-support-text">
+/* Guidance is part of the workflow, not decorative fine print. */
+:root{--muted:#405367;--admin-support:#35495d}
+#workspace :is(.hint,.muted,small),#workspace .admin-task small,#workspace .admin-visual-actions small,#workspace #adminHelp,#workspace .history-version small{font-size:14px;line-height:1.65;font-weight:500;color:var(--admin-support)}
+#workspace .hint{margin-top:8px}
+#workspace .admin-accordion-body>.hint,#workspace .site-page-inner>.hint,#workspace .pi-inner>.hint{margin:8px 0 16px}
+#workspace .admin-visual-actions{gap:10px 14px;margin-bottom:16px}
+#workspace .admin-visual-actions button,#workspace #adminVisualOpen{font-size:14px;font-weight:750;color:#173e64;background:#e1edf9;border:1px solid #7294b5;padding:9px 13px;min-height:40px}
+#workspace .admin-visual-actions button:hover,#workspace #adminVisualOpen:hover{background:#c9dff5}
+#workspace #adminPublicLink{font-size:14px;font-weight:700;color:#174d77}
+#workspace .home-feature-source dl{font-size:14px;line-height:1.65}
+#workspace .home-feature-source dt{color:#354453;font-weight:700}
+#workspace .home-config-warning{font-size:14px;font-weight:650;color:#87450b}
+#workspace .meta,#workspace .maintenance-file-name{font-size:13px;line-height:1.5;color:var(--admin-support);font-weight:500}
+#workspace .status{font-size:12px;font-weight:650}
+#workspace .admin-accordion-count{font-size:14px;font-weight:650}
+#workspace .admin-field-error{font-size:14px;font-weight:650;color:#b42318}
+#workspace .home-feature-preview .preview-authors,#workspace .home-feature-preview .preview-bibliography{font-size:14px;color:#35495d}
+#workspace>.toolbar>div:first-child>.muted{font-size:14px;font-weight:550}
+#adminSaveBar small,.site-save-progress small,.maintenance-progress small,#authDetails{font-size:14px;line-height:1.55;color:#35495d}
+#adminSaveBar #adminSaveMessage{color:#a83232}
+@media(max-width:700px){
+ #workspace :is(.hint,.muted,small),#workspace .admin-task small,#workspace .admin-visual-actions small,#workspace #adminHelp,#workspace .history-version small{font-size:14px}
+ #workspace .admin-accordion-count{font-size:13px}
+ #adminSaveBar small,.site-save-progress small,.maintenance-progress small{font-size:13px}
+}
 </style></head><body>
 <header><div><h1>ANML21 · Admin</h1><small>Website content management</small></div><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">연구실 홈페이지 ↗</a></header>
 <main class="wrap"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section id="deployProgress" class="site-save-progress" hidden aria-label="홈페이지 배포 상태"><div class="maintenance-progress-head"><strong id="deployTitle">GitHub Pages 배포 상태</strong><button id="deployDismiss" type="button">닫기</button></div><p id="deployMessage" role="status" aria-live="polite" style="margin:8px 0"></p><div class="row"><small id="deployMeta" class="muted"></small><button id="deployRefresh" type="button">상태 새로고침</button><a id="deployActions" href="https://github.com/ANML21/anml21.github.io/actions" target="_blank" rel="noopener noreferrer">GitHub 배포 이력 ↗</a><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">공개 홈페이지 ↗</a></div></section><div id="siteSaveProgress" class="site-save-progress" hidden><div class="maintenance-progress-head"><strong id="siteSaveTitle">저장 진행 상황</strong><button id="siteSaveDismiss" type="button" hidden>닫기</button></div><div id="siteSaveStep" role="status" aria-live="polite"></div><progress id="siteSaveBar" max="1" value="0" aria-label="완료된 저장 단계"></progress><div class="maintenance-progress-head"><small id="siteSaveCount"></small><small id="siteSaveElapsed"></small></div></div>
