@@ -1362,9 +1362,11 @@
     "hidden": [],
     "featured": null,
     "news": {
-      "mode": "balanced",
-      "count": 3,
-      "ids": [],
+      "mode": "pinned",
+      "count": 4,
+      "ids": [
+        "news-7"
+      ],
       "enabled": true,
       "highlightCount": 1
     },
@@ -1382,24 +1384,40 @@
           "image": "covers/gallery-18841de9-2913-4fd3-8f86-2d99d36d6ab9.webp"
         },
         {
+          "albumId": "legacy-179",
+          "image": "covers/gallery-3a9bda03-e43f-4b8c-8863-68cb9e7f60f8.webp"
+        },
+        {
           "albumId": "legacy-178",
           "image": "covers/gallery-0e1955bd-29fe-4e6d-b32d-9794b92097f8.webp"
         },
         {
-          "albumId": "legacy-169",
-          "image": "covers/gallery-19cc6ee5-c0cc-4a1f-8f49-6c2ff2349372.webp"
+          "albumId": "legacy-177",
+          "image": "covers/gallery-3f699673-b0d0-49df-8df4-92973f284161.webp"
         },
         {
-          "albumId": "legacy-156",
-          "image": "covers/gallery-b2df4c82-cc14-4da2-8438-97193412258c.webp"
+          "albumId": "legacy-176",
+          "image": "covers/gallery-1659f772-2b75-4cab-b277-23b52981a73d.webp"
         },
         {
-          "albumId": "legacy-138",
-          "image": "covers/gallery-a83fadcf-c3be-450f-b8aa-cda99002a88b.webp"
+          "albumId": "legacy-175",
+          "image": "covers/gallery-13fb4f43-144d-411e-8b62-09bb8251502a.webp"
         },
         {
-          "albumId": "legacy-119",
-          "image": "covers/gallery-bf914804-8557-40b5-a8c9-d90010d362c8.webp"
+          "albumId": "legacy-174",
+          "image": "covers/gallery-09fd10c0-0595-489d-ae3d-fd39ec194f01.webp"
+        },
+        {
+          "albumId": "legacy-173",
+          "image": "covers/gallery-2ec7ebf0-e986-4459-8977-14c60606aeed.webp"
+        },
+        {
+          "albumId": "legacy-172",
+          "image": "covers/gallery-519dda9d-c9b1-4ed1-8343-90f9b80c5afa.webp"
+        },
+        {
+          "albumId": "legacy-171",
+          "image": "covers/gallery-c3252f7f-41d8-4360-b31c-82317e87ca17.webp"
         }
       ]
     }
