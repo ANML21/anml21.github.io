@@ -1540,6 +1540,8 @@
       "eyebrowKo": "연세대학교",
       "titleEn": "Advanced Nano-energy Materials Laboratory 21",
       "titleKo": "나노에너지신소재연구실",
+      "introEn": "Our research focuses on the design of functional nanomaterials through precise control of their atomic and electronic structures. By understanding structure–property relationships, we develop advanced materials for energy storage and conversion.",
+      "introKo": "원자 및 전자구조의 정밀한 제어를 기반으로 기능성 나노소재를 설계합니다. 소재의 구조–물성 상관관계에 대한 이해를 바탕으로 에너지 저장 및 전환을 위한 차세대 소재를 개발합니다.",
       "taglineEn": "Engineering materials at the atomic scale.",
       "taglineKo": "원자 수준의 구조 제어로 에너지 소재를 설계합니다.",
       "linkEn": "Explore our research",
@@ -1550,6 +1552,7 @@
       "kickerEn": "LEADING RESEARCH PROGRAM",
       "kickerKo": "리더연구과제 수행 연구단",
       "title": "Research Institute for Defectronics Energy Materials",
+      "titleKo": "디펙트로닉스 에너지소재 연구단",
       "leadEn": "Investigating how lattice defects govern catalytic reactivity and selectivity.",
       "leadKo": "격자결함이 촉매 반응성과 선택성을 결정하는 원리를 탐구합니다.",
       "descriptionEn": "From the design of low-dimensional nanomaterials and the understanding of structure–property relationships to materials for energy storage and conversion.",
@@ -1602,7 +1605,32 @@
       "people"
     ],
     "hidden": [],
-    "featured": null,
+    "featured": [
+      {
+        "num": 337,
+        "image": "covers/research-admin-47a20577-af70-4eed-b257-9eb3a6d6bdf8.webp",
+        "titleEn": "",
+        "titleKo": "",
+        "noteEn": "",
+        "noteKo": ""
+      },
+      {
+        "num": 327,
+        "image": "covers/research-admin-80d14f60-57be-42c7-923b-50b08351435b.webp",
+        "titleEn": "",
+        "titleKo": "",
+        "noteEn": "",
+        "noteKo": ""
+      },
+      {
+        "num": 317,
+        "image": "covers/research-admin-20ffdac2-6c64-4229-b2e1-c32fbc7f5d0d.webp",
+        "titleEn": "",
+        "titleKo": "",
+        "noteEn": "",
+        "noteKo": ""
+      }
+    ],
     "news": {
       "mode": "pinned",
       "count": 4,
