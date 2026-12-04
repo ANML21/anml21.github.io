@@ -1146,7 +1146,7 @@ const homeHeroDefaults={"eyebrowEn":"YONSEI UNIVERSITY","eyebrowKo":"연세대�
 function homeTextDefaults(base,saved){return Object.fromEntries(Object.entries(base).filter(([,v])=>typeof v==='string').map(([k,v])=>[k,typeof saved?.[k]==='string'&&saved[k].trim()?saved[k]:v]))}
 const homeFontBasePx={display:43.2,heading:28.8,item:18,body:17.1,meta:15.3,nav:14.4};
 const homeFontLegacy={display:['display',49.68],heading:['heading',28.8],item:['item',15.84],body:['body',14.4],meta:['meta',14.4],nav:['link',14.4]};
-const homeFontReferences={display:'상세 페이지 대제목 · 메인 배너 연동',heading:'PC 섹션 제목 · 교수 이름·연도·실적 숫자',item:'PC 논문·특허·학회·저서·카드·강의 제목',body:'PC 상세 페이지 본문 · 메인 설명·슬로건',meta:'PC 저자·서지정보 · 날짜·직함·표·캡션',nav:'PC 상단·사이드 메뉴 · 이동 링크·검색·버튼'};
+const homeFontReferences={display:'상세 페이지 대제목 · 메인 배너 연동',heading:'PC 섹션 제목 · 교수 이름·연도·실적 숫자',item:'PC 논문·특허·학회·저서·카드·강의 제목',body:'PC 상세 페이지 본문 · 메인 설명',meta:'PC 저자·서지정보 · 날짜·직함·표·캡션',nav:'PC 상단·사이드 메뉴 · 이동 링크·검색·버튼'};
 function homeContentDefaults(saved){const hero=homeTextDefaults(homeHeroDefaults,saved.hero),research=homeTextDefaults(homeResearchDefaults,saved.research);hero.image=safeCover(hero.image)||homeHeroDefaults.image;research.areas=(Array.isArray(saved.research?.areas)&&saved.research.areas.length?saved.research.areas:homeResearchDefaults.areas).slice(0,6).map(v=>homeTextDefaults({titleEn:'',titleKo:'',descriptionEn:'',descriptionKo:''},v));const fontSitePx=Object.fromEntries(homeFontGroups.map(([k])=>{const base=homeFontBasePx[k],px=saved.fontSitePx?.[k],[oldKey,oldBase]=homeFontLegacy[k],oldPx=saved.fontPx?.[oldKey],legacy=saved.font?.[oldKey];return [k,Number.isFinite(px)&&px>=8&&px<=100?px:Number.isFinite(oldPx)&&oldPx>=8&&oldPx<=100?Number((base*oldPx/oldBase).toFixed(4)):Number.isInteger(legacy)&&legacy>=85&&legacy<=115?Number((base*legacy/100).toFixed(4)):base]}));return {hero,research,fontSitePx}}
 const homeLogoDefaults={lab:'anml21-logo-refined.svg',dem:'dem-logo-raleway.svg',symbol:'dem-logo-raleway.svg'};
 function homeLogoSettings(saved){return Object.fromEntries(Object.keys(homeLogoDefaults).map(k=>[k,{img:safeCover(saved?.[k]?.img)||(k==='symbol'?safeCover(saved?.homeSymbol?.img):'')||''}]))}
@@ -1215,9 +1215,9 @@ function renderHomeLogos(root){
  }
 }
 function renderHomeContent(root){
- const h=homeDraft.hero,b=homeBlock(root,'메인 배너','연구실 명칭은 한영 페이지 공통 영문으로 표시합니다. 나머지 문구는 한글·영문을 각각 편집합니다.');
+ const h=homeDraft.hero,b=homeBlock(root,'메인 배너','배너는 대학·학과 소속과 연구실 영문 명칭으로 구성합니다. 학과명은 공통 표기이며 대학명은 한글·영문을 각각 편집합니다.');
  const fields=el('div','fields');b.append(fields);
- for(const [key,label,area] of [['eyebrow','상단 소속',false],['title','연구실 명칭',false],['tagline','슬로건',true],['link','연구 분야 이동 링크',false]]){if(key==='title'){homeInput(fields,'연구실 명칭 (영문 공통)',h.titleEn,v=>h.titleEn=v,false);continue}for(const [lang,langName] of [['Ko','한글'],['En','영문']])homeInput(fields,label+' ('+langName+')',h[key+lang],v=>h[key+lang]=v,area);}
+ for(const [key,label,area] of [['eyebrow','대학명',false],['title','연구실 명칭',false]]){if(key==='title'){homeInput(fields,'연구실 명칭 (영문 공통)',h.titleEn,v=>h.titleEn=v,false);continue}for(const [lang,langName] of [['Ko','한글'],['En','영문']])homeInput(fields,label+' ('+langName+')',h[key+lang],v=>h[key+lang]=v,area);}
  const img=el('img','home-config-preview');img.alt='메인 배너 배경 미리보기';img.src=homeImages.get(h.image)?.data||h.image;b.append(img);
  const file=el('input');file.type='file';file.accept='image/*';const lab=el('label','','배경 이미지 변경 (WebP 자동 변환)');lab.append(file);b.append(lab);
  file.addEventListener('change',async()=>{const f=file.files[0];if(!f||busy)return;setBusy(true);try{const data=await optimizeUpload(f,'facility'),path='covers/research-admin-'+crypto.randomUUID()+'.webp';homeImages.set(path,{path,data});h.image=path;notify('배너 WebP 이미지 준비 완료','success')}catch(e){notify(e.message,'error')}finally{setBusy(false);renderHome()}});
