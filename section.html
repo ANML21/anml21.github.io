@@ -686,10 +686,12 @@ body {font-size:var(--site-size-body)}
 sub,sup{font-size:.75em}
 </style>
 <style id="introduction-editorial-layout">
+/* Shared section title banner: full dot cells, with existing typography and spacing. */
+.detail-page .detail-hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#102946 0%,#123749 100%);border-bottom:3px solid #167c7a}
+.detail-page .detail-hero .wrap{position:relative}
+.detail-page .detail-hero .wrap::after{content:"";position:absolute;right:0;top:50%;width:112px;height:64px;transform:translateY(-50%);background:radial-gradient(circle,#78b4b6 1.5px,transparent 2px) 0 0/16px 16px;opacity:.42;pointer-events:none;z-index:0}
+.detail-page .detail-hero #detail-group,.detail-page .detail-hero #detail-title{position:relative;z-index:1}
 /* Editorial composition scoped to the introduction; retain site-wide typography tokens. */
-.introduction-page .detail-hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#102946 0%,#123749 100%);border-bottom:3px solid #167c7a}
-.introduction-page .detail-hero .wrap{position:relative}
-.introduction-page .detail-hero .wrap::after{content:"";position:absolute;right:0;top:50%;width:104px;height:64px;transform:translateY(-50%);background:radial-gradient(circle,#78b4b6 1.5px,transparent 2px) 0 0/16px 16px;opacity:.42;pointer-events:none}
 .introduction-page .intro-editorial-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:0 0 24px}
 .introduction-page .intro-editorial-lead{margin:0;padding:6px 0 21px;border:0;border-bottom:1px solid var(--line)}
 .introduction-page .intro-editorial-kicker{display:flex;align-items:center;gap:12px;color:#167c7a;font-size:var(--site-size-meta);font-weight:700;letter-spacing:normal;margin:0 0 13px}
@@ -716,7 +718,7 @@ sub,sup{font-size:.75em}
  .introduction-page .intro-editorial-overview .leader-program-topic{border-left:1px solid #c7d9d8;padding-left:26px}
 }
 @media(max-width:690px){
- .introduction-page .detail-hero .wrap::after{width:64px;height:48px;opacity:.22}
+ .detail-page .detail-hero .wrap::after{width:64px;height:48px;opacity:.22}
  .introduction-page .intro-editorial-overview{gap:14px;margin-bottom:20px}
  .introduction-page .intro-editorial-lead{padding:0 0 17px}
  .introduction-page .intro-editorial-overview .leader-program-panel{padding:18px;gap:12px}
