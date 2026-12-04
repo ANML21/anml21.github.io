@@ -945,6 +945,34 @@ html.scroll-reveal-enabled [data-scroll-reveal].is-visible{opacity:1;translate:0
 .news-archive .news-source-link{display:inline-block;margin-top:5px;font-size:var(--site-size-meta);color:#167c7a;font-weight:550;line-height:1.5;text-decoration:none}
 .news-archive .news-source-link:hover{text-decoration:underline}
 </style>
+<style id="news-page-motion">
+.news-page .news-archive .news-record>h3{transition:color 180ms ease}
+.news-page .news-archive .news-thumb img{transition:transform 300ms cubic-bezier(.22,.61,.36,1)}
+.news-page .news-archive .news-source-link::after{content:"↗";display:inline-block;margin-left:.35em;transition:transform 180ms ease}
+.news-page .news-archive .news-source-link:focus-visible::after{transform:translateX(4px)}
+.news-page .news-archive .news-record:focus-within>h3{color:#167c7a}
+.news-page .news-year .section-accordion>summary::after{transition:transform 250ms ease,margin 250ms ease}
+@media(hover:hover) and (pointer:fine){
+ .news-page .news-archive .news-record>h3:hover{color:#167c7a}
+ .news-page .news-archive .news-thumb:hover img{transform:scale(1.03)}
+ .news-page .news-archive .news-source-link:hover::after{transform:translateX(4px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  .news-page .news-year .section-accordion{interpolate-size:allow-keywords}
+  .news-page .news-year .section-accordion::details-content{block-size:0;opacity:0;overflow:clip;transition:block-size 250ms cubic-bezier(.22,.61,.36,1),opacity 250ms ease,content-visibility 250ms allow-discrete}
+  .news-page .news-year .section-accordion[open]::details-content{block-size:auto;opacity:1}
+ }
+ @supports not ((interpolate-size:allow-keywords) and selector(details::details-content)){
+  .news-page .news-year .section-accordion[open]>.section-accordion-body{animation:news-accordion-open 250ms ease both}
+ }
+}
+@keyframes news-accordion-open{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .news-page .news-archive .news-record>h3,.news-page .news-archive .news-thumb img,.news-page .news-archive .news-source-link::after,.news-page .news-year .section-accordion>summary::after{transition:none}
+ .news-page .news-archive .news-thumb:hover img,.news-page .news-archive .news-source-link:hover::after,.news-page .news-archive .news-source-link:focus-visible::after{transform:none}
+}
+</style>
 <style id="news-thumbnail-style">
 .news-archive .news-record.has-news-thumb{display:grid;grid-template-columns:minmax(0,1fr) clamp(140px,22%,210px);column-gap:24px;align-items:start}
 .news-archive .has-news-thumb>small,.news-archive .has-news-thumb>h3,.news-archive .has-news-thumb>.news-source-link{grid-column:1}
@@ -1366,9 +1394,29 @@ for(const [value,en,ko] of [['highlight','Highlights','주요 소식'],['lab','L
 main.append(newsTabs);
 const toolbar=make('div','news-controls');const searchWrap=make('div');const searchLabel=translated('label','Search news','소식 검색');searchLabel.htmlFor='news-search';const search=make('input');search.type='search';search.id='news-search';searchWrap.append(searchLabel,search);
 const yearWrap=make('div');const yearLabel=translated('label','Year','연도');yearLabel.htmlFor='news-year';const year=make('select');year.id='news-year';const all=translated('option','All years','전체 연도');all.value='';year.append(all);for(const y of [...new Set(news.map(r=>r.date.slice(0,4)))]){const opt=make('option');opt.value=opt.textContent=y;year.append(opt)}yearWrap.append(yearLabel,year);toolbar.append(searchWrap,yearWrap);main.append(toolbar);
-const list=make('div','archive-records news-archive');const groups=new Map();for(const r of news){const y=r.date.slice(0,4);if(!groups.has(y)){const sec=make('section','news-year');const h=make('h2','paper-year-heading');h.textContent=y;sec.append(h);list.append(sec);groups.set(y,{sec,items:[]})}const card=make('article','item news-record');const date=make('small');date.textContent=String(r.date).slice(0,7).replace(/-/g,'.');card.append(date,translated('h3',r.title,r.ko));if(r.category==='highlight'&&typeof r.img==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(?:webp|png|jpe?g)$/i.test(r.img)){const hasSource=typeof r.url==='string'&&/^https?:\/\//i.test(r.url);const thumb=make(hasSource?'a':'div','news-thumb');if(hasSource){thumb.href=r.url;thumb.target='_blank';thumb.rel='noopener noreferrer';thumb.setAttribute('aria-label','View source / 관련 기사 보기')}const img=make('img');img.src=r.img;img.alt='';img.loading='lazy';img.addEventListener('error',()=>{thumb.remove();card.classList.remove('has-news-thumb')});thumb.append(img);card.append(thumb);card.classList.add('has-news-thumb')}if(typeof r.url==='string'&&/^https?:\/\//i.test(r.url)){const link=translated('a','View source ↗','관련 기사 보기 ↗');link.className='news-source-link';link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';card.append(link)}const g=groups.get(y);g.items.push({card,r});g.sec.append(card)}main.append(list);
+const list=make('div','archive-records news-archive');const groups=new Map();for(const r of news){const y=r.date.slice(0,4);if(!groups.has(y)){const sec=make('section','news-year');const h=make('h2','paper-year-heading');h.textContent=y;sec.append(h);list.append(sec);groups.set(y,{sec,items:[]})}const card=make('article','item news-record');const date=make('small');date.textContent=String(r.date).slice(0,7).replace(/-/g,'.');card.append(date,translated('h3',r.title,r.ko));if(r.category==='highlight'&&typeof r.img==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(?:webp|png|jpe?g)$/i.test(r.img)){const hasSource=typeof r.url==='string'&&/^https?:\/\//i.test(r.url);const thumb=make(hasSource?'a':'div','news-thumb');if(hasSource){thumb.href=r.url;thumb.target='_blank';thumb.rel='noopener noreferrer';thumb.setAttribute('aria-label','View source / 관련 기사 보기')}const img=make('img');img.src=r.img;img.alt='';img.loading='lazy';img.addEventListener('error',()=>{thumb.remove();card.classList.remove('has-news-thumb')});thumb.append(img);card.append(thumb);card.classList.add('has-news-thumb')}if(typeof r.url==='string'&&/^https?:\/\//i.test(r.url)){const link=translated('a','View source','관련 기사 보기');link.className='news-source-link';link.href=r.url;link.target='_blank';link.rel='noopener noreferrer';card.append(link)}const g=groups.get(y);g.items.push({card,r});g.sec.append(card)}main.append(list);
 const empty=translated('p','No matching news.','검색 결과가 없습니다.');empty.hidden=true;main.append(empty);
 prepareYearAccordions(list,groups);updateListURL({page:null});function filter(){const q=search.value.trim().toLocaleLowerCase();const matched=[];for(const [y,g] of groups)for(const entry of g.items){const r=entry.r;if(categoryOf(r)===category&&(!year.value||year.value===y)&&[r.title,r.ko,r.date,r.endDate||'',String(r.date).slice(0,7).replace(/-/g,'.')].join(' ').toLocaleLowerCase().includes(q))matched.push(entry)}const shown=new Set(matched);for(const g of groups.values()){let visible=0;for(const entry of g.items){entry.card.hidden=!shown.has(entry);if(!entry.card.hidden)visible++}g.sec.hidden=!visible;g.total.textContent=String(visible)}syncYearAccordions(groups,category==='highlight'||Boolean(q||year.value));empty.hidden=!!matched.length}bindListFilters({q:search,year});search.addEventListener('input',filter);year.addEventListener('change',filter);filter(false);
+// Reveal only individual news records, never entire archive/year groups.
+// Keep records visible until they enter the viewport; no dependency on global archive reveal.
+if('IntersectionObserver' in window&&typeof Element.prototype.animate==='function'){
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const active=new Map();
+ const observer=new IntersectionObserver(entries=>{
+  let index=0;
+  entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top).forEach(({target})=>{
+   if(target.closest('[hidden],details:not([open])'))return;
+   observer.unobserve(target);
+   if(reduced.matches||target.contains(document.activeElement))return;
+   const animation=target.animate([{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:550,delay:Math.min(index++*80,400),easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'});
+   active.set(target,animation);
+   animation.onfinish=animation.oncancel=()=>{if(active.get(target)===animation)active.delete(target)};
+  });
+ },{threshold:0});
+ list.querySelectorAll('.news-record').forEach(card=>observer.observe(card));
+ list.addEventListener('focusin',e=>{const card=e.target.closest('.news-record');if(card)active.get(card)?.cancel()});
+ reduced.addEventListener?.('change',()=>{if(reduced.matches)for(const animation of active.values())animation.cancel()});
+}
 }else if(key==='facilities'){
 document.querySelector('.detail-page').classList.add('facilities-page');
 group.textContent='ANML21';delete group.dataset.ko;
