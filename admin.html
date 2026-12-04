@@ -157,7 +157,7 @@ body.admin-saving-bar .site-save-progress,body.admin-saving-bar .maintenance-pro
     <p><a id="githubLogin" href="https://anml21-auth.mseanml21.workers.dev/login" style="display:inline-block;background:#102946;color:white;border-radius:5px;padding:12px 18px;text-decoration:none;font-weight:650">GitHub 계정으로 로그인</a></p>
   </div>
   <button id="authRetry" type="button" hidden>다시 시도</button>
-  <p id="authRecovery" hidden><a href="https://anml21-auth.mseanml21.workers.dev/">관리자 페이지 다시 열기</a> · <a href="https://anml21-auth.mseanml21.workers.dev/login">GitHub 다시 로그인</a></p>
+  <p id="authRecovery" hidden><a href="https://anml21-auth.mseanml21.workers.dev/admin.html">관리자 페이지 다시 열기</a> · <a href="https://anml21-auth.mseanml21.workers.dev/login">GitHub 다시 로그인</a></p>
   <noscript>관리자 페이지를 사용하려면 JavaScript를 활성화하세요.</noscript>
 </section>
 <section id="workspace" hidden><div class="toolbar"><div><h2 id="moduleHeading" style="margin:0">관리 홈</h2><a id="adminPublicLink" href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer" hidden>실제 페이지 보기 ↗</a><div><button type="button" id="adminVisualOpen">홈페이지에서 편집 위치 찾기 ↗</button></div><span class="muted" id="stats"></span><p class="hint" id="storageStatus" style="margin:4px 0 0"></p></div><div class="row"><button id="activateSplit" type="button" hidden>데이터 분리 전환 완료</button><a id="orgMembersLink" href="https://github.com/orgs/ANML21/people" target="_blank" rel="noopener noreferrer" hidden>GitHub 조직 멤버 관리 ↗</a><a id="repoAccessLink" href="https://github.com/ANML21/anml21.github.io/settings/access" target="_blank" rel="noopener noreferrer" hidden>GitHub 저장소 권한 관리 ↗</a><button id="adminDashboardButton" type="button">관리 홈</button><button id="reload" type="button">최신 데이터 불러오기</button><button id="logout" type="button">로그아웃</button></div></div>
@@ -603,7 +603,7 @@ async function logout(){
  records=null;source='';sourceSha='';baseline=null;selected=null;
  resetCover();setTitle({title:''});$('list').replaceChildren();clearExtra();setModule('paper',true);
  $('workspace').hidden=true;$('login').hidden=false;$('editor').hidden=true;$('empty').hidden=false;sessionRole='';showAuthState('login');
- stopDeployWatch();deployWatch=null;deployRemember();$('deployProgress').hidden=true;clearActiveAdminDraft();pendingAdminDraft=null;adminDraftAccount='';$('adminDraftRecovery').hidden=true;if(visualWindow&&!visualWindow.closed){visualWindow.postMessage({type:'ANML_VISUAL_END'},visualSite)}visualWindow=null;visualPreview=false;clearTimeout(visualReadyTimer);notify('로그아웃 완료.','success');
+ stopDeployWatch();deployWatch=null;deployRemember();$('deployProgress').hidden=true;clearActiveAdminDraft();pendingAdminDraft=null;adminDraftAccount='';$('adminDraftRecovery').hidden=true;if(visualWindow&&!visualWindow.closed){visualWindow.postMessage({type:'ANML_VISUAL_END'},visualSite)}if(adminChannel){adminChannel.postMessage({type:'logout',id:adminTabId});adminChannel.close();adminChannel=null}visualWindow=null;visualPreview=false;clearTimeout(visualReadyTimer);notify('로그아웃 완료.','success');
 }
 async function optimizeUpload(file,kind){
  const limits={gallery:[1600,350000,10000000,.86],cover:[900,250000,15000000,.92],portrait:[900,200000,15000000,.92],facility:[1600,350000,15000000,.9],research:[4000,2500000,15000000,.96]};
@@ -738,7 +738,7 @@ function validPIHttps(v){try{const u=new URL(v);return u.protocol==='https:'&&!u
 function loadPI(recovery=null){if(!records?.professor){notify('PI 데이터가 없습니다.','error');return}piDraft=JSON.parse(JSON.stringify(records.professor));piBaseline=JSON.stringify(piDraft);piPhotoData=recovery?.photo||'';if(recovery)piDraft=recovery.data;piFieldNumber=0;$('piSections').replaceChildren();$('stats').textContent='학력 '+piDraft.cv.education.length+'건 · 경력 '+piDraft.cv.career.length+'건 · 수상 '+piDraft.cv.awards.length+'건';
 const profile=piSection('기본 프로필 및 연락처'),basic=piFields(profile);piBilingual(basic,'이름','name');piBilingual(basic,'직함','position');piBilingual(basic,'소속 및 주소','affiliation',true);piBind(basic,'전화번호','tel',{type:'tel'});piBind(basic,'팩스','fax',{type:'tel'});piBind(basic,'이메일','email',{type:'email'});piBind(basic,'Google Scholar URL','scholar',{type:'url'});
 const photoBox=el('div','full');basic.append(photoBox);const photoInput=piField(photoBox,'프로필 사진 URL / 파일 경로',piDraft.photo,v=>{piDraft.photo=v;piPhotoData='';photoFile.value='';renderPhoto()});const preview=el('img','pi-photo-preview');preview.alt='PI 사진 미리보기';photoBox.append(preview);const photoFile=el('input');photoFile.type='file';photoFile.accept='image/*';photoBox.append(photoFile,el('p','hint','새 사진은 최대 900px JPEG로 변환하여 저장합니다. 기존 사진 파일은 삭제하지 않습니다.'));
-function renderPhoto(){const path=piDraft.photo.trim();const src=piPhotoData||(validPIPhoto(path)&&path?(path.startsWith('covers/')?'https://anml21.github.io/'+path:path):'');preview.hidden=!src;if(src)preview.src=src;else preview.removeAttribute('src')}
+function renderPhoto(){const path=piDraft.photo.trim();const src=piPhotoData||(validPIPhoto(path)&&path?(path.startsWith('covers/')?adminAsset(path):path):'');preview.hidden=!src;if(src)preview.src=src;else preview.removeAttribute('src')}
 photoFile.addEventListener('change',async()=>{const file=photoFile.files[0];if(!file||busy)return;setBusy(true);try{piPhotoData=await optimizeUpload(file,'portrait');renderPhoto();notify('WebP 사진 준비 완료 · '+Math.ceil(imageByteLength(piPhotoData)/1000)+'KB','success')}catch(e){notify(e.message,'error')}finally{setBusy(false);piStatus()}});
 renderPhoto();for(const [k,label] of Object.entries(piLabels)){const panel=piSection(label+' ('+piDraft.cv[k].length+'건)');piEntries(panel,piDraft.cv[k],[{key:'date',label:'기간 / 연도',full:true,placeholder:'2026-Present'},{key:'en',label:'영문 내용',area:true},{key:'ko',label:'한글 내용',area:true},...(k==='education'?[{key:'thesis',label:'학위논문 제목 (선택)',area:true,full:true}]:[])],()=>({date:'',en:'',ko:''}))}
 const interests=piFields(piSection('연구 관심 분야'));piBilingual(interests,'연구 관심 분야','interests',true);
@@ -953,7 +953,7 @@ function siteOrder(parent,arr,index,redraw,remove){const row=el('div','site-page
 function siteNewIntro(){return {en:'',ko:'',bodyEn:'',bodyKo:''}}
 function sitePhoto(parent,row,kind,onChanged=()=>{}){
  const box=el('div','site-page-photo'),preview=el('img','site-page-img'),link=el('a','','현재 이미지 열기 ↗'),file=el('input');preview.alt='이미지 미리보기';preview.loading='lazy';link.target='_blank';link.rel='noopener noreferrer';file.type='file';file.accept='image/*';
- const refresh=()=>{const pending=sitePageImages.get(row.img);const safe=siteImageOK(row.img)&&row.img;const src=pending?.data||(safe&&row.img.startsWith('covers/')?row.img:'');preview.hidden=!src;if(src)preview.src=src;else preview.removeAttribute('src');link.hidden=!safe||!!pending;if(safe&&!pending)link.href='https://anml21.github.io/'+row.img;};
+ const refresh=()=>{const pending=sitePageImages.get(row.img);const safe=siteImageOK(row.img)&&row.img;const src=pending?.data||(safe&&row.img.startsWith('covers/')?row.img:'');preview.hidden=!src;if(src)preview.src=src;else preview.removeAttribute('src');link.hidden=!safe||!!pending;if(safe&&!pending)link.href=adminPublicOrigin()+'/'+row.img;};
  box.append(el('strong','','이미지'),preview,link,el('p','hint','브라우저에서 읽을 수 있는 래스터 이미지 · 최대 15MB · WebP 자동 변환. 기존 파일은 삭제하지 않습니다.'),file,siteButton('이미지 제거',()=>{row.img='';onChanged();file.value='';refresh();sitePageStatus()}));parent.append(box);refresh();
  file.addEventListener('change',async()=>{const f=file.files[0];if(!f||busy)return;setBusy(true);file.setAttribute('aria-busy','true');file.parentElement.querySelector('.site-photo-status')?.remove();const status=el('p','hint site-photo-status','WebP 변환 중… '+f.name);status.setAttribute('role','status');file.after(status);try{const data=await optimizeUpload(f,kind);const path='covers/'+kind+'-admin-'+crypto.randomUUID()+'.webp';sitePageImages.set(path,{path,data});row.img=path;onChanged();refresh();status.textContent='WebP 준비 완료 · '+Math.ceil(imageByteLength(data)/1000)+'KB · 저장 버튼을 누르면 업로드됩니다.';notify('WebP 이미지 준비 완료 · '+Math.ceil(imageByteLength(data)/1000)+'KB','success')}catch(e){status.textContent='변환 실패: '+e.message;notify(e.message,'error')}finally{file.removeAttribute('aria-busy');file.value='';setBusy(false);sitePageStatus()}});
 }
@@ -1089,7 +1089,7 @@ function renderMaintenance(){
  function sync(){del.disabled=!selected.size;del.textContent='선택한 이미지 삭제 ('+selected.size+')'}
  for(const x of r.unused){
   const card=el('div','maintenance-image-card'),link=el('a','maintenance-image-preview'),img=el('img'),row=el('label','maintenance-select'),check=el('input');
-  link.href='/'+x.path;link.target='_blank';link.rel='noopener noreferrer';link.title='원본 이미지 열기';img.src='/'+x.path;img.alt=x.path;img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>{link.replaceChildren(el('span','hint','미리보기 실패 · 클릭하여 원본 열기'))});link.append(img);
+  link.href=adminAsset(x.path);link.target='_blank';link.rel='noopener noreferrer';link.title='원본 이미지 열기';img.src=adminAsset(x.path);img.alt=x.path;img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>{link.replaceChildren(el('span','hint','미리보기 실패 · 클릭하여 원본 열기'))});link.append(img);
   check.type='checkbox';check.addEventListener('change',()=>{if(check.checked)selected.add(x.path);else selected.delete(x.path);sync()});
   const label=el('span');label.append(el('strong','',storageSize(x.size)),el('small','maintenance-file-name',x.path));row.append(check,label);card.append(link,row);list.append(card)
  }
@@ -1124,7 +1124,7 @@ async function convertLegacyImages(){
    const next=latest.data,mapping=new Map(),images=[];let prev=0,after=0;
    for(const f of queue.slice(i,i+30)){
     $('systemStatus').textContent='WebP 변환 중 '+(done+images.length+1)+' / '+queue.length+' · '+f.path;maintenanceUpdate(done,queue.length,'변환 중 '+(done+images.length+1)+' / '+queue.length+' · '+f.path);
-    const response=await fetch('/'+f.path,{cache:'no-store'});if(!response.ok)throw Error('원본 이미지 불러오기 실패: '+f.path);
+    const response=await fetch(adminAsset(f.path),{cache:'no-store'});if(!response.ok)throw Error('원본 이미지 불러오기 실패: '+f.path);
     const blob=await response.blob(),data=await optimizeUpload(new File([blob],f.path,{type:blob.type}),f.kind);
     const prefix={gallery:'gallery-',cover:'paper-admin-',portrait:'member-admin-',facility:'facility-admin-',research:'research-admin-'}[f.kind];if(!prefix)throw Error('이미지 분류 오류');
     const path='covers/'+prefix+crypto.randomUUID()+'.webp';mapping.set(f.path,path);images.push({path,data});prev+=f.size;after+=imageByteLength(data);
@@ -1424,7 +1424,7 @@ async function addBoardPhotos(incoming){
 
 async function makeGalleryThumb(path,dataUrl=''){
  if(!safeCover(path))throw Error('잘못된 사진 경로');
- let blob;if(dataUrl){const [header,base64]=dataUrl.split(',');blob=new Blob([Uint8Array.from(atob(base64),c=>c.charCodeAt(0))],{type:header.split(':')[1].split(';')[0]})}else{const resp=await fetch(path,{cache:'no-cache'});if(!resp.ok)throw Error('사진 불러오기 실패: '+path);blob=await resp.blob()}
+ let blob;if(dataUrl){const [header,base64]=dataUrl.split(',');blob=new Blob([Uint8Array.from(atob(base64),c=>c.charCodeAt(0))],{type:header.split(':')[1].split(';')[0]})}else{const resp=await fetch(adminAsset(path),{cache:'no-cache'});if(!resp.ok)throw Error('사진 불러오기 실패: '+path);blob=await resp.blob()}
  const bmp=await createImageBitmap(blob);try{const scale=Math.min(1,480/Math.max(bmp.width,bmp.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bmp,0,0,canvas.width,canvas.height);let data=canvas.toDataURL('image/webp',.8),ext='webp';if(!data.startsWith('data:image/webp;base64,')){data=canvas.toDataURL('image/jpeg',.8);ext='jpg'}return {path:'covers/thumb-'+path.split('/').pop().replace(/\.[^.]+$/,'')+'.'+ext,data}}finally{bmp.close()}
 }
 async function backfillGalleryThumbs(){
@@ -1521,7 +1521,7 @@ function renderHomeLogos(root){
    preview.style.background='#fff';preview.style.width=key==='symbol'?'80px':'260px';preview.style.height=key==='symbol'?'80px':'88px';
    card.append(preview,el('p','hint',homeImages.has(source)?'새 이미지 · 저장 대기 중':'현재 등록된 이미지'));
   }else{
-   const link=el('a','','현재 기본 로고 보기');link.href='https://anml21.github.io/'+homeLogoDefaults[key];link.target='_blank';link.rel='noopener noreferrer';card.append(el('p','hint','현재 기본 SVG 사용'),link);
+   const link=el('a','','현재 기본 로고 보기');link.href=adminPublicOrigin()+'/'+homeLogoDefaults[key];link.target='_blank';link.rel='noopener noreferrer';card.append(el('p','hint','현재 기본 SVG 사용'),link);
   }
   const file=el('input');file.type='file';file.accept='.svg,.png,.jpg,.jpeg,.webp';file.setAttribute('aria-label',label+' 변경');
   const lab=el('label','','이미지 교체');lab.append(file);card.append(lab);
@@ -1763,6 +1763,7 @@ async function checkAdminSession(){
   showAuthState('loading',user.login+' · '+(sessionRole==='owner'?'저장소 관리자':'콘텐츠 관리자'));
   const latest=await withAuthTimeout(45000,signal=>readLatest(signal));
   install(latest);
+  enableUnifiedAdmin();
   $('systemGroup').hidden=sessionRole!=='owner'||workerVersion<9;
   $('repoAccessLink').hidden=sessionRole!=='owner';
   $('orgMembersLink').hidden=sessionRole!=='owner';
@@ -1797,7 +1798,7 @@ function updateAdminContext(){
  let view=adminPublicViews[module];
  if(module==='archive')view=({patent:'patent',international:'international-conference',local:'local-conference',book:'book'})[archiveKind];
  if(module==='members'&&['research-professor','postdoc','student','researcher'].includes($('extraFilter').value))view=$('extraFilter').value;
- link.hidden=module==='system'||module==='dashboard';link.href='https://anml21.github.io/'+(view?'section.html?view='+view:'');
+ link.hidden=module==='system'||module==='dashboard';link.href=adminPublicOrigin()+'/'+(view?'section.html?view='+view:'');
  help.hidden=!adminHelpText[module];help.textContent=adminHelpText[module]||'';
  $('storageStatus').hidden=module!=='system'&&!splitCanActivate;
  $('adminSaveMessage').textContent='';
@@ -1981,7 +1982,22 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)persistAdmi
 
 /* Visual navigation is an explicit, authenticated-admin-initiated public preview tab.
    It never transfers tokens, full records, unpublished papers or personal records. */
-const visualSite='https://anml21.github.io';
+let visualSite='https://anml21.github.io';
+const adminPublicOrigin=()=>workerVersion>=13?location.origin:'https://anml21.github.io';
+const adminAsset=path=>(workerVersion>=13?'/admin-assets/':'/')+String(path).replace(/^\//,'');
+let adminChannel=null;
+const adminTabId=crypto.randomUUID();
+function enableUnifiedAdmin(){
+ visualSite=adminPublicOrigin();
+ document.querySelector('header a').href=visualSite+'/';
+ if(workerVersion<13||adminChannel||typeof BroadcastChannel!=='function')return;
+ try{window.name='anml21Admin';adminChannel=new BroadcastChannel('anml21-admin-navigation-v1');
+ adminChannel.onmessage=event=>{const d=event.data;if(!sessionRole||$('workspace').hidden||!d||typeof d!=='object')return;
+ if(d.type==='discover'){adminChannel.postMessage({type:'present',request:d.request,id:adminTabId,active:document.hasFocus()});return}
+ if(d.type!=='edit'||d.id!==adminTabId||typeof d.target!=='string'||d.target.length>=200)return;
+ const ok=navigateVisualAdmin(d.target);try{window.focus()}catch{}adminChannel.postMessage({type:'result',request:d.request,ok});};
+ }catch{}
+}
 let visualWindow=null,visualTarget='',visualPreview=false,visualTimer=0,visualLastPayload='',visualReadyTimer=0;
 function bindVisualTarget(node,key){
  node.dataset.visualTarget=key;
