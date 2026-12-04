@@ -64,7 +64,7 @@
  function choose(key,scroll=false){
   current=key||pageTarget();all('.anml-visual-selected').forEach(n=>n.classList.remove('anml-visual-selected'));
   const n=find(current);if(n){if(scroll)reveal(n);n.classList.add('anml-visual-selected');if(scroll)requestAnimationFrame(()=>n.scrollIntoView({block:'center',behavior:'auto'}))}
-  title.textContent=n?name(n):'현재 페이지';note.textContent=preview?'저장 전 텍스트 미리보기 · 실제 홈페이지에는 반영되지 않습니다.':'영역 선택을 누르고 수정할 부분을 클릭하세요.';edit.textContent=n?'선택 영역 편집':'이 페이지 편집';placeFloat();return !!n;
+  title.textContent=n?name(n):'현재 페이지';note.textContent=preview&&current===params.get('anml-focus')?'저장 전 텍스트 미리보기 · 실제 홈페이지에는 반영되지 않습니다.':'영역 선택을 누르고 수정할 부분을 클릭하세요.';edit.textContent=n?'선택 영역 편집':'이 페이지 편집';placeFloat();return !!n;
  }
  function applyPreview(){
   if(!payload||!preview)return;const node=find(payload.target);if(!node)return;
@@ -100,7 +100,7 @@
  window.addEventListener('message',e=>{
   if(e.origin!==admin||e.source!==window.opener||!e.data)return;
   const d=e.data;
-  if(d.type==='ANML_VISUAL_ENABLE'){enabled=true;clearInterval(readyTimer);preview=!!d.preview&&params.has('anml-focus')&&d.target===params.get('anml-focus');bar.style.display='flex';document.body.classList.add('anml-visual-active');schedule()}
+  if(d.type==='ANML_VISUAL_ENABLE'){enabled=true;clearInterval(readyTimer);preview=!!d.preview&&params.has('anml-focus')&&d.target===params.get('anml-focus');bar.hidden=false;bar.style.display='flex';document.body.classList.add('anml-visual-active');schedule()}
   else if(d.type==='ANML_VISUAL_PREVIEW'&&enabled&&preview&&d.target===params.get('anml-focus')&&d.fields&&typeof d.fields==='object'){payload=d;schedule()}
   else if(d.type==='ANML_VISUAL_RESULT'&&enabled){note.textContent=d.ok?'관리자 탭으로 이동해 수정하세요.':'관리자 탭의 미저장 변경사항을 확인하세요.'}
   else if(d.type==='ANML_VISUAL_END'){stop();const u=new URL(location.href);u.searchParams.delete('anml-edit');u.searchParams.delete('anml-focus');location.replace(u.href)}
@@ -109,5 +109,5 @@
  window.addEventListener('research-tab-change',()=>{focused=true;choose(pageTarget());schedule()});
  if(typeof MutationObserver==='function'){new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','lang']});new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
  function ready(){try{window.opener?.postMessage({type:'ANML_VISUAL_READY'},admin)}catch{}}
- ready();let attempts=0;readyTimer=setInterval(()=>{if(++attempts>15)clearInterval(readyTimer);else ready()},1000);
+ ready();let attempts=0;readyTimer=setInterval(()=>{if(++attempts>15)clearInterval(readyTimer);else ready()},1000);Promise.resolve(window.ANMLContentReady).then(schedule,schedule);window.addEventListener('load',schedule,{once:true});
 })();

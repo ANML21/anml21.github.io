@@ -595,7 +595,7 @@ async function logout(){
  records=null;source='';sourceSha='';baseline=null;selected=null;
  resetCover();setTitle({title:''});$('list').replaceChildren();clearExtra();setModule('paper',true);
  $('workspace').hidden=true;$('login').hidden=false;$('editor').hidden=true;$('empty').hidden=false;sessionRole='';showAuthState('login');
- stopDeployWatch();deployWatch=null;deployRemember();$('deployProgress').hidden=true;clearActiveAdminDraft();pendingAdminDraft=null;adminDraftAccount='';$('adminDraftRecovery').hidden=true;if(visualWindow&&!visualWindow.closed){visualWindow.postMessage({type:'ANML_VISUAL_END'},visualSite)}visualWindow=null;visualPreview=false;notify('로그아웃 완료.','success');
+ stopDeployWatch();deployWatch=null;deployRemember();$('deployProgress').hidden=true;clearActiveAdminDraft();pendingAdminDraft=null;adminDraftAccount='';$('adminDraftRecovery').hidden=true;if(visualWindow&&!visualWindow.closed){visualWindow.postMessage({type:'ANML_VISUAL_END'},visualSite)}visualWindow=null;visualPreview=false;clearTimeout(visualReadyTimer);notify('로그아웃 완료.','success');
 }
 async function optimizeUpload(file,kind){
  const limits={gallery:[1600,350000,10000000,.86],cover:[900,250000,15000000,.92],portrait:[900,200000,15000000,.92],facility:[1600,350000,15000000,.9],research:[4000,2500000,15000000,.96]};
@@ -1973,7 +1973,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)persistAdmi
 /* Visual navigation is an explicit, authenticated-admin-initiated public preview tab.
    It never transfers tokens, full records, unpublished papers or personal records. */
 const visualSite='https://anml21.github.io';
-let visualWindow=null,visualTarget='',visualPreview=false,visualTimer=0,visualLastPayload='';
+let visualWindow=null,visualTarget='',visualPreview=false,visualTimer=0,visualLastPayload='',visualReadyTimer=0;
 function bindVisualTarget(node,key){
  node.dataset.visualTarget=key;
  const body=node.querySelector(':scope > .site-page-inner,:scope > .admin-accordion-body,:scope > .pi-inner');
@@ -2002,10 +2002,11 @@ function visualRoute(key){
 }
 function openVisualEditor(key,preview){
  if(busy||!sessionRole)return;
- const target=String(key||visualModuleTarget());visualTarget=target;visualPreview=!!preview;visualLastPayload='';
+ const target=String(key||visualModuleTarget());visualTarget=target;visualPreview=!!preview&&Object.keys(visualDraftPayload(target)).length>0;visualLastPayload='';
  // Open an ordinary related tab to preserve the user's existing working draft.
  visualWindow=window.open(visualRoute(target),'anml21VisualEditor');
  if(!visualWindow){notify('새 탭이 차단되었습니다. 팝업 허용 후 다시 시도하세요.','error');return}
+ clearTimeout(visualReadyTimer);visualReadyTimer=setTimeout(()=>{if(visualWindow&&!visualWindow.closed&&sessionRole)notify('편집 위치 연결이 확인되지 않았습니다. 공개 페이지의 배포 상태를 확인하거나, 브라우저에서 새 탭 연결을 허용한 뒤 다시 시도하세요.','error')},18000);
  try{visualWindow.focus()}catch{}
 }
 function visualText(en,ko=en){return {en:plainInline(String(en??'')).slice(0,12000),ko:plainInline(String(ko??en??'')).slice(0,12000)}}
@@ -2067,7 +2068,7 @@ window.addEventListener('message',event=>{
  if(event.origin!==visualSite||event.source!==visualWindow||!sessionRole)return;
  const d=event.data;if(!d||typeof d!=='object')return;
  if(d.type==='ANML_VISUAL_READY'){
-  visualWindow.postMessage({type:'ANML_VISUAL_ENABLE',preview:visualPreview,target:visualTarget},visualSite);
+  clearTimeout(visualReadyTimer);visualWindow.postMessage({type:'ANML_VISUAL_ENABLE',preview:visualPreview,target:visualTarget},visualSite);
   visualLastPayload='';sendVisualUpdate();
  }else if(d.type==='ANML_VISUAL_EDIT'&&typeof d.target==='string'&&d.target.length<200){
   const ok=navigateVisualAdmin(d.target);
