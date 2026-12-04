@@ -4,6 +4,7 @@
  const params=new URLSearchParams(location.search);
  if(params.get('anml-edit')!=='1'||!window.opener)return;
  const admin='https://anml21-auth.mseanml21.workers.dev';
+ let adminTab=window.opener,pendingEdit='';
  const view=params.get('view')||'home',tab=params.get('tab')==='leader'?'leader':'general',topic=params.get('topic');
  let enabled=false,preview=false,current='',focused=false,payload=null,frame=0,readyTimer=0,hovered=null;
  const q=(sel,root=document)=>root.querySelector(sel);
@@ -83,7 +84,19 @@
   applyPreview();placeFloat();
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(refresh)}
- function sendEdit(){if(!enabled)return;window.opener?.postMessage({type:'ANML_VISUAL_EDIT',target:find(current)?current:pageTarget()},admin);note.textContent='관리자 탭에서 편집 위치를 여는 중입니다.'}
+ function sendEdit(){
+  if(!enabled)return;
+  const target=find(current)?current:pageTarget();pendingEdit=target;
+  if(adminTab&&!adminTab.closed){
+   // Request focus synchronously in the user's click, rather than after an async reply.
+   try{adminTab.focus()}catch{}
+   try{adminTab.postMessage({type:'ANML_VISUAL_EDIT',target},admin);note.textContent='관리자 탭에서 편집 위치를 여는 중입니다.';return}catch{}
+  }
+  const url=new URL(admin+'/admin.html');url.searchParams.set('edit',target);
+  adminTab=window.open(url.href,'_blank');
+  if(!adminTab){note.textContent='새 탭이 차단되었습니다. 팝업 허용 후 다시 누르세요.';return}
+  try{adminTab.focus()}catch{}note.textContent='관리자 탭을 열었습니다. 필요하면 로그인하세요.';
+ }
  edit.addEventListener('click',sendEdit);float.addEventListener('click',sendEdit);
  select.addEventListener('click',()=>{picking=!picking;select.setAttribute('aria-pressed',String(picking));note.textContent=picking?'수정하려는 영역을 클릭하세요. 링크 이동은 영역 선택을 해제한 뒤 가능합니다.':'영역 선택이 해제되었습니다.';if(hovered)hovered.classList.remove('anml-visual-hover')});
  document.addEventListener('pointerover',e=>{if(!enabled||!picking)return;const n=e.target.closest?.('[data-visual-target]');if(hovered!==n){hovered?.classList.remove('anml-visual-hover');hovered=n;hovered?.classList.add('anml-visual-hover')}},true);
@@ -96,18 +109,19 @@
   }
  },true);
  function stop(){enabled=false;bar.style.display='none';float.hidden=true;document.body.classList.remove('anml-visual-active');all('.anml-visual-selected,.anml-visual-hover').forEach(n=>n.classList.remove('anml-visual-selected','anml-visual-hover'))}
- exit.addEventListener('click',()=>{window.opener?.postMessage({type:'ANML_VISUAL_DISABLE'},admin);const u=new URL(location.href);u.searchParams.delete('anml-edit');u.searchParams.delete('anml-focus');location.replace(u.href)});
+ exit.addEventListener('click',()=>{adminTab?.postMessage({type:'ANML_VISUAL_DISABLE'},admin);const u=new URL(location.href);u.searchParams.delete('anml-edit');u.searchParams.delete('anml-focus');location.replace(u.href)});
  window.addEventListener('message',e=>{
-  if(e.origin!==admin||e.source!==window.opener||!e.data)return;
+  if(e.origin!==admin||e.source!==adminTab||!e.data)return;
   const d=e.data;
+  if(d.type==='ANML_ADMIN_READY'&&enabled&&pendingEdit){adminTab.postMessage({type:'ANML_VISUAL_RECONNECT',target:pendingEdit},admin);return}
   if(d.type==='ANML_VISUAL_ENABLE'){enabled=true;clearInterval(readyTimer);preview=!!d.preview&&params.has('anml-focus')&&d.target===params.get('anml-focus');bar.hidden=false;bar.style.display='flex';document.body.classList.add('anml-visual-active');schedule()}
   else if(d.type==='ANML_VISUAL_PREVIEW'&&enabled&&preview&&d.target===params.get('anml-focus')&&d.fields&&typeof d.fields==='object'){payload=d;schedule()}
-  else if(d.type==='ANML_VISUAL_RESULT'&&enabled){note.textContent=d.ok?'관리자 탭으로 이동해 수정하세요.':'관리자 탭의 미저장 변경사항을 확인하세요.'}
+  else if(d.type==='ANML_VISUAL_RESULT'&&enabled){pendingEdit='';note.textContent=d.ok?'편집 위치를 열었습니다. 자동 전환되지 않으면 관리자 탭을 선택하세요.':'관리자 탭의 미저장 변경사항을 확인하세요.'}
   else if(d.type==='ANML_VISUAL_END'){stop();const u=new URL(location.href);u.searchParams.delete('anml-edit');u.searchParams.delete('anml-focus');location.replace(u.href)}
  });
  window.addEventListener('scroll',placeFloat,{passive:true});window.addEventListener('resize',schedule,{passive:true});
  window.addEventListener('research-tab-change',()=>{focused=true;choose(pageTarget());schedule()});
  if(typeof MutationObserver==='function'){new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','lang']});new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
- function ready(){try{window.opener?.postMessage({type:'ANML_VISUAL_READY'},admin)}catch{}}
+ function ready(){try{adminTab?.postMessage({type:'ANML_VISUAL_READY'},admin)}catch{}}
  ready();let attempts=0;readyTimer=setInterval(()=>{if(++attempts>15)clearInterval(readyTimer);else ready()},1000);Promise.resolve(window.ANMLContentReady).then(schedule,schedule);window.addEventListener('load',schedule,{once:true});
 })();

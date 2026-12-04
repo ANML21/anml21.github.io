@@ -1774,6 +1774,7 @@ async function checkAdminSession(){
   sessionRole='';$('workspace').hidden=true;$('login').hidden=false;showAuthState('error',error.message);
  }finally{
   authChecking=false;setBusy(false);
+  if(sessionRole&&!$('workspace').hidden)handleVisualAdminEntry();
  }
 }
 $('authRetry').addEventListener('click',checkAdminSession);
@@ -2045,6 +2046,11 @@ function sendVisualUpdate(){
  visualWindow.postMessage({type:'ANML_VISUAL_PREVIEW',target:visualTarget,fields},visualSite);
 }
 function scheduleVisualUpdate(){if(!visualWindow||!visualPreview)return;clearTimeout(visualTimer);visualTimer=setTimeout(sendVisualUpdate,220)}
+function handleVisualAdminEntry(){
+ const params=new URLSearchParams(location.search),target=params.get('edit');
+ if(target&&target.length<200){try{navigateVisualAdmin(target)}catch(e){notify('편집 위치를 열지 못했습니다. '+e.message,'error')}params.delete('edit');history.replaceState(history.state,'',location.pathname+(params.toString()?'?'+params.toString():'')+location.hash)}
+ if(window.opener&&!window.opener.closed)try{window.opener.postMessage({type:'ANML_ADMIN_READY'},visualSite)}catch{}
+}
 function navigateVisualAdmin(key){
  const m=String(key).split(':')[0];
  if(!['home','introduction','research','facilities','professor','paper','archive','members','alumni','news','gallery','seminars','lectures','labels'].includes(m))return false;
@@ -2073,8 +2079,13 @@ $('adminVisualOpen').addEventListener('click',()=>openVisualEditor(visualModuleT
 $('workspace').addEventListener('input',scheduleVisualUpdate,true);
 $('workspace').addEventListener('change',scheduleVisualUpdate,true);
 window.addEventListener('message',event=>{
- if(event.origin!==visualSite||event.source!==visualWindow||!sessionRole)return;
+ if(event.origin!==visualSite||!sessionRole)return;
  const d=event.data;if(!d||typeof d!=='object')return;
+ if(d.type==='ANML_VISUAL_RECONNECT'&&event.source===window.opener&&typeof d.target==='string'&&d.target.length<200){
+  visualWindow=event.source;visualPreview=false;visualTarget=d.target;visualLastPayload='';
+  const ok=navigateVisualAdmin(d.target);visualWindow.postMessage({type:'ANML_VISUAL_RESULT',ok},visualSite);return;
+ }
+ if(event.source!==visualWindow)return;
  if(d.type==='ANML_VISUAL_READY'){
   clearTimeout(visualReadyTimer);visualWindow.postMessage({type:'ANML_VISUAL_ENABLE',preview:visualPreview,target:visualTarget},visualSite);
   visualLastPayload='';sendVisualUpdate();
