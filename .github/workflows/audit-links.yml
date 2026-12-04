@@ -1,21 +1,53 @@
 name: Audit publication links
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/audit-links.mjs'
+      - '.github/workflows/audit-links.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+  pages: write
+concurrency:
+  group: publication-link-audit
+  cancel-in-progress: false
 jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/audit-links.mjs
+      - run: node scripts/audit-links.mjs --test
+      - name: Verify exact matches and prepare HTTPS updates
+        run: node scripts/audit-links.mjs --apply
+      - run: node scripts/validate-data.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: publication-link-audit
           path: link-audit.json
           retention-days: 14
+      - name: Commit verified URL-only changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/papers.json; then exit 0; fi
+          git fetch origin main
+          if [[ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]]; then
+            echo "Main changed; no data overwritten. Inspect the report."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/papers.json
+          git commit -m "Upgrade independently verified publication links to HTTPS"
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '.status'
