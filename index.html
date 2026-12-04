@@ -609,6 +609,10 @@ html.scroll-reveal-enabled #home [data-scroll-reveal]:focus-within{opacity:1;tra
 @media(min-width:821px) and (max-width:1100px){#home .hero-copy{max-width:82%;padding:52px 0 88px}}
 @media(max-width:820px){#home .hero::before{background-position:60% center;background-image:linear-gradient(90deg,rgba(5,21,40,.78),rgba(5,21,40,.45)),var(--home-hero-image,url("covers/hero-defectronics.webp"))}#home .hero-inner{min-height:calc(88vh - var(--hero-header-height,70px));min-height:calc(88svh - var(--hero-header-height,70px))}#home .hero-copy{max-width:100%;padding:46px 0 86px}#home .hero h1.hero-main-title{font-size:calc(var(--site-size-display) * 1.15);margin:20px 0}#home .hero .hero-intro{font-size:var(--site-size-body);line-height:1.65}#home .hero-actions{margin-top:22px;gap:9px}#home .hero-action{padding:10px 14px}#home .hero-scroll-cue{bottom:16px}}
 @media(prefers-reduced-motion:reduce){#home .hero::before{transform:none}#home .hero-action,#home .hero-scroll-cue svg{transition:none}html.scroll-reveal-enabled #home .home-research-integrated [data-scroll-reveal]{opacity:1!important;translate:none!important;transition:none!important}}
+/* Offset the hero copy from the narrower editorial content grid on desktop. */
+@media(min-width:821px){
+ #home > .hero > .hero-inner{margin-inline-start:max(var(--page-gutter),calc((100% - max(var(--standalone-width),min(var(--page-width),760px))) / 2 - clamp(40px,4vw,72px)));margin-inline-end:auto}
+}
 </style>
 <style id="home-research-program-layout">
 #home .home-research-integrated{background:#eef5f4;padding:clamp(44px,5vw,76px) 0;border-bottom:1px solid #d9e5e4}
