@@ -678,7 +678,7 @@ header.top #nav-links>.nav-group{flex-shrink:0}
 <script>
 window.ANMLLanguage.initialize();
 </script>
-<script src="site-content.js?v=14" data-page="home"></script>
+<script src="site-content.js?v=15" data-page="home"></script>
 <script>
 (async()=>{try{await window.ANMLContentReady;
 if(window.ANMLContent){
@@ -989,12 +989,19 @@ buttons.forEach(btn=>btn.addEventListener('click',()=>apply(btn.dataset.language
    if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
   });
  },{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+ // Elements already visible at initialization must never be hidden for a reveal.
+ const immediate=new WeakSet();
  function mark(el,delay){
-  if(!(el instanceof Element)||el.matches('[hidden],[aria-hidden="true"]'))return;
+  if(!(el instanceof Element)||el.closest('[hidden],[aria-hidden="true"]')||immediate.has(el))return;
   if(delay!==undefined)el.style.setProperty('--scroll-reveal-delay',Math.min(delay,400)+'ms');
   if(el.hasAttribute('data-scroll-reveal')){
    if(!el.classList.contains('is-visible'))observer.observe(el);
    return;
+  }
+  const rect=el.getBoundingClientRect();
+  if(!el.getClientRects().length)return;
+  if(el.closest('.hero-copy,.detail-hero')||rect.top<window.innerHeight){
+   immediate.add(el);return;
   }
   el.setAttribute('data-scroll-reveal','fade-up');
   observer.observe(el);
