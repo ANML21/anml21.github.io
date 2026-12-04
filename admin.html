@@ -42,13 +42,34 @@ sup{top:-.43em}
 .home-config-block{border:1px solid var(--line);padding:18px;margin:0 0 16px;border-radius:6px}.home-config-block h3{margin-bottom:9px}.home-config-row{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}.home-config-row:last-child{border-bottom:0}.home-config-row>strong,.home-config-row>.home-grow{flex:1;min-width:150px}.home-config-row button{padding:6px 10px}.home-config-pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0}.home-config-pick input{grid-column:1/-1}.home-config-feature{border:1px solid var(--line);margin:12px 0;padding:15px;border-radius:5px}.home-config-feature .home-config-row{padding-top:0}.home-config-preview{display:block;max-width:100%;width:230px;height:150px;object-fit:contain;background:#f3f6f9;margin:10px 0}.home-config-feature textarea{min-height:62px}.home-config-inline{display:flex;align-items:center;gap:8px;margin:8px 0}.home-config-inline input[type=checkbox]{width:auto}.home-config-inline label{margin:0}.home-config-block .fields{margin-top:12px}.home-config-warning{color:#9a531a;font-size:13px}@media(max-width:600px){.home-config-block{padding:12px}.home-config-feature{padding:10px}.home-config-pick{grid-template-columns:minmax(0,1fr)}}
 .reorder-chevron{display:inline-grid;place-items:center;min-width:32px;min-height:31px;vertical-align:middle;padding:7px 10px!important}.reorder-chevron::before{content:"";display:block;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(-45deg);margin-top:4px}.reorder-chevron.chevron-down::before{transform:rotate(135deg);margin-top:0;margin-bottom:4px}.home-gallery-picker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;margin:12px 0}.home-gallery-picker .home-config-preview{margin:0;width:150px;height:100px}.home-gallery-picker>button{justify-self:start;align-self:center}.home-gallery-thumb{width:72px;height:52px;object-fit:contain;background:#f3f6f9;flex-shrink:0}@media(max-width:600px){.home-gallery-picker{grid-template-columns:minmax(0,1fr)}}
 </style><style>.inline-rich-editor{min-height:0;line-height:1.55;white-space:pre-wrap}.inline-rich-editor.inline-single{min-height:42px;padding:9px 10px}.inline-rich-editor sub,.inline-rich-editor sup{font-size:75%}.inline-rich-editor:focus{outline-offset:1px}#labelsFields .format-toolbar{margin-top:5px}.inline-rich-editor[contenteditable=false]{background:#f3f6f9}</style>
-</head><body>
+<style>
+#login{min-height:242px}
+#authProgress{display:flex;align-items:flex-start;gap:14px;margin:20px 0 12px}
+#authProgress[hidden],#authLoginActions[hidden],#authRetry[hidden],#authDetails[hidden]{display:none!important}
+.auth-spinner{width:24px;height:24px;flex:0 0 24px;border:2px solid #dce4eb;border-top-color:var(--teal);border-radius:50%;margin-top:2px;animation:auth-spin .85s linear infinite}
+@keyframes auth-spin{to{transform:rotate(360deg)}}
+#authProgress[data-state="error"] .auth-spinner{display:none}
+#authProgress strong{display:block;font-size:16px;margin-bottom:5px}
+#authProgress p{color:var(--muted);margin:0;overflow-wrap:anywhere}
+#authDetails{font-size:13px;color:var(--muted);margin-top:8px}
+#authLoginActions{margin:18px 0 0}
+#githubLogin:focus-visible,#authRetry:focus-visible{outline:2px solid #66a8af;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.auth-spinner{animation:none}}
+</style></head><body>
 <header><div><h1>ANML21 · Admin</h1><small>Website content management</small></div><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">연구실 홈페이지 ↗</a></header>
 <main class="wrap"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section id="deployProgress" class="site-save-progress" hidden aria-label="홈페이지 배포 상태"><div class="maintenance-progress-head"><strong id="deployTitle">GitHub Pages 배포 상태</strong><button id="deployDismiss" type="button">닫기</button></div><p id="deployMessage" role="status" aria-live="polite" style="margin:8px 0"></p><div class="row"><small id="deployMeta" class="muted"></small><button id="deployRefresh" type="button">상태 새로고침</button><a id="deployActions" href="https://github.com/ANML21/anml21.github.io/actions" target="_blank" rel="noopener noreferrer">GitHub 배포 이력 ↗</a><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">공개 홈페이지 ↗</a></div></section><div id="siteSaveProgress" class="site-save-progress" hidden><div class="maintenance-progress-head"><strong id="siteSaveTitle">저장 진행 상황</strong><button id="siteSaveDismiss" type="button" hidden>닫기</button></div><div id="siteSaveStep" role="status" aria-live="polite"></div><progress id="siteSaveBar" max="1" value="0" aria-label="완료된 저장 단계"></progress><div class="maintenance-progress-head"><small id="siteSaveCount"></small><small id="siteSaveElapsed"></small></div></div>
-<section id="login" class="panel login">
-  <h2>관리자 로그인</h2>
-  <p>등록된 홈페이지 관리자 또는 저장소 관리자 계정으로 로그인하세요.</p>
-  <p><a id="githubLogin" href="https://anml21-auth.mseanml21.workers.dev/login" style="display:inline-block;background:#102946;color:white;border-radius:5px;padding:12px 18px;text-decoration:none;font-weight:650">GitHub 계정으로 로그인</a></p>
+<section id="login" class="panel login" aria-labelledby="authHeading">
+  <h2 id="authHeading">관리자 인증 확인</h2>
+  <div id="authProgress" role="status" aria-live="polite" aria-atomic="true" data-state="checking">
+    <span class="auth-spinner" aria-hidden="true"></span>
+    <div><strong id="authStatusTitle">GitHub 계정 확인 중…</strong><p id="authStatusText">로그인 상태와 관리자 권한을 확인하고 있습니다.</p><p id="authDetails" hidden></p></div>
+  </div>
+  <div id="authLoginActions" hidden>
+    <p id="authLoginText">등록된 홈페이지 관리자 또는 저장소 관리자 계정으로 로그인하세요.</p>
+    <p><a id="githubLogin" href="https://anml21-auth.mseanml21.workers.dev/login" style="display:inline-block;background:#102946;color:white;border-radius:5px;padding:12px 18px;text-decoration:none;font-weight:650">GitHub 계정으로 로그인</a></p>
+  </div>
+  <button id="authRetry" type="button" hidden>다시 시도</button>
+  <noscript>관리자 페이지를 사용하려면 JavaScript를 활성화하세요.</noscript>
 </section>
 <section id="workspace" hidden><div class="toolbar"><div><h2 id="moduleHeading" style="margin:0">논문 관리</h2><span class="muted" id="stats"></span><p class="hint" id="storageStatus" style="margin:4px 0 0"></p></div><div class="row"><button id="activateSplit" type="button" hidden>데이터 분리 전환 완료</button><a id="orgMembersLink" href="https://github.com/orgs/ANML21/people" target="_blank" rel="noopener noreferrer" hidden>GitHub 조직 멤버 관리 ↗</a><a id="repoAccessLink" href="https://github.com/ANML21/anml21.github.io/settings/access" target="_blank" rel="noopener noreferrer" hidden>GitHub 저장소 권한 관리 ↗</a><button id="reload" type="button">최신 데이터 불러오기</button><button id="logout" type="button">연결 해제</button></div></div>
 <nav class="module-tabs grouped-tabs" aria-label="관리 항목"><div class="module-group"><span class="module-group-label">연구실 정보</span><div class="module-group-buttons"><button type="button" id="tabLabels" data-module="labels" aria-pressed="false">메뉴·제목 관리</button><button type="button" id="tabHome" data-module="home" aria-pressed="false">메인 페이지</button><button type="button" id="tabIntro" data-module="introduction" aria-pressed="false">연구실 소개</button><button type="button" id="tabResearch" data-module="research" aria-pressed="false">연구 분야</button><button type="button" id="tabFacilities" data-module="facilities" aria-pressed="false">연구 시설</button></div></div><div class="module-group"><span class="module-group-label">구성원</span><div class="module-group-buttons"><button type="button" id="tabPI" data-module="professor" aria-pressed="false">PI (교수)</button><button type="button" id="tabMembers" data-module="members" aria-pressed="false">현재 구성원</button><button type="button" id="tabAlumni" data-module="alumni" aria-pressed="false">졸업생</button></div></div><div class="module-group"><span class="module-group-label">연구실적</span><div class="module-group-buttons"><button type="button" id="tabPaper" data-module="paper" aria-pressed="true">논문</button><button type="button" id="tabArchive" data-module="archive" aria-pressed="false">특허·학회·저서</button></div></div><div class="module-group"><span class="module-group-label">강의</span><div class="module-group-buttons"><button type="button" id="tabLectures" data-module="lectures" aria-pressed="false">강의</button></div></div><div class="module-group"><span class="module-group-label">게시판</span><div class="module-group-buttons"><button type="button" id="tabNews" data-module="news" aria-pressed="false">공지·소식</button><button type="button" id="tabGallery" data-module="gallery" aria-pressed="false">갤러리</button><button type="button" id="tabSeminars" data-module="seminars" aria-pressed="false">세미나 일정</button></div></div><div id="systemGroup" class="module-group" hidden><span class="module-group-label">시스템</span><div class="module-group-buttons"><button type="button" id="tabSystem" data-module="system" aria-pressed="false">유지보수</button></div></div></nav><div id="paperLayout" class="layout"><aside class="panel list-panel"><div class="list-tools"><label for="query">논문 검색</label><input id="query" type="search" placeholder="제목 · 저자 · 저널 · 번호"><div class="row"><select id="filter" aria-label="출판 상태 필터"><option value="">전체 상태</option><option value="published">Published</option><option value="in press">In press</option><option value="accepted">Accepted</option><option value="revised">Revised</option><option value="submitted">Submitted</option></select><button type="button" id="add" class="primary">+ 논문 추가</button></div><label style="display:flex;align-items:center;gap:8px"><input id="paperLeaderOnly" type="checkbox" style="width:auto"> 리더과제성과만 보기</label><p id="matchCount" class="hint"></p></div><div id="list" class="list"></div></aside>
@@ -162,7 +183,7 @@ function cancelDoiLookup(){
  running?.controller.abort();
  $('lookup').disabled=false;
 }
-let records=null,source='',sourceSha='',selected=null,baseline=null,coverData='',coverRemoved=false,busy=false;
+let records=null,source='',sourceSha='',selected=null,baseline=null,coverData='',coverRemoved=false,busy=false,busyProtect=false;
 let workerVersion=0,sessionRole='',maintenanceResult=null,figureDraft=[];
 let module='paper',extraSelected=null,extraBaseline=null,extraImageData='',extraRemoved=false;
 const pattern=/const legacyRecords=(\{[\s\S]*?\n\});/;
@@ -310,17 +331,17 @@ $('deployDismiss').addEventListener('click',()=>{stopDeployWatch();deployWatch=n
 function resumeDeploymentCheck(){try{const item=JSON.parse(sessionStorage.getItem(deployStorageKey)||'null');if(item&&isCommitSHA(item.sha)&&Number.isFinite(Number(item.started))&&Date.now()-Number(item.started)<15*60*1000)trackDeploy(item.sha,Number(item.started));else sessionStorage.removeItem(deployStorageKey)}catch{}}
 
 function notify(message,type='',commit=''){const n=$('notice');n.hidden=!message;n.className='notice'+(type?' '+type:'');n.textContent=message;if(commit){const a=el('a','','커밋 확인 ↗');a.href='https://github.com/'+repo+'/commit/'+commit;a.target='_blank';a.rel='noopener noreferrer';n.append(a);trackDeploy(commit)}}
-function setBusy(value){busy=value;$('boardPhotoDrop').setAttribute('aria-disabled',String(value));if(value)$('boardPhotoDrop').classList.remove('drag-active');for(const id of ['reload','activateSplit','logout','add','query','filter','paperLeaderOnly','tabPaper','tabNews','tabMembers','tabAlumni','tabPI','tabArchive','tabGallery','tabSeminars','tabLectures','tabHome','tabLabels','tabIntro','tabResearch','tabFacilities','tabSystem','boardSearch','boardAdd','extraAdd','extraQuery','extraFilter'])$(id).disabled=value;$('editor').disabled=value;$('extraEditor').disabled=value;$('piLayout').disabled=value;$('archiveLayout').disabled=value;$('boardLayout').disabled=value;$('weeklyLayout').disabled=value;$('lectureLayout').disabled=value;$('sitePageLayout').disabled=value;$('homeLayout').disabled=value;$('labelsLayout').disabled=value;$('systemLayout').disabled=value;titleEditor.contentEditable=String(!value);document.querySelectorAll('.inline-rich-editor').forEach(e=>e.contentEditable=String(!value));if($('arc-title'))$('arc-title').contentEditable=String(!value);for(const id of ['list','extraList'])$(id).style.pointerEvents=value?'none':'';}
-async function gh(path,method='GET',body){const res=await fetch('/api'+path,{method,headers:{Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',redirect:'error'});let data;try{data=await res.json()}catch{data={}}if(!res.ok){throw Error('GitHub '+res.status+': '+(data.message||res.statusText))}return data}
+function setBusy(value,protect=true){busy=value;busyProtect=value&&protect;$('boardPhotoDrop').setAttribute('aria-disabled',String(value));if(value)$('boardPhotoDrop').classList.remove('drag-active');for(const id of ['reload','activateSplit','logout','add','query','filter','paperLeaderOnly','tabPaper','tabNews','tabMembers','tabAlumni','tabPI','tabArchive','tabGallery','tabSeminars','tabLectures','tabHome','tabLabels','tabIntro','tabResearch','tabFacilities','tabSystem','boardSearch','boardAdd','extraAdd','extraQuery','extraFilter'])$(id).disabled=value;$('editor').disabled=value;$('extraEditor').disabled=value;$('piLayout').disabled=value;$('archiveLayout').disabled=value;$('boardLayout').disabled=value;$('weeklyLayout').disabled=value;$('lectureLayout').disabled=value;$('sitePageLayout').disabled=value;$('homeLayout').disabled=value;$('labelsLayout').disabled=value;$('systemLayout').disabled=value;titleEditor.contentEditable=String(!value);document.querySelectorAll('.inline-rich-editor').forEach(e=>e.contentEditable=String(!value));if($('arc-title'))$('arc-title').contentEditable=String(!value);for(const id of ['list','extraList'])$(id).style.pointerEvents=value?'none':'';}
+async function gh(path,method='GET',body,signal){const res=await fetch('/api'+path,{method,signal,headers:{Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',redirect:'error'});let data;try{data=await res.json()}catch{data={}}if(!res.ok){throw Error('GitHub '+res.status+': '+(data.message||res.statusText))}return data}
 function decode(b64){return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
 function validateData(d){if(d.professor?.sitePages!==undefined)validateSitePages(d.professor.sitePages);if(d.professor?.lectures!==undefined)validateLectures(d.professor.lectures);if(!Array.isArray(d.gallery)||!Array.isArray(d.seminars))throw Error('갤러리·세미나 데이터 구조를 확인해 주세요.');if(!['patent','international','local','book'].every(k=>Array.isArray(d[k]))||!Array.isArray(d.publications)||!Array.isArray(d.news)||!d.professor||!d.professor.cv||!['education','career','awards'].every(k=>Array.isArray(d.professor.cv[k]))||!d.members||!['research-professor','postdoc','student','researcher','alumni'].every(k=>Array.isArray(d.members[k]))||d.publications.some(p=>!Number.isInteger(p.num))||new Set(d.publications.map(p=>p.num)).size!==d.publications.length)throw Error('논문 데이터 구조를 확인해 주세요.');if([...d.publications,...d.patent].some(p=>p.leaderProject!==undefined&&typeof p.leaderProject!=='boolean'))throw Error('리더과제성과 분류값을 확인하세요.');return d}
 function encodeData(v){return Array.isArray(v)?'[\n'+v.map(r=>JSON.stringify(r)).join(',\n')+'\n]\n':JSON.stringify(v,null,2)+'\n'}
 function serialize(s,d){const json='{\n'+Object.entries(d).map(([k,v])=>JSON.stringify(k)+':'+(Array.isArray(v)?'[\n'+v.map(r=>JSON.stringify(r)).join(',\n')+'\n]':JSON.stringify(v))).join(',\n')+'\n}';const out=s.replace(pattern,()=> 'const legacyRecords='+json+';');if(new TextEncoder().encode(out).length>=990000)throw Error('호환 데이터 파일 한도에 도달했습니다. Worker v6를 배포하고 데이터 분리 전환을 완료하세요.');return out}
-async function readLatest(){
- const ref=await gh('/git/ref/heads/'+branch),head=ref.object.sha;
- const read=async path=>{const file=await gh('/contents/'+path+'?ref='+encodeURIComponent(head));if(file.encoding!=='base64'||!file.content)throw Error(path+'을 읽을 수 없습니다.');return {sha:file.sha,text:decode(file.content)}};
+async function readLatest(signal){
+ const ref=await gh('/git/ref/heads/'+branch,'GET',undefined,signal),head=ref.object.sha;
+ const read=async path=>{const file=await gh('/contents/'+path+'?ref='+encodeURIComponent(head),'GET',undefined,signal);if(file.encoding!=='base64'||!file.content)throw Error(path+'을 읽을 수 없습니다.');return {sha:file.sha,text:decode(file.content)}};
  const marker=await read('content.js'),legacy=marker.text.match(pattern);
- const versionResponse=await fetch('/version',{cache:'no-store'});
+ const versionResponse=await fetch('/version',{cache:'no-store',signal});
  if(!versionResponse.ok)throw Error('Worker 버전을 확인할 수 없습니다.');
  const versionInfo=await versionResponse.json();
  workerVersion=Number(String(versionInfo.version||'').match(/^anml-auth-v(\d+)$/)?.[1]);
@@ -406,7 +427,7 @@ async function commitData(next,latest,message,img,onProgress=null){
 }
 $('activateSplit').addEventListener('click',async()=>{if(busy||!splitCanActivate||!discardOK())return;if(!confirm('분리된 데이터 파일을 사용하도록 전환할까요? 기존 데이터는 그대로 유지됩니다.'))return;setBusy(true);notify('데이터 구조 전환 중…');let commit='';try{const latest=await readLatest();if(!latest.canActivate||latest.sha!==sourceSha)throw Error('최신 데이터를 다시 불러오세요.');commit=await commitData(latest.data,latest,'Finalize split data storage',null);install(await readLatest());setBusy(false);setModule(module,true);notify('데이터 분리 전환 완료.','success',commit)}catch(e){notify(e.message,'error',commit)}finally{setBusy(false)}});
 async function save(remove=false){if(busy||selected===null||!records||(!remove&&pendingDoiLookup))return;let v=values();if(!remove){try{validate(v)}catch(e){notify(e.message,'error');return}}const base=current();if(remove&&(!base||!confirm('#'+base.num+' 논문을 삭제할까요? GitHub 커밋 이력에는 남습니다.')))return;if(!remove&&!confirm('이 변경사항을 공개 홈페이지에 반영할까요?'))return;cancelDoiLookup();setBusy(true);notify('GitHub에 저장 중…');let committed='';let num=selected;try{const latest=await readLatest();if(latest.sha!==sourceSha)throw Error('다른 관리자가 데이터를 변경했습니다. 현재 입력을 복사한 뒤 최신 데이터를 불러오고 다시 수정하세요.');const next=latest.data;if(remove){next.publications=next.publications.filter(p=>p.num!==num)}else{if(num==='new')num=Math.max(0,...next.publications.map(p=>p.num))+1;const p=buildRecord(v,base,num);const idx=next.publications.findIndex(x=>x.num===num);if(idx<0)next.publications.unshift(p);else next.publications[idx]=p}const img=!remove&&coverData?{path:'covers/paper-admin-'+num+'.webp',data:coverData}:null;committed=await commitData(next,latest,(remove?'Delete':base?'Update':'Add')+' publication #'+num,img);const refreshed=await readLatest();install(refreshed);baseline=null;resetCover();setBusy(false);choose(remove?null:num,true);notify('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){notify(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{setBusy(false);if(selected!==null)updatePreview()}}
-async function reload(){if(busy||!discardOK())return;cancelDoiLookup();if(module==='paper'&&selected!==null)updatePreview();setBusy(true);notify('최신 데이터 확인 중…');try{const latest=await readLatest();install(latest);baseline=null;resetCover();setBusy(false);if(module==='paper')choose(typeof selected==='number'?selected:null,true);else if(module==='labels')loadLabels();else if(module==='home')loadHome();else if(module==='professor')loadPI();else if(module==='archive')loadArchive(false);else if(module==='lectures')loadLectures();else if(isSitePage(module))loadSitePage();else if(module==='system'){resetFileHistory();figureDraft=[];maintenanceResult=null;renderMaintenance();await scanMaintenance()}else if(module==='seminars')loadWeekly($('weeklyTerm').value);else if(isBoard(module))boardChoose(null,true);else extraChoose(null,true);notify('최신 데이터 로드 완료.','success')}catch(e){notify(e.message,'error')}finally{setBusy(false)}}
+async function reload(){if(busy||!discardOK())return;cancelDoiLookup();if(module==='paper'&&selected!==null)updatePreview();setBusy(true,false);notify('최신 데이터 확인 중…');try{const latest=await readLatest();install(latest);baseline=null;resetCover();setBusy(false);if(module==='paper')choose(typeof selected==='number'?selected:null,true);else if(module==='labels')loadLabels();else if(module==='home')loadHome();else if(module==='professor')loadPI();else if(module==='archive')loadArchive(false);else if(module==='lectures')loadLectures();else if(isSitePage(module))loadSitePage();else if(module==='system'){resetFileHistory();figureDraft=[];maintenanceResult=null;renderMaintenance();await scanMaintenance()}else if(module==='seminars')loadWeekly($('weeklyTerm').value);else if(isBoard(module))boardChoose(null,true);else extraChoose(null,true);notify('최신 데이터 로드 완료.','success')}catch(e){notify(e.message,'error')}finally{setBusy(false)}}
 async function logout(){
  if(busy||!discardOK())return;
  cancelDoiLookup();
@@ -422,7 +443,7 @@ async function logout(){
  }
  records=null;source='';sourceSha='';baseline=null;selected=null;
  resetCover();setTitle({title:''});$('list').replaceChildren();clearExtra();setModule('paper',true);
- $('workspace').hidden=true;$('login').hidden=false;$('editor').hidden=true;$('empty').hidden=false;
+ $('workspace').hidden=true;$('login').hidden=false;$('editor').hidden=true;$('empty').hidden=false;sessionRole='';showAuthState('login');
  notify('연결 해제 완료.','success');
 }
 async function optimizeUpload(file,kind){
@@ -827,7 +848,7 @@ function renderMaintenance(){
 async function scanMaintenance(){
  if(busy||module!=='system'||sessionRole!=='owner'||workerVersion<9)return;
  if(figureDraft.length&&!discardOK())return;
- figureDraft=[];setBusy(true);$('systemStatus').textContent='저장소와 이미지 참조 검사 중…';
+ figureDraft=[];setBusy(true,false);$('systemStatus').textContent='저장소와 이미지 참조 검사 중…';
  try{maintenanceResult=await gh('/maintenance/scan');renderMaintenance();$('systemStatus').textContent='검사 완료 · '+new Date().toLocaleString('ko-KR')}catch(e){maintenanceResult=null;renderMaintenance();$('systemStatus').textContent=e.message;notify(e.message,'error')}finally{setBusy(false)}
 }
 function replaceLegacyPaths(value,mapping){
@@ -931,7 +952,7 @@ async function loadFileHistory(append=false){
  if(busy||module!=='system'||sessionRole!=='owner')return;
  if(!append)resetFileHistory();
  if(workerVersion<10){$('historyStatus').textContent='데이터 이력에는 인증 서버 v10이 필요합니다.';return}
- setBusy(true);$('historyStatus').textContent='GitHub 변경 이력 확인 중…';
+ setBusy(true,false);$('historyStatus').textContent='GitHub 변경 이력 확인 중…';
  try{
   if(!append){
    const key=$('historyFile').value,head=(await gh('/git/ref/heads/main')).object?.sha;
@@ -1023,7 +1044,7 @@ async function previewFileHistory(entry){
  const state=fileHistory;
  if(busy||module!=='system'||sessionRole!=='owner'||!state?.rows.includes(entry))return;
  const {key,head}=state,path=dataFiles[key];
- setBusy(true);$('historyStatus').textContent='데이터 버전 비교 중…';$('historyPreview').hidden=true;
+ setBusy(true,false);$('historyStatus').textContent='데이터 버전 비교 중…';$('historyPreview').hidden=true;
  try{
   const [current,historical]=await Promise.all([readHistoryFile(path,head),readHistoryFile(path,entry.sha)]);
   drawHistoryPreview({key,head,sha:entry.sha,current,historical,...historyDifferences(key,current,historical)});
@@ -1448,30 +1469,64 @@ $('equalContribution').addEventListener('click',()=>{
  authors.focus();
  authors.setRangeText('†',position,position,'end');
  markDoiManual('authors');
-});$('doiAuto').addEventListener('change',updatePreview);for(const k of doiSyncFields)$('doi-lock-'+k).addEventListener('change',updatePreview);window.addEventListener('beforeunload',e=>{if(changed()||busy){e.preventDefault();e.returnValue=''}});
-(async()=>{
- setBusy(true);
- notify('GitHub 로그인 확인 중…');
+});$('doiAuto').addEventListener('change',updatePreview);for(const k of doiSyncFields)$('doi-lock-'+k).addEventListener('change',updatePreview);window.addEventListener('beforeunload',e=>{if(!$('workspace').hidden&&(changed()||busyProtect)){e.preventDefault();e.returnValue=''}});
+function showAuthState(state,detail=''){
+ const progress=$('authProgress'),loginActions=$('authLoginActions');
+ const labels={
+  checking:['관리자 인증 확인','GitHub 계정 확인 중…','로그인 상태와 관리자 권한을 확인하고 있습니다.'],
+  loading:['관리자 인증 완료','관리 데이터를 불러오는 중…','GitHub 저장소에서 논문, 구성원 및 홈페이지 설정을 불러오고 있습니다.'],
+  login:['관리자 로그인','',''],
+  denied:['관리자 로그인','관리자 권한을 확인할 수 없습니다.','권한이 있는 다른 GitHub 계정으로 로그인하거나 저장소 관리자에게 문의하세요.'],
+  redirecting:['GitHub 로그인','GitHub 로그인 페이지로 이동 중…','GitHub에서 계정 인증을 완료하세요.'],
+  error:['관리자 연결 오류','관리자 페이지를 불러오지 못했습니다.','네트워크 연결을 확인한 뒤 다시 시도하세요.']
+ };
+ const [heading,title,message]=labels[state];$('authHeading').textContent=heading;
+ progress.hidden=state==='login';progress.dataset.state=['error','denied'].includes(state)?'error':state;
+ $('authStatusTitle').textContent=title;$('authStatusText').textContent=message;
+ $('authDetails').textContent=detail;$('authDetails').hidden=!detail;
+ loginActions.hidden=!['login','denied'].includes(state);
+ $('authRetry').hidden=!['error','denied'].includes(state);
+ $('authLoginText').textContent=state==='denied'?'권한이 있는 GitHub 계정으로 다시 로그인하세요.':'등록된 홈페이지 관리자 또는 저장소 관리자 계정으로 로그인하세요.';
+}
+let authChecking=false;
+async function withAuthTimeout(ms,task){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),ms);
+ try{return await task(controller.signal)}catch(error){if(controller.signal.aborted)throw Error('서버 응답 시간이 초과되었습니다.');throw error}finally{clearTimeout(timer)}
+}
+async function checkAdminSession(){
+ if(authChecking||!$('workspace').hidden)return;
+ authChecking=true;sessionRole='';setBusy(true,false);notify('');showAuthState('checking');
  try{
-  const response=await fetch('/session',{cache:'no-store'});
-  if(!response.ok)throw Error('다시 GitHub에 로그인해 주세요.');
-  const user=await response.json();
-  sessionRole=user.role||'';
-  const latest=await readLatest();
+  const result=await withAuthTimeout(15000,async signal=>{
+   const response=await fetch('/session',{cache:'no-store',signal});
+   if(response.status===401||response.status===403)return {status:response.status};
+   if(!response.ok)throw Error('인증 서버 응답 오류 (HTTP '+response.status+')');
+   return {status:response.status,user:await response.json()}
+  });
+  if(result.status===401){showAuthState('login');return}
+  if(result.status===403){showAuthState('denied');return}
+  const user=result.user;
+  if(!user?.login||!['owner','editor'].includes(user.role)){showAuthState('denied');return}
+  sessionRole=user.role;
+  showAuthState('loading',user.login+' · '+(sessionRole==='owner'?'저장소 관리자':'콘텐츠 관리자'));
+  const latest=await withAuthTimeout(45000,signal=>readLatest(signal));
   install(latest);
   $('systemGroup').hidden=sessionRole!=='owner'||workerVersion<9;
   $('repoAccessLink').hidden=sessionRole!=='owner';
   $('orgMembersLink').hidden=sessionRole!=='owner';
-  $('login').hidden=true;
-  $('workspace').hidden=false;
-  notify('GitHub 로그인 완료: '+user.login+(user.role==='owner'?' · 저장소 관리자':user.role==='editor'?' · 콘텐츠 관리자':''),'success');
   renderList();
+  $('login').hidden=true;$('workspace').hidden=false;
+  notify('GitHub 로그인 완료: '+user.login+(sessionRole==='owner'?' · 저장소 관리자':' · 콘텐츠 관리자'),'success');
   resumeDeploymentCheck();
  }catch(error){
-  notify(error.message,'error');
+  sessionRole='';$('workspace').hidden=true;$('login').hidden=false;showAuthState('error',error.message);
  }finally{
-  setBusy(false);
+  authChecking=false;setBusy(false);
  }
-})()
+}
+$('authRetry').addEventListener('click',checkAdminSession);
+$('githubLogin').addEventListener('click',()=>showAuthState('redirecting'));
+window.addEventListener('pageshow',event=>{if(event.persisted&&!$('login').hidden&&!authChecking)checkAdminSession()});
+checkAdminSession();
 })();
 </script></body></html>
