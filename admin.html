@@ -328,7 +328,15 @@ const inlineEditors=new WeakMap();
 function attachInlineEditor(input,multiline=false){
  const toolbar=el('div','format-toolbar'),editor=el('div','title-editor inline-rich-editor');toolbar.setAttribute('role','group');toolbar.setAttribute('aria-label','텍스트 서식');
  editor.contentEditable=String(!busy);editor.setAttribute('role','textbox');editor.setAttribute('aria-multiline',String(multiline));editor.setAttribute('aria-label',input.getAttribute('aria-label')||input.labels?.[0]?.textContent||'서식 편집');editor.tabIndex=0;editor.classList.toggle('inline-single',!multiline);if(multiline)editor.style.minHeight=Math.max(68,(input.rows||3)*22)+'px';
+ // Keep formatting buttons outside their field label: otherwise the browser
+ // treats the first button as the label's implicit control.
+ const wrappingLabel=input.closest('label'),fieldLabel=wrappingLabel||input.labels?.[0];
+ if(wrappingLabel)wrappingLabel.after(input);
  input.hidden=true;input.style.display='none';input.before(toolbar,editor);
+ if(fieldLabel){
+  fieldLabel.removeAttribute('for');
+  fieldLabel.addEventListener('click',()=>{if(!busy)editor.focus()});
+ }
  const render=()=>renderInline(editor,input.value);render();
  let selection=null;
  function remember(){const s=window.getSelection();if(s?.rangeCount&&editor.contains(s.anchorNode)&&editor.contains(s.focusNode))selection=s.getRangeAt(0).cloneRange()}
