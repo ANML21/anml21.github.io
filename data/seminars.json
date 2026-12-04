@@ -1,5 +1,4 @@
 [
-{"id":"weekly-2026-12-07","date":"2026-12-07","research1":{"ko":"","en":""},"research2":{"ko":"","en":""},"journal":{"ko":"","en":""},"status":"off"},
 {"id":"weekly-2026-12-14","date":"2026-12-14","research1":{"ko":"유건","en":"Geon Yu"},"research2":{"ko":"이상기","en":"Sangki Lee"},"journal":{"ko":"윤소연","en":"So Yeon Yun"},"status":"scheduled"},
 {"id":"weekly-2026-12-21","date":"2026-12-21","research1":{"ko":"Dr. Yulin Wang","en":"Dr. Yulin Wang"},"research2":{"ko":"Dr. Manman Ren","en":"Dr. Manman Ren"},"journal":{"ko":"김태훈","en":"Taehoon Kim"},"status":"scheduled"},
 {"id":"weekly-2026-12-28","date":"2026-12-28","research1":{"ko":"윤소연","en":"So Yeon Yun"},"research2":{"ko":"김태훈","en":"Taehoon Kim"},"journal":{"ko":"박연후","en":"Yeon Hu Park"},"status":"scheduled"},
