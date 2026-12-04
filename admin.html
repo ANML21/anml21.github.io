@@ -148,6 +148,20 @@ body.admin-saving-bar .site-save-progress,body.admin-saving-bar .maintenance-pro
 #workspace details.admin-visual-highlight>:is(.site-page-inner,.pi-inner,.admin-accordion-body){background:#fff4c2!important;border-radius:0 0 5px 5px}
 #workspace details.admin-visual-highlight:not([open])>summary{border-radius:5px}
 
+</style><style id="featured-source-preview-style">
+.home-feature-source,.home-feature-preview{border:1px solid #bfcedb;border-radius:6px;background:#fff;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.home-feature-source h4,.home-feature-preview h4{margin:0 0 10px;font-size:14px;color:#204666}
+.home-feature-source dl{display:grid;grid-template-columns:95px minmax(0,1fr);gap:7px 12px;margin:0;font-size:13px}
+.home-feature-source dt{font-weight:650;color:#52687a}.home-feature-source dd{margin:0;min-width:0}
+.home-feature-preview .preview-title{font-size:17px;font-weight:700;line-height:1.45;margin:8px 0}
+.home-feature-preview .preview-meta{font-size:13px;font-weight:650;color:#204666}
+.home-feature-preview .preview-note{white-space:pre-line;margin:8px 0}
+.home-feature-preview .preview-authors{font-size:13px;line-height:1.5}
+.home-feature-preview .preview-image{display:block;max-width:100%;max-height:200px;object-fit:contain;margin:10px 0}
+.home-feature-preview .preview-image[hidden],.home-feature-preview [hidden]{display:none!important}
+.home-feature-overrides>summary{font-weight:650;cursor:pointer}
+.home-feature-overrides{margin:12px 0}
+@media(max-width:550px){.home-feature-source dl{grid-template-columns:72px minmax(0,1fr)}}
 </style></head><body>
 <header><div><h1>ANML21 · Admin</h1><small>Website content management</small></div><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">연구실 홈페이지 ↗</a></header>
 <main class="wrap"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section id="deployProgress" class="site-save-progress" hidden aria-label="홈페이지 배포 상태"><div class="maintenance-progress-head"><strong id="deployTitle">GitHub Pages 배포 상태</strong><button id="deployDismiss" type="button">닫기</button></div><p id="deployMessage" role="status" aria-live="polite" style="margin:8px 0"></p><div class="row"><small id="deployMeta" class="muted"></small><button id="deployRefresh" type="button">상태 새로고침</button><a id="deployActions" href="https://github.com/ANML21/anml21.github.io/actions" target="_blank" rel="noopener noreferrer">GitHub 배포 이력 ↗</a><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">공개 홈페이지 ↗</a></div></section><div id="siteSaveProgress" class="site-save-progress" hidden><div class="maintenance-progress-head"><strong id="siteSaveTitle">저장 진행 상황</strong><button id="siteSaveDismiss" type="button" hidden>닫기</button></div><div id="siteSaveStep" role="status" aria-live="polite"></div><progress id="siteSaveBar" max="1" value="0" aria-label="완료된 저장 단계"></progress><div class="maintenance-progress-head"><small id="siteSaveCount"></small><small id="siteSaveElapsed"></small></div></div>
@@ -1490,6 +1504,23 @@ function homeMove(arr,i,delta){const j=i+delta;if(j<0||j>=arr.length)return;[arr
 function homeRow(parent,arr,i,title,remove=true){const row=el('div','home-config-row');row.append(el('strong','',title),homeButton('↑',()=>homeMove(arr,i,-1),i===0),homeButton('↓',()=>homeMove(arr,i,1),i===arr.length-1));if(remove)row.append(homeButton('제거',()=>{arr.splice(i,1);renderHome()}));parent.append(row);return row}
 function homePicker(parent,rows,key,label,onAdd,excluded=[],maxed=false){const w=el('div','home-config-pick'),q=el('input'),select=el('select');q.type='search';q.placeholder='제목·연도·저널 검색';q.setAttribute('aria-label','항목 검색');select.setAttribute('aria-label','상세 페이지 목록');const add=homeButton('+ 선택',()=>{if(select.value)onAdd(select.value)},maxed);function fill(){const term=normalize(q.value),current=select.value;select.replaceChildren();const placeholder=el('option','','목록에서 선택');placeholder.value='';select.append(placeholder);for(const r of rows){const id=String(key(r)),name=label(r);if(!id||excluded.map(String).includes(id)||!normalize(name).includes(term))continue;const o=el('option','',name);o.value=id;select.append(o)}if([...select.options].some(o=>o.value===current))select.value=current;add.disabled=maxed||!select.value}q.addEventListener('input',fill);select.addEventListener('change',()=>add.disabled=maxed||!select.value);w.append(q,select,add);parent.append(w);fill()}
 function homePaperLabel(p){return '#'+p.num+' · '+p.year+' · '+p.journal+' · '+p.title}
+function homeFeatureDate(p){return formatPaperDate(p.date||p.dateLabel||p.year)}
+function homeFeatureLink(p){try{const u=new URL(p.url);if(['http:','https:'].includes(u.protocol))return u.href}catch{}return adminPublicOrigin()+'/section.html?view=paper#paper-'+p.num}
+function homeFeatureSource(box,p){
+ const panel=el('section','home-feature-source'),dl=el('dl');panel.append(el('h4','','원본 논문 정보 · 자동 연동'),dl);
+ function add(label,value,render){const dd=el('dd');if(render)render(dd);else dd.textContent=String(value||'미등록');dl.append(el('dt','',label),dd)}
+ add('논문 제목','',dd=>renderTitle(dd,p));add('저자',p.authors);add('저널명',p.journal);add('IF',p.impact);add('출판일',homeFeatureDate(p));add('출판사',p.publisher);add('서지 정보',p.citation);add('원본 비고',p.note);
+ add('논문 링크','',dd=>{const a=el('a','','원문 또는 논문 목록 열기 ↗');a.href=homeFeatureLink(p);a.target='_blank';a.rel='noopener noreferrer';dd.append(a)});
+ panel.append(el('p','hint','논문 관리에서 수정한 원본 정보는 대표 연구 성과에도 자동으로 반영됩니다.'));box.append(panel)
+}
+function homeFeaturePreview(box,p,r,data){
+ const panel=el('section','home-feature-preview'),head=el('div','row'),lang=el('select'),img=el('img','preview-image'),meta=el('div','preview-meta'),title=el('div','preview-title'),authors=el('div','preview-authors'),note=el('p','preview-note'),a=el('a','','논문 보기 ↗');
+ for(const [v,label] of [['en','English'],['ko','한국어']]){const o=el('option','',label);o.value=v;lang.append(o)}lang.setAttribute('aria-label','미리보기 언어');head.append(el('h4','','메인페이지 표시 미리보기'),lang);img.alt='대표 연구 이미지';img.hidden=!data;if(data)img.src=previewAsset(data);
+ meta.textContent=[p.journal?(p.impact?p.journal+' (IF='+p.impact+')':p.journal):'',homeFeatureDate(p)].filter(Boolean).join(' · ');
+ let pos=0;const names=String(p.authors||'');for(const m of names.matchAll(/(?<![\p{L}\p{N}])(?:S\.?\s*[-‐‑‒–—−]?\s*J\.?\s*Hwang|Seong\s*[-‐‑‒–—−]?\s*Ju\s+Hwang|황\s*성\s*주)(?![\p{L}\p{N}])/giu)){authors.append(document.createTextNode(names.slice(pos,m.index)),el('strong','',m[0]));pos=m.index+m[0].length}authors.append(document.createTextNode(names.slice(pos)));authors.hidden=!names;
+ a.href=homeFeatureLink(p);a.target='_blank';a.rel='noopener noreferrer';panel.append(head,img,meta,title,authors,note,a);box.append(panel);
+ const refresh=()=>{const ko=lang.value==='ko',custom=ko?(r.titleKo.trim()||r.titleEn.trim()):r.titleEn.trim();if(custom)renderInline(title,custom);else renderTitle(title,p);const en=r.noteEn.trim(),kr=r.noteKo.trim(),value=ko?(kr||en||p.note||''):(en||kr||p.note||'');note.hidden=!value;renderInline(note,value);a.textContent=ko?'논문 보기 ↗':'Read publication ↗'};lang.addEventListener('change',refresh);refresh();return refresh
+}
 function homeNewsLabel(n){return (n.category==='highlight'?'[주요 소식] ':'[연구실 소식] ')+n.date+' · '+(n.ko||n.title)}
 function homeAlbumLabel(a){return a.date+' · '+(a.titleKo||a.titleEn||'앨범')}
 function loadHome(){if(!records)return;homeImages.clear();homeGalleryAlbum='';homeGalleryImage='';homeDraft=homeDefaults(records.professor.homepage||{});homeBaseline=JSON.stringify(homeDraft);$('stats').textContent='메인 페이지 표시 설정';$('homeFields').replaceChildren();renderHome()}
@@ -1561,7 +1592,7 @@ function renderHome(){
  if(!homeDraft)return;const root=$('homeFields'),opened=captureAccordionState(root);root.replaceChildren();renderHomeLogos(root);renderHomeContent(root);
  const orderBlock=homeBlock(root,'섹션 표시 및 순서','메인 배너 위치는 고정입니다. 소식과 최근 논문은 한 섹션 안에서 각각 표시 여부를 설정합니다.');
  homeDraft.order.forEach((key,i)=>{const row=homeRow(orderBlock,homeDraft.order,i,homeSectionNames[key],false);homeCheck(row,'표시',!homeDraft.hidden.includes(key),checked=>{homeDraft.hidden=homeDraft.hidden.filter(x=>x!==key);if(!checked)homeDraft.hidden.push(key)})});
- const feature=homeBlock(root,'대표 연구 성과','출판 완료 및 In press 논문 중 최대 3개를 선택합니다. 첫 번째 논문이 왼쪽 대표 영역에 표시됩니다. 전용 연구 이미지는 표지 이미지와 별도로 저장됩니다.');
+ const feature=homeBlock(root,'대표 연구 성과','출판 완료 및 In press 논문 중 최대 3개를 선택합니다. 첫 번째 논문이 왼쪽 대표 영역에 표시됩니다. 논문 정보는 원본과 자동 연동되며, 제목·설명만 필요에 따라 별도 지정할 수 있습니다. 전용 연구 이미지는 표지 이미지와 별도로 저장됩니다.');
  if(homeDraft.featured===null){feature.append(el('p','hint','현재: 기존 자동 표시(표지 이미지 등록 논문). 직접 설정을 시작하면 전용 이미지로 변경할 수 있습니다.'),homeButton('직접 선택 시작',()=>{homeDraft.featured=[];renderHome()}))}
  else{
   const rows=homeDraft.featured;
@@ -1571,11 +1602,16 @@ function renderHome(){
    const p=homePapers().find(x=>x.num===r.num),box=el('div','home-config-feature');box.dataset.editorLocation=(i===0?'대표 연구':'보조 연구 '+i)+(p?' · #'+p.num+' '+p.title:' · 원본 없음');feature.append(box);
    homeRow(box,rows,i,(i===0?'대표 연구 · ':'보조 연구 '+i+' · ')+(p?homePaperLabel(p):'원본 없음 #'+r.num));
    if(!p)box.append(el('p','home-config-warning','원본 논문이 삭제되었거나 출판 상태가 변경되었습니다. 제거 후 다시 선택하세요.'));
-   const img=el('img','home-config-preview');img.alt='메인 전용 연구 이미지 미리보기';const data=homeImages.get(r.image)?.data||safeCover(r.image);img.hidden=!data;if(data)img.src=previewAsset(data);box.append(img);
+   if(p)homeFeatureSource(box,p);
+   const data=homeImages.get(r.image)?.data||safeCover(r.image);
+   if(data){const img=el('img','home-config-preview');img.alt='메인 전용 연구 이미지 미리보기';img.src=previewAsset(data);box.append(img)}
    const file=el('input');file.type='file';file.accept='image/*';file.setAttribute('aria-label','메인 전용 연구 이미지');const lab=el('label','','메인 전용 이미지 *');lab.append(file);box.append(lab);
    file.addEventListener('change',async()=>{const f=file.files[0];if(!f||busy)return;setBusy(true);try{const data=await optimizeUpload(f,'facility'),path='covers/research-admin-'+crypto.randomUUID()+'.webp';homeImages.set(path,{path,data});r.image=path;notify('전용 WebP 이미지 준비 완료 · '+Math.ceil(imageByteLength(data)/1000)+'KB','success')}catch(e){notify(e.message,'error')}finally{setBusy(false);renderHome()}});
    if(r.image)box.append(homeButton('전용 이미지 연결 해제',()=>{r.image='';renderHome()}));else box.append(el('p','home-config-warning','전용 이미지를 업로드해야 저장할 수 있습니다.'));
-   const fields=el('div','fields');box.append(fields);homeInput(fields,'표시 제목 (영문, 선택)',r.titleEn,v=>r.titleEn=v);homeInput(fields,'표시 제목 (한글, 선택)',r.titleKo,v=>r.titleKo=v);homeInput(fields,'핵심 성과 설명 (영문, 선택)',r.noteEn,v=>r.noteEn=v,true);homeInput(fields,'핵심 성과 설명 (한글, 선택)',r.noteKo,v=>r.noteKo=v,true);
+   const overrides=el('details','home-feature-overrides'),fields=el('div','fields');overrides.open=!!(r.titleEn||r.titleKo||r.noteEn||r.noteKo);overrides.append(el('summary','','메인 전용 제목·성과 설명 설정 (선택)'),el('p','hint','비워 두면 원본 제목과 비고를 사용합니다. 한글 제목이 비어 있으면 영문 표시 제목 또는 원본 제목을 사용합니다. 설명을 한 언어만 작성하면 양쪽 언어에 표시됩니다.'),fields);box.append(overrides);
+   const refresh=p?homeFeaturePreview(box,p,r,data):()=>{};
+   for(const [key,label,area] of [['titleEn','표시 제목 (영문, 선택)',false],['titleKo','표시 제목 (한글, 선택)',false],['noteEn','핵심 성과 설명 (영문, 선택)',true],['noteKo','핵심 성과 설명 (한글, 선택)',true]])homeInput(fields,label,r[key],v=>{r[key]=v;refresh()},area);
+   overrides.append(homeButton('별도 입력 초기화 · 원본 연동으로 복귀',()=>{for(const key of ['titleEn','titleKo','noteEn','noteKo'])r[key]='';renderHome()}));
   });
  }
  for(const [key,title,source,id,label] of [['news','공지 및 소식',homeNews(),homeNewsKey,homeNewsLabel],['recent','최근 논문',homePapers(),p=>p.num,homePaperLabel]]){
