@@ -19,9 +19,9 @@ html[data-anml-language-init] #detail-title{visibility:hidden}
 <script src="seo.js?v=3"></script>
 <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-if(document.documentElement.lang==='ko'){const preload=document.createElement('link');preload.rel='preload';preload.as='font';preload.type='font/woff2';preload.crossOrigin='anonymous';preload.href='fonts/PretendardVariable.woff2';document.head.append(preload)}
+if(document.documentElement.lang==='ko'){for(const subset of [91,90,89]){const preload=document.createElement('link');preload.rel='preload';preload.as='font';preload.type='font/woff2';preload.crossOrigin='anonymous';preload.href='fonts/woff2-dynamic-subset/PretendardVariable.subset.'+subset+'.woff2';document.head.append(preload)}}
 </script>
-<link rel="stylesheet" href="fonts/site-fonts.css?v=2">
+<link rel="stylesheet" href="fonts/site-fonts.css?v=3">
 
 <style id="manrope-weight-refinement">
 /* Latin-only: preserve the existing CSS weight hierarchy and add 25 units to Manrope. */
