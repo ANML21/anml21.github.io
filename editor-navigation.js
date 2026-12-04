@@ -67,6 +67,9 @@
     all('.research-topic-subsection').forEach((n,i)=>{mark(n,key+':sub:'+(n.dataset.visualSub??i));bindFields(n,{title:':scope > h2',body:'.research-topic-subsection-body'})});
    }else{
     mark(q('.research-leader-heading'),'research:leader:overview');mark(q('.research-general-heading'),'research:general:overview');
+    const framework=q('.lab-framework');mark(framework,'research:general:framework');bindFields(framework,{kicker:'.defect-approach-kicker',title:':scope > h2',design:'.lab-framework-design .lab-framework-role',analysisRole:'.lab-framework-analysis .lab-framework-role',materials:'.lab-framework-design .lab-framework-name'});
+    const names=all('.lab-framework-app .lab-framework-name',framework||document);['storage','photo','electro'].forEach((key,i)=>field(names[i],key));
+    field(q('.lab-framework-analysis .lab-framework-name'),'analysis');
     for(const n of all('.research-leader-heading,.research-general-heading'))bindFields(n,{body:'.research-overview'});
     const panel=q('#research-panel-leader');if(panel){const overview=q('.research-leader-heading',panel),approach=Array.from(panel.children).find(n=>n.tagName==='SECTION'&&n!==overview&&!n.classList.contains('research-field-list'));if(approach)mark(approach,'research:leader:framework')}
     for(const n of all('.research-field-block[data-visual-target]'))bindFields(n,{title:'.research-field-heading h2 a',body:'.research-field-copy > p'});
