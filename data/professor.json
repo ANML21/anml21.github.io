@@ -776,8 +776,8 @@
       },
       "leader": {
         "overview": {
-          "en": "Defectronics explores the role of lattice defects in determining the properties and functions of materials. Our research brings together precision defect engineering, interfacial chemistry, external stimuli, chirality and radical chemistry to understand catalytic reactivity and selectivity, with a focus on heterogeneous catalysts for energy conversion.",
-          "ko": "디펙트로닉스(Defectronics)는 격자결함이 소재의 물성과 기능을 결정하는 원리를 탐구하는 연구 분야입니다. 격자결함의 정밀 제어를 계면화학, 외부자극, 카이랄성 및 라디칼 화학과 연계하여 촉매 반응성과 선택성의 기원을 연구하며, 특히 에너지 전환용 불균일 촉매에 주목합니다."
+          "en": "Defectronics is a new materials-development paradigm that achieves the design, synthesis, and functional optimization of high-efficiency catalytic materials through precise control of defect structures. By harnessing the synergistic interplay of precisely controlled lattice defects with hybridization, external stimuli, chirality, and radicals, we develop heterogeneous catalysts with high activity and selectivity. Through systematic, in-depth analysis of defect structures and investigation of their correlation with catalytic reactivity, we elucidate the mechanisms underlying enhanced catalytic performance.",
+          "ko": "디펙트로닉스(Defectronics)는 결함 구조 정밀제어를 통해 고효율 촉매 소재의 설계, 합성 및 기능성 최적화를 구현하는 신개념 소재 개발 패러다임입니다. 격자 결함의 정밀 제어와 혼성화, 외부자극, 카이랄성 및 라디칼과의 시너지 상호작용을 통해 고활성 및 고선택성 불균일 촉매를 개발하며, 체계적인 결함구조 정밀 분석 및 촉매 반응성과의 연관성 연구를 통해 촉매 성능 향상 메커니즘을 규명합니다."
         },
         "fields": [
           {
