@@ -589,6 +589,22 @@ html.scroll-reveal-enabled [data-scroll-reveal].is-visible{opacity:1;translate:0
 #home #recent-publications .item>small{color:#80334f}
 #home .publication-pi-author{font-weight:750;color:inherit}
 </style>
+<style id="featured-flexible-metadata">
+/* Optional metadata must not reserve space or leave orphan separators. */
+#home .featured-copy{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+#home .featured-copy>:is(h3,.featured-journal,.featured-authors,.featured-note,.featured-bibliography){margin:0;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#home .featured-copy h3{font-weight:700;line-height:1.45}
+#home .featured-copy .featured-journal{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;line-height:1.45}
+#home .featured-journal .featured-date{color:#485d70;font-weight:500}
+#home .featured-bibliography{display:flex;flex-wrap:wrap;gap:3px 10px;color:#485d70;font-size:var(--site-size-meta);line-height:1.5}
+#home .featured-copy .featured-read{display:inline-block;margin-top:2px}
+#home .featured-paper.no-featured-image{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-content:start}
+#home .featured-paper{align-content:start}
+@media(min-width:821px){
+ #home .featured-paper:first-child:not(.no-featured-image){grid-template-rows:auto auto;align-content:start}
+ #home .featured-paper:first-child .featured-image{height:clamp(245px,24vw,340px);min-height:0}
+}
+</style>
 <style id="home-news-category-display">
 #home .home-news-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 9px;margin-bottom:5px}
 #home .home-updates .item .home-news-meta>small,#home .home-news-meta>.home-news-highlight{display:inline-block;margin:0;padding:0;font-size:var(--site-size-meta);line-height:1.4;vertical-align:baseline}
@@ -814,6 +830,16 @@ const recent=listFor(latestPapers,homeConfig.recent,p=>p.num),notices=selectHome
 renderList(document.getElementById('recent-publications'),recent,'paper');
 renderList(document.getElementById('recent-news'),notices,'news');
 document.getElementById('home-paper-count').textContent=papers.filter(p=>p.status==='published').length.toLocaleString('en-US');
+// Each metadata group is built from available values; missing groups create no element.
+function featuredMetadata(p,show=()=>true){
+ const value=k=>show(k)?String(p[k]??'').trim():'';
+ const journal=value('journal'),impact=value('impact'),date=show('date')?String(p.date||p.dateLabel||p.year||'').replace(/[-/]/g,'.').trim():'';
+ const line=make('div','featured-journal');
+ const name=[journal,impact?(journal?'(IF='+impact+')':'IF='+impact):''].filter(Boolean).join(' ');
+ if(name)line.append(make('span','featured-journal-name',name));
+ if(date)line.append(make('span','featured-date',date));
+ return line.childElementCount?line:null;
+}
 const target=document.getElementById('home-featured-papers');
 const picks=Array.isArray(homeConfig.featured)?homeConfig.featured.slice(0,3).map(c=>({c,p:latestPapers.find(p=>p.num===c.num)})).filter(x=>x.p):latestPapers.filter(p=>safeImage(p.cover)).slice(0,3).map(p=>({p,c:{image:p.cover}}));
 target.replaceChildren();
@@ -829,10 +855,10 @@ for(const {p,c} of picks){
   img.src=c.image;imageLink.append(img);card.append(imageLink);
   if(img.complete&&img.naturalWidth>0)classify();
  }else card.classList.add('no-featured-image');
- const copy=make('div','featured-copy'),journal=make('p','featured-journal',[p.journal?(p.impact?p.journal+' (IF='+p.impact+')':p.journal):null,String(p.date||p.dateLabel||p.year||'').replace(/[-/]/g,'.')].filter(Boolean).join(' · ')),title=make('h3'),titleLink=paperLink(p);
+ const copy=make('div','featured-copy'),journal=featuredMetadata(p),title=make('h3'),titleLink=paperLink(p);
  const titleEn=String(c.titleEn||'').trim(),titleKo=String(c.titleKo||'').trim();
  if(titleEn||titleKo){const original=make('span');ANMLContent.renderTitle(original,p);const source=original.innerHTML;titleLink.dataset.en=titleEn||source;titleLink.dataset.ko=titleKo||titleEn||source;renderInline(titleLink,document.documentElement.lang==='ko'?titleLink.dataset.ko:titleLink.dataset.en)}else ANMLContent.renderTitle(titleLink,p);
- title.append(titleLink);copy.append(journal,title);const authors=homePaperAuthors(p,'featured-authors');if(authors)copy.append(authors);
+ title.append(titleLink);if(journal)copy.append(journal);copy.append(title);const authors=homePaperAuthors(p,'featured-authors');if(authors)copy.append(authors);
  const noteEn=String(c.noteEn||'').trim(),noteKo=String(c.noteKo||'').trim(),sourceNote=String(p.note||'').trim();
  if(noteEn||noteKo||sourceNote)copy.append(bilingual('p','featured-note',noteEn||noteKo||sourceNote,noteKo||noteEn||sourceNote));
  const more=paperLink(p,'featured-read');more.textContent='Read publication ↗';more.dataset.ko='논문 보기 ↗';copy.append(more);card.append(copy);target.append(card)
