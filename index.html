@@ -600,9 +600,8 @@ html.scroll-reveal-enabled [data-scroll-reveal].is-visible{opacity:1;translate:0
 </style>
 <script id="hero-first-visit-init">
 (()=> {
- const root=document.documentElement,key='anml21-hero-intro-v1';
- if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||performance.getEntriesByType('navigation')[0]?.type==='reload')return;
- try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){}
+ const root=document.documentElement;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
  root.classList.add('hero-intro-pending');
  let timer;
  const start=()=>{if(!root.classList.contains('hero-intro-pending'))return;clearTimeout(timer);root.classList.replace('hero-intro-pending','hero-intro-playing');setTimeout(()=>root.classList.remove('hero-intro-playing'),1550)};
