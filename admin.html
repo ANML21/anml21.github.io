@@ -43,7 +43,7 @@ sup{top:-.43em}
 .reorder-chevron{display:inline-grid;place-items:center;min-width:32px;min-height:31px;vertical-align:middle;padding:7px 10px!important}.reorder-chevron::before{content:"";display:block;width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(-45deg);margin-top:4px}.reorder-chevron.chevron-down::before{transform:rotate(135deg);margin-top:0;margin-bottom:4px}.home-gallery-picker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;margin:12px 0}.home-gallery-picker .home-config-preview{margin:0;width:150px;height:100px}.home-gallery-picker>button{justify-self:start;align-self:center}.home-gallery-thumb{width:72px;height:52px;object-fit:contain;background:#f3f6f9;flex-shrink:0}@media(max-width:600px){.home-gallery-picker{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><div><h1>ANML21 · Admin</h1><small>Website content management</small></div><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">연구실 홈페이지 ↗</a></header>
-<main class="wrap"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><div id="siteSaveProgress" class="site-save-progress" hidden><div class="maintenance-progress-head"><strong id="siteSaveTitle">저장 진행 상황</strong><button id="siteSaveDismiss" type="button" hidden>닫기</button></div><div id="siteSaveStep" role="status" aria-live="polite"></div><progress id="siteSaveBar" max="1" value="0" aria-label="완료된 저장 단계"></progress><div class="maintenance-progress-head"><small id="siteSaveCount"></small><small id="siteSaveElapsed"></small></div></div>
+<main class="wrap"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section id="deployProgress" class="site-save-progress" hidden aria-label="홈페이지 배포 상태"><div class="maintenance-progress-head"><strong id="deployTitle">GitHub Pages 배포 상태</strong><button id="deployDismiss" type="button">닫기</button></div><p id="deployMessage" role="status" aria-live="polite" style="margin:8px 0"></p><div class="row"><small id="deployMeta" class="muted"></small><button id="deployRefresh" type="button">상태 새로고침</button><a id="deployActions" href="https://github.com/ANML21/anml21.github.io/actions" target="_blank" rel="noopener noreferrer">GitHub 배포 이력 ↗</a><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">공개 홈페이지 ↗</a></div></section><div id="siteSaveProgress" class="site-save-progress" hidden><div class="maintenance-progress-head"><strong id="siteSaveTitle">저장 진행 상황</strong><button id="siteSaveDismiss" type="button" hidden>닫기</button></div><div id="siteSaveStep" role="status" aria-live="polite"></div><progress id="siteSaveBar" max="1" value="0" aria-label="완료된 저장 단계"></progress><div class="maintenance-progress-head"><small id="siteSaveCount"></small><small id="siteSaveElapsed"></small></div></div>
 <section id="login" class="panel login">
   <h2>관리자 로그인</h2>
   <p>등록된 홈페이지 관리자 또는 저장소 관리자 계정으로 로그인하세요.</p>
@@ -188,7 +188,88 @@ titleEditor.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()
 titleEditor.addEventListener('paste',e=>{e.preventDefault();if(busy)return;document.execCommand('insertText',false,(e.clipboardData?.getData('text/plain')||'').replace(/[\r\n\t]+/g,' '));markDoiManual('title')});
 titleEditor.addEventListener('drop',e=>e.preventDefault());
 
-function notify(message,type='',commit=''){const n=$('notice');n.hidden=!message;n.className='notice'+(type?' '+type:'');n.textContent=message;if(commit){const a=el('a','','커밋 확인 ↗');a.href='https://github.com/'+repo+'/commit/'+commit;a.target='_blank';a.rel='noopener noreferrer';n.append(a)}}
+
+let deployWatch=null,deployTimer=null,deployRequest=null;
+const deployStorageKey='anml21-pages-pending-v1';
+function isCommitSHA(value){return typeof value==='string'&&/^[a-f0-9]{40}$/i.test(value)}
+function deployRemember(){try{if(deployWatch)sessionStorage.setItem(deployStorageKey,JSON.stringify({sha:deployWatch.sha,started:deployWatch.started}));else sessionStorage.removeItem(deployStorageKey)}catch{}}
+function stopDeployWatch(){clearTimeout(deployTimer);deployTimer=null;deployRequest?.abort();deployRequest=null}
+function deployShow(title,message,state='running',url=''){
+ $('deployProgress').hidden=false;$('deployProgress').dataset.state=state;$('deployTitle').textContent=title;$('deployMessage').textContent=message;
+ $('deployMeta').textContent='커밋 '+deployWatch.sha.slice(0,8)+' · 확인 '+new Date().toLocaleTimeString('ko-KR');
+ $('deployActions').href=typeof url==='string'&&/^https:\/\/github\.com\/ANML21\/anml21\.github\.io\/actions\/runs\/\d+$/.test(url)?url:'https://github.com/'+repo+'/actions';
+}
+function trackDeploy(sha,started=Date.now()){
+ if(!isCommitSHA(sha))return;
+ if(deployWatch?.sha===sha)return;
+ stopDeployWatch();deployWatch={sha,started,attempts:0,comparisons:new Map()};deployRemember();
+ deployShow('GitHub 저장 완료 · 배포 확인 중','저장된 커밋의 GitHub Pages 배포를 확인합니다.');
+ checkDeploy();
+}
+async function checkDeploy(manual=false){
+ const watch=deployWatch;if(!watch||deployRequest)return;
+ clearTimeout(deployTimer);deployTimer=null;
+ if(manual)watch.attempts=0;
+ const controller=new AbortController();deployRequest=controller;
+ const timeout=setTimeout(()=>controller.abort(),12000);let nextDelay=30000,terminal=false;
+ async function api(path){
+  const res=await fetch('https://api.github.com/repos/'+repo+path,{headers:{Accept:'application/vnd.github+json'},cache:'no-cache',credentials:'omit',signal:controller.signal});
+  if(!res.ok){if(res.status===403||res.status===429)throw Error('GitHub API 조회 한도 또는 접근 제한');throw Error('GitHub API HTTP '+res.status)}
+  return res.json()
+ }
+ async function includesCommit(sha){
+  if(!isCommitSHA(sha))return false;if(sha===watch.sha)return true;
+  if(watch.comparisons.has(sha))return watch.comparisons.get(sha);
+  const data=await api('/compare/'+watch.sha+'...'+sha);
+  const included=data.status==='ahead'||data.status==='identical';
+  watch.comparisons.set(sha,included);return included
+ }
+ try{
+  watch.attempts++;
+  const data=await api('/actions/runs?branch=main&per_page=20');
+  if(!Array.isArray(data.workflow_runs))throw Error('배포 이력 응답을 확인할 수 없음');
+  const runs=data.workflow_runs.filter(r=>String(r.name||'').toLowerCase()==='pages build and deployment'||/(?:^|\/)pages-build-deployment(?:\.ya?ml)?$/i.test(String(r.path||''))).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+  if(deployWatch!==watch)return;
+  const exact=runs.find(r=>r.head_sha===watch.sha);
+  let chosen=exact;
+  // Pages can coalesce multiple pushes. Check a later successful deployment's actual ancestry.
+  const successful=runs.find(r=>r.status==='completed'&&r.conclusion==='success');
+  if(successful&&successful.head_sha!==watch.sha&&(!exact||exact.status!=='completed'||exact.conclusion!=='success')&&(!exact||String(successful.created_at)>=String(exact.created_at))){
+   if(await includesCommit(successful.head_sha))chosen=successful;
+  }
+  if(!chosen){
+   const newest=runs[0];
+   if(newest&&newest!==successful&&await includesCommit(newest.head_sha))chosen=newest;
+  }
+  if(deployWatch!==watch)return;
+  if(chosen?.status==='completed'&&chosen.conclusion==='success'){
+   terminal=true;deployShow('GitHub Pages 배포 완료','저장한 커밋이 포함된 Pages 배포가 성공했습니다. 공개 페이지에서 캐시 때문에 이전 화면이 잠시 보일 수 있습니다.','done',chosen.html_url);
+  }else if(chosen?.status==='completed'){
+   terminal=true;deployShow('GitHub Pages 배포 확인 필요','저장은 완료되었으나 배포 결과가 '+String(chosen.conclusion||'unknown')+'입니다. 배포 이력을 확인하거나 상태를 다시 조회하세요.','error',chosen.html_url);
+  }else if(chosen){
+   deployShow(chosen.status==='in_progress'?'GitHub Pages 배포 진행 중':'GitHub Pages 배포 대기 중','GitHub 저장 완료 · 배포 성공 여부를 자동 확인하고 있습니다.','running',chosen.html_url);
+  }else{
+   deployShow('GitHub 저장 완료 · 배포 대기 중','이 커밋을 포함하는 Pages 실행 기록이 아직 확인되지 않았습니다. 배포가 시작되면 상태를 갱신합니다.');
+  }
+ }catch(e){
+  if(deployWatch!==watch)return;
+  nextDelay=60000;
+  deployShow('GitHub 저장 완료 · 배포 상태 확인 불가',controller.signal.aborted?'조회 시간이 초과되었습니다. 다시 확인합니다.':String(e.message)+' · 자동으로 다시 조회합니다.','running');
+ }finally{
+  clearTimeout(timeout);
+  if(deployRequest===controller)deployRequest=null;
+  if(deployWatch===watch){
+   if(terminal){try{sessionStorage.removeItem(deployStorageKey)}catch{}}
+   else if(watch.attempts<30){deployTimer=setTimeout(checkDeploy,nextDelay)}
+   else{deployShow('GitHub 저장 완료 · 자동 확인 종료','배포 완료 여부를 아직 확인하지 못했습니다. 상태 새로고침 또는 GitHub 배포 이력을 이용하세요.','running')}
+  }
+ }
+}
+$('deployRefresh').addEventListener('click',()=>checkDeploy(true));
+$('deployDismiss').addEventListener('click',()=>{stopDeployWatch();deployWatch=null;deployRemember();$('deployProgress').hidden=true});
+function resumeDeploymentCheck(){try{const item=JSON.parse(sessionStorage.getItem(deployStorageKey)||'null');if(item&&isCommitSHA(item.sha))trackDeploy(item.sha,Number(item.started)||Date.now())}catch{}}
+
+function notify(message,type='',commit=''){const n=$('notice');n.hidden=!message;n.className='notice'+(type?' '+type:'');n.textContent=message;if(commit){const a=el('a','','커밋 확인 ↗');a.href='https://github.com/'+repo+'/commit/'+commit;a.target='_blank';a.rel='noopener noreferrer';n.append(a);trackDeploy(commit)}}
 function setBusy(value){busy=value;$('boardPhotoDrop').setAttribute('aria-disabled',String(value));if(value)$('boardPhotoDrop').classList.remove('drag-active');for(const id of ['reload','activateSplit','logout','add','query','filter','tabPaper','tabNews','tabMembers','tabAlumni','tabPI','tabArchive','tabGallery','tabSeminars','tabLectures','tabHome','tabIntro','tabResearch','tabFacilities','tabSystem','boardSearch','boardAdd','extraAdd','extraQuery','extraFilter'])$(id).disabled=value;$('editor').disabled=value;$('extraEditor').disabled=value;$('piLayout').disabled=value;$('archiveLayout').disabled=value;$('boardLayout').disabled=value;$('weeklyLayout').disabled=value;$('lectureLayout').disabled=value;$('sitePageLayout').disabled=value;$('homeLayout').disabled=value;$('systemLayout').disabled=value;titleEditor.contentEditable=String(!value);if($('arc-title'))$('arc-title').contentEditable=String(!value);for(const id of ['list','extraList'])$(id).style.pointerEvents=value?'none':'';}
 async function gh(path,method='GET',body){const res=await fetch('/api'+path,{method,headers:{Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',redirect:'error'});let data;try{data=await res.json()}catch{data={}}if(!res.ok){throw Error('GitHub '+res.status+': '+(data.message||res.statusText))}return data}
 function decode(b64){return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
@@ -1300,6 +1381,7 @@ $('equalContribution').addEventListener('click',()=>{
   $('workspace').hidden=false;
   notify('GitHub 로그인 완료: '+user.login+(user.role==='owner'?' · 저장소 관리자':user.role==='editor'?' · 콘텐츠 관리자':''),'success');
   renderList();
+  resumeDeploymentCheck();
  }catch(error){
   notify(error.message,'error');
  }finally{
