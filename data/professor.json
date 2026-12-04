@@ -383,7 +383,7 @@
   },
   "interests": {
     "en": "2D nanosheets, graphene, 1D nanowires, nanohybrids; electrodes for Li/Na/Mg-ion, Li–S and Li/Zn–air batteries and supercapacitors; photocatalysts, electrocatalysts; mesoporous adsorbents for recovering greenhouse gases; high-Tc superconductors; advanced spectroscopic analysis of nanomaterials.",
-    "ko": "2차원 나노시트, 그래핀, 1차원 나노와이어, 나노혼성체; 리튬·나트륨·마그네슘 이온전지, 리튬–황 및 리튬·아연–공기 전지와 슈퍼커패시터용 전극; 광촉매 및 전기화학 촉매; 온실가스 회수용 메조다공성 흡착제; 고온 초전도체; 나노소재 첨단 분광 분석."
+    "ko": "2차원 나노시트, 그래핀, 1차원 나노와이어, 나노혼성체; 리튬·나트륨·마그네슘 이온전지, 리튬–황 및 리튬·아연–공기 전지와 슈퍼커패시터용 전극; 광촉매 및 전기화학 촉매; 온실가스 회수용 mesoporous 흡착제; 고온 초전도체; 나노소재 첨단 분광 분석."
   },
   "stats": [
     {
@@ -466,7 +466,7 @@
           "en": "Structure–property relationships",
           "ko": "구조–물성 상관관계 규명",
           "bodyEn": "We investigate the relationships among local atomic structure, chemical bonding, electronic structure and material functionality through advanced spectroscopic and structural analyses, including X-ray absorption spectroscopy (XAS), X-ray diffraction and pair distribution function (PDF) analysis, Rietveld refinement and electron microscopy. By combining in-situ and operando analyses with theoretical calculations, we aim to understand dynamic active-site evolution and establish mechanistically grounded design principles for high-performance energy materials.",
-          "bodyKo": "X선 흡수분광법(XAS), X선 회절 및 원자쌍 분포함수(PDF) 분석, 리트벨트 구조분석법, 전자현미경 분석법 등 첨단 분석기법을 활용하여 국소 원자구조, 화학결합, 전자구조와 소재 기능성 간의 상관관계를 규명합니다. In-situ 및 operando 분석과 이론계산을 연계하여 작동 중 활성점의 구조 변화를 이해하고, 메커니즘에 기반한 고성능 에너지 소재 설계 원리를 확립하고자 합니다."
+          "bodyKo": "X선 흡수분광법(XAS), X선 회절 및 PDF (pair distribution function) analysis, Rietveld refinement, 전자현미경 분석법 등 첨단 분석기법을 활용하여 국소 원자구조, 화학결합, 전자구조와 소재 기능성 간의 상관관계를 규명합니다. In-situ 및 operando 분석과 이론계산을 연계하여 작동 중 활성점의 구조 변화를 이해하고, 메커니즘에 기반한 고성능 에너지 소재 설계 원리를 확립하고자 합니다."
         }
       ],
       "program": {
@@ -494,7 +494,7 @@
           "ko": "기능성 나노소재",
           "img": "covers/research-admin-4c5a13ca-5bdd-4af7-9b18-e6ee5251cd5d.webp",
           "enText": "We design and synthesize low-dimensional inorganic nanostructures, including quantum dots, nanowires, nanotubes and atomically thin nanosheets. Soft-chemical approaches enable control of composition, crystal structure, morphology and lattice defects. These nanostructures serve as versatile building blocks for functional nanohybrids with tailored interfacial bonding and electronic coupling.\n\nAn important question in this research is how the composition and structure of individual nanosheets affect the properties of their assembled hybrids. We investigate lattice defects, stacking configurations and interfacial bonding as distinct design parameters, rather than treating the nanostructure simply as a high-surface-area support.\n\nRepresentative studies include lattice and stacking engineering of layered double hydroxide nanosheets, multilayer conductive hybrid nanosheets, and atomically thin holey MoN–Mo₅N₆ composites. These studies provide different approaches to controlling local structure and combining complementary functions in inorganic nanohybrids.",
-          "koText": "양자점, 나노와이어·나노튜브 및 원자층 두께의 나노시트 등 저차원 무기 나노소재를 설계하고 합성합니다. 연화학적 합성법을 통해 조성, 결정구조, 형태 및 격자결함을 제어하며, 이를 빌딩블록으로 활용하여 계면 화학결합과 전자 커플링이 조절된 기능성 나노혼성체를 개발합니다.\n\n개별 나노시트의 조성과 구조가 나노혼성체의 물성을 어떻게 결정하는지 규명하는 것이 주요 연구 목표입니다. 나노구조체를 단순한 고비표면적 지지체로 활용하는 데 그치지 않고, 격자결함, 적층 구조 및 계면 화학결합을 독립적인 소재 설계 인자로 다룹니다.\n\n대표 연구로는 층상이중수산화물 나노시트의 격자 및 적층 구조 제어, 다층 전도성 혼성 나노시트 개발, 원자층 두께의 다공성 MoN–Mo₅N₆ 복합 나노시트 합성이 있습니다. 이를 통해 국소구조를 제어하고 서로 다른 무기 나노소재의 기능을 결합하는 방법을 연구합니다.",
+          "koText": "양자점, 나노와이어·나노튜브 및 원자층 두께의 나노시트 등 저차원 무기 나노소재를 설계하고 합성합니다. soft-chemical 합성법을 통해 조성, 결정구조, 형태 및 격자결함을 제어하며, 이를 빌딩블록으로 활용하여 계면 화학결합과 전자 커플링이 조절된 기능성 나노혼성체를 개발합니다.\n\n개별 나노시트의 조성과 구조가 나노혼성체의 물성을 어떻게 결정하는지 규명하는 것이 주요 연구 목표입니다. 나노구조체를 단순한 고비표면적 지지체로 활용하는 데 그치지 않고, 격자결함, 적층 구조 및 계면 화학결합을 독립적인 소재 설계 인자로 다룹니다.\n\n대표 연구로는 layered double hydroxide (LDH) 나노시트의 격자 및 적층 구조 제어, 다층 전도성 혼성 나노시트 개발, 원자층 두께의 다공성 MoN–Mo₅N₆ 복합 나노시트 합성이 있습니다. 이를 통해 국소구조를 제어하고 서로 다른 무기 나노소재의 기능을 결합하는 방법을 연구합니다.",
           "frameworkRole": "materials",
           "topicId": "materials",
           "summaryEn": "Low-dimensional inorganic nanostructures and nanosheet-based functional hybrids.",
@@ -558,7 +558,7 @@
           "ko": "첨단 소재 분석",
           "img": "covers/research-admin-b090629c-3097-4156-a017-7c7804522ac1.webp",
           "enText": "We investigate local atomic arrangements, chemical bonding and electronic structure using XANES/EXAFS, XRD–PDF analysis, Rietveld refinement, Raman spectroscopy, EPR and electron microscopy. In-situ and operando analysis combined with theoretical calculations helps elucidate structure–property relationships and reaction mechanisms.\n\nCharacterization is used to relate material design to function at several length scales. Average crystallographic information is complemented by local structural and spectroscopic analysis, allowing us to examine coordination environments and chemical states that may not be apparent from diffraction alone. Measurements under operating conditions are particularly important for identifying changes during electrochemical and photocatalytic reactions.\n\nExamples include studies of structural and morphological factors governing MoS₂ electrocatalysis, pH-dependent oxygen evolution in disordered RuO₂ nanosheets, and defect-assisted changes in the operating mechanism of TiN–LDH nanohybrids. The aim is to identify relevant structural descriptors and reaction pathways that can guide subsequent materials design.",
-          "koText": "XANES/EXAFS, XRD–PDF 분석, 리트벨트 구조분석, Raman 분광법, EPR 및 전자현미경을 활용하여 국소 원자 배열, 화학결합 및 전자구조를 규명합니다. In-situ·operando 분석과 이론계산을 연계하여 구조–물성 상관관계 및 작동 메커니즘을 이해합니다.\n\n평균 결정구조 분석과 국소구조 및 분광 분석을 상호 보완적으로 활용하여 소재 설계와 기능을 다양한 길이 척도에서 연결합니다. 회절 분석만으로 파악하기 어려운 배위환경과 화학적 상태를 규명하며, 실제 반응 조건에서의 분석을 통해 전기화학·광촉매 반응 중 소재에 발생하는 변화를 탐구합니다.\n\nMoS₂ 전기화학 촉매 활성의 구조적·형태적 결정 인자, 무질서도가 높은 RuO₂ 나노시트의 pH 의존적 산소발생반응, TiN–LDH 나노혼성체의 결함에 따른 작동 메커니즘 변화가 대표적인 연구 대상입니다. 구조적 지표와 반응 경로를 규명하여 후속 소재 설계에 활용하는 것을 목표로 합니다.",
+          "koText": "XANES/EXAFS, XRD–PDF 분석, Rietveld refinement, Raman 분광법, EPR 및 전자현미경을 활용하여 국소 원자 배열, 화학결합 및 전자구조를 규명합니다. In-situ·operando 분석과 이론계산을 연계하여 구조–물성 상관관계 및 작동 메커니즘을 이해합니다.\n\n평균 결정구조 분석과 국소구조 및 분광 분석을 상호 보완적으로 활용하여 소재 설계와 기능을 다양한 길이 척도에서 연결합니다. 회절 분석만으로 파악하기 어려운 배위환경과 화학적 상태를 규명하며, 실제 반응 조건에서의 분석을 통해 전기화학·광촉매 반응 중 소재에 발생하는 변화를 탐구합니다.\n\nMoS₂ 전기화학 촉매 활성의 구조적·형태적 결정 인자, 무질서도가 높은 RuO₂ 나노시트의 pH 의존적 산소발생반응, TiN–LDH 나노혼성체의 결함에 따른 작동 메커니즘 변화가 대표적인 연구 대상입니다. 구조적 지표와 반응 경로를 규명하여 후속 소재 설계에 활용하는 것을 목표로 합니다.",
           "frameworkRole": "analysis",
           "topicId": "analysis",
           "summaryEn": "Local structure and electronic structure analysis to elucidate reaction mechanisms.",
@@ -624,7 +624,7 @@
             "en": "Lattice Defects",
             "ko": "격자결함",
             "enText": "Atomically thin inorganic nanosheets and other low-dimensional nanomaterials offer a platform for investigating Schottky, Frenkel and interstitial defects. We study how defect type, ionic species, concentration and dimensionality (0D–3D) influence local coordination, electronic structure and catalytic reactivity.\n\nRather than assuming that increasing defect concentration is always beneficial, this research examines the role of defect identity, distribution and local structural distortion. Low-dimensional materials allow us to relate these variables to coordination chemistry and surface reactivity. Previous studies of layered double hydroxide nanosheets and soft-chemically modified MoS₂ provide a basis for distinguishing structural and defect-related contributions to catalytic function.",
-            "koText": "원자층 두께의 무기 나노시트와 저차원 나노소재를 기반으로 Schottky, Frenkel 및 침입형 결함을 연구합니다. 결함의 종류, 이온종, 농도 및 차원(0D–3D)에 따른 국소 배위환경, 전자구조 및 촉매 반응성의 변화를 탐구합니다.\n\n결함 농도를 단순히 증가시키기보다 결함의 종류, 공간적 분포 및 국소 구조 왜곡이 각각 수행하는 역할을 규명하는 데 초점을 둡니다. 저차원 소재의 구조적 특성을 활용하여 이러한 인자를 배위화학 및 표면 반응성과 연계합니다. 층상이중수산화물 나노시트의 격자·적층 제어와 MoS₂의 연화학적 구조 제어 연구는 구조 및 결함의 기여를 구분하기 위한 기반이 됩니다.",
+            "koText": "원자층 두께의 무기 나노시트와 저차원 나노소재를 기반으로 Schottky defect, Frenkel defect 및 interstitial defect을 연구합니다. 결함의 종류, 이온종, 농도 및 차원(0D–3D)에 따른 국소 배위환경, 전자구조 및 촉매 반응성의 변화를 탐구합니다.\n\n결함 농도를 단순히 증가시키기보다 결함의 종류, 공간적 분포 및 국소 구조 왜곡이 각각 수행하는 역할을 규명하는 데 초점을 둡니다. 저차원 소재의 구조적 특성을 활용하여 이러한 인자를 배위화학 및 표면 반응성과 연계합니다. layered double hydroxide (LDH) 나노시트의 격자·적층 제어와 MoS₂의 soft-chemical 구조 제어 연구는 구조 및 결함의 기여를 구분하기 위한 기반이 됩니다.",
             "img": "",
             "topicId": "lattice-defects",
             "summaryEn": "Defect type, concentration and dimensionality in low-dimensional materials.",
@@ -638,7 +638,7 @@
             "en": "Defects & Hybrid Interfaces",
             "ko": "결함과 혼성계면",
             "enText": "Lattice defects provide sites for interfacial coordination and electronic coupling among inorganic nanostructures, single atoms and nanoclusters. We investigate how these interactions affect catalytic activity and structural stability.\n\nThe central question is how lattice defects mediate chemical bonding and electronic interactions at heterogeneous interfaces. We consider the coordination environment of interfacial sites and the structural compatibility of the interacting components. Related studies of TiN–LDH nanohybrids and Ru electrocatalysts formed by exsolution explore defect-assisted interfacial coupling and local catalyst environments.",
-            "koText": "격자결함은 무기 나노구조체, 단일원자 및 나노클러스터 사이의 계면 배위결합과 전자 커플링에 관여합니다. 이러한 상호작용이 촉매 활성과 구조 안정성에 미치는 영향을 연구합니다.\n\n핵심 연구 질문은 격자결함이 서로 다른 소재 사이의 계면 화학결합과 전자적 상호작용을 어떻게 매개하는가입니다. 계면 활성점의 배위환경과 구성 소재 사이의 구조적 정합성을 함께 고려합니다. TiN–LDH 나노혼성체 및 엑솔루션 기반 Ru 전기화학 촉매 연구는 결함에 의한 계면 커플링과 국소 촉매 환경을 탐구하는 관련 연구입니다.",
+            "koText": "격자결함은 무기 나노구조체, 단일원자 및 나노클러스터 사이의 계면 배위결합과 전자 커플링에 관여합니다. 이러한 상호작용이 촉매 활성과 구조 안정성에 미치는 영향을 연구합니다.\n\n핵심 연구 질문은 격자결함이 서로 다른 소재 사이의 계면 화학결합과 전자적 상호작용을 어떻게 매개하는가입니다. 계면 활성점의 배위환경과 구성 소재 사이의 구조적 정합성을 함께 고려합니다. TiN–LDH 나노혼성체 및 exsolution 기반 Ru 전기화학 촉매 연구는 결함에 의한 계면 커플링과 국소 촉매 환경을 탐구하는 관련 연구입니다.",
             "img": "",
             "topicId": "hybrid-interfaces",
             "summaryEn": "Interfacial coordination and electronic coupling at lattice defects.",
@@ -663,7 +663,7 @@
             "en": "Chirality & Spin Selectivity",
             "ko": "카이랄성과 스핀 선택성",
             "enText": "Chiral components coupled with defect-engineered nanomaterials provide a platform for exploring chiral-induced spin selectivity (CISS). Our research examines the relationship between spin-selective charge transport and catalytic reaction selectivity.\n\nThe relationship between spin polarization and reaction pathways is investigated in the context of defect-engineered catalytic materials. We aim to clarify how chiral components, interfacial interactions and the local structure of active sites influence spin-dependent electron transfer. Chiral-anion-intercalated NiFe layered double hydroxides for water oxidation constitute a representative related study.",
-            "koText": "격자결함이 제어된 나노소재와 카이랄성의 결합을 기반으로 카이랄 유도 스핀 선택성(CISS)을 탐구합니다. 스핀 선택적 전하 수송과 촉매 반응 선택성의 상관관계를 연구합니다.\n\n격자결함이 제어된 촉매 소재에서 스핀 분극과 반응 경로의 상관관계를 연구합니다. 카이랄 성분, 계면 상호작용 및 활성점의 국소구조가 스핀 의존적 전자전달에 미치는 영향을 규명하는 것이 목표입니다. 물 산화를 위한 카이랄 음이온 삽입형 NiFe 층상이중수산화물 연구가 관련 대표 사례입니다.",
+            "koText": "격자결함이 제어된 나노소재와 카이랄성의 결합을 기반으로 카이랄 유도 스핀 선택성(CISS)을 탐구합니다. 스핀 선택적 전하 수송과 촉매 반응 선택성의 상관관계를 연구합니다.\n\n격자결함이 제어된 촉매 소재에서 스핀 분극과 반응 경로의 상관관계를 연구합니다. 카이랄 성분, 계면 상호작용 및 활성점의 국소구조가 스핀 의존적 전자전달에 미치는 영향을 규명하는 것이 목표입니다. 물 산화를 위한 카이랄 음이온 삽입형 NiFe layered double hydroxide (LDH) 연구가 관련 대표 사례입니다.",
             "img": "",
             "topicId": "chirality-spin",
             "summaryEn": "Spin-selective charge transport and catalytic selectivity.",
@@ -706,7 +706,7 @@
         {
           "id": 1,
           "en": "Gas Chromatograph (GC)",
-          "ko": "가스크로마토그래프 (GC)",
+          "ko": "Gas Chromatograph (GC)",
           "original": "[GC]",
           "spec": [
             "GC-2014",
@@ -717,7 +717,7 @@
         {
           "id": 2,
           "en": "HPLC",
-          "ko": "고성능 액체크로마토그래프 (HPLC)",
+          "ko": "HPLC",
           "original": "[HPLC]",
           "spec": [
             "YL9100",
@@ -728,7 +728,7 @@
         {
           "id": 3,
           "en": "Glove Box",
-          "ko": "글러브박스",
+          "ko": "Glove Box",
           "original": "[Glove Box2]",
           "spec": [
             "Aldrich"
@@ -738,7 +738,7 @@
         {
           "id": 4,
           "en": "Glove Box",
-          "ko": "글러브박스",
+          "ko": "Glove Box",
           "original": "[Glove Box]",
           "spec": [
             "Kk-011AS",
@@ -749,7 +749,7 @@
         {
           "id": 5,
           "en": "Liquid & Solid UV–Vis Spectrophotometer",
-          "ko": "액상·고상 자외선–가시광 분광광도계",
+          "ko": "Liquid & Solid UV–Vis Spectrophotometer",
           "original": "[Liquid & Solid UV/Vis]",
           "spec": [
             "V-760",
@@ -793,7 +793,7 @@
         {
           "id": 9,
           "en": "Muffle Furnace",
-          "ko": "박스형 전기로",
+          "ko": "Muffle Furnace",
           "original": "[Mufful box furnace]",
           "spec": [
             "Max Temp. :",
@@ -804,7 +804,7 @@
         {
           "id": 10,
           "en": "Vortex Tube Furnace",
-          "ko": "Vortex 튜브 전기로",
+          "ko": "Vortex Tube Furnace",
           "original": "[VortexTube Furnace1]",
           "spec": [
             "Max Temp. : 1500℃"
@@ -814,7 +814,7 @@
         {
           "id": 11,
           "en": "Tube Furnace",
-          "ko": "튜브 전기로",
+          "ko": "Tube Furnace",
           "original": "[Tube furnace2]",
           "spec": [
             "Max Temp. : 1200℃"
@@ -856,7 +856,7 @@
         {
           "id": 15,
           "en": "Rotating Hydrothermal Reactor",
-          "ko": "회전형 수열합성 반응기",
+          "ko": "Rotating Hydrothermal Reactor",
           "original": "[Hydrothermal Bomb1]",
           "spec": [
             "Max temp. :",
@@ -867,7 +867,7 @@
         {
           "id": 16,
           "en": "Stirred Hydrothermal Reactor",
-          "ko": "교반형 수열합성 반응기",
+          "ko": "Stirred Hydrothermal Reactor",
           "original": "[Hydrothermal Bomb2]",
           "spec": [
             "Max temp. :",
@@ -878,7 +878,7 @@
         {
           "id": 17,
           "en": "Hydrothermal Autoclaves",
-          "ko": "수열합성 반응기",
+          "ko": "Hydrothermal Autoclaves",
           "original": "[Hydrothermal Bomb3]",
           "spec": [
             "100ml(X10), 50ml(X3), 25ml(X2)"
@@ -949,7 +949,7 @@
         {
           "id": 24,
           "en": "Solar Simulator",
-          "ko": "태양광 모사장치",
+          "ko": "Solar Simulator",
           "original": "[Solar simulator]",
           "spec": [
             "Including Si reference cell",
@@ -960,7 +960,7 @@
         {
           "id": 25,
           "en": "Doctor Blade & Workstation",
-          "ko": "닥터 블레이드 및 작업 장치",
+          "ko": "Doctor Blade & Workstation",
           "original": "[Doctor blade & Work station]",
           "spec": [
             "Full setting for D or Q-SSC",
@@ -971,7 +971,7 @@
         {
           "id": 26,
           "en": "UV–Xenon Lamp",
-          "ko": "UV–제논 램프",
+          "ko": "UV–Xenon Lamp",
           "original": "[UV-Xenon Lamp]",
           "spec": [
             "Photon-source",
@@ -993,7 +993,7 @@
         {
           "id": 28,
           "en": "Potentiostat / Galvanostat",
-          "ko": "전기화학 분석기",
+          "ko": "Potentiostat / Galvanostat",
           "original": "[Potentio/Galvanostat]",
           "spec": [
             "IVIUMSTAT",
@@ -1004,7 +1004,7 @@
         {
           "id": 29,
           "en": "Spin Controller",
-          "ko": "스핀 컨트롤러",
+          "ko": "Spin Controller",
           "original": "[Spin controller]",
           "spec": [
             "Model : Spin-1200d",
@@ -1026,7 +1026,7 @@
         {
           "id": 31,
           "en": "Vortex Mixer",
-          "ko": "볼텍스 믹서",
+          "ko": "Vortex Mixer",
           "original": "[Vortex]",
           "spec": [
             "(Scientific Industry)"
@@ -1068,7 +1068,7 @@
         {
           "id": 35,
           "en": "Rotary Tube Furnace",
-          "ko": "회전형 튜브 전기로",
+          "ko": "Rotary Tube Furnace",
           "original": "[Rotary Tube furnace]",
           "spec": [
             "Model :",
@@ -1079,7 +1079,7 @@
         {
           "id": 36,
           "en": "Microbalance",
-          "ko": "마이크로 저울",
+          "ko": "Microbalance",
           "original": "[Microbalance]",
           "spec": [
             "Model : XP6",
@@ -1109,7 +1109,7 @@
         {
           "id": 39,
           "en": "Rotating Ring-Disk Electrode (RRDE)",
-          "ko": "회전 링–디스크 전극 (RRDE)",
+          "ko": "Rotating Ring-Disk Electrode (RRDE)",
           "original": "[Rotating ring disk electrode]",
           "spec": [
             "RRDE-3A",
@@ -1153,7 +1153,7 @@
         {
           "id": 43,
           "en": "Potentiostat / Galvanostat",
-          "ko": "전기화학 분석기",
+          "ko": "Potentiostat / Galvanostat",
           "original": "[Potentiostat/Galvanostat]",
           "spec": [
             "Electrochemical Workstation",
@@ -1164,7 +1164,7 @@
         {
           "id": 44,
           "en": "Gas Chromatograph (GC)",
-          "ko": "가스크로마토그래프 (GC)",
+          "ko": "Gas Chromatograph (GC)",
           "original": "[GC]",
           "spec": [
             "Agilent 7890B valve system",
@@ -1175,7 +1175,7 @@
         {
           "id": 45,
           "en": "TG/DTA",
-          "ko": "열중량·시차열 분석기 (TG/DTA)",
+          "ko": "TG/DTA",
           "original": "[TG/DTA]",
           "spec": [
             "Pyris Diamond",
@@ -1194,7 +1194,7 @@
         {
           "id": 47,
           "en": "Probe Ultrasonicator",
-          "ko": "프로브형 초음파 분산기",
+          "ko": "Probe Ultrasonicator",
           "original": "[Ultrasonicator]",
           "spec": [
             "VC505",
@@ -1205,7 +1205,7 @@
         {
           "id": 48,
           "en": "Glove Box",
-          "ko": "글러브박스",
+          "ko": "Glove Box",
           "original": "[Glove Box]",
           "spec": [
             "WE&TECH"
@@ -1226,7 +1226,7 @@
         {
           "id": 50,
           "en": "FT-IR",
-          "ko": "푸리에 변환 적외선 분광기 (FT-IR)",
+          "ko": "FT-IR",
           "original": "[FT-IR]",
           "spec": [
             "FT/IR-4600",
@@ -1237,7 +1237,7 @@
         {
           "id": 51,
           "en": "XRD",
-          "ko": "X선 회절 분석기 (XRD)",
+          "ko": "XRD",
           "original": "[XRD]",
           "spec": [
             "MiniFlex",
@@ -1248,7 +1248,7 @@
         {
           "id": 52,
           "en": "Rotating Ring-Disk Electrode (RRDE)",
-          "ko": "회전 링–디스크 전극 (RRDE)",
+          "ko": "Rotating Ring-Disk Electrode (RRDE)",
           "original": "[Rotating ring disk electrode]",
           "spec": [
             "MSR rotator",
@@ -1259,7 +1259,7 @@
         {
           "id": 53,
           "en": "High-energy Ball Mill",
-          "ko": "고에너지 볼밀",
+          "ko": "High-energy Ball Mill",
           "original": "[High-energy ballmill]",
           "spec": [
             "Pulverisette 7 micro mill",
@@ -1270,7 +1270,7 @@
         {
           "id": 54,
           "en": "BET",
-          "ko": "비표면적 분석기 (BET)",
+          "ko": "BET",
           "original": "[BET]",
           "spec": [
             "BELSORP-miniX",
