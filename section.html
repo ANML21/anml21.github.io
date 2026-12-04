@@ -611,6 +611,8 @@ header.top .brand-divider{display:block;width:1px;height:44px;background:#d8e0e5
 .framework-core-label{font-size:var(--site-size-item);line-height:1.45;font-weight:650;margin-top:8px;overflow-wrap:break-word}
 .framework-strategy{min-width:0;position:relative;display:flex;align-items:center;gap:10px;min-height:76px;border-bottom:1px solid #cddfdd;padding:10px 3px;color:#0f3140}
 .framework-left-top{grid-area:lt}.framework-left-bottom{grid-area:lb}.framework-right-top{grid-area:rt}.framework-right-bottom{grid-area:rb}
+/* Mirror the outer strategy icons and text alignment across the central core. */
+.framework-right-top,.framework-right-bottom{flex-direction:row-reverse;text-align:right}
 .framework-strategy-icon{width:30px;height:30px;flex:0 0 30px;color:#167c7a}
 .framework-strategy-label{font-size:var(--site-size-item);line-height:1.4;font-weight:600;overflow-wrap:break-word;min-width:0}
 .framework-left-top::after,.framework-left-bottom::after,.framework-right-top::before,.framework-right-bottom::before{content:"";position:absolute;top:50%;height:1px;width:32px;background:#8eb7b3}
