@@ -920,7 +920,7 @@ function renderSitePage(openRow=null,openCard=null){
  restoreAccordionState(root,opened);sitePageStatus();syncEditorLocation()
 }
 let researchLocationTarget=null,researchLocationFrame=0;
-const editorLocationRoots={research:'sitePageFields',introduction:'sitePageFields',facilities:'sitePageFields',labels:'labelsFields',home:'homeFields',professor:'piSections',lectures:'lectureGroups'};
+const editorLocationRoots={research:'sitePageFields',introduction:'sitePageFields',facilities:'sitePageFields',labels:'labelsFields',home:'homeFields',professor:'piSections'};
 function syncEditorLocation(){
  const bar=$('researchEditorLocation'),root=$(editorLocationRoots[module]);
  if(!root){bar.hidden=true;researchLocationTarget=null;return}
