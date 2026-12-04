@@ -542,7 +542,8 @@
                 282
               ]
             }
-          ]
+          ],
+          "overviewImg": "covers/research-admin-2ff47e84-a1e5-4f10-9f48-519dbbf4e343.webp"
         },
         {
           "en": "Energy Storage",
@@ -1691,5 +1692,6 @@
         }
       ]
     }
-  }
+  },
+  "siteLabels": {}
 }
