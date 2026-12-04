@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-11-20",
+    "title": "Professor Seong-Ju Hwang was featured in Yonsei University's interview series, introducing his research philosophy and defect engineering of energy materials.",
+    "ko": "연세대학교 인터뷰 시리즈 ‘여기 연세인’에 황성주 교수님의 연구 철학과 결함 제어 기반 에너지 소재 연구가 소개되었습니다.",
+    "id": "yonsei-interview-20261120",
+    "endDate": "",
+    "category": "highlight",
+    "url": "https://engineering.yonsei.ac.kr/engineering/board/news.do?articleNo=485318&mode=view"
+  },
+  {
     "date": "2026-11",
     "title": "Soyeon Kim received the Best Poster Award at the fall conference of the Korean Institute of Electrical and Electronic Material Engineers. Congratulations!",
     "ko": "김소연 학생이 한국전기전자재료학회 추계학술대회에서 최우수포스터상을 수상하였습니다. 축하합니다!",
@@ -73,6 +82,15 @@
     "category": "highlight"
   },
   {
+    "date": "2026-04-01",
+    "title": "Professor Seong-Ju Hwang delivered the opening address at the 2026 KCS Materials Chemistry Division Winter Symposium as division president. The event was featured in the April issue of Chemistry World.",
+    "ko": "황성주 교수님께서 대한화학회 재료화학분과 회장으로서 2026년 동계심포지엄 개회사를 하셨으며, 행사 후기가 화학세계 4월호에 게재되었습니다.",
+    "id": "kcs-winter-symposium-2026",
+    "endDate": "",
+    "category": "highlight",
+    "url": "https://chemworld.kcsnet.or.kr/post/지부-분과회-행사-후기-2026년-4월호"
+  },
+  {
     "date": "2026-01",
     "title": "Seoyeon Kim, Seonjae Kim, Ayeon Ra and Seoyeon Choi joined the laboratory as interns. We wish them a rewarding learning experience.",
     "ko": "김서연, 김선재, 라아연, 최서연 학생이 인턴으로 함께하게 되었습니다. 많은 걸 배울 수 있는 시간 보내길 바랍니다!",
@@ -111,6 +129,15 @@
     "legacyText": "2025/07 김선재, 김선홍, 조나래 학생이 인턴으로 함께하게 되었습니다. 많은 걸 배울 수 있는 시간 보내길 바랍니다!",
     "legacyId": "news-12",
     "category": "lab"
+  },
+  {
+    "date": "2025-05",
+    "title": "The May 2025 issue of Chemistry World featured the Global Center for Systems Chemistry, in which Professor Seong-Ju Hwang's research group participates in collaborative research on materials systems.",
+    "ko": "황성주 교수 연구팀이 물질계 실험 그룹으로 공동연구에 참여하고 있는 시스템 화학 글로벌 선도연구센터가 화학세계 2025년 5월호에 소개되었습니다.",
+    "id": "chemworld-gcsc-202505",
+    "endDate": "",
+    "category": "highlight",
+    "url": "https://chemworld.kcsnet.or.kr/post/시스템-화학-글로벌-선도연구센터"
   },
   {
     "date": "2025-04",
@@ -353,6 +380,15 @@
     "category": "lab"
   },
   {
+    "date": "2022-10-27",
+    "title": "Professor Seong-Ju Hwang's research team developed ultrathin holey Ru₂P nanosheet catalysts for hydrogen evolution and investigated their catalytic activity mechanism. The research was featured by Yonsei University's College of Engineering.",
+    "ko": "황성주 교수 연구팀의 초박막 다공성 Ru₂P 나노시트 수소발생 촉매 합성법 개발 및 활성 메커니즘 규명 성과가 연세대학교 공과대학 연구 프론티어에 소개되었습니다.",
+    "id": "yonsei-ru2p-2022",
+    "endDate": "",
+    "category": "highlight",
+    "url": "https://yfl.yonsei.ac.kr/engineering/board/research.do?article.offset=300&articleLimit=10&articleNo=152350&mode=view"
+  },
+  {
     "date": "2022-07",
     "title": "Jihyeong Lee received a BKCS Excellent Poster Award at the 2022 KCS Materials Chemistry Division Summer Symposium. Congratulations!",
     "ko": "이지형 학생이 2022 대한화학회 재료화학분과 하계 심포지엄에서 BKCS 우수 포스터상을 수상하였습니다. 축하합니다!",
@@ -489,12 +525,30 @@
     "category": "highlight"
   },
   {
+    "date": "2021-04-26",
+    "title": "Professor Seong-Ju Hwang's research on photocatalyst design through precise control of the interfacial distance between TiO₂ and graphene nanosheets was selected for an inside cover of Advanced Science.",
+    "ko": "황성주 교수 연구팀의 TiO₂와 그래핀 나노시트 간 계면 거리 제어를 통한 고활성 광촉매 설계 연구가 Advanced Science 4월호 속표지 논문으로 선정되었습니다.",
+    "id": "yonsei-advanced-science-20210426",
+    "endDate": "",
+    "category": "highlight",
+    "url": "https://ghe.yonsei.ac.kr/mse/board/news.do?article.offset=200&articleLimit=10&articleNo=117348&mode=view"
+  },
+  {
     "date": "2021-04",
     "title": "Professor Seong-Ju Hwang received the Man Jung Han Academic Award from the Korean Chemical Society. Congratulations!",
     "ko": "황성주 교수님께서 대한화학회 한만정 학술상을 수상하셨습니다. 축하드립니다!!!!!",
     "legacyText": "2021/04 황성주 교수님께서 대한화학회 한만정 학술상을 수상하셨습니다. 축하드립니다!!!!!",
     "legacyId": "news-60",
     "category": "highlight"
+  },
+  {
+    "date": "2021-02-01",
+    "title": "Professor Seong-Ju Hwang contributed an article on research trends in electrocatalysts based on two-dimensional inorganic nanosheets to Chemistry World (Vol. 61, No. 2, pp. 9–16).",
+    "ko": "황성주 교수님께서 화학세계 2021년 2월호(제61권 제2호, pp. 9–16)에 ‘2차원 무기나노시트 기반 전기화학촉매 물질 연구동향’을 기고하셨습니다.",
+    "id": "chemworld-electrocatalysts-20210201",
+    "endDate": "",
+    "category": "highlight",
+    "url": "https://dl.nanet.go.kr/detail/KINX2021082522"
   },
   {
     "date": "2021-02",
@@ -559,6 +613,15 @@
     "legacyText": "2020/01 현규, 요섭, 현우군이 대학원생으로서 첫 출근을 하였습니다. 학부생 승혁, 윤창군도 환영합니다! 모두 열심히 배우고 하고자 하는 연구가 잘 되길 바랍니다!",
     "legacyId": "news-68",
     "category": "lab"
+  },
+  {
+    "date": "2020",
+    "title": "Professor Seong-Ju Hwang served as a guest editor of the Materials Chemistry Frontiers themed collection “Functional materials for sustainable future - Vision from Korean scientists.”",
+    "ko": "황성주 교수님께서 Materials Chemistry Frontiers의 한국 재료과학 연구를 소개하는 특별 기획 ‘Functional materials for sustainable future - Vision from Korean scientists’의 객원편집위원으로 참여하셨습니다.",
+    "id": "mcf-guest-editor-2020",
+    "endDate": "",
+    "category": "highlight",
+    "url": "https://pubs.rsc.org/en/journals/articlecollectionlanding?sercode=qm&themeid=90c90bd2-3197-4d42-88f5-d22d78dd7b99"
   },
   {
     "date": "2019-11",
