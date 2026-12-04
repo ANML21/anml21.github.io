@@ -277,6 +277,37 @@ body.admin-saving-bar .site-save-progress,body.admin-saving-bar .maintenance-pro
  #workspace .home-feature-checks{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
  #workspace .editor-head h2{font-size:20px}
 }
+</style><style id="admin-role-contrast-v2">
+/* Role colors are deliberately distinct; section and slot hierarchy remains unchanged. */
+:root{
+ --admin-readonly:#d7dce1;--admin-edit:#d7f1df;--admin-preview:#e9ddfa;
+ --admin-role-read:#414b57;--admin-role-edit:#17643a;--admin-role-options:#164c91;--admin-role-preview:#674098;
+}
+#workspace .home-feature-source{background:var(--admin-readonly);border:2px solid var(--admin-role-read)}
+#workspace .home-feature-image-group,#workspace .admin-form-group:not(.admin-doi-group):not(.admin-preview-group){background:var(--admin-edit);border:2px solid var(--admin-role-edit)}
+#workspace .home-feature-display,#workspace .admin-doi-group,#workspace .weekly-tools,#workspace .home-config-pick{background:#cde4ff;border:2px solid var(--admin-role-options)}
+#workspace .home-feature-preview,#workspace .preview,#workspace .history-preview,#workspace .admin-preview-group{background:var(--admin-preview);border:2px dashed var(--admin-role-preview)}
+#workspace .home-feature-source>h4,#workspace .home-feature-image-group>h4,#workspace .home-feature-display>h4,#workspace .home-feature-preview>.row,#workspace .admin-form-group>h3,#workspace .history-preview>h4{
+ color:#fff;font-size:17px;font-weight:800;padding:10px 12px;border-radius:4px;margin:0 0 14px;line-height:1.4
+}
+#workspace .home-feature-source>h4{background:var(--admin-role-read)}
+#workspace .home-feature-image-group>h4,#workspace .admin-form-group:not(.admin-doi-group):not(.admin-preview-group)>h3{background:var(--admin-role-edit)}
+#workspace .home-feature-display>h4,#workspace .admin-doi-group>h3{background:var(--admin-role-options)}
+#workspace .home-feature-preview>.row,#workspace .admin-preview-group>h3,#workspace .history-preview>h4{background:var(--admin-role-preview)}
+#workspace .home-feature-preview>.row h4{color:white;margin:0;font-size:17px;font-weight:800}
+#workspace .home-feature-overrides{border:2px solid var(--admin-role-edit);background:var(--admin-edit)}
+#workspace .home-feature-overrides>summary,#workspace .home-feature-overrides[open]>summary{background:var(--admin-role-edit);color:white;font-weight:800}
+#workspace .home-feature-overrides>summary:hover{background:#11532e}
+#workspace .home-feature-overrides .fields{background:transparent}
+#workspace .admin-form-group-title{background:#c4e7cf;color:#144c2c;border-left-color:var(--admin-role-edit)}
+#workspace :is(input,select,textarea)[readonly],#workspace :is(input,select,textarea):disabled,#workspace .title-editor[contenteditable=false]{background:var(--admin-readonly);color:#414b57}
+#workspace .home-feature-checks label{color:#133b6a}
+#workspace .home-feature-checks input[type=checkbox]{accent-color:var(--admin-role-options)}
+#workspace .home-feature-preview .preview-copy{background:#fff;padding:14px;border:1px solid #bca6db;border-radius:4px}
+#workspace details.admin-visual-highlight>summary{background:#ffdb38!important;color:#271900!important}
+#workspace button.danger,#workspace button.admin-danger-action{background:#ffd9d6;border:2px solid #b42318;color:#891b14}
+#workspace button.danger:hover,#workspace button.admin-danger-action:hover{background:#ffc2bd}
+@media(max-width:700px){#workspace .home-feature-source>h4,#workspace .home-feature-image-group>h4,#workspace .home-feature-display>h4,#workspace .home-feature-preview>.row h4{font-size:16px}}
 </style></head><body>
 <header><div><h1>ANML21 · Admin</h1><small>Website content management</small></div><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">연구실 홈페이지 ↗</a></header>
 <main class="wrap"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section id="deployProgress" class="site-save-progress" hidden aria-label="홈페이지 배포 상태"><div class="maintenance-progress-head"><strong id="deployTitle">GitHub Pages 배포 상태</strong><button id="deployDismiss" type="button">닫기</button></div><p id="deployMessage" role="status" aria-live="polite" style="margin:8px 0"></p><div class="row"><small id="deployMeta" class="muted"></small><button id="deployRefresh" type="button">상태 새로고침</button><a id="deployActions" href="https://github.com/ANML21/anml21.github.io/actions" target="_blank" rel="noopener noreferrer">GitHub 배포 이력 ↗</a><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">공개 홈페이지 ↗</a></div></section><div id="siteSaveProgress" class="site-save-progress" hidden><div class="maintenance-progress-head"><strong id="siteSaveTitle">저장 진행 상황</strong><button id="siteSaveDismiss" type="button" hidden>닫기</button></div><div id="siteSaveStep" role="status" aria-live="polite"></div><progress id="siteSaveBar" max="1" value="0" aria-label="완료된 저장 단계"></progress><div class="maintenance-progress-head"><small id="siteSaveCount"></small><small id="siteSaveElapsed"></small></div></div>
@@ -323,7 +354,7 @@ body.admin-saving-bar .site-save-progress,body.admin-saving-bar .maintenance-pro
 <h3 class="admin-form-group-title">링크 및 홈페이지 표시</h3><div class="full"><label for="url">논문 URL</label><input id="url" type="url" placeholder="https://doi.org/..."></div>
 <div class="full"><label style="display:flex;align-items:center;gap:8px"><input id="paperLeaderProject" type="checkbox" style="width:auto"> 리더과제성과에 포함</label><p class="hint">체크 후 저장하면 기존 전체 논문과 리더과제성과 논문 페이지에 모두 표시됩니다.</p></div><div class="full"><label for="note">특이사항</label><textarea id="note" rows="2" placeholder="Selected as a Back Cover paper"></textarea></div></div>
 <section class="admin-form-group"><h3>표지 이미지</h3><div class="cover-area"><img id="coverPreview" alt="표지 미리보기" hidden><div class="grow"><input id="coverFile" type="file" accept="image/*"><p id="coverInfo" class="hint">이미지 없음</p><button id="removeCover" type="button">표지 연결 해제</button><p class="hint">최대 900px JPEG로 변환해 저장합니다. 기존 이미지 파일 자체는 삭제하지 않습니다.</p></div></div></section>
-<section class="admin-form-group"><h3>공개 페이지 미리보기</h3><div class="preview"><div class="grow"><h3 id="previewTitle"></h3><p id="previewAuthors"></p><p id="previewCitation" style="color:var(--teal)"></p><small id="previewNote"></small></div><img id="previewImage" alt="표지" hidden></div></section>
+<section class="admin-form-group admin-preview-group"><h3>공개 페이지 미리보기</h3><div class="preview"><div class="grow"><h3 id="previewTitle"></h3><p id="previewAuthors"></p><p id="previewCitation" style="color:var(--teal)"></p><small id="previewNote"></small></div><img id="previewImage" alt="표지" hidden></div></section>
 <div class="actions"><button class="danger" id="delete" type="button">논문 삭제</button><div class="row"><small id="dirty"></small><button class="primary" id="save" type="button">홈페이지에 반영</button></div></div><p class="hint">저장 후 배포가 완료되면 공개 홈페이지에 반영됩니다.</p>
 </fieldset></section></div>
 <div id="extraLayout" class="layout" hidden><aside class="panel list-panel"><div class="list-tools"><label for="extraQuery" id="extraSearchLabel">검색</label><input id="extraQuery" type="search"><div class="row"><select id="extraFilter" aria-label="구성원 분류" hidden><option value="">전체</option><option value="research-professor">연구교수</option><option value="postdoc">박사후연구원</option><option value="student">학생</option><option value="researcher">연구원</option></select><button class="primary" id="extraAdd" type="button">+ 추가</button></div><p class="hint" id="extraCount"></p></div><div class="list" id="extraList"></div></aside>
