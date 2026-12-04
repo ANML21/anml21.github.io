@@ -732,6 +732,67 @@ function notify(message,type='',commit=''){if(type==='error')$('adminSaveMessage
 function setBusy(value,protect=true){busy=value;busyProtect=value&&protect;$('boardPhotoDrop').setAttribute('aria-disabled',String(value));if(value)$('boardPhotoDrop').classList.remove('drag-active');for(const id of ['adminDashboardButton','adminVisualOpen','reload','activateSplit','logout','add','query','filter','paperLeaderOnly','tabPaper','tabNews','tabMembers','tabAlumni','tabPI','tabArchive','tabGallery','tabSeminars','tabLectures','tabHome','tabLabels','tabIntro','tabResearch','tabFacilities','tabSystem','boardSearch','boardAdd','extraAdd','extraQuery','extraFilter'])$(id).disabled=value;$('editor').disabled=value;$('extraEditor').disabled=value;$('piLayout').disabled=value;$('archiveLayout').disabled=value;$('boardLayout').disabled=value;$('weeklyLayout').disabled=value;$('lectureLayout').disabled=value;$('sitePageLayout').disabled=value;$('homeLayout').disabled=value;$('labelsLayout').disabled=value;$('systemLayout').disabled=value;titleEditor.contentEditable=String(!value);document.querySelectorAll('.inline-rich-editor').forEach(e=>e.contentEditable=String(!value));if($('arc-title'))$('arc-title').contentEditable=String(!value);for(const id of ['list','extraList'])$(id).style.pointerEvents=value?'none':'';scheduleAdminUX();}
 async function gh(path,method='GET',body,signal){const res=await fetch('/api'+path,{method,signal,headers:{Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',redirect:'error'});let data;try{data=await res.json()}catch{data={}}if(!res.ok){throw Error('GitHub '+res.status+': '+(data.message||res.statusText))}return data}
 function decode(b64){return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
+/* BEGIN GENERATED ANML DATA CONTRACT */
+function validateANMLData(path,content){
+ const DATA_PATHS=new Set(["data/papers.json","data/patents.json","data/international-conferences.json","data/local-conferences.json","data/books.json","data/members.json","data/professor.json","data/news.json","data/gallery.json","data/seminars.json"]);
+ const requireOK=(test,message)=>{if(!test)throw Error(path+' · '+message)};
+ const plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+ const safeUrl=s=>typeof s==='string'&&(!s||(/^https?:\/\/[^/\s?#@]+(?:[/?#]|$)/i.test(s)&&!/[\x00-\x20\x7f\\]/.test(s)));
+ const safeImage=(s,external=false)=>typeof s==='string'&&(!s||/^(?:covers\/)?[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp)$/i.test(s)||(external&&safeUrl(s)&&s.startsWith('https://')));
+ const enc=new TextEncoder();
+ requireOK(DATA_PATHS.has(path),'허용되지 않은 데이터 파일입니다.');
+ requireOK(typeof content==='string'&&enc.encode(content).length<990000,'데이터 파일 용량 또는 형식 오류');
+ let d;try{d=JSON.parse(content)}catch{throw Error(path+' · 유효한 JSON 파일만 저장할 수 있습니다.')}
+ const rows=(r)=>Array.isArray(r)&&r.every(plain);
+ if(path==='data/members.json')requireOK(plain(d)&&['research-professor','postdoc','student','researcher','alumni'].every(k=>rows(d[k])),'구성원 데이터 형식 오류');
+ else if(path==='data/professor.json'){
+  requireOK(plain(d)&&['name','position','affiliation'].every(k=>plain(d[k])&&typeof d[k].en==='string'&&typeof d[k].ko==='string')&&plain(d.cv)&&['education','career','awards'].every(k=>rows(d.cv[k]))&&rows(d.personal)&&rows(d.lectures)&&plain(d.sitePages),'교수·연구실 데이터 형식 오류');
+  const p=d.sitePages,f=p.facilities;requireOK(plain(p.introduction?.lead)&&rows(p.introduction?.sections)&&plain(p.research?.overview)&&rows(p.research?.fields)&&rows(f?.equipment)&&rows(f?.categories)&&f.categories.length===5,'연구실 페이지 데이터 형식 오류');
+  const ids=f.equipment.map(r=>r.id);requireOK(ids.every(x=>Number.isSafeInteger(x)&&x>0)&&new Set(ids).size===ids.length&&f.categories.every(c=>Array.isArray(c.ids)),'장비 번호·분류 오류');
+  const ordered=f.categories.flatMap(c=>c.ids);requireOK(ordered.length===ids.length&&new Set(ordered).size===ordered.length&&ordered.every(x=>ids.includes(x)),'장비 분류 중복 또는 누락');
+ }else requireOK(rows(d),'목록 데이터 형식 오류');
+ if(path==='data/papers.json')requireOK(d.every(r=>Number.isSafeInteger(r.num)&&typeof r.title==='string'&&typeof r.authors==='string')&&new Set(d.map(r=>r.num)).size===d.length,'논문 번호 또는 필수 항목 오류');
+ if(path==='data/gallery.json')requireOK(d.every(r=>typeof r.id==='string'&&typeof r.date==='string'&&Array.isArray(r.images)&&r.images.length>0&&r.images.every(s=>typeof s==='string'&&s.startsWith('covers/')&&safeImage(s))),'갤러리 데이터 형식 오류');
+ if(path==='data/seminars.json')requireOK(d.every(r=>typeof r.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)),'세미나 날짜 오류');
+ const check=(test,r,msg)=>requireOK(test,'항목 '+(r.id||r.legacyId||r.num||r.date||'?')+' · '+msg);
+ const nonempty=v=>typeof v==='string'&&!!v.trim();
+ const unique=(rows,key,optional=false,normalize=v=>v)=>{
+  const seen=new Set();for(const r of rows){const v=r[key];if(optional&&(v===undefined||v===''))continue;const k=normalize(v);check(!seen.has(k),r,key+' 중복');seen.add(k)}
+ };
+ const date=(v,full=false)=>{
+  if(typeof v!=='string'||!/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(v)||full&&v.length!==10)return false;
+  if(v.length===4)return true;const t=v.length===7?v+'-01':v,d=new Date(t+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===t;
+ };
+ const optional=(r,k,full=false)=>check(r[k]===undefined||r[k]===''||date(r[k],full),r,k+' 날짜 오류');
+ const range=(r,a,b)=>check(!r[a]||!r[b]||r[a]<=r[b],r,'종료일이 시작일보다 빠릅니다.');
+ const doiKey=v=>String(v).trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i,'').toLowerCase();
+ if(path==='data/papers.json'){
+  unique(d,'num');unique(d,'doi',true,doiKey);
+  for(const r of d){check(r.num>0&&nonempty(r.title)&&nonempty(r.authors)&&Number.isSafeInteger(r.year)&&r.year>=1900&&r.year<=2199,r,'논문 필수 정보 오류');check(['submitted','revised','accepted','in press','published'].includes(r.status),r,'출판 상태 오류');optional(r,'date');if(r.doi)check(typeof r.doi==='string'&&/^10\.\d{4,9}\/\S+$/i.test(doiKey(r.doi)),r,'DOI 형식 오류');if(r.leaderProject!==undefined)check(typeof r.leaderProject==='boolean',r,'리더과제 분류 오류')}
+ }
+ if(['data/patents.json','data/international-conferences.json','data/local-conferences.json','data/books.json'].includes(path)){
+  unique(d,'id');unique(d,'num');
+  for(const r of d){check(nonempty(r.id)&&Number.isSafeInteger(r.num)&&r.num>0&&nonempty(r.title)&&nonempty(r.authors),r,'실적 필수 정보 오류');if(path==='data/patents.json'){optional(r,'applicationDate');optional(r,'registrationDate');if(r.leaderProject!==undefined)check(typeof r.leaderProject==='boolean',r,'리더과제 분류 오류')}if(path.includes('-conferences')){optional(r,'startDate',true);optional(r,'endDate',true);optional(r,'partialDate');range(r,'startDate','endDate');check(['unspecified','oral','poster','invited','keynote','plenary'].includes(r.type)&&typeof r.invited==='boolean',r,'발표 분류 오류')}}
+ }
+ if(path==='data/news.json'){unique(d,'id',true);for(const r of d){check(date(r.date)&&['highlight','lab'].includes(r.category)&&typeof r.title==='string'&&typeof r.ko==='string',r,'공지 날짜·분류·한영 제목 오류');optional(r,'endDate');range(r,'date','endDate')}}
+ if(path==='data/gallery.json'){unique(d,'id');for(const r of d)check(nonempty(r.id)&&date(r.date,true)&&(nonempty(r.titleKo)||nonempty(r.titleEn)),r,'앨범 식별자·날짜·제목 오류')}
+ if(path==='data/seminars.json'){unique(d,'date');unique(d,'id',true);for(const r of d)check(date(r.date,true)&&new Date(r.date+'T00:00:00Z').getUTCDay()===1&&['scheduled','off'].includes(r.status),r,'세미나 날짜 또는 상태 오류')}
+ if(path==='data/professor.json')for(const r of d.lectures)check(['undergraduate','graduate'].includes(r.level)&&[1,2].includes(r.semester)&&['ko','en','code'].every(k=>typeof r[k]==='string')&&(nonempty(r.ko)||nonempty(r.en)),r,'강의 분류 또는 명칭 오류');
+ let count=0;
+ function walk(v,depth=0){
+  requireOK(++count<200000&&depth<24,'데이터 구조가 너무 큽니다.');
+  if(Array.isArray(v)){for(const x of v)walk(x,depth+1);return}
+  if(!plain(v))return;
+  for(const [k,x] of Object.entries(v)){
+   requireOK(!['__proto__','constructor','prototype'].includes(k),'허용되지 않은 필드');
+   if(['url','scholar'].includes(k))requireOK(safeUrl(x),'허용되지 않은 링크 주소');
+   if(['img','cover','thumbnail','photo'].includes(k))requireOK(safeImage(x,k==='photo'),'허용되지 않은 이미지 주소');
+   walk(x,depth+1)
+  }
+ }
+ walk(d);return d;
+}
+/* END GENERATED ANML DATA CONTRACT */
 function validateData(d){if(d.professor?.sitePages!==undefined)validateSitePages(d.professor.sitePages);if(d.professor?.lectures!==undefined)validateLectures(d.professor.lectures);if(!Array.isArray(d.gallery)||!Array.isArray(d.seminars))throw Error('갤러리·세미나 데이터 구조를 확인해 주세요.');if(!['patent','international','local','book'].every(k=>Array.isArray(d[k]))||!Array.isArray(d.publications)||!Array.isArray(d.news)||!d.professor||!d.professor.cv||!['education','career','awards'].every(k=>Array.isArray(d.professor.cv[k]))||!d.members||!['research-professor','postdoc','student','researcher','alumni'].every(k=>Array.isArray(d.members[k]))||d.publications.some(p=>!Number.isInteger(p.num))||new Set(d.publications.map(p=>p.num)).size!==d.publications.length)throw Error('논문 데이터 구조를 확인해 주세요.');if([...d.publications,...d.patent].some(p=>p.leaderProject!==undefined&&typeof p.leaderProject!=='boolean'))throw Error('리더과제성과 분류값을 확인하세요.');return d}
 function encodeData(v){return Array.isArray(v)?'[\n'+v.map(r=>JSON.stringify(r)).join(',\n')+'\n]\n':JSON.stringify(v,null,2)+'\n'}
 function serialize(s,d){const json='{\n'+Object.entries(d).map(([k,v])=>JSON.stringify(k)+':'+(Array.isArray(v)?'[\n'+v.map(r=>JSON.stringify(r)).join(',\n')+'\n]':JSON.stringify(v))).join(',\n')+'\n}';const out=s.replace(pattern,()=> 'const legacyRecords='+json+';');if(new TextEncoder().encode(out).length>=990000)throw Error('호환 데이터 파일 한도에 도달했습니다. Worker v6를 배포하고 데이터 분리 전환을 완료하세요.');return out}
@@ -804,7 +865,7 @@ function validate(v){if(v.doi&&!validDoi(v.doi))throw Error('유효한 DOI를 �
 function buildRecord(v,base,num){const {doi,doiAuto,doiLocked,...fields}=v;const p={...(base||{}),...fields,num,year:Number(v.year)};if(p.leaderProject!==true)delete p.leaderProject;if(!p.impact)delete p.impact;if(doi){p.doi=doi;p.doiSync={enabled:doiAuto,locked:doiLocked,last:Object.fromEntries(doiSyncFields.map(k=>[k,p[k]??'']))}}else{delete p.doi;delete p.doiSync}if(!p.titleRuns.length)delete p.titleRuns;if(!base||base.date!==v.date)p.dateLabel=formatPaperDate(v.date);if(!base||base.url!==v.url){delete p.directLink;delete p.linkKind;if(v.url){if(/^https?:\/\/scholar\.google\.com\/scholar(?:\?|$)/i.test(v.url))p.linkKind='scholar-search';else p.directLink=true}}if(coverRemoved)delete p.cover;if(coverData)p.cover='covers/paper-admin-'+num+'.webp';return p}
 async function commitData(next,latest,message,img,onProgress=null){
  validateData(next);const previous=JSON.parse(latest.snapshot),tree=[];
- for(const [k,path] of Object.entries(dataFiles)){if(JSON.stringify(next[k])!==JSON.stringify(previous[k])){const content=encodeData(next[k]);if(new TextEncoder().encode(content).length>=990000)throw Error(path+' 파일이 읽기 한도에 근접했습니다. 연도별 분리가 필요합니다.');tree.push({path,mode:'100644',type:'blob',content})}}
+ for(const [k,path] of Object.entries(dataFiles)){if(JSON.stringify(next[k])!==JSON.stringify(previous[k])){const content=encodeData(next[k]);validateANMLData(path,content);if(new TextEncoder().encode(content).length>=990000)throw Error(path+' 파일이 읽기 한도에 근접했습니다. 연도별 분리가 필요합니다.');tree.push({path,mode:'100644',type:'blob',content})}}
  if(workerVersion>=7){
   if(latest.legacy||latest.canActivate)throw Error('데이터 분리 전환이 필요합니다.');
   const images=[],uploads=Array.isArray(img)?img:img?[img]:[];
@@ -1668,7 +1729,7 @@ async function restoreFileHistory(preview,change=null){
   const {value,images}=await restoreHistoryImages(preview,change?change.before?.value:current,target);
   const next=latest.data;
   next[preview.key]=change?applyHistoryItem(current,change,value):value;
-  validateData(next);validateHistoryRestore(preview.key,next[preview.key]);
+  validateData(next);validateHistoryRestore(preview.key,next[preview.key]);validateANMLData(path,encodeData(next[preview.key]));
   const action=change?.action||'파일 전체 복원';
   const message=action+' · '+label+'\n\n현재 '+preview.head.slice(0,7)+' → 선택 버전 '+preview.sha.slice(0,7)
    +(images.length?'\n이전 이미지 '+images.length+'개를 함께 복구합니다.':'')

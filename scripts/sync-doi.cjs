@@ -105,7 +105,8 @@ function applyMetadata(record,m,records=[]){
 
 async function main(){
  const file='data/papers.json';
- const records=JSON.parse(await fs.readFile(file,'utf8'));
+ const validateANMLData=require('./validate-data.cjs');
+ const records=validateANMLData(file,await fs.readFile(file,'utf8'));
  let changed=0,failed=0;
  const active=records.filter(p=>p.doiSync?.enabled===true&&valid(doi(p.doi)));
  for(const record of active){
@@ -124,7 +125,7 @@ async function main(){
   }
   await new Promise(resolve=>setTimeout(resolve,400));
  }
- if(changed)await fs.writeFile(file,'[\n'+records.map(r=>JSON.stringify(r)).join(',\n')+'\n]\n');
+ if(changed){validateANMLData(file,JSON.stringify(records));await fs.writeFile(file,'[\n'+records.map(r=>JSON.stringify(r)).join(',\n')+'\n]\n');}
  console.log('Enabled: '+active.length+'; updated: '+changed+'; skipped: '+failed);
 }
 

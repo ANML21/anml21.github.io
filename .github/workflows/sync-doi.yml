@@ -20,10 +20,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Validate shared data contract
+        run: node scripts/validate-data.cjs
       - name: Test manual priority rules
         run: node scripts/sync-doi.cjs --test
       - name: Fetch Crossref metadata
         run: node scripts/sync-doi.cjs
+      - name: Validate updated data
+        run: node scripts/validate-data.cjs
       - name: Save only changed publication records
         run: |
           if git diff --quiet -- data/papers.json; then
