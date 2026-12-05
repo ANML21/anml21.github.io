@@ -1089,7 +1089,14 @@ $('publishRecovery').addEventListener('click',()=>{if(batchRefresh?.uncertain){r
 $('deployDismiss').addEventListener('click',()=>{clearTimeout(publishCollapseTimer);stopDeployWatch();deployWatch=null;deployRemember();publishJob=null;$('deployProgress').hidden=true});
 function resumeDeploymentCheck(){try{const item=JSON.parse(sessionStorage.getItem(deployStorageKey)||'null');if(item&&isCommitSHA(item.sha)&&Number.isFinite(Number(item.started))&&Date.now()-Number(item.started)<15*60*1000)trackDeploy(item.sha,Number(item.started),item);else sessionStorage.removeItem(deployStorageKey)}catch{}}
 
-function notify(message,type='',commit=''){if(type==='error'||commit)publishFinish(message,type,commit);if(type==='error'){ $('adminSaveMessage').textContent=message;const status=String(message).match(/GitHub (401|403|409):/)?.[1]||(/같은 데이터 또는 관련 데이터가 다른 관리자/.test(message)?'409':'');if(status)showAdminRecovery(status,!!commit); }else $('adminSaveMessage').textContent='';if(commit&&type==='success'){hideSaveErrors();clearActiveAdminDraft();$('adminRecoveryActions').hidden=true;}scheduleAdminUX();const n=$('notice');n.hidden=!message;n.className='notice'+(type?' '+type:'');n.textContent=message;if(commit){const a=el('a','','변경 이력 확인 ↗');a.href='https://github.com/'+repo+'/commit/'+commit;a.target='_blank';a.rel='noopener noreferrer';n.append(a);trackDeploy(commit)}}
+function notify(message,type='',commit=''){
+ if(batchRefresh?.direct&&type==='error'){showUncertainBatch(batchRefresh.journal.commit?'저장은 확인되었습니다. 최신 데이터를 다시 불러오세요.':'저장 결과를 아직 확정할 수 없습니다. 최신 데이터를 다시 불러오세요.');return}
+ if(directWrite?.journal.commit&&type==='error'){
+  batchRefresh={...directWrite,direct:true,uncertain:true};
+  showUncertainBatch('저장은 확인되었습니다. 최신 데이터 확인 후 편집을 계속하세요.');return
+ }
+ if(directWrite?.journal.commit&&type==='success'&&commit===directWrite.journal.commit){if(directWrite.recovery)rememberBatchReceipt(directWrite.journal,commit);clearDirectWrite();draftTransaction=''}
+ if(type==='error'||commit)publishFinish(message,type,commit);if(type==='error'){ $('adminSaveMessage').textContent=message;const status=String(message).match(/GitHub (401|403|409):/)?.[1]||(/같은 데이터 또는 관련 데이터가 다른 관리자/.test(message)?'409':'');if(status)showAdminRecovery(status,!!commit); }else $('adminSaveMessage').textContent='';if(commit&&type==='success'){hideSaveErrors();clearActiveAdminDraft();$('adminRecoveryActions').hidden=true;}scheduleAdminUX();const n=$('notice');n.hidden=!message;n.className='notice'+(type?' '+type:'');n.textContent=message;if(commit){const a=el('a','','변경 이력 확인 ↗');a.href='https://github.com/'+repo+'/commit/'+commit;a.target='_blank';a.rel='noopener noreferrer';n.append(a);trackDeploy(commit)}}
 function setBusy(value,protect=true){busy=value;busyProtect=value&&protect;const uncertain=!!batchRefresh?.uncertain;value=value||uncertain;$('boardPhotoDrop').setAttribute('aria-disabled',String(value));if(value)$('boardPhotoDrop').classList.remove('drag-active');for(const id of ['adminDashboardButton','adminVisualOpen','reload','activateSplit','logout','add','query','filter','paperLeaderOnly','tabPaper','tabNews','tabMembers','tabAlumni','tabPI','tabArchive','tabGallery','tabSeminars','tabLectures','tabHome','tabLabels','tabIntro','tabResearch','tabFacilities','tabSystem','boardSearch','boardAdd','extraAdd','extraQuery','extraFilter'])$(id).disabled=value;$('editor').disabled=value;$('extraEditor').disabled=value;$('piLayout').disabled=value;$('archiveLayout').disabled=value;$('boardLayout').disabled=value;$('weeklyLayout').disabled=value;$('lectureLayout').disabled=value;$('sitePageLayout').disabled=value;$('homeLayout').disabled=value;$('labelsLayout').disabled=value;$('systemLayout').disabled=value;titleEditor.contentEditable=String(!value);document.querySelectorAll('.inline-rich-editor').forEach(e=>e.contentEditable=String(!value));if($('arc-title'))$('arc-title').contentEditable=String(!value);for(const id of ['list','extraList'])$(id).style.pointerEvents=value?'none':'';if(uncertain&&!busy)$('reload').disabled=false;scheduleAdminUX();}
 async function gh(path,method='GET',body,signal){if(method!=='GET'&&batchRefresh?.uncertain)throw Error('저장 결과를 확인한 뒤 다시 진행하세요.');if(method!=='GET'&&adminRecoveryAuthBlocked)throw Error('GitHub 401: 기존 관리자 계정의 로그인 상태를 먼저 확인하세요.');const res=await fetch('/api'+path,{method,signal,headers:{Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',redirect:'error'});let data;try{data=await res.json()}catch{data={}}if(!res.ok){throw Error('GitHub '+res.status+': '+(data.message||res.statusText))}return data}
 function decode(b64){return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
@@ -1274,22 +1281,10 @@ async function commitData(next,latest,message,img,onProgress=null,batchAttempt=n
   for(const image of uploads){onProgress?.('upload',images.length,uploads.length);const upload=await gh('/upload','POST',{path:image.path,data:image.data});images.push(upload.receipt);onProgress?.('uploaded',images.length,uploads.length)}
   if(!tree.length&&!images.length)throw Error('저장할 변경사항이 없습니다.');
   onProgress?.('commit',images.length,uploads.length);
-  // Persist the transaction identity BEFORE sending the only request that can
-  // change main. Upload receipts alone cannot publish data.
-  if(batchAttempt)sessionStorage.setItem(draftReceiptKey(),JSON.stringify(batchAttempt.journal));
-  let saved;
-  try{
-   saved=await gh('/save','POST',{head:latest.head,message:batchAttempt?'ANML batch '+batchAttempt.journal.transaction+' '+message:message,files:tree.map(({path,content})=>({path,content})),images});
-   if(!isCommitSHA(saved?.sha))throw Error('저장 응답에 유효한 커밋 번호가 없습니다.');
-  }catch(e){
-   if(batchAttempt){
-    const status=Number(String(e.message).match(/^GitHub (\d{3}):/)?.[1]);
-    // A definite client rejection is not the same as a lost response.
-    if(status>=400&&status<500&&status!==408&&status!==429){try{sessionStorage.removeItem(draftReceiptKey())}catch{}}
-    else e.saveOutcomeUnknown=true;
-   }
-   throw e;
-  }
+  const body={head:latest.head,message,files:tree.map(({path,content})=>({path,content})),images};
+  const saved=batchAttempt
+   ?await sendTrackedWrite('/save',body,batchAttempt.journal,draftReceiptKey())
+   :await trackedDirectWrite('/save',body,{draft:! /^(Generate|Convert|Finalize) /.test(message)});
   publishSaved(saved.sha);return saved.sha;
  }
  if(latest.legacy)tree.push({path:'content.js',mode:'100644',type:'blob',content:serialize(latest.src,next)});
@@ -2006,7 +2001,7 @@ async function runMaintenanceScan(progress){
  throw Error('검사 횟수 한도에 도달했습니다. 다시 검사하세요.');
 }
 async function scanMaintenance(){
- if(busy||module!=='system'||sessionRole!=='owner'||workerVersion<9)return;
+ if(busy||batchRefresh||module!=='system'||sessionRole!=='owner'||workerVersion<9)return;
  if(figureDraft.length&&!discardOK())return;
  figureDraft=[];setBusy(true,false);$('systemStatus').textContent='저장소와 이미지 참조 검사 중…';
  try{maintenanceResult=await runMaintenanceScan((done,total)=>{$('systemStatus').textContent='이미지 참조 검사 중… '+done+' / '+total+'개 파일'});renderMaintenance();$('systemStatus').textContent='검사 완료 · '+new Date().toLocaleString('ko-KR')}catch(e){maintenanceResult=null;renderMaintenance();$('systemStatus').textContent=e.message;notify(e.message,'error')}finally{setBusy(false)}
@@ -2021,7 +2016,7 @@ let maintenanceTimer=null,maintenanceStart=0;
 function maintenanceElapsed(){const seconds=Math.max(0,Math.floor((Date.now()-maintenanceStart)/1000));$('maintenanceProgressElapsed').textContent='경과 시간 '+Math.floor(seconds/60)+'분 '+seconds%60+'초'}
 function maintenanceBegin(title,total){clearInterval(maintenanceTimer);maintenanceStart=Date.now();const p=$('maintenanceProgress');p.hidden=false;p.dataset.state='running';$('maintenanceProgressDismiss').hidden=true;$('maintenanceProgressTitle').textContent=title;maintenanceUpdate(0,total,'작업 시작');maintenanceElapsed();maintenanceTimer=setInterval(maintenanceElapsed,1000)}
 function maintenanceUpdate(done,total,step){const percent=total?Math.min(100,Math.floor(done/total*100)):0;$('maintenanceProgressCount').textContent=done+' / '+total+'개 · '+percent+'%';$('maintenanceProgressBar').value=percent;$('maintenanceProgressStep').textContent=step}
-function maintenanceEnd(done,total,error,step){clearInterval(maintenanceTimer);maintenanceTimer=null;maintenanceElapsed();$('maintenanceProgress').dataset.state=error?'error':'done';maintenanceUpdate(done,total,error?'중단: '+error+' · 최신 목록에서 재시도하세요.':step);$('maintenanceProgressDismiss').hidden=false}
+function maintenanceEnd(done,total,error,step){clearInterval(maintenanceTimer);maintenanceTimer=null;maintenanceElapsed();const uncertain=!!batchRefresh?.direct;$('maintenanceProgress').dataset.state=uncertain?'running':error?'error':'done';maintenanceUpdate(done,total,uncertain?'저장 결과 확인 중 · 최신 데이터 불러오기로 확인하세요.':error?'중단: '+error+' · 최신 목록에서 재시도하세요.':step);$('maintenanceProgressDismiss').hidden=false}
 $('maintenanceProgressDismiss').addEventListener('click',()=>{$('maintenanceProgress').hidden=true});
 async function convertLegacyImages(){
  const queue=maintenanceResult?.legacy||[];
@@ -2046,7 +2041,7 @@ async function convertLegacyImages(){
   }
   notify('WebP 변환 '+done+'개 완료 · '+storageSize(oldBytes)+' → '+storageSize(newBytes)+'. 원본은 미사용 이미지 목록에서 확인하세요.','success',lastCommit)
  }catch(e){error=e.message;notify('완료 '+done+'개 · 작업 중단: '+error,'error',lastCommit)}
- finally{maintenanceEnd(done,queue.length,error,'WebP 변환 및 저장 완료 · 원본은 미사용 목록에서 확인하세요.');setBusy(false);await scanMaintenance();if(error)$('systemStatus').textContent='변환 완료 '+done+'개 · 중단: '+error;}
+ finally{maintenanceEnd(done,queue.length,error,'WebP 변환 및 저장 완료 · 원본은 미사용 목록에서 확인하세요.');setBusy(false);await scanMaintenance();if(batchRefresh?.direct)$('systemStatus').textContent='저장 결과 확인 중 · 최신 데이터 불러오기로 확인하세요.';else if(error)$('systemStatus').textContent='변환 완료 '+done+'개 · 중단: '+error;}
 }
 async function deleteMaintenance(paths){
  if(busy||sessionRole!=='owner'||!maintenanceResult||!paths.length)return;
@@ -2065,13 +2060,13 @@ async function deleteMaintenance(paths){
     if(!batch.every(path=>rescanned.unused.some(x=>x.path===path)))throw Error('일부 파일이 더 이상 삭제 후보가 아닙니다. 다시 검사하세요.');
     proof=rescanned.proof;
    }
-   const result=await gh('/maintenance/delete','POST',{head,paths:batch,...(workerVersion>=19?{proof}:{})});
+   const result=await trackedDirectWrite('/maintenance/delete',{head,paths:batch,...(workerVersion>=19?{proof}:{})});
    if(!/^[a-f0-9]{40}$/.test(result.sha)||result.deleted!==batch.length)throw Error('삭제 결과를 확인할 수 없습니다. 다시 검사하세요.');
    commit=result.sha;head=commit;deleted+=result.deleted;maintenanceUpdate(deleted,paths.length,'삭제 저장 완료 '+deleted+'개');
   }
   install(await readLatest());notify(deleted+'개 이미지 삭제 완료.','success',commit)
  }catch(e){error=e.message;notify('삭제 확인 '+deleted+'개 · '+error,'error',commit)}
- finally{maintenanceEnd(deleted,paths.length,error,'미사용 이미지 삭제 완료');setBusy(false);await scanMaintenance();if(error)$('systemStatus').textContent='삭제 확인 '+deleted+'개 · 중단: '+error+' · 최신 검사 결과를 확인하세요.';}
+ finally{maintenanceEnd(deleted,paths.length,error,'미사용 이미지 삭제 완료');setBusy(false);await scanMaintenance();if(batchRefresh?.direct)$('systemStatus').textContent='저장 결과 확인 중 · 최신 데이터 불러오기로 확인하세요.';else if(error)$('systemStatus').textContent='삭제 확인 '+deleted+'개 · 중단: '+error+' · 최신 검사 결과를 확인하세요.';}
 }
 const historyFileLabels={
  publications:'논문',patent:'특허',international:'국제 학회',local:'국내 학회',book:'저서',
@@ -2308,7 +2303,7 @@ async function restoreFileHistory(preview,change=null){
    +'\n복원 직전 버전은 GitHub 변경 이력에 남습니다. 공개 홈페이지에 반영할까요?';
   if(!confirm(message)){$('historyStatus').textContent='복원을 취소했습니다.';return}
   $('historyStatus').textContent='GitHub에 복원 커밋 저장 중…';
-  const result=await gh('/maintenance/restore','POST',{
+  const result=await trackedDirectWrite('/maintenance/restore',{
    head:preview.head,source:preview.sha,path,content:encodeData(next[preview.key]),images,label:change?.label
   });
   saved=result.sha;
@@ -2320,8 +2315,8 @@ async function restoreFileHistory(preview,change=null){
   install(await readLatest());
   notify('복원 완료. GitHub Pages 배포 후 공개 홈페이지에 반영됩니다.','success',saved);
  }catch(error){
-  $('historyStatus').textContent=saved?'복원은 저장되었습니다. 최신 데이터를 다시 불러오세요.':error.message;
   notify(error.message,'error',saved);
+  $('historyStatus').textContent=batchRefresh?.direct?'저장 결과 확인 중 · 최신 데이터 불러오기로 확인하세요.':saved?'복원은 저장되었습니다. 최신 데이터를 다시 불러오세요.':error.message;
  }finally{setBusy(false)}
 }
 for(const [key,label] of Object.entries(historyFileLabels)){
@@ -2353,7 +2348,7 @@ async function makeGalleryThumb(path,dataUrl=''){
  const bmp=await createImageBitmap(blob);try{const scale=Math.min(1,480/Math.max(bmp.width,bmp.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bmp,0,0,canvas.width,canvas.height);let data=canvas.toDataURL('image/webp',.8),ext='webp';if(!data.startsWith('data:image/webp;base64,')){data=canvas.toDataURL('image/jpeg',.8);ext='jpg'}return {path:'covers/thumb-'+path.split('/').pop().replace(/\.[^.]+$/,'')+'.'+ext,data}}finally{bmp.close()}
 }
 async function backfillGalleryThumbs(){
- if(busy||module!=='gallery'||!records)return;if(parkedAdminDrafts.size){notify('다른 메뉴의 변경사항을 먼저 저장하거나 취소하세요.','error');return}if(!discardOK())return;const count=records.gallery.filter(r=>String(r.id).startsWith('legacy-')&&r.images?.length&&!safeCover(r.thumbnail)).length;if(!count||!confirm('기존 '+count+'개 앨범의 목록용 썸네일을 생성할까요? 원본 사진은 변경하지 않습니다.'))return;setBusy(true);let commit='';const progress=$('galleryThumbProgress');try{const latest=await readLatest();if(latest.sha!==sourceSha)throw Error('최신 데이터를 다시 불러오세요.');const next=latest.data,rows=next.gallery.filter(r=>String(r.id).startsWith('legacy-')&&r.images?.length&&!safeCover(r.thumbnail)),images=[];let i=0;for(const r of rows){progress.textContent='썸네일 생성 '+(++i)+' / '+rows.length;const thumb=await makeGalleryThumb(r.images[0]);r.thumbnail=thumb.path;images.push(thumb)}progress.textContent='GitHub에 썸네일 저장 중…';commit=await commitData(next,latest,'Generate '+images.length+' gallery thumbnails',images);install(await readLatest());setBusy(false);boardChoose(null,true);notify('썸네일 '+images.length+'개 생성 완료.','success',commit)}catch(e){notify(e.message,'error',commit);progress.textContent=e.message}finally{setBusy(false);updateBoard()}}
+ if(busy||module!=='gallery'||!records)return;if(parkedAdminDrafts.size){notify('다른 메뉴의 변경사항을 먼저 저장하거나 취소하세요.','error');return}if(!discardOK())return;const count=records.gallery.filter(r=>String(r.id).startsWith('legacy-')&&r.images?.length&&!safeCover(r.thumbnail)).length;if(!count||!confirm('기존 '+count+'개 앨범의 목록용 썸네일을 생성할까요? 원본 사진은 변경하지 않습니다.'))return;setBusy(true);let commit='';const progress=$('galleryThumbProgress');try{const latest=await readLatest();if(latest.sha!==sourceSha)throw Error('최신 데이터를 다시 불러오세요.');const next=latest.data,rows=next.gallery.filter(r=>String(r.id).startsWith('legacy-')&&r.images?.length&&!safeCover(r.thumbnail)),images=[];let i=0;for(const r of rows){progress.textContent='썸네일 생성 '+(++i)+' / '+rows.length;const thumb=await makeGalleryThumb(r.images[0]);r.thumbnail=thumb.path;images.push(thumb)}progress.textContent='GitHub에 썸네일 저장 중…';commit=await commitData(next,latest,'Generate '+images.length+' gallery thumbnails',images);install(await readLatest());setBusy(false);boardChoose(null,true);notify('썸네일 '+images.length+'개 생성 완료.','success',commit)}catch(e){notify(e.message,'error',commit);progress.textContent=batchRefresh?.direct?'저장 결과 확인 중 · 최신 데이터 불러오기':e.message}finally{setBusy(false);updateBoard()}}
 $('galleryThumbs').addEventListener('click',backfillGalleryThumbs);
 
 async function saveBoard(remove=false,preparation=null){const prep=preparation?.batch===true?preparation:null;const report=prep?(message,type)=>{if(type==='error')prep.error=message}:notify;if(remove&&!prep&&parkedAdminDrafts.size){notify('다른 메뉴에 작성 중인 변경사항을 먼저 저장 또는 취소한 뒤 삭제하세요.','error');return;}if(busy||!isBoard(module)||boardSelected===null)return;const kind=module,id=boardSelected,v=boardValues(),fresh=id==='new';if(remove&&fresh)return;if(!remove&&(!validNewsDate(v.date)||v.date.length!==10||(!v.titleKo&&!v.titleEn)||(kind==='gallery'&&!v.images.length))){report('정확한 날짜와 한글 또는 영문 제목을 입력하세요. 갤러리는 사진이 한 장 이상 필요합니다.','error');return}if(!prep&&!confirm(remove?'선택한 항목을 공개 홈페이지에서 삭제할까요?':'공개 홈페이지에 반영할까요?'))return;if(!prep){publishBegin();publishJob.writing=true;setBusy(true);}report('GitHub에 저장 중…');let committed='';try{const latest=prep?prep.latest:await readLatest();assertAdminWriteScope(latest);const next=latest.data,key=fresh?crypto.randomUUID():id,uploads=remove?[]:boardPhotos.filter(p=>p.data);if(remove)next[kind]=next[kind].filter(r=>r.id!==id);else{const entry={id:key,...v};if(kind==='gallery'){const old=next.gallery.find(r=>r.id===id),first=boardPhotos[0];if(first&&(!old||old.images?.[0]!==first.path||!safeCover(old.thumbnail))){const thumb=await makeGalleryThumb(first.path,first.data||'');entry.thumbnail=thumb.path;uploads.push(thumb)}}if(fresh)next[kind].unshift(entry);else{const i=next[kind].findIndex(r=>r.id===id);if(i<0)throw Error('항목이 존재하지 않습니다.');next[kind][i]={...next[kind][i],...entry}}}if(prep){prep.result={data:latest.data,images:uploads};return;}committed=await commitData(next,latest,(remove?'Delete':fresh?'Add':'Update')+' '+kind+' entry',uploads);install(await readLatest());setBusy(false);boardChoose(remove?null:key,true);report('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){report(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{if(!prep)setBusy(false);updateBoard()}}
@@ -3338,7 +3333,8 @@ function removeAdminDraftImages(account){
 }
 function adminDraftKey(){return 'anml21-admin-draft-v1:'+adminDraftAccount}
 const parkedAdminDrafts=new Map();
-let batchRefresh=null, draftTransaction='';
+let batchRefresh=null, draftTransaction='',directWrite=null;
+const directWriteKey=()=>adminDraftKey()+':pending-write';
 const draftReceiptKey=()=>adminDraftKey()+':saved-batch';
 let activeRecordDraftKey='';
 const recordDraftModules=new Set(['paper','archive','members','alumni','news','gallery']);
@@ -3663,6 +3659,7 @@ function storeParkedDrafts(drafts){
 async function refreshCommittedBatch(){
  const job=batchRefresh;
  if(!job||busy||batchRunning)return;
+ if(job.direct)return resolveDirectWrite(job);
  if(job.uncertain)return resolveUncertainBatch(job);
  setBusy(true);
  try{
@@ -3682,6 +3679,89 @@ async function refreshCommittedBatch(){
 }
 // A lost response is not evidence of failure. Find this exact request on
 // main's first-parent history; do not match by title/data alone or resend.
+async function sendTrackedWrite(path,body,journal,key){
+ // All publishing endpoints share the same durable pre-request journal and
+ // classification. Image uploads and read-only scans cannot change main.
+ const request={...body};
+ if(path==='/save')request.message=(journal.kind?'ANML write ':'ANML batch ')+journal.transaction+' '+body.message;
+ if(path==='/maintenance/restore')request.label=('ANML write '+journal.transaction+' '+(body.label||'')).trim().slice(0,100);
+ sessionStorage.setItem(key,JSON.stringify(journal));
+ try{
+  const result=await withAuthTimeout(120000,signal=>gh(path,'POST',request,signal));
+  if(!isCommitSHA(result?.sha)||path==='/maintenance/restore'&&result.previous!==body.head||path==='/maintenance/delete'&&result.deleted!==body.paths.length)throw Error('저장 응답의 커밋 또는 작업 결과가 올바르지 않습니다.');
+  return result;
+ }catch(e){
+  const status=Number(String(e.message).match(/^GitHub (\d{3}):/)?.[1]);
+  if(status>=400&&status<500&&status!==408&&status!==429){try{sessionStorage.removeItem(key)}catch{}}
+  else e.saveOutcomeUnknown=true;
+  throw e;
+ }
+}
+function clearDirectWrite(){
+ directWrite=null;
+ try{sessionStorage.removeItem(directWriteKey())}catch{}
+}
+async function trackedDirectWrite(path,body,options={}){
+ if(batchRefresh||directWrite&&!directWrite.journal.commit)throw Error('기존 저장 결과를 먼저 확인하세요.');
+ if(pendingAdminDraft||adminDraftReadError)throw Error('기존 임시 작성 내용을 먼저 복구하거나 작성 백업을 내려받으세요.');
+ const transaction=crypto.randomUUID(),draft=options.draft?captureCurrentDraft():null;
+ if(draft){
+  draftTransaction=transaction;await persistAdminDraft();
+  if(!lastDraftJSON||JSON.parse(lastDraftJSON).transaction!==transaction){draftTransaction='';throw Error('저장 전에 초안을 보관하지 못했습니다. 작성 백업을 내려받은 후 다시 시도하세요.')}
+ }
+ const kind=path==='/maintenance/delete'?'delete':path==='/maintenance/restore'?'restore':'save';
+ const journal={pending:true,kind,transaction,baseHead:body.head,start:module,selected:draft?[draftKey(draft)]:[],offsets:[],...(kind==='delete'?{paths:body.paths.slice()}:kind==='restore'?{path:body.path,source:body.source}:{})};
+ const job={journal,recovery:draft?captureAdminDraft():null,direct:true,uncertain:true};
+ // A previous acknowledged maintenance batch must not be mistaken for this one.
+ directWrite=null;
+ try{
+  const result=await sendTrackedWrite(path,body,journal,directWriteKey());
+  journal.commit=result.sha;directWrite=job;
+  try{sessionStorage.setItem(directWriteKey(),JSON.stringify(journal))}catch{}
+  return result;
+ }catch(e){
+  if(!e.saveOutcomeUnknown){clearDirectWrite();draftTransaction='';throw e}
+  directWrite=job;batchRefresh=job;
+  if(!publishJob?.writing)publishBegin();
+  showUncertainBatch();
+  // Resolve a lost response automatically when evidence is immediately available.
+  // If the read fails, leave the journal and allow only read-only reconciliation.
+  let outcome;try{outcome=await findBatchOutcome(journal)}catch{}
+  if(outcome?.commit){
+   journal.commit=outcome.commit;batchRefresh=null;
+   try{sessionStorage.setItem(directWriteKey(),JSON.stringify(journal))}catch{}
+   return {sha:outcome.commit,...(kind==='restore'?{previous:body.head}:kind==='delete'?{deleted:body.paths.length}:{})};
+  }
+  if(outcome?.notCommitted){batchRefresh=null;clearDirectWrite();draftTransaction='';throw Error('해당 저장 요청이 반영되지 않았음을 확인했습니다. 최신 데이터를 확인하세요.')}
+  throw Error('저장 결과 확인 중');
+ }
+}
+async function resolveDirectWrite(job){
+ if(busy||batchRunning)return;
+ setBusy(true);showUncertainBatch();
+ try{
+  const outcome=isCommitSHA(job.journal.commit)?{commit:job.journal.commit}:await findBatchOutcome(job.journal);
+  if(outcome.pending){showUncertainBatch('아직 저장 여부를 확정할 수 없습니다. 다시 저장하지 마세요. 최신 데이터 불러오기로 확인하세요.');return}
+  const fresh=await withAuthTimeout(45000,signal=>readLatest(signal));
+  // On successful reconciliation, discard only the confirmed saved draft.
+  // On rejection retain/rebase the original draft for explicit user review.
+  if(adminDraftReadError&&!job.recovery)throw Error('기존 작성 백업을 불러오지 못했습니다. 새로고침해 복구하세요.');
+  install(fresh);if(outcome.commit&&job.recovery)rememberBatchReceipt(job.journal,outcome.commit);batchRefresh=null;draftTransaction='';clearDirectWrite();setBusy(false);
+  pendingAdminDraft=null;
+  if(job.recovery){
+   const receipt=outcome.commit?{transaction:job.journal.transaction,commit:outcome.commit,selected:job.journal.selected,offsets:[]}:null;
+   pendingAdminDraft=prepareDraftRecovery(job.recovery,receipt);
+  }
+  const start=job.journal.start;
+  setModule(start==='system'&&sessionRole!=='owner'?'dashboard':start,true);
+  showAdminDraftOffer();
+  if(start==='system'){$('maintenanceProgress').hidden=true;$('systemStatus').textContent='최신 저장소를 확인했습니다. 추가 작업은 새 검사 결과에서 선택하세요.'}
+  if(outcome.commit){notify('저장 결과 확인 완료. 중복 저장하지 않았습니다.'+(start==='system'?' 확인된 요청(배치)만 완료되었으며, 남은 작업은 최신 검사 결과를 확인하세요.':''),'success',outcome.commit)}
+  else{$('deployProgress').hidden=true;notify('해당 요청이 반영되지 않았음을 확인했습니다. 남은 초안을 확인한 뒤 다시 진행하세요.')}
+  // setModule already starts a fresh read-only maintenance scan.
+ }catch(e){showUncertainBatch('저장 결과 조회에 실패했습니다. 다시 저장하지 마세요. '+e.message)}
+ finally{setBusy(false);scheduleAdminUX()}
+}
 async function findBatchOutcome(journal){
  return withAuthTimeout(20000,async signal=>{
   const ref=await gh('/git/ref/heads/'+branch,'GET',undefined,signal),head=ref.object?.sha;
@@ -3691,7 +3771,19 @@ async function findBatchOutcome(journal){
   for(let n=0;n<32&&cursor!==journal.baseHead;n++){
    const commit=await gh('/git/commits/'+cursor,'GET',undefined,signal);
    if(commit.sha!==cursor||!Array.isArray(commit.parents)||!isCommitSHA(commit.parents[0]?.sha))throw Error('커밋 이력을 확인하지 못했습니다.');
-   if(String(commit.message||'').startsWith('ANML batch '+journal.transaction+' ')&&commit.parents.length===1&&commit.parents[0].sha===journal.baseHead)return {commit:cursor};
+   if(commit.parents.length===1&&commit.parents[0].sha===journal.baseHead){
+    const message=String(commit.message||'');
+    if(message.startsWith((journal.kind?'ANML write ':'ANML batch ')+journal.transaction+' '))return {commit:cursor};
+    if(journal.kind==='restore'&&message.startsWith('Restore '+journal.path+' · ANML write '+journal.transaction+' '))return {commit:cursor};
+    // Existing Worker does not accept a custom delete title. Confirm the exact
+    // intended effect using the direct child, complete compare, and paths.
+    if(journal.kind==='delete'&&message.split('\n')[0]==='Remove '+journal.paths.length+' unreferenced image files'){
+     const diff=await gh('/compare/'+journal.baseHead+'...'+cursor,'GET',undefined,signal);
+     if(diff.total_commits!==1||diff.commits?.[0]?.sha!==cursor||!Array.isArray(diff.files))throw Error('삭제 파일 이력을 확인하지 못했습니다.');
+     const expected=new Set(journal.paths);
+     if(diff.files.length===expected.size&&diff.files.every(f=>f.status==='removed'&&expected.delete(f.filename))&&!expected.size)return {commit:cursor};
+    }
+   }
    cursor=commit.parents[0].sha;
   }
   // The original request is fenced out once a different commit advances main.
@@ -3909,9 +4001,9 @@ function rebaseUnchangedRecord(d,fresh){
  return copy;
 }
 function recoveryItems(d){return [d,...(Array.isArray(d.parked)?d.parked:[])].map(({parked,transaction,focusModule,...item})=>item)}
-function prepareDraftRecovery(d){
+function prepareDraftRecovery(d,explicitReceipt=undefined){
  let items=recoveryItems(d);
- let receipt;try{receipt=JSON.parse(sessionStorage.getItem(draftReceiptKey())||'null')}catch{}
+ let receipt=explicitReceipt;if(receipt===undefined)try{receipt=JSON.parse(sessionStorage.getItem(draftReceiptKey())||'null')}catch{}
  if(d.transaction&&receipt?.transaction===d.transaction&&isCommitSHA(receipt.commit)&&Array.isArray(receipt.offsets)&&Array.isArray(receipt.selected)){
   const changes=new Map(receipt.offsets);
   items=items.filter(item=>!receipt.selected.includes(draftKey(item))).map(item=>{
@@ -3929,6 +4021,7 @@ function prepareDraftRecovery(d){
 }
 async function loadAdminDraftOffer(){
  pendingAdminDraft=null;lastDraftJSON='';queuedDraftJSON='';adminDraftStatus='';adminDraftReadError='';
+ let directJournal=null;try{directJournal=JSON.parse(sessionStorage.getItem(directWriteKey())||'null')}catch{}
  try{
   let d=JSON.parse(sessionStorage.getItem(adminDraftKey())||'null');
   if(d?.version===2){
@@ -3940,6 +4033,10 @@ async function loadAdminDraftOffer(){
    // from the loaded snapshot. Later edits still write only to a new document-owned slot.
    try{await forkAdminDraftRecord(pointer,record)}catch{}
   }
+  if(directJournal?.pending&&['save','delete','restore'].includes(directJournal.kind)&&isCommitSHA(directJournal.baseHead)&&typeof directJournal.transaction==='string'&&Array.isArray(directJournal.selected)&&Object.hasOwn(moduleNames,directJournal.start)){
+   const recovery=d?.version===1&&d.account===adminDraftAccount&&adminSaveIds[d.module]&&d.content?d:null;
+   directWrite={journal:directJournal,recovery,direct:true,uncertain:true};batchRefresh=directWrite;pendingAdminDraft=recovery;showAdminDraftOffer();return
+  }
   if(d?.version===1&&d.account===adminDraftAccount&&adminSaveIds[d.module]&&d.content){
    let journal;try{journal=JSON.parse(sessionStorage.getItem(draftReceiptKey())||'null')}catch{}
    if(journal?.pending&&d.transaction===journal.transaction&&isCommitSHA(journal.baseHead)&&Array.isArray(journal.selected)&&Array.isArray(journal.offsets)){
@@ -3950,7 +4047,7 @@ async function loadAdminDraftOffer(){
    }
    pendingAdminDraft=prepareDraftRecovery(d);
   }
- }catch(e){adminDraftReadError='임시 작성 내용을 불러오지 못했습니다. '+e.message+' 새로고침하여 다시 시도하거나 기존 임시 내용을 삭제하세요.'}
+ }catch(e){adminDraftReadError='임시 작성 내용을 불러오지 못했습니다. '+e.message+' 새로고침하여 다시 시도하거나 기존 임시 내용을 삭제하세요.';if(directJournal?.pending&&isCommitSHA(directJournal.baseHead)){directWrite={journal:directJournal,direct:true,uncertain:true};batchRefresh=directWrite}}
  showAdminDraftOffer();
 }
 function showAdminDraftOffer(){
