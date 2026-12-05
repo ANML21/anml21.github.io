@@ -29,7 +29,7 @@ html[data-research-topic-pending] #detail-title{visibility:hidden}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://anml21.github.io/covers/anml21-share-symbol.png">
 <meta name="twitter:image:alt" content="ANML21 — Advanced Nano-energy Materials Laboratory 21">
-<script src="seo.js?v=8"></script>
+<script src="seo.js?v=9"></script>
 <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 if(document.documentElement.lang==='ko'){for(const subset of [91,90,89]){const preload=document.createElement('link');preload.rel='preload';preload.as='font';preload.type='font/woff2';preload.crossOrigin='anonymous';preload.href='fonts/woff2-dynamic-subset/PretendardVariable.subset.'+subset+'.woff2';document.head.append(preload)}}
@@ -1378,9 +1378,43 @@ let invitedOnly=null;if(conference){const wrap=make('div','archive-invited-filte
 const overview=make('div','archive-summary');overview.append(make('strong','',String(records.length)),translated('span',' records',' 건'));if(conference)overview.append(make('span','archive-invited-total',' · '+records.filter(r=>r.invited===true).length+' '),translated('span','invited talks','초청 발표'));main.append(overview,tools);
 const list=make('div','archive-records news-archive');const groups=new Map();const types={invited:['Invited Talk','초청 발표'],keynote:['Keynote Talk','기조 발표'],plenary:['Plenary Talk','전체회의 발표'],oral:['Oral','구두 발표'],poster:['Poster','포스터 발표']};
 for(const y of years){const sec=make('section','news-year');sec.append(y==='?'?translated('h2','Year unspecified','연도 미기재'):make('h2','paper-year-heading',y));groups.set(y,{sec,items:[]});list.append(sec)}
-for(const r of records.slice().sort((a,b)=>b.num-a.num)){const card=make('article','item news-record archive-entry'+(conference?' conference-entry':''));if(window.ANMLDraftPreview)card.dataset.previewFocus='archive:'+r.num;const num=make('span','archive-num',String(r.num));const body=make('div','archive-body'),h=make('h3');window.ANMLContent.renderTitle(h,r);body.append(h);if(r.authors)body.append(renderPublicationAuthors('archive-authors',r.authors));if(conference){const kinds=(r.legacyTypes||[r.type]).filter(k=>types[k]);if(r.conference){const suffix=kinds.length?' ('+kinds.map(k=>types[k][0]).join(', ').replace(/ /g,'\u00a0')+')':'';const suffixKo=kinds.length?' ('+kinds.map(k=>types[k][1]).join(', ').replace(/ /g,'\u00a0')+')':'';const label=translated('p',r.conference+suffix,r.conference+suffixKo);label.className='archive-details conference-name';body.append(label)}const date=window.ANMLContent.conferenceDate(r);const meta=[r.location,date].filter(Boolean).join(' · ');if(meta)body.append(make('p','archive-details conference-location-date',meta));}else if(category==='patent'){const meta=make('div','patent-meta');const patentLine=(en,ko,value)=>{if(!value)return;const line=make('p','archive-details');line.append(translated('strong',en+': ',ko+': '),document.createTextNode(value));meta.append(line)};const countries={'대한민국':'Republic of Korea','미국':'United States','PCT (국제출원)':'PCT (international application)'};if(r.filingCountry){const line=make('p','archive-details');line.append(translated('strong','Filing country: ','출원국: '),translated('span',countries[r.filingCountry]||r.filingCountry,r.filingCountry));meta.append(line)};patentLine('Application No.','출원번호',[r.applicationNumber,r.applicationDate?'('+window.ANMLContent.formatArchiveDate(r.applicationDate)+')':''].filter(Boolean).join(' '));patentLine('Registration No.','등록번호',[r.registrationNumber,r.registrationDate?'('+window.ANMLContent.formatArchiveDate(r.registrationDate)+')':''].filter(Boolean).join(' '));if(meta.childElementCount)body.append(meta);}else if(r.details)body.append(make('p','archive-details',window.ANMLContent.bookDetails(r)));card.append(num,body);const g=groups.get(r.year||'?');g.items.push({r,card});g.sec.append(card)}
+function makeArchiveCard(r){const card=make('article','item news-record archive-entry'+(conference?' conference-entry':''));if(window.ANMLDraftPreview)card.dataset.previewFocus='archive:'+r.num;const num=make('span','archive-num',String(r.num));const body=make('div','archive-body'),h=make('h3');window.ANMLContent.renderTitle(h,r);body.append(h);if(r.authors)body.append(renderPublicationAuthors('archive-authors',r.authors));if(conference){const kinds=(r.legacyTypes||[r.type]).filter(k=>types[k]);if(r.conference){const suffix=kinds.length?' ('+kinds.map(k=>types[k][0]).join(', ').replace(/ /g,'\u00a0')+')':'';const suffixKo=kinds.length?' ('+kinds.map(k=>types[k][1]).join(', ').replace(/ /g,'\u00a0')+')':'';const label=translated('p',r.conference+suffix,r.conference+suffixKo);label.className='archive-details conference-name';body.append(label)}const date=window.ANMLContent.conferenceDate(r);const meta=[r.location,date].filter(Boolean).join(' · ');if(meta)body.append(make('p','archive-details conference-location-date',meta));}else if(category==='patent'){const meta=make('div','patent-meta');const patentLine=(en,ko,value)=>{if(!value)return;const line=make('p','archive-details');line.append(translated('strong',en+': ',ko+': '),document.createTextNode(value));meta.append(line)};const countries={'대한민국':'Republic of Korea','미국':'United States','PCT (국제출원)':'PCT (international application)'};if(r.filingCountry){const line=make('p','archive-details');line.append(translated('strong','Filing country: ','출원국: '),translated('span',countries[r.filingCountry]||r.filingCountry,r.filingCountry));meta.append(line)};patentLine('Application No.','출원번호',[r.applicationNumber,r.applicationDate?'('+window.ANMLContent.formatArchiveDate(r.applicationDate)+')':''].filter(Boolean).join(' '));patentLine('Registration No.','등록번호',[r.registrationNumber,r.registrationDate?'('+window.ANMLContent.formatArchiveDate(r.registrationDate)+')':''].filter(Boolean).join(' '));if(meta.childElementCount)body.append(meta);}else if(r.details)body.append(make('p','archive-details',window.ANMLContent.bookDetails(r)));card.append(num,body);return card}
+const archiveEntries=records.slice().sort((a,b)=>b.num-a.num).map(r=>({r,card:null,visible:true}));
+for(const entry of archiveEntries)groups.get(entry.r.year||'?').items.push(entry);
+function materializeArchive(entry){
+ if(entry.card)return;
+ const g=groups.get(entry.r.year||'?'),body=g.accordion?.body||g.sec;
+ entry.card=makeArchiveCard(entry.r);entry.card.hidden=!entry.visible;
+ body.append(entry.card);
+}
+function materializeArchiveGroup(g){for(const entry of g.items)materializeArchive(entry)}
+function finishArchiveRendering(){for(const g of groups.values())materializeArchiveGroup(g)}
+// Paint the first open year before building the collapsed years. Restore all
+// rows in small background chunks so native browser find and printing remain
+// available without turning the archive into permanent virtualization.
+let archiveIdleIndex=0;
+function scheduleArchiveRemainder(){
+ const chunk=deadline=>{
+  let built=0;
+  while(archiveIdleIndex<archiveEntries.length&&built<24&&(built===0||!deadline||deadline.didTimeout||deadline.timeRemaining()>2)){
+   const entry=archiveEntries[archiveIdleIndex++];if(!entry.card){materializeArchive(entry);built++}
+  }
+  if(archiveIdleIndex<archiveEntries.length)scheduleArchiveRemainder();
+ };
+ if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(chunk,{timeout:120});
+ else setTimeout(()=>chunk(null),16);
+}
+
 main.append(list);const searchStatus=make('p','sr-only');searchStatus.setAttribute('role','status');searchStatus.setAttribute('aria-atomic','true');main.append(searchStatus);const empty=translated('p',key==='leader-patent'&&!records.length?'No project patents have been registered yet.':'No matching records.',key==='leader-patent'&&!records.length?'아직 등록된 리더과제 특허가 없습니다.':'검색 결과가 없습니다.');empty.hidden=true;main.append(empty);
-const foldYears=category!=='book';const archivePager=foldYears?null:pager(list,30,()=>filter(false));if(foldYears){prepareYearAccordions(list,groups);updateListURL({page:null})}function filter(reset=true){if(reset)archivePager?.reset();const q=search.value.trim().toLocaleLowerCase();const matched=[];for(const [y,g] of groups)for(const entry of g.items){const r=entry.r;if((!year.value||year.value===y)&&(!invitedOnly?.checked||r.invited===true)&&[r.num,r.title,r.authors,r.year,r.conference,r.location,r.startDate,r.endDate,r.partialDate,r.legacyDateLabel,r.details,r.applicationNumber,r.applicationDate,r.filingCountry,r.registrationNumber,r.registrationDate,r.type,...(r.legacyTypes||[])].join(' ').toLocaleLowerCase().includes(q))matched.push(entry)}const shown=new Set(archivePager?archivePager.slice(matched):matched);for(const g of groups.values()){let visible=0;for(const entry of g.items){entry.card.hidden=!shown.has(entry);if(!entry.card.hidden)visible++}g.sec.hidden=!visible;if(g.total)g.total.textContent=String(visible)}if(foldYears)syncYearAccordions(groups,Boolean(q||year.value||invitedOnly?.checked));empty.hidden=!!matched.length;searchStatus.textContent=document.documentElement.lang==='ko'?'검색 결과 '+matched.length+'건':matched.length+' matching records'}bindListFilters({q:search,year,invited:invitedOnly});search.addEventListener('input',filter);year.addEventListener('change',filter);invitedOnly?.addEventListener('change',filter);filter(false);
+const foldYears=category!=='book';const archivePager=foldYears?null:pager(list,30,()=>filter(false));if(foldYears){prepareYearAccordions(list,groups);for(const g of groups.values()){const load=g.accordion.load;g.accordion.load=()=>{if(g.accordion.details.open)materializeArchiveGroup(g);load()};g.accordion.details.addEventListener('toggle',g.accordion.load)}updateListURL({page:null})}else finishArchiveRendering();function filter(reset=true){if(reset)archivePager?.reset();const q=search.value.trim().toLocaleLowerCase();const matched=[];for(const [y,g] of groups)for(const entry of g.items){const r=entry.r;if((!year.value||year.value===y)&&(!invitedOnly?.checked||r.invited===true)&&[r.num,r.title,r.authors,r.year,r.conference,r.location,r.startDate,r.endDate,r.partialDate,r.legacyDateLabel,r.details,r.applicationNumber,r.applicationDate,r.filingCountry,r.registrationNumber,r.registrationDate,r.type,...(r.legacyTypes||[])].join(' ').toLocaleLowerCase().includes(q))matched.push(entry)}const shown=new Set(archivePager?archivePager.slice(matched):matched);for(const g of groups.values()){let visible=0;for(const entry of g.items){entry.visible=shown.has(entry);if(entry.card)entry.card.hidden=!entry.visible;if(entry.visible)visible++}g.sec.hidden=!visible;if(g.total)g.total.textContent=String(visible)}if(foldYears)syncYearAccordions(groups,Boolean(q||year.value||invitedOnly?.checked));empty.hidden=!!matched.length;searchStatus.textContent=document.documentElement.lang==='ko'?'검색 결과 '+matched.length+'건':matched.length+' matching records'}bindListFilters({q:search,year,invited:invitedOnly});search.addEventListener('input',filter);year.addEventListener('change',filter);invitedOnly?.addEventListener('change',filter);filter(false);
+if(foldYears){
+ if(window.ANMLDraftPreview)finishArchiveRendering();
+ else{
+  requestAnimationFrame(()=>requestAnimationFrame(scheduleArchiveRemainder));
+  window.addEventListener('beforeprint',finishArchiveRendering);
+  window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f')finishArchiveRendering()},{capture:true});
+ }
+}
 
 }else if(key==='gallery'||key==='seminar'){
  const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
@@ -2005,12 +2039,14 @@ if(['paper','professor','facilities','lecture'].includes(key)){window.addEventLi
     animation.onfinish=animation.oncancel=()=>{if(active.get(target)===animation)active.delete(target)};
    });
   },{threshold:0});
-  for(const el of records){
+  function observeArchiveRecord(el){
    const r=el.getBoundingClientRect();
    // Initial viewport entrance already handles these; direct links and restored positions stay instant.
-   if(immediate.has(el)||(visible(el)&&r.bottom>0&&r.top<window.innerHeight)){seen.add(el);continue}
+   if(immediate.has(el)||(visible(el)&&r.bottom>0&&r.top<window.innerHeight)){seen.add(el);return}
    recordObserver.observe(el);
   }
+  for(const el of records)observeArchiveRecord(el);
+  new MutationObserver(changes=>{for(const change of changes)for(const node of change.addedNodes){if(!(node instanceof Element))continue;if(node.matches('.archive-entry'))observeArchiveRecord(node);else for(const el of node.querySelectorAll('.archive-entry'))observeArchiveRecord(el)}}).observe(main,{childList:true,subtree:true});
   main.addEventListener('focusin',e=>{const el=e.target.closest('.paper-item,.archive-entry');if(el){seen.add(el);recordObserver.unobserve(el);active.get(el)?.cancel()}});
   reduce?.addEventListener?.('change',()=>{if(reduce.matches)for(const animation of active.values())animation.cancel()});
  }

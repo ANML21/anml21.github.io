@@ -235,7 +235,9 @@ function apply(lang='en'){
  if(isSection){
   const entry=routeMetadata(),heading=document.getElementById('detail-title');
   const researchOverview=key==='research'&&!routeParams().get('topic');
-  const custom=!researchOverview&&!document.documentElement.hasAttribute('data-research-topic-pending')?heading?.dataset[ko?'ko':'en']:null;
+  // Fixed route SEO titles are intentionally independent of editable menu and
+  // visible heading labels. A custom research topic still uses its actual heading.
+  const custom=key==='research'&&!researchOverview&&!document.documentElement.hasAttribute('data-research-topic-pending')?heading?.dataset[ko?'ko':'en']:null;
   const label=custom||entry[0][i];
   title=(window.ANMLPlainInline?.(label)||label)+(ko?' | ANML21 · 연세대학교':' | ANML21 · Yonsei University');
   description=entry[1][i];

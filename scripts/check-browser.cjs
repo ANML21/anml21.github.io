@@ -94,6 +94,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await page.waitForFunction(()=>document.getElementById('research-tab-general')?.getAttribute('aria-selected')==='true');
   await page.goto(origin+'/section-professor.html');
   await page.waitForFunction(()=>document.querySelector('.professor-name'));
+  assert.equal(await page.title(),'Prof. Seong-Ju Hwang | ANML21 · Yonsei University');
   assert.equal(new URL(page.url()).pathname,'/section-professor.html');
   assert.equal(await page.locator('.professor-summary-group').count(),4);
   assert.equal(await page.locator('.professor-section details[open]').count(),0);
@@ -131,6 +132,34 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    }
   }
   await page.setViewportSize({width:390,height:844});
+  // Fixed SEO titles remain the same before and after delayed data rendering.
+  for(const [view,file,title] of [['professor','professor.json','황성주 교수'],['paper','papers.json','연구 논문']]){
+   await page.evaluate(()=>localStorage.setItem('anml21-language','ko'));
+   await page.route('**/data/'+file+'*',async route=>{await new Promise(r=>setTimeout(r,1000));await route.fallback()});
+   for(const target of ['/section-'+view+'.html','/section.html?view='+view]){
+    await page.goto(origin+target,{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(expected=>document.title===expected,title+' | ANML21 · 연세대학교');
+    await page.waitForFunction(()=>window.ANMLDetailRendered===true);
+    assert.equal(await page.title(),title+' | ANML21 · 연세대학교');
+   }
+   await page.unroute('**/data/'+file+'*');
+  }
+  await page.evaluate(()=>localStorage.setItem('anml21-language','en'));
+  // Capture the initial DOM at the renderer boundary, before idle construction.
+  await page.addInitScript(()=>document.addEventListener('anml-detail-rendered',()=>{window.fixtureInitialArchiveRows=document.querySelectorAll('.archive-entry').length},{once:true}));
+  for(const [view,file] of [['local-conference','local-conferences.json'],['international-conference','international-conferences.json']]){
+   const total=JSON.parse(read('data/'+file)).length;
+   await page.goto(origin+'/section.html?view='+view);
+   await page.waitForFunction(()=>window.ANMLDetailRendered===true);
+   const initial=await page.evaluate(()=>window.fixtureInitialArchiveRows);
+   assert(initial>0&&initial<total,view+' initial '+initial+' of '+total);
+   await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+   assert.equal(await page.locator('.archive-entry').count(),total);
+   const query=JSON.parse(read('data/'+file)).at(-1).title;
+   await page.locator('#archive-search').fill(query);
+   assert(await page.locator('.archive-entry:not([hidden])').count()>0);
+   await page.locator('#archive-search').fill('');
+  }
   await page.goto(origin+'/section-gallery.html');
   await page.waitForFunction(()=>document.getElementById('detail-content')?.textContent.includes('November 2026'));
   // Gallery: open, switch from a tall album, and reach the final row with
