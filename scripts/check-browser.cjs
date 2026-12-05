@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {createHash,webcrypto}=require('node:crypto');
 const {chromium}=require('playwright');
-const root=process.cwd(),origin='http://localhost:4173';
+const root=process.cwd(),origin='http://localhost:4173',adminOrigin='https://anml21-auth.mseanml21.workers.dev';
 const read=p=>fs.readFileSync(p);
 const admin=read('admin.html').toString(),worker=read('auth-worker.js').toString();
 const block=worker.match(/\/\* BEGIN ADMIN SCRIPT POLICY \*\/([\s\S]*?)\/\* END ADMIN SCRIPT POLICY \*\//)[1];
@@ -13,22 +13,32 @@ const fileMap=new Map(files.map(p=>{const bytes=read(p),sha=createHash('sha1').u
 const manifest={head,files:Object.fromEntries([...fileMap].map(([p,{sha,size}])=>[p,{sha,size}]))};
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'};
 const img1='covers/detail.webp',img2='covers/overview.webp';
+const historical=JSON.parse(read('data/professor.json').toString());
+Object.assign(historical.sitePages.research.fields[0],{img:img1,overviewImg:img2});
+const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(historical)).toString('base64')};
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
   const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'no-preference'});
   const policy=await adminScriptPolicy(admin);
-  let failPath='',saveStatus=409,saveCalls=0;
+  let failPath='',saveStatus=409,saveCalls=0,restoreBody=null;
   await context.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
-   if(u.origin!==origin)return route.abort();
+   if(u.origin!==origin&&u.origin!==adminOrigin)return route.abort();
    const p=decodeURIComponent(u.pathname);
    const json=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
    if(p===failPath)return json({message:'Fixture outage'},503);
    if(p==='/session')return json({id:42,login:'fixture',role:'owner'});
    if(p==='/version')return json({version:'anml-auth-v19-resumable-scan'});
    if(p==='/api/data-manifest')return json(manifest);
-   if(p.startsWith('/api/contents/')){const file=fileMap.get(p.slice('/api/contents/'.length));return file?json(file):json({},404)}
+   if(p.startsWith('/api/contents/')){
+    if(p==='/api/contents/data/professor.json'&&u.searchParams.get('ref')===old)return json(historyFixture);
+    const file=fileMap.get(p.slice('/api/contents/'.length));return file?json(file):json({},404)
+   }
+   if(p==='/api/git/ref/heads/main')return json({object:{sha:head}});
+   if(p==='/api/maintenance/scan'&&req.method()==='POST')return json({head,proof:'fixture',treeSHA:'c'.repeat(40),scanComplete:true,scannedFiles:1,protectedCount:0,groups:{images:0,data:0,other:0,thumbnails:0},total:0,count:1,unused:[],legacy:[],largest:[]});
+   if(p==='/api/maintenance/history')return json([head,old].map(sha=>({sha,commit:{message:'Fixture '+sha.slice(0,7),author:{name:'fixture',date:'2026-12-05T00:00:00Z'}}})));
+   if(p==='/api/maintenance/restore'&&req.method()==='POST'){restoreBody=req.postDataJSON();return json({message:'Fixture: no real restore'},409)}
    if(p==='/api/upload'&&req.method()==='POST')return json({receipt:'fixture-only'});
    if(p==='/api/save'&&req.method()==='POST'){saveCalls++;return json({message:'Fixture save rejection'},saveStatus)}
    if(p==='/api/maintenance/history-tree')return json(u.searchParams.get('ref')===old?[[img1,'old1'],[img2,'old2']]:[[img2,'new2']]);
@@ -79,11 +89,12 @@ const img1='covers/detail.webp',img2='covers/overview.webp';
   await page.goBack();
   await page.waitForFunction(()=>document.getElementById('research-tab-general')?.getAttribute('aria-selected')==='true');
   await page.close();
+  console.log('Public Chromium checks passed.');
 
   const editor=await context.newPage();editor.setDefaultTimeout(30000);
   editor.on('dialog',d=>d.accept());
-  await editor.goto(origin+'/admin.html');
-  await editor.locator('#workspace').waitFor({state:'visible'});
+  await editor.goto(adminOrigin+'/admin.html');
+  try{await editor.locator('#workspace').waitFor({state:'visible'})}catch(e){console.error('Admin bootstrap:',await editor.locator('#authDetails').textContent().catch(()=>''));throw e}
   await editor.locator('#tabGallery').click();
   await editor.locator('#boardAdd').click();
   await editor.locator('#boardTitleKo').fill('Fixture first tab');
@@ -98,7 +109,16 @@ const img1='covers/detail.webp',img2='covers/overview.webp';
   assert.equal(await other.locator('#boardTitleKo').inputValue(),'Fixture first tab');
   assert.equal(await other.locator('.board-photo img').count(),22);
   await other.locator('#boardTitleKo').fill('Fixture second tab');
-  await other.waitForFunction(()=>document.getElementById('adminSaveContext').textContent.includes('이미지 포함 임시 보관됨')&&!queuedDraftJSON&&lastDraftJSON.includes('Fixture second tab'));
+  await other.waitForFunction(async()=>{
+   if(!document.getElementById('adminSaveContext').textContent.includes('이미지 포함 임시 보관됨'))return false;
+   const pointer=JSON.parse(sessionStorage.getItem('anml21-admin-draft-v1:42')||'null');if(!pointer?.slot)return false;
+   const record=await new Promise((resolve,reject)=>{
+    const request=indexedDB.open('anml21-admin-draft-images-v1',1);
+    request.onerror=()=>reject(request.error);
+    request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts','readonly'),get=tx.objectStore('drafts').get(pointer.slot);get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close()}
+   });
+   return record?.json.includes('Fixture second tab');
+  });
   await other.reload();
   await other.locator('#adminDraftDiscard').click();
   await other.close();
@@ -115,10 +135,20 @@ const img1='covers/detail.webp',img2='covers/overview.webp';
   await editor.waitForFunction(()=>document.getElementById('adminRecoveryTitle').textContent==='로그인 만료');
   assert.equal(await editor.locator('#boardTitleKo').inputValue(),'Fixture first tab');
   assert.equal(saveCalls,2);
-  const restored=await editor.evaluate(async({head,old,img1,img2})=>restoreHistoryImages({head,sha:old},{},{img:img1,overviewImg:img2}),{head,old,img1,img2});
-  assert.equal(restored.images.length,2);
-  assert.equal(restored.value.img,img1);
-  assert.match(restored.value.overviewImg,/^covers\/restored-[a-f0-9-]+\.webp$/);
+  await editor.locator('#adminRecheckSession').click();
+  await editor.locator('#adminRecoveryActions').waitFor({state:'hidden'});
+  await editor.locator('#tabSystem').click();
+  await editor.locator('#historyFile').selectOption('professor');
+  await editor.locator('#historyLoad').click();
+  await editor.getByRole('button',{name:'비교 및 복원',exact:true}).click();
+  await editor.locator('#historyPreview .history-change summary').first().click();
+  await editor.locator('#historyPreview .history-change').first().getByRole('button',{name:'이전 내용 적용',exact:true}).click();
+  await editor.waitForFunction(()=>document.getElementById('historyStatus').textContent.includes('Fixture: no real restore'));
+  assert(restoreBody,'Restore request was not captured');
+  assert.equal(restoreBody.images.length,2);
+  const restored=JSON.parse(restoreBody.content).sitePages.research.fields[0];
+  assert.equal(restored.img,img1);
+  assert.match(restored.overviewImg,/^covers\/restored-[a-f0-9-]+\.webp$/);
   await context.close();
   console.log('Chromium: keyboard focus, home and PI failure isolation, mobile lectures/research history, admin CSP, 22-image draft tab isolation, mock 409/401 and overview restore passed.');
  }finally{await browser.close()}
