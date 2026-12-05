@@ -1317,7 +1317,7 @@ function renderResearchOverviewList(root,arr,tab,openRow){
   const fields=siteFields(x.inner);
   for(const [lang,name] of [['ko','한글'],['en','영문']])siteInput(fields,'제목 ('+name+')',r[lang],v=>{if(tab==='general'&&!r.frameworkRole){const role=labFrameworkRoles.find(([,en,ko])=>r.en===en||r.ko===ko);if(role)r.frameworkRole=role[0]}r[lang]=v;refreshResearchTopicLinks(root,r,i,tab)});
   siteInput(fields,'목록 요약 (한글)',r.summaryKo,v=>r.summaryKo=v,true,true);siteInput(fields,'목록 요약 (영문)',r.summaryEn,v=>r.summaryEn=v,true,true);
-  sitePhoto(x.inner,r,'research',()=>{},{key:'overviewImg',heading:'개요 전용 이미지 (선택)',fallbackKey:'img',hint:'개요 목록 전용 · 5:4 또는 4:3의 단순한 모식도 권장 · WebP 자동 변환. 미등록 시 상세 이미지 사용.'});x.inner.lastElementChild.dataset.researchOverviewImage=key;
+  sitePhoto(x.inner,r,'research',()=>{},{key:'overviewImg',heading:'개요 전용 이미지 (선택)',fallbackKey:tab==='leader'?'':'img',hint:'개요 목록 전용 · 5:4 또는 4:3의 단순한 모식도 권장 · WebP 자동 변환. '+(tab==='leader'?'미등록 시 이미지 없이 표시합니다. 상세 이미지는 유지됩니다.':'미등록 시 상세 이미지 사용.')});x.inner.lastElementChild.dataset.researchOverviewImage=key;
   x.inner.append(siteButton('상세 페이지 편집 ↗',()=>{const target=[...root.querySelectorAll('[data-visual-target]')].find(n=>n.dataset.visualTarget===key);if(target)openVisualAdminNode(target)}));
  }
  group.inner.append(siteButton('+ 연구 분야 추가',()=>{const r={ko:'',en:'',koText:'',enText:'',img:'',topicId:crypto.randomUUID(),summaryKo:'',summaryEn:'',paperNums:[]};arr.push(r);renderSitePage(r);const key=researchTopicKey(tab,r,arr.length-1)+':list';const target=[...root.querySelectorAll('[data-visual-target]')].find(n=>n.dataset.visualTarget===key);if(target)openVisualAdminNode(target)}));
