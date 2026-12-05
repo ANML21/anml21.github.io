@@ -171,6 +171,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await editor.locator('[data-pi-summary-slot="2"] [data-pi-summary-id="career-28"]').count(),1);
   assert.equal(await slot.locator('[data-pi-summary-id="career-28"]').count(),0);
   assert((await editor.locator('.pi-summary-preview').textContent()).includes('검수용 학력 및 경력'));
+  assert.equal(await editor.locator('.pi-summary-preview').locator('..').getAttribute('data-admin-role'),'preview');
   await editor.locator('#piReset').click();
   // Only the dark-blue direct-child accordion is the sticky heading.
   async function checkPrimaryContext(field,selector){
@@ -226,6 +227,13 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await homeField.scrollIntoViewIfNeeded();
   await homeField.evaluate(e=>window.scrollTo(0,Math.max(0,scrollY+e.getBoundingClientRect().top-170)));
   await checkPrimaryContext(homeField,'#homeFields > details[data-visual-target="home:research"]');
+  const newsGroup=editor.locator('#homeFields > details[data-visual-target="home:news"]');
+  if(!(await newsGroup.evaluate(e=>e.open)))await newsGroup.locator(':scope > summary').click();
+  const displayRole=newsGroup.locator('[data-admin-role="options"]').first();
+  assert.equal(await displayRole.locator('select').count()>0,true);
+  assert.equal(await displayRole.evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(205, 228, 255)');
+  assert.equal(await newsGroup.locator('.home-section-labels').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(215, 241, 223)');
+  if(await newsGroup.locator('[data-admin-role="preview"]').count())assert.equal(await newsGroup.locator('[data-admin-role="preview"]').evaluate(n=>getComputedStyle(n).borderTopStyle),'dashed');
   assert.equal(await homeGroup.locator('label:visible').first().evaluate(n=>getComputedStyle(n).fontSize),'16px');
   await editor.locator('#tabGallery').click();
   await editor.locator('#boardAdd').click();
