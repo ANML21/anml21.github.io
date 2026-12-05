@@ -570,6 +570,7 @@ header.top #nav-links.open{transform:translateX(0);visibility:visible;transition
 header.top #nav-links::before{content:"NAVIGATION";font-size:var(--site-size-meta);letter-spacing:.2em;color:#a5c6d1;margin-bottom:12px}
 header.top #nav-links>*{opacity:0;transform:translateX(65px);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1);transition-delay:0s;flex-shrink:0}
 header.top #nav-links.open>*{opacity:1;transform:translateX(0);transition-delay:calc(100ms + var(--nav-index,0)*70ms)}
+header.top #nav-links.open.keyboard-navigation,header.top #nav-links.open.keyboard-navigation>*{transition:none;transform:none;opacity:1}
 header.top #nav-links>.nav-group{display:block;align-self:stretch;border-bottom:1px solid #ffffff24}
 header.top #nav-links>.nav-single,header.top #nav-links>.nav-group>.nav-parent{display:flex;width:100%;justify-content:space-between;align-items:center;padding:13px 0;min-height:0;color:#fff;font-size:inherit;line-height:1.5;font-weight:500}
 header.top #nav-links>.nav-single{border-bottom:1px solid #ffffff24}
@@ -1204,7 +1205,7 @@ window.ANMLPageContext={pages,id,key,page,main,group,title,translated,renderLead
 })();
 window.ANMLLanguage.initialize();
 </script>
-<script src="site-content.js?v=25" data-page="section"></script>
+<script src="site-content.js?v=26" data-page="section"></script>
 <script>
 (async()=>{try{await window.ANMLContentReady;
 
@@ -1484,7 +1485,7 @@ function section(i){const el=make('section','professor-section');el.id='professo
 const dateKo=d=>d.replace(/Mar\. /g,'').replace(/Feb\. /g,'').replace(/Aug\. /g,'').replace(/Oct\. /g,'').replace(/Jun\. /g,'').replace('Present','현재');
 cv.forEach((entries,i)=>{const parent=section(i),list=make('div','professor-cv');entries.forEach(row=>{const item=make('div','professor-cv-row');const date=translated('span',row.date,row.date.includes('Present')?row.date.replace('Present','현재'):row.date);date.className='professor-date';const content=make('div','professor-cv-content');content.append(translated('div',row.en,row.ko));if(row.thesis){const thesis=make('p','professor-thesis');thesis.append(translated('span','Thesis: ','학위논문: '),document.createTextNode(row.thesis));content.append(thesis)}item.append(date,content);list.append(item)});parent.append(list)});
 section(3).append(translated('p',p.interests.en,p.interests.ko));
-const pub=section(4);const stats=make('div','professor-stats');const statViews={paper:'paper',patent:'patent',international:'international-conference',local:'local-conference'};window.ANMLContent.professorMetrics().forEach(({key,value,en,ko,sub,subko})=>{const card=make('div','professor-stat');const num=make('strong');if(Object.hasOwn(statViews,key)){const link=make('a','professor-stat-link');link.textContent=String(value);link.href='section.html?view='+statViews[key];link.setAttribute('aria-label',en+': '+value+' / '+ko+' '+value);num.append(link)}else{num.textContent=value}card.append(num,translated('span',en,ko));if(sub||subko){card.append(translated('small',sub,subko))}stats.append(card)});pub.append(stats);
+const pub=section(4);const stats=make('div','professor-stats');const statViews={paper:'paper',patent:'patent',international:'international-conference',local:'local-conference'};window.ANMLContent.professorMetrics().forEach(({key,value,en,ko,sub,subko,unavailable})=>{const card=make('div','professor-stat');const num=make('strong');if(Object.hasOwn(statViews,key)){const link=make('a','professor-stat-link');link.textContent=String(value);link.href='section.html?view='+statViews[key];link.setAttribute('aria-label',en+': '+(unavailable?'Unable to load':value)+' / '+ko+' '+(unavailable?'불러오지 못함':value));num.append(link)}else{num.textContent=value}card.append(num,translated('span',en,ko));if(sub||subko){card.append(translated('small',sub,subko))}stats.append(card)});pub.append(stats);
 const personal=section(5);p.personal.forEach(row=>personal.append(translated('p',row.en,row.ko)));setupSectionAccordions('.professor-section',[0]);
 }else if(key==='research'){
  document.querySelector('.detail-page').classList.add('research-page');
