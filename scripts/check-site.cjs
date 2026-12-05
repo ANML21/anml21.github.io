@@ -41,7 +41,8 @@ const {adminScriptBodies,adminScriptPolicy}=new Function('crypto','TextEncoder',
  assert.throws(()=>adminScriptBodies(admin.replace('</body>','<img src=x onerror="alert(1)"></body>')));
  // R03: both overview and detail files must survive restore, including conflicting names.
  const historySource=admin.slice(admin.indexOf('function historyImages('),admin.indexOf('function validateHistoryRestore('));
- const replaceSource=admin.slice(admin.indexOf('function replaceLegacyPaths('),admin.indexOf('function replaceLegacyPaths(')+admin.slice(admin.indexOf('function replaceLegacyPaths(')).indexOf('\n}'))+2);
+ const replaceStart=admin.indexOf('function replaceLegacyPaths(');
+ const replaceSource=admin.slice(replaceStart,admin.indexOf('\n}',replaceStart)+2);
  const oldTree=[['covers/detail.webp','old1'],['covers/overview.webp','old2']];
  const liveTree=[['covers/overview.webp','new2']];
  const {historyImages,restoreHistoryImages}=new Function('gh','crypto',replaceSource+'\n'+historySource+'\nreturn {historyImages,restoreHistoryImages}')(async path=>path.endsWith('=old')?oldTree:liveTree,webcrypto);
