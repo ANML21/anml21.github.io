@@ -119,7 +119,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   // Read the rendered colors, including hover and keyboard focus states.
   async function newsContrast(){
    const ratios=await page.locator('.news-category-count').evaluateAll(nodes=>{
-    const rgb=s=>s.match(/[\\d.]+/g).slice(0,3).map(Number);
+    const rgb=s=>s.match(/[0-9.]+/g).slice(0,3).map(Number);
     const lum=c=>c.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
     return nodes.map(n=>{const style=getComputedStyle(n),tab=getComputedStyle(n.closest('button')),back=tab.backgroundColor;const a=lum(rgb(style.color)),b=lum(back==='rgba(0, 0, 0, 0)'?[255,255,255]:rgb(back));return {ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),opacity:style.opacity}});
    });assert.equal(ratios.length,2);for(const r of ratios){assert(r.ratio>=4.5,JSON.stringify(r));assert.equal(r.opacity,'1')}
