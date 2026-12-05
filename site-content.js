@@ -83,7 +83,7 @@ window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
  nav.inert=true;
  const header=menu.closest('header');
  const open=()=>nav.classList.contains('open');
- const focusables=()=>[menu,...nav.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(n=>!n.closest('[hidden],[inert]')&&n.getClientRects().length);
+ const focusables=()=>[...new Set([menu,...nav.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')])].filter(n=>!n.disabled&&n.tabIndex>=0&&!n.closest('[hidden],[inert]')&&n.getClientRects().length);
  const background=new Map();
  function blockBackground(block){
   if(block){
@@ -131,9 +131,12 @@ window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
   if(event.key==='Escape'){event.preventDefault();setMenu(false,true);return}
   if(event.key==='Tab'){
    const nodes=focusables();if(!nodes.length)return;
-   const first=nodes[0],last=nodes.at(-1),active=document.activeElement;
-   if(event.shiftKey&&(active===first||!nodes.includes(active))){event.preventDefault();last.focus()}
-   else if(!event.shiftKey&&(active===last||!nodes.includes(active))){event.preventDefault();first.focus()}
+   // The close button follows the nav in DOM order, but comes first in our
+   // logical focus loop. Handle every Tab explicitly to avoid skipped items.
+   const index=nodes.indexOf(document.activeElement),step=event.shiftKey?-1:1;
+   const next=index<0?(event.shiftKey?nodes.length-1:0):(index+step+nodes.length)%nodes.length;
+   event.preventDefault();
+   nodes[next].focus();
   }
  });
  document.addEventListener('focusin',event=>{
