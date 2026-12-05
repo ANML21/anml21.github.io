@@ -1688,8 +1688,8 @@ function renderLabFrameworkAdmin(root){
  line.append(label,siteButton('연구 분야 제목 편집',()=>{const i=sitePageDraft.fields.indexOf(row),key='research:general:topic:'+(row.topicId||row.frameworkRole||'field-'+(i+1))+':list';const target=[...root.querySelectorAll('[data-visual-target]')].find(n=>n.dataset.visualTarget===key);if(target)openVisualAdminNode(target)}));linked.append(line)}
 }
 function sitePageChanged(){return sitePageBaseline!==null&&JSON.stringify(sitePageDraft)!==sitePageBaseline}
-function clearSitePage(){$('researchEditorLocation').hidden=true;researchLocationTarget=null;sitePageDraft=null;sitePageBaseline=null;sitePageImages.clear();$('sitePageFields').replaceChildren();$('siteFacilityQuery').value='';$('siteFacilityCategory').replaceChildren()}
-function loadSitePage(){if(!records)return;if(!records.professor.sitePages){notify('연구실 정보 데이터가 없습니다.','error');return}$('sitePageFields').replaceChildren();sitePageDraft=JSON.parse(JSON.stringify(records.professor.sitePages[module]));if(module==='research')sitePageDraft._frameworkLabels=labFrameworkLabels(records.professor.siteLabels);sitePageBaseline=JSON.stringify(sitePageDraft);sitePageImages.clear();$('sitePageHeading').textContent=moduleNames[module];$('sitePageHint').textContent=module==='introduction'?'한영 대표 문구, 소개 문단 및 하위 카드를 편집합니다.':module==='research'?'한영 요약·상세 설명, 상세 소주제 및 관련 논문, 연구 이미지와 출처를 편집합니다. 논문은 기존 논문 목록과 연결됩니다.':'장비명, 모델 및 사양, 사진, 분류를 편집합니다. 기존 5개 분류를 유지합니다.';$('siteFacilityTools').hidden=module!=='facilities';if(module==='facilities'){const sel=$('siteFacilityCategory');sel.replaceChildren();const all=el('option','','전체 분류');all.value='';sel.append(all);sitePageDraft.categories.forEach((c,i)=>{const o=el('option','',c.ko);o.value=String(i);sel.append(o)});$('siteFacilityQuery').value=''}renderSitePage()}
+function clearSitePage(){lastResearchPreviewEdit=null;$('researchEditorLocation').hidden=true;researchLocationTarget=null;sitePageDraft=null;sitePageBaseline=null;sitePageImages.clear();$('sitePageFields').replaceChildren();$('siteFacilityQuery').value='';$('siteFacilityCategory').replaceChildren()}
+function loadSitePage(){lastResearchPreviewEdit=null;if(!records)return;if(!records.professor.sitePages){notify('연구실 정보 데이터가 없습니다.','error');return}$('sitePageFields').replaceChildren();sitePageDraft=JSON.parse(JSON.stringify(records.professor.sitePages[module]));if(module==='research')sitePageDraft._frameworkLabels=labFrameworkLabels(records.professor.siteLabels);sitePageBaseline=JSON.stringify(sitePageDraft);sitePageImages.clear();$('sitePageHeading').textContent=moduleNames[module];$('sitePageHint').textContent=module==='introduction'?'한영 대표 문구, 소개 문단 및 하위 카드를 편집합니다.':module==='research'?'한영 요약·상세 설명, 상세 소주제 및 관련 논문, 연구 이미지와 출처를 편집합니다. 논문은 기존 논문 목록과 연결됩니다.':'장비명, 모델 및 사양, 사진, 분류를 편집합니다. 기존 5개 분류를 유지합니다.';$('siteFacilityTools').hidden=module!=='facilities';if(module==='facilities'){const sel=$('siteFacilityCategory');sel.replaceChildren();const all=el('option','','전체 분류');all.value='';sel.append(all);sitePageDraft.categories.forEach((c,i)=>{const o=el('option','',c.ko);o.value=String(i);sel.append(o)});$('siteFacilityQuery').value=''}renderSitePage()}
 function sitePageStatus(){if(!isSitePage(module)||!sitePageDraft)return;$('sitePageDirty').textContent=sitePageChanged()?'저장되지 않은 변경사항':'';$('sitePageSave').disabled=busy||!sitePageChanged();$('stats').textContent=module==='introduction'?'소개 문단 '+sitePageDraft.sections.length+'개':module==='research'?'연구 분야 '+sitePageDraft.fields.length+'개':'장비 '+sitePageDraft.equipment.length+'개'}
 function siteButton(label,fn,disabled=false){const b=el('button','',label);b.type='button';b.disabled=disabled;b.addEventListener('click',()=>{if(!busy)fn()});return b}
 function siteFields(parent){const g=el('div','site-page-field-grid');if(!parent.closest('[data-admin-role="edit"],.admin-form-group,.pi-entry'))g.dataset.adminRole='edit';parent.append(g);return g}
@@ -3378,9 +3378,29 @@ function enableUnifiedAdmin(){
 let visualWindow=null,visualTarget='',visualPreview=false,visualTimer=0,visualLastPayload='',visualReadyTimer=0;
 // Preview is an immutable, local-only draft snapshot. No write API is used.
 let renderedPreviewWindow=null,renderedPreviewNonce='',renderedPreviewSnapshot=null,renderedPreviewTimer=0;
+let lastResearchPreviewEdit=null;
+function rememberResearchPreviewEdit(event){
+ if(module!=='research'||busy)return;
+ const node=event.target.closest?.('[data-visual-target]'),key=node?.dataset.visualTarget;
+ if(!key?.startsWith('research:'))return;
+ if(event.type==='pointerdown'&&!event.target.closest('button'))return;
+ if(event.target.closest('.admin-visual-actions'))return;
+ lastResearchPreviewEdit={key,row:node.researchRow||null};
+}
+for(const type of ['input','change','pointerdown'])$('sitePageFields').addEventListener(type,rememberResearchPreviewEdit,true);
+function researchPreviewTarget(){
+ const last=lastResearchPreviewEdit;if(!last)return '';
+ if(last.row){const node=[...$('sitePageFields').querySelectorAll('[data-visual-target]')].find(n=>n.researchRow===last.row&&n.dataset.visualTarget.endsWith(':list')===last.key.endsWith(':list'));
+  if(node)return node.dataset.visualTarget;
+  // A deleted item must not send the preview to a different topic at the old index.
+  return '';
+ }
+ return last.key;
+}
 function closeRenderedPreview(){clearTimeout(renderedPreviewTimer);try{renderedPreviewWindow?.close()}catch{}renderedPreviewWindow=null;renderedPreviewNonce='';renderedPreviewSnapshot=null}
 function makeRenderedPreview(key){
  const data=JSON.parse(JSON.stringify(records)),assets=Object.create(null),copy=v=>JSON.parse(JSON.stringify(v));
+ if(!key&&module==='research')key=researchPreviewTarget();
  const route=new URL(actualPublicRoute()),putImage=(path,value)=>{if(value&&safeCover(path))assets[path]=value;return path};
  const replace=(rows,index,entry)=>{if(index<0)rows.unshift(entry);else rows[index]=entry};
  if(key&&key.startsWith(module+':')){const target=new URL(visualRoute(key));route.pathname=target.pathname;route.search=target.search;route.searchParams.delete('anml-edit');route.searchParams.delete('anml-focus')}
