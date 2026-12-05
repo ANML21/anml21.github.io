@@ -172,9 +172,67 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await slot.locator('[data-pi-summary-id="career-28"]').count(),0);
   assert((await editor.locator('.pi-summary-preview').textContent()).includes('검수용 학력 및 경력'));
   await editor.locator('#piReset').click();
+  // Only the dark-blue direct-child accordion is the sticky heading.
+  async function checkPrimaryContext(field,selector){
+   const expected=await editor.locator(selector+' > summary > .admin-accordion-title').textContent();
+   await field.scrollIntoViewIfNeeded();await field.focus();
+   await editor.waitForFunction(({selector,expected})=>{
+    const group=document.querySelector(selector),bar=document.getElementById('researchEditorLocation'),r=group.getBoundingClientRect(),line=bar.getBoundingClientRect().bottom+12;
+    return r.top<=line&&r.bottom>=line&&document.getElementById('researchLocationCurrent').textContent===expected;
+   },{selector,expected});
+  }
+  const summarySelector='#piSections > details[data-visual-target="professor:summary"]';
+  const contextField=editor.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true});
+  await contextField.scrollIntoViewIfNeeded();
+  // Scroll the selected field beneath the sticky heading, if necessary.
+  await contextField.evaluate(e=>window.scrollTo(0,Math.max(0,scrollY+e.getBoundingClientRect().top-170)));
+  await checkPrimaryContext(contextField,summarySelector);
+  assert((await editor.locator('#researchLocationPublic').getAttribute('href')).endsWith('#professor-summary'));
+  const otherSlot=editor.locator('[data-pi-summary-slot="3"]').getByLabel('소주제 제목 (한글)',{exact:true});
+  await checkPrimaryContext(otherSlot,summarySelector);
+  // A jump from the fourth PI career record must return to the career group,
+  // not to the previous record nor to whichever row gets focus after clicking.
+  const career=editor.locator('#piSections > details[data-visual-target="professor:career"]');
+  await career.locator('summary').click();
+  const fourth=career.locator('.pi-entry').nth(3);
+  await fourth.locator('input,textarea').first().scrollIntoViewIfNeeded();
+  await fourth.locator('input,textarea').first().focus();
+  await editor.waitForFunction(()=>document.getElementById('researchLocationCurrent').textContent==='주요 경력');
+  const sixth=career.locator('.pi-entry').nth(5);
+  await sixth.locator('input,textarea').first().scrollIntoViewIfNeeded();
+  await sixth.locator('input,textarea').first().focus();
+  await editor.waitForFunction(()=>document.getElementById('researchLocationCurrent').textContent==='주요 경력');
+  assert.equal(await editor.locator('#researchLocationJump').textContent(),'분류 처음으로 ↑');
+  assert.equal(await editor.locator('#researchLocationJump').evaluate(n=>parseFloat(getComputedStyle(n).fontSize)),15);
+  await editor.locator('#researchLocationJump').click();
+  await editor.waitForFunction(()=>{
+    const group=document.querySelector('#piSections > details[data-visual-target="professor:career"]'),bar=document.getElementById('researchEditorLocation');
+    return group?.open&&Math.abs(group.getBoundingClientRect().top-bar.getBoundingClientRect().bottom-10)<6;
+  });
+  await editor.locator('#tabLectures').click();
+  // The repository may have no registered courses: focus the group's add
+  // button without creating a record or mutating the real data.
+  const lectureGroup=editor.locator('#lectureGroups details[data-visual-target]').first();
+  const lectureKey=await lectureGroup.getAttribute('data-visual-target');
+  assert(lectureKey?.startsWith('lectures:group:'));
+  if(!(await lectureGroup.evaluate(e=>e.open)))await lectureGroup.locator('summary').click();
+  const addLecture=lectureGroup.getByRole('button',{name:'+ 강의 추가',exact:true});
+  await addLecture.scrollIntoViewIfNeeded();await addLecture.focus();
+  await editor.waitForFunction(key=>document.getElementById('researchLocationPublic').href.endsWith('#lecture-'+key.split(':').slice(2).join('-')),lectureKey);
+  await editor.locator('#tabHome').click();
+  const homeGroup=editor.locator('#homeFields > details[data-visual-target="home:research"]');
+  if(!(await homeGroup.evaluate(e=>e.open)))await homeGroup.locator(':scope > summary').click();
+  const homeField=homeGroup.locator('.inline-rich-editor:visible,input:not([type=hidden]):visible,textarea:visible').last();
+  await homeField.scrollIntoViewIfNeeded();
+  await homeField.evaluate(e=>window.scrollTo(0,Math.max(0,scrollY+e.getBoundingClientRect().top-170)));
+  await checkPrimaryContext(homeField,'#homeFields > details[data-visual-target="home:research"]');
+  assert.equal(await homeGroup.locator('label:visible').first().evaluate(n=>getComputedStyle(n).fontSize),'16px');
   await editor.locator('#tabGallery').click();
   await editor.locator('#boardAdd').click();
   await editor.locator('#boardTitleKo').fill('Fixture first tab');
+  await editor.waitForFunction(()=>document.getElementById('researchLocationCurrent').textContent==='갤러리'&&document.getElementById('researchLocationScope').textContent.includes('Fixture first tab'));
+  assert((await editor.locator('#researchLocationPublic').getAttribute('href')).includes('view=gallery'));
+  assert.equal(await editor.locator('#researchLocationVisual').isVisible(),false);
   const png=await editor.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=32;const ctx=c.getContext('2d');ctx.fillStyle='#123e60';ctx.fillRect(0,0,32,32);return c.toDataURL('image/png').split(',')[1]});
   await editor.locator('#boardPhotos').setInputFiles(Array.from({length:22},(_,i)=>({name:'fixture-'+i+'.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')})));
   await editor.waitForFunction(()=>document.querySelectorAll('.board-photo img').length===22);

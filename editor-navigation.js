@@ -80,7 +80,7 @@
     for(const n of all('.research-field-block[data-visual-target]'))bindFields(n,{title:'.research-field-heading h2 a',body:'.research-field-copy > p'});
    }
   }else if(view==='professor'){
-   mark(q('.professor-profile'),'professor:profile');['education','career','awards','interests','stats','personal'].forEach((key,i)=>mark(q('#professor-section-'+(i+1)),'professor:'+key));
+   mark(q('.professor-profile'),'professor:profile');mark(q('.professor-summary-grid'),'professor:summary');all('.professor-summary-group').forEach((n,i)=>mark(n,'professor:summary:'+i));['education','career','awards','interests','stats','personal'].forEach((key,i)=>mark(q('#professor-section-'+(i+1)),'professor:'+key));
   }else if(view==='facilities'){all('.facility-section').forEach((n,i)=>mark(n,'facilities:category:'+i))}
   else if(view==='paper'||view==='leader-paper'){all('.paper-item[id^="paper-"]').forEach(n=>mark(n,'paper:'+n.id.slice(6)))}
  }

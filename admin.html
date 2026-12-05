@@ -216,7 +216,8 @@ body.admin-saving-bar .site-save-progress,body.admin-saving-bar .maintenance-pro
 #workspace .pi-entry-header{border-bottom:1px solid #c4d3df;padding-bottom:10px;margin-bottom:14px}
 #workspace .pi-entry-header strong,#workspace #labelsFields .pi-entry>strong{font-size:16px;font-weight:750;color:#193d60}
 #workspace .fields,#workspace .site-page-field-grid{gap:var(--admin-field-gap) 16px}
-#workspace label{font-size:13px;font-weight:700;color:#304e69}
+#workspace label{font-size:16px;font-weight:700;line-height:1.5;color:#304e69;margin-bottom:7px}
+#workspace .home-config-inline label{margin-bottom:0}
 #workspace .hint,#workspace small.muted{font-size:12px;line-height:1.55;color:#526779}
 #workspace :is(input,select,textarea)[readonly],#workspace :is(input,select,textarea):disabled,#workspace .title-editor[contenteditable=false]{background:var(--admin-readonly);color:#526779}
 #workspace :is(input,select,textarea):focus-visible,#workspace button:focus-visible,#workspace summary:focus-visible{outline:2px solid #246296;outline-offset:2px}
@@ -445,6 +446,20 @@ body.admin-saving-bar .site-save-progress,body.admin-saving-bar .maintenance-pro
 body.admin-saving-bar #deployProgress{max-height:calc(100dvh - 150px)}
 @media(max-width:600px){#deployProgress.publish-status{right:10px;width:calc(100% - 20px);padding:13px}body.admin-saving-bar #deployProgress{max-height:calc(100dvh - 180px)}}
 @media(prefers-reduced-motion:reduce){#deployProgress .publish-icon,#deployProgress li[data-step-state="active"] .publish-dot{animation:none}}
+</style><style>
+#researchEditorLocation{background:#f4f8fb;color:#193d60;border:1px solid #aabfd1;box-shadow:0 3px 10px #10294613;cursor:default;min-height:70px}
+#researchEditorLocation:hover{background:#f4f8fb}
+#researchLocationParent{color:#536b81;font-weight:600}
+#researchLocationCurrent{color:#193d60;font-size:15px}
+#researchLocationScope{font-size:12px;color:#536b81;display:block;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.research-location-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;align-items:center;flex:none}
+#researchEditorLocation .research-location-actions :is(button,a){border:1px solid #b5c8d8;background:#fff;color:#193d60;border-radius:4px;padding:7px 10px;font-size:12px;line-height:1.4;text-decoration:none;white-space:nowrap;min-height:34px;box-sizing:border-box}
+#researchEditorLocation #researchLocationVisual{background:#193d60;color:white;border-color:#193d60}
+#researchEditorLocation #researchLocationJump{font-size:15px;font-weight:650;min-height:40px;padding:8px 13px;color:#193d60;border-color:#9db5c8}
+#researchEditorLocation #researchLocationJump:hover{background:#e5eef5}
+@media(max-width:700px){#researchEditorLocation #researchLocationJump{font-size:14px;min-height:38px;padding:7px 10px}}
+#researchEditorLocation [hidden]{display:none!important}
+@media(max-width:700px){#researchEditorLocation{flex-wrap:wrap;gap:7px;padding:9px 10px}#researchLocationCurrent{font-size:13px}.research-location-copy{flex-basis:100%}.research-location-actions{justify-content:flex-start;width:100%}#researchEditorLocation .research-location-actions :is(button,a){padding:6px 9px;min-height:34px;font-size:12px}}
 </style></head><body>
 <header><div><h1>ANML21 · Admin</h1><small>Website content management</small></div><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">연구실 홈페이지 ↗</a></header>
 <main class="wrap"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section id="adminRecoveryActions" hidden aria-label="저장 오류 대응"><h3 id="adminRecoveryTitle"></h3><p id="adminRecoveryDetail" role="status"></p><div class="row"><a id="adminRelogin" href="/login" target="_blank" rel="noopener noreferrer" hidden>GitHub 다시 로그인 ↗</a><button type="button" id="adminRecheckSession" hidden>로그인 상태 확인</button><button type="button" id="adminCompareLatest" hidden>최신 데이터 비교</button><button type="button" id="adminRecoveryBackup">현재 작성 백업</button><a id="adminConflictDiff" target="_blank" rel="noopener noreferrer" hidden>GitHub 변경 내역 ↗</a><button type="button" id="adminRecoveryDismiss">안내 닫기</button></div></section><section id="deployProgress" class="site-save-progress publish-status" hidden aria-label="홈페이지 반영 진행 상황">
@@ -538,7 +553,7 @@ body.admin-saving-bar #deployProgress{max-height:calc(100dvh - 150px)}
 <p class="hint">학부와 대학원의 1·2학기 강의를 각각 편집하세요. 과목코드는 선택 입력이며, 한글·영문 강의명 중 하나 이상 입력해야 합니다. 등록 항목이 없으면 공개 페이지에 '등록된 강의 없음'이 표시됩니다.</p>
 <div id="lectureGroups" class="lecture-admin-grid"></div>
 <div class="actions"><small id="lectureDirty"></small><button id="lectureReset" type="button">변경 취소</button><button id="lectureSave" type="button" class="primary">홈페이지에 반영</button></div>
-</fieldset><fieldset id="labelsLayout" class="panel" hidden><div class="editor-head"><div><h2>메뉴 및 제목 관리</h2><p class="hint">한영 명칭을 수정하면 관련 메뉴, 페이지 제목과 세부 분류에 함께 반영됩니다. 페이지 주소와 실적 데이터는 변경하지 않습니다.</p></div></div><div id="labelsFields"></div><div class="actions"><small id="labelsDirty"></small><button type="button" id="labelsReset">변경 취소</button><button type="button" class="primary" id="labelsSave">홈페이지에 반영</button></div></fieldset><fieldset id="homeLayout" class="panel" hidden><div class="editor-head"><div><h2>메인 페이지 및 공통 로고 관리</h2><p class="hint">홈페이지 공통 로고를 직접 교체할 수 있습니다. 상세 페이지 원본을 참조합니다. 대표 연구 성과의 전용 이미지와 소개 문구는 논문 페이지와 별도로 관리됩니다.</p></div></div><div id="homeFields"></div><div class="actions"><small id="homeDirty"></small><button id="homeReset" type="button">변경 취소</button><button id="homeSave" class="primary" type="button">홈페이지에 반영</button></div><p class="hint">저장 후 GitHub Pages 배포가 완료되면 메인 페이지에 반영됩니다.</p></fieldset><fieldset id="sitePageLayout" class="panel" hidden><div class="editor-head"><h2 id="sitePageHeading">연구실 정보 편집</h2></div><p class="hint" id="sitePageHint"></p><div id="siteFacilityTools" class="site-facility-tools" hidden><div><label for="siteFacilityQuery">장비 검색</label><input id="siteFacilityQuery" type="search" placeholder="한글·영문 장비명, 모델 및 사양"></div><div><label for="siteFacilityCategory">분류</label><select id="siteFacilityCategory"></select></div><button type="button" id="siteFacilityAdd">+ 장비 추가</button></div><button type="button" id="researchEditorLocation" hidden title="현재 편집 항목의 시작으로 이동"><span class="research-location-copy"><span id="researchLocationParent">연구 분야 관리</span><strong id="researchLocationCurrent">현재 편집 위치</strong></span><span class="research-location-jump"><span>항목 처음으로</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><div id="sitePageFields"></div><div class="actions"><small id="sitePageDirty"></small><button type="button" id="sitePageReset">변경 취소</button><button type="button" class="primary" id="sitePageSave">홈페이지에 반영</button></div></fieldset><fieldset id="systemLayout" class="panel" hidden><div class="editor-head"><h2>시스템 유지보수</h2><button type="button" id="systemScan" class="primary">홈페이지 파일 점검</button></div><p id="systemStatus" class="hint">총괄 관리자 전용</p><div id="maintenanceProgress" class="maintenance-progress" hidden><div class="maintenance-progress-head"><strong id="maintenanceProgressTitle"></strong><button id="maintenanceProgressDismiss" type="button" hidden>닫기</button></div><div id="maintenanceProgressStep" role="status" aria-live="polite"></div><progress id="maintenanceProgressBar" max="100" value="0" aria-label="유지보수 작업 진행률"></progress><div class="maintenance-progress-head"><small id="maintenanceProgressCount"></small><small id="maintenanceProgressElapsed"></small></div></div><section class="maintenance-section" aria-labelledby="historyHeading">
+</fieldset><fieldset id="labelsLayout" class="panel" hidden><div class="editor-head"><div><h2>메뉴 및 제목 관리</h2><p class="hint">한영 명칭을 수정하면 관련 메뉴, 페이지 제목과 세부 분류에 함께 반영됩니다. 페이지 주소와 실적 데이터는 변경하지 않습니다.</p></div></div><div id="labelsFields"></div><div class="actions"><small id="labelsDirty"></small><button type="button" id="labelsReset">변경 취소</button><button type="button" class="primary" id="labelsSave">홈페이지에 반영</button></div></fieldset><fieldset id="homeLayout" class="panel" hidden><div class="editor-head"><div><h2>메인 페이지 및 공통 로고 관리</h2><p class="hint">홈페이지 공통 로고를 직접 교체할 수 있습니다. 상세 페이지 원본을 참조합니다. 대표 연구 성과의 전용 이미지와 소개 문구는 논문 페이지와 별도로 관리됩니다.</p></div></div><div id="homeFields"></div><div class="actions"><small id="homeDirty"></small><button id="homeReset" type="button">변경 취소</button><button id="homeSave" class="primary" type="button">홈페이지에 반영</button></div><p class="hint">저장 후 GitHub Pages 배포가 완료되면 메인 페이지에 반영됩니다.</p></fieldset><fieldset id="sitePageLayout" class="panel" hidden><div class="editor-head"><h2 id="sitePageHeading">연구실 정보 편집</h2></div><p class="hint" id="sitePageHint"></p><div id="siteFacilityTools" class="site-facility-tools" hidden><div><label for="siteFacilityQuery">장비 검색</label><input id="siteFacilityQuery" type="search" placeholder="한글·영문 장비명, 모델 및 사양"></div><div><label for="siteFacilityCategory">분류</label><select id="siteFacilityCategory"></select></div><button type="button" id="siteFacilityAdd">+ 장비 추가</button></div><section id="researchEditorLocation" hidden aria-label="현재 편집 위치"><div class="research-location-copy"><span id="researchLocationParent">편집 위치</span><strong id="researchLocationCurrent">편집 항목 선택</strong><small id="researchLocationScope">현재 공개된 내용 기준</small></div><div class="research-location-actions"><button type="button" id="researchLocationJump">항목 처음으로 ↑</button><button type="button" id="researchLocationVisual" hidden>공개 위치 확인 ↗</button><a id="researchLocationPublic" href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">공개 페이지 보기 ↗</a></div></section><div id="sitePageFields"></div><div class="actions"><small id="sitePageDirty"></small><button type="button" id="sitePageReset">변경 취소</button><button type="button" class="primary" id="sitePageSave">홈페이지에 반영</button></div></fieldset><fieldset id="systemLayout" class="panel" hidden><div class="editor-head"><h2>시스템 유지보수</h2><button type="button" id="systemScan" class="primary">홈페이지 파일 점검</button></div><p id="systemStatus" class="hint">총괄 관리자 전용</p><div id="maintenanceProgress" class="maintenance-progress" hidden><div class="maintenance-progress-head"><strong id="maintenanceProgressTitle"></strong><button id="maintenanceProgressDismiss" type="button" hidden>닫기</button></div><div id="maintenanceProgressStep" role="status" aria-live="polite"></div><progress id="maintenanceProgressBar" max="100" value="0" aria-label="유지보수 작업 진행률"></progress><div class="maintenance-progress-head"><small id="maintenanceProgressCount"></small><small id="maintenanceProgressElapsed"></small></div></div><section class="maintenance-section" aria-labelledby="historyHeading">
 <h3 id="historyHeading">데이터 변경 이력 및 복원</h3>
 <p class="hint">선택한 파일의 GitHub 버전을 비교하고, 개별 항목 또는 파일 전체를 복원합니다. 복원 직전 버전은 GitHub 이력에 남습니다.</p>
 <div class="maintenance-action history-actions">
@@ -1244,7 +1259,7 @@ function renderPISummary(parent){
  function draw(){
   const sources=catalog();slots.replaceChildren();
   groups.forEach((g,i)=>{
-   const box=el('section','pi-summary-slot');box.dataset.piSummarySlot=String(i);
+   const box=el('section','pi-summary-slot');box.dataset.piSummarySlot=String(i);box.dataset.editorLocation='소주제 '+(i+1);box.editorLocationRow=g;box.dataset.visualTarget='professor:summary:'+i;
    const head=el('div','pi-summary-slot-head');head.append(el('strong','',positions[i]));
    for(const [t,delta] of [['←',-1],['→',1]]){const b=btn(t,()=>{[groups[i],groups[i+delta]]=[groups[i+delta],groups[i]];update()},'소주제 '+(delta<0?'앞':'뒤')+'으로 이동');b.disabled=i+delta<0||i+delta>3;head.append(b)}
    box.append(head);const titles=piFields(box);
@@ -1351,7 +1366,7 @@ const memberLabels={'research-professor':'연구교수',postdoc:'박사후연구
 const extraInputs=['newsCategory','newsDate','newsEndDate','newsEn','newsKo','newsUrl','memberCategory','memberOrder','memberEn','memberKo','memberRole','memberEmail','memberNation','memberGrade','alumniDestination'];
 function memberGroup(category){return records?.members?.[category]||[]}
 function clearExtra(){extraSelected=null;extraBaseline=null;extraImageData='';extraRemoved=false;$('alumniHistory').replaceChildren();$('extraPhoto').value='';$('newsPhoto').value='';$('extraEditor').hidden=true;$('extraEmpty').hidden=false}
-function setModule(next,force=false){if(next==='system'&&sessionRole!=='owner')return;if(!force&&(busy||!discardOK()))return;cancelDoiLookup();baseline=null;selected=null;resetCover();clearExtra();clearArchive();clearBoard();clearWeekly();clearLectures();clearSitePage();figureDraft=[];clearHome();clearLabels();module=next;$('adminDashboard').hidden=next!=='dashboard';$('labelsLayout').hidden=next!=='labels';$('homeLayout').hidden=next!=='home';$('moduleHeading').textContent=moduleNames[next];$('paperLayout').hidden=next!=='paper';$('extraLayout').hidden=next==='dashboard'||next==='labels'||next==='home'||next==='paper'||next==='professor'||next==='archive'||next==='seminars'||next==='lectures'||next==='system'||isSitePage(next)||isBoard(next);$('boardLayout').hidden=!isBoard(next);$('weeklyLayout').hidden=next!=='seminars';$('lectureLayout').hidden=next!=='lectures';$('sitePageLayout').hidden=!isSitePage(next);$('systemLayout').hidden=next!=='system';$('archiveLayout').hidden=next!=='archive';$('piLayout').hidden=next!=='professor';document.querySelectorAll('[data-module]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.module===next)));if(next==='dashboard'){renderAdminDashboard()}else if(next==='paper'){if(records)choose(null,true);else{$('stats').textContent='';$('editor').hidden=true;$('empty').hidden=false}}else if(next==='labels'){loadLabels()}else if(next==='home'){loadHome()}else if(next==='professor'){loadPI()}else if(next==='archive'){loadArchive(true)}else if(next==='seminars'){loadWeekly()}else if(next==='lectures'){loadLectures()}else if(isSitePage(next)){loadSitePage()}else if(next==='system'){resetFileHistory();maintenanceResult=null;renderMaintenance();scanMaintenance()}else if(isBoard(next)){$('boardSearch').value='';$('boardAdd').textContent=next==='gallery'?'+ 앨범 추가':'+ 세미나 추가';renderBoardList()}else{$('extraQuery').value='';const extraFilter=$('extraFilter');extraFilter.replaceChildren();for(const [value,label] of [['','전체'],...Object.entries(next==='news'?newsCategoryLabels:memberLabels).filter(([key])=>next==='news'||key!=='alumni')]){const option=el('option','',label);option.value=value;extraFilter.append(option)}extraFilter.value='';extraFilter.setAttribute('aria-label',next==='news'?'소식 분류':'구성원 분류');extraFilter.hidden=!['members','news'].includes(next);$('extraAdd').textContent=next==='news'?'+ 소식 추가':next==='alumni'?'+ 졸업생 추가':'+ 구성원 추가';$('extraSearchLabel').textContent=next==='news'?'소식 검색':next==='alumni'?'졸업생 검색':'구성원 검색';renderExtraList()}updateAdminContext();scheduleAdminUX()}
+function setModule(next,force=false){if(next==='system'&&sessionRole!=='owner')return;if(!force&&(busy||!discardOK()))return;cancelDoiLookup();baseline=null;selected=null;resetCover();clearExtra();clearArchive();clearBoard();clearWeekly();clearLectures();clearSitePage();figureDraft=[];clearHome();clearLabels();module=next;$('adminDashboard').hidden=next!=='dashboard';$('labelsLayout').hidden=next!=='labels';$('homeLayout').hidden=next!=='home';$('moduleHeading').textContent=moduleNames[next];$('paperLayout').hidden=next!=='paper';$('extraLayout').hidden=next==='dashboard'||next==='labels'||next==='home'||next==='paper'||next==='professor'||next==='archive'||next==='seminars'||next==='lectures'||next==='system'||isSitePage(next)||isBoard(next);$('boardLayout').hidden=!isBoard(next);$('weeklyLayout').hidden=next!=='seminars';$('lectureLayout').hidden=next!=='lectures';$('sitePageLayout').hidden=!isSitePage(next);$('systemLayout').hidden=next!=='system';$('archiveLayout').hidden=next!=='archive';$('piLayout').hidden=next!=='professor';document.querySelectorAll('[data-module]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.module===next)));if(next==='dashboard'){renderAdminDashboard()}else if(next==='paper'){if(records)choose(null,true);else{$('stats').textContent='';$('editor').hidden=true;$('empty').hidden=false}}else if(next==='labels'){loadLabels()}else if(next==='home'){loadHome()}else if(next==='professor'){loadPI()}else if(next==='archive'){loadArchive(true)}else if(next==='seminars'){loadWeekly()}else if(next==='lectures'){loadLectures()}else if(isSitePage(next)){loadSitePage()}else if(next==='system'){resetFileHistory();maintenanceResult=null;renderMaintenance();scanMaintenance()}else if(isBoard(next)){$('boardSearch').value='';$('boardAdd').textContent=next==='gallery'?'+ 앨범 추가':'+ 세미나 추가';renderBoardList()}else{$('extraQuery').value='';const extraFilter=$('extraFilter');extraFilter.replaceChildren();for(const [value,label] of [['','전체'],...Object.entries(next==='news'?newsCategoryLabels:memberLabels).filter(([key])=>next==='news'||key!=='alumni')]){const option=el('option','',label);option.value=value;extraFilter.append(option)}extraFilter.value='';extraFilter.setAttribute('aria-label',next==='news'?'소식 분류':'구성원 분류');extraFilter.hidden=!['members','news'].includes(next);$('extraAdd').textContent=next==='news'?'+ 소식 추가':next==='alumni'?'+ 졸업생 추가':'+ 구성원 추가';$('extraSearchLabel').textContent=next==='news'?'소식 검색':next==='alumni'?'졸업생 검색':'구성원 검색';renderExtraList()}updateAdminContext();syncEditorLocation();scheduleAdminUX()}
 function extraRecord(){if(!extraSelected||extraSelected.index<0)return null;return module==='news'?records.news[extraSelected.index]:memberGroup(extraSelected.category)[extraSelected.index]}
 function extraValues(){const val=id=>$(id).value.trim();if(module==='news')return {category:val('newsCategory'),date:val('newsDate'),endDate:val('newsEndDate'),title:val('newsEn'),ko:val('newsKo'),url:val('newsUrl')};const category=val('memberCategory');return {category,order:val('memberOrder'),en:val('memberEn'),ko:val('memberKo'),role:val('memberRole'),email:val('memberEmail'),nation:val('memberNation'),grade:val('memberGrade'),...(category==='alumni'?{history:historyValues(),destination:val('alumniDestination')}:{})}}
 
@@ -1450,7 +1465,7 @@ function clearLectures(){lectureDraft=[];lectureBaseline=null;$('lectureGroups')
 function loadLectures(){if(!records)return;lectureDraft=JSON.parse(JSON.stringify(records.professor.lectures||[]));lectureBaseline=JSON.stringify(lectureDraft);$('lectureGroups').replaceChildren();renderLectures()}
 function lectureStatus(){if(module!=='lectures')return;$('lectureDirty').textContent=lectureChanged()?'저장되지 않은 변경사항':'';$('lectureSave').disabled=busy||!lectureChanged();$('stats').textContent='등록 강의 '+lectureDraft.length+'개'}
 function lectureButton(label,action,disabled=false){const b=el('button','',label);b.type='button';b.disabled=disabled;b.addEventListener('click',()=>{if(!busy)action()});return b}
-function renderLectures(){const root=$('lectureGroups'),opened=captureAccordionState(root);root.replaceChildren();for(const [level,semester,ko] of lectureCategories){const group=lectureDraft.filter(r=>r.level===level&&r.semester===semester),d=el('details','lecture-admin-group'),box=el('div','admin-accordion-body');d.dataset.level=level;d.append(adminAccordionSummary(ko+' ('+group.length+'개)'),box);if(!group.length)box.append(el('p','hint','등록된 강의 없음'));group.forEach((r,i)=>{const row=el('div','lecture-admin-row'),head=el('div','row'),buttons=el('div','row');row.dataset.editorLocation='강의 '+(i+1);row.editorLocationRow=r;head.append(el('strong','','강의 '+(i+1)),buttons);
+function renderLectures(){const root=$('lectureGroups'),opened=captureAccordionState(root);root.replaceChildren();for(const [level,semester,ko] of lectureCategories){const group=lectureDraft.filter(r=>r.level===level&&r.semester===semester),d=el('details','lecture-admin-group'),box=el('div','admin-accordion-body');d.dataset.level=level;d.append(adminAccordionSummary(ko+' ('+group.length+'개)'),box);bindVisualTarget(d,'lectures:group:'+level+':'+semester);if(!group.length)box.append(el('p','hint','등록된 강의 없음'));group.forEach((r,i)=>{const row=el('div','lecture-admin-row'),head=el('div','row'),buttons=el('div','row');row.dataset.editorLocation='강의 '+(i+1);row.editorLocationRow=r;head.append(el('strong','','강의 '+(i+1)),buttons);
  for(const [label,delta] of [['↑',-1],['↓',1]]){buttons.append(lectureButton(label,()=>{const a=lectureDraft.indexOf(r),b=lectureDraft.indexOf(group[i+delta]);[lectureDraft[a],lectureDraft[b]]=[lectureDraft[b],lectureDraft[a]];renderLectures()},i+delta<0||i+delta>=group.length))}
  buttons.append(lectureButton('삭제',()=>{lectureDraft.splice(lectureDraft.indexOf(r),1);renderLectures()}));row.append(head);
  for(const [k,label,max] of [['code','과목코드 (선택)',60],['ko','강의명 (한글)',300],['en','강의명 (영문)',300]]){const lab=el('label','',label),input=el('input');input.type='text';input.maxLength=max;input.value=r[k];input.addEventListener('input',()=>{r[k]=input.value;lectureStatus()});lab.append(input);row.append(lab)}box.append(row)});
@@ -1566,10 +1581,61 @@ function renderSitePage(openRow=null,openCard=null){
  restoreAccordionState(root,opened);sitePageStatus();syncEditorLocation()
 }
 let researchLocationTarget=null,researchLocationFrame=0;
-const editorLocationRoots={research:'sitePageFields',introduction:'sitePageFields',facilities:'sitePageFields',labels:'labelsFields',home:'homeFields',professor:'piSections'};
+const editorLocationRoots={research:'sitePageFields',introduction:'sitePageFields',facilities:'sitePageFields',labels:'labelsFields',home:'homeFields',professor:'piSections',lectures:'lectureGroups'};
+const recordLocationRoots={paper:['paperLayout','editor'],archive:['archiveLayout','archiveEditor'],news:['extraLayout','extraEditor'],members:['extraLayout','extraEditor'],alumni:['extraLayout','extraEditor'],gallery:['boardLayout','boardEditor'],seminars:['weeklyLayout','weeklyRows']};
+function recordLocation(){
+ const nodes=recordLocationRoots[module];if(!nodes)return null;
+ const root=$(nodes[0]),editor=$(nodes[1]);
+ const ready=editor&&!editor.hidden&&!editor.closest('[hidden]');
+ const val=id=>$(id)?.value?.trim()||'';
+ let current='편집할 항목을 선택하세요',target=root,key='';
+ const parent=({paper:'연구 실적 / 논문',archive:'연구 실적 / '+archiveNames[archiveKind],members:'구성원 / '+(memberLabels[selectedMemberPublicCategory()]||'현재 구성원'),alumni:'구성원 / 졸업생',gallery:'게시판 / 갤러리',news:'게시판 / 공지 및 소식',seminars:'게시판 / 세미나 일정'})[module];
+ if(module==='seminars'){
+  target=editor;
+  current=($('weeklyTerm').selectedOptions[0]?.textContent||'전체 학기')+' 일정';
+ }else if(ready){
+  target=editor;
+  if(module==='paper'){current=(selected==='new'?'신규 논문':'논문 #'+selected)+' · '+(titleEditor.textContent.trim()||'제목 미입력');if(typeof selected==='number')key='paper:'+selected}
+  else if(module==='archive')current=(archiveId===null?'신규 '+archiveNames[archiveKind]:archiveNames[archiveKind]+' #'+archiveDraft?.num)+' · '+(archiveDraft?.title||'제목 미입력');
+  else if(module==='gallery')current=(boardSelected==='new'?'신규 앨범':'앨범')+' · '+(val('boardTitleKo')||val('boardTitleEn')||'제목 미입력');
+  else if(module==='news')current=(extraSelected?.index<0?'신규 소식':'소식')+' · '+(val('newsKo')||val('newsEn')||'제목 미입력');
+  else current=(extraSelected?.index<0?'신규 구성원':memberLabels[val('memberCategory')]||'구성원')+' · '+(val('memberKo')||val('memberEn')||'이름 미입력');
+ }
+ const title=module==='archive'?archiveNames[archiveKind]:module==='members'?(memberLabels[selectedMemberPublicCategory()]||'현재 구성원'):module==='news'?(newsCategoryLabels[val('newsCategory')]||'공지 및 소식'):module==='seminars'?current:({paper:'논문',alumni:'졸업생',gallery:'갤러리'})[module]||moduleNames[module];
+ return {root,target,parent,current:title,key,detail:module==='seminars'||!ready?'':current};
+}
+function locationVisualKey(node){
+ if(!node?.isConnected||node.closest('[hidden]'))return '';
+ const key=node.closest('[data-visual-target]')?.dataset.visualTarget||'';
+ return key.startsWith(module+':')?key:'';
+}
+function locationPublicURL(key=''){
+ const u=new URL(actualPublicRoute()),url=new URL(u.pathname+u.search+u.hash,'https://anml21.github.io');
+ const p=key.split(':');
+ if(p[0]==='professor'){const n={education:1,career:2,awards:3,interests:4,stats:5,personal:6}[p[1]];if(n)url.hash='professor-section-'+n;else if(p[1]==='summary')url.hash=p[2]!==undefined?'professor-summary-'+(Number(p[2])+1):'professor-summary';}
+ if(p[0]==='lectures'&&p[1]==='group')url.hash='lecture-'+p[2]+'-'+p[3];
+ if(p[0]==='facilities'&&p[1]==='category')url.hash='facility-category-'+(Number(p[2])+1);
+ if(p[0]==='facilities'&&p[1]==='item')url.hash='facility-item-'+p[2];
+ return url.href;
+}
+let contextVisualKey='',contextJumpTarget=null,pointerJumpTarget=null;
+function renderEditContext(parent,current,target,key='',detail=''){
+ $('researchLocationParent').textContent=parent;$('researchLocationCurrent').textContent=current;$('researchLocationCurrent').title=current;
+ researchLocationTarget=target;contextVisualKey=key;contextJumpTarget=target;
+ const jump=$('researchLocationJump'),section=target?.tagName==='DETAILS';
+ jump.textContent=section?'분류 처음으로 ↑':'편집 처음으로 ↑';
+ jump.title=section?'현재 대분류 탭의 시작으로 이동':'현재 편집 영역의 시작으로 이동';
+ const scope=$('researchLocationScope');
+ scope.textContent=detail?'편집 항목: '+detail:key?'현재 배포된 내용 기준':'공개 목록/페이지 기준 · 미저장 내용 제외';
+ scope.title=scope.textContent;
+ $('researchLocationJump').disabled=!contextJumpTarget?.isConnected;
+ $('researchLocationVisual').hidden=!key||busy;$('researchLocationVisual').disabled=busy;
+ $('researchLocationPublic').href=locationPublicURL(key);
+ refreshPublicLink();
+}
 function syncEditorLocation(){
- const bar=$('researchEditorLocation'),root=$(editorLocationRoots[module]);
- if(!root){bar.hidden=true;researchLocationTarget=null;return}
+ const bar=$('researchEditorLocation'),root=$(editorLocationRoots[module])||$(recordLocationRoots[module]?.[0]);
+ if(!root){bar.hidden=true;researchLocationTarget=null;contextVisualKey='';contextJumpTarget=null;pointerJumpTarget=null;return}
  if(bar.parentElement!==root.parentElement||bar.nextElementSibling!==root)root.parentElement.insertBefore(bar,root);
  bar.hidden=false;scheduleResearchLocation();
 }
@@ -1577,61 +1643,36 @@ function scheduleResearchLocation(){
  if(researchLocationFrame)return;
  researchLocationFrame=requestAnimationFrame(()=>{researchLocationFrame=0;updateResearchLocation()});
 }
-function researchLocationName(node,number,fallback){
- const row=node.researchRow;
- return row?number+' · '+(row.ko||row.en||fallback):node.querySelector(':scope > summary > .admin-accordion-title')?.textContent||node.querySelector(':scope > summary')?.textContent||fallback
+function primaryEditorSections(root){
+ return Array.from(root.children).filter(node=>node.tagName==='DETAILS'&&!node.hidden&&node.getBoundingClientRect().height>0);
 }
-function editorItemName(node){
- const row=node.editorLocationRow,label=node.dataset.editorLocation;
- if(row){
-  if(module==='lectures')return label+' · '+(row.ko||row.en||row.code||'신규 강의');
-  if(module==='home')return label+' · '+(row.titleKo||row.titleEn||'신규 연구 분야');
-  if(module==='professor')return label.split(' · ')[0]+' · '+(row.date||row.ko||row.en||'신규 항목');
- }
- return label||researchLocationName(node,node.dataset.researchTopic||node.dataset.researchSubtopic,'편집 항목')
+function primaryEditorTitle(node){
+ return node.querySelector(':scope > summary > .admin-accordion-title')?.textContent?.trim()||node.querySelector(':scope > summary')?.textContent?.trim()||'편집 분류';
 }
-function editorLocationAt(nodes,line){
- const visible=Array.from(nodes).filter(node=>{const r=node.getBoundingClientRect();return r.height>0&&r.top<=line&&r.bottom>=line});
- if(!visible.length)return null;
- // Parallel lecture columns: prefer the actively edited group, then the previous column.
- const focus=document.activeElement;
- return visible.find(n=>n.contains(focus))||visible.find(n=>researchLocationTarget&&n.contains(researchLocationTarget))||visible[0];
+function primaryEditorSectionAt(root,line){
+ const sections=primaryEditorSections(root);
+ if(!sections.length)return null;
+ const active=document.activeElement;
+ const covering=sections.filter(node=>{const r=node.getBoundingClientRect();return r.top<=line&&r.bottom>=line});
+ // Only when parallel top-level sections share the same vertical span (lectures)
+ // prefer the active column, then the previous column. Never descend into rows.
+ if(covering.length)return covering.find(n=>n.contains(active))||covering.find(n=>n===researchLocationTarget)||covering[0];
+ // Keep the previous primary section across gaps; at the top use the first.
+ const preceding=sections.filter(n=>n.getBoundingClientRect().top<=line);
+ return preceding.length?preceding.reduce((best,n)=>n.getBoundingClientRect().top>best.getBoundingClientRect().top?n:best):sections[0];
 }
 function updateResearchLocation(){
- const bar=$('researchEditorLocation'),root=$(editorLocationRoots[module]);
- if(!root||bar.hidden||$('workspace').hidden){researchLocationTarget=null;return}
+ const bar=$('researchEditorLocation'),root=$(editorLocationRoots[module]),record=recordLocation();
+ if(bar.hidden||$('workspace').hidden){researchLocationTarget=null;contextVisualKey='';contextJumpTarget=null;pointerJumpTarget=null;return}
+ if(record){renderEditContext(record.parent,record.current,record.target,record.key,record.detail);return}
+ if(!root){researchLocationTarget=null;contextVisualKey='';contextJumpTarget=null;pointerJumpTarget=null;return}
  const line=Math.max(bar.getBoundingClientRect().bottom+12,0);
- let group=moduleNames[module],groupNode=null,topic=null;
- if(module==='research'){
-  for(const node of root.children){
-   const rect=node.getBoundingClientRect();
-   if(rect.top>line)break;
-   if(node.dataset.researchGroup){group=node.dataset.researchGroup;groupNode=node;topic=null}
-   else if(node.tagName==='DETAILS'){topic=rect.bottom>=line?node:null}
-   else if(rect.bottom>=line){topic=null}
-  }
- }else topic=editorLocationAt(Array.from(root.children).filter(node=>node.tagName==='DETAILS'),line);
- let parent=group,current=module==='research'?'연구 분야 선택':'편집 항목 선택',target=groupNode||root;
- if(topic){
-  const path=[group],names=[editorItemName(topic)];
-  target=topic;
-  // Follow nested accordions and marked individual rows, not every input.
-  while(target.tagName==='DETAILS'&&target.open){
-   const candidates=Array.from(target.querySelectorAll('details,[data-editor-location]')).filter(node=>{
-    const enclosing=node.parentElement?.closest('details');
-    return enclosing===target;
-   });
-   const child=editorLocationAt(candidates,line);
-   if(!child)break;
-   names.push(editorItemName(child));target=child;
-  }
-  current=names.pop();parent=[...path,...names].join(' / ');
+ const section=primaryEditorSectionAt(root,line);
+ let parent=moduleNames[module];
+ if(module==='research'&&section){
+  for(let n=section.previousElementSibling;n;n=n.previousElementSibling)if(n.dataset.researchGroup){parent+=' / '+n.dataset.researchGroup;break}
  }
- $('researchLocationParent').textContent=parent;
- $('researchLocationCurrent').textContent=current;
- bar.title=parent+' / '+current+' · 클릭하면 항목 처음으로 이동';
- researchLocationTarget=target;
- refreshPublicLink();
+ renderEditContext(parent,section?primaryEditorTitle(section):moduleNames[module],section||root,locationVisualKey(section));
 }
 function scrollToAdminItem(target){
  if(!target?.isConnected)return;
@@ -1640,7 +1681,15 @@ function scrollToAdminItem(target){
  const offset=hasBar?stickyTop+bar.getBoundingClientRect().height+10:18;
  window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
-$('researchEditorLocation').addEventListener('click',()=>scrollToAdminItem(researchLocationTarget));
+// Capture the destination before clicking moves focus out of the edited row.
+$('researchLocationJump').addEventListener('pointerdown',()=>{pointerJumpTarget=contextJumpTarget});
+$('researchLocationJump').addEventListener('pointercancel',()=>{pointerJumpTarget=null});
+$('researchLocationJump').addEventListener('click',event=>{
+ const target=event.detail>0&&pointerJumpTarget?.isConnected?pointerJumpTarget:contextJumpTarget;
+ pointerJumpTarget=null;
+ if(target?.isConnected&&!target.closest('[hidden]'))scrollToAdminItem(target);
+});
+$('researchLocationVisual').addEventListener('click',()=>{if(contextVisualKey&&!busy)openVisualEditor(contextVisualKey,false)});
 window.addEventListener('scroll',scheduleResearchLocation,{passive:true});
 window.addEventListener('resize',scheduleResearchLocation,{passive:true});
 $('workspace').addEventListener('toggle',scheduleResearchLocation,true);
@@ -2566,7 +2615,7 @@ function updateAdminContext(){
 let adminUXFrame=0;
 function scheduleAdminUX(){if(adminUXFrame)return;adminUXFrame=requestAnimationFrame(()=>{adminUXFrame=0;refreshAdminUX()})}
 function refreshAdminUX(){
- refreshPublicLink();
+ syncEditorLocation();refreshPublicLink();
  const bar=$('adminSaveBar'),save=$(adminSaveIds[module]);
  let dirty=false;try{dirty=!!save&&changed()}catch{}
  const visible=!$('workspace').hidden&&dirty;
@@ -2926,13 +2975,13 @@ function bindVisualTarget(node,key){
  const body=node.querySelector(':scope > .site-page-inner,:scope > .admin-accordion-body,:scope > .pi-inner');
  if(!body)return;
  const row=el('div','admin-visual-actions'),button=el('button','','실제 위치 · 미리보기 ↗');button.type='button';
- button.addEventListener('click',()=>openVisualEditor(key,true));row.append(button,el('small','','공개 페이지에서 이 영역을 확인합니다.'));body.prepend(row);
+ button.addEventListener('click',()=>openVisualEditor(key,true));row.append(button,el('small','','현재 공개된 위치를 확인합니다. 일부 문구만 미리보기가 지원됩니다.'));body.prepend(row);
  if(key.startsWith('research:')&&key.includes(':topic:')&&!key.includes(':sub:')&&!key.endsWith(':list')){
   const list=el('button','','목록에서 위치 보기 ↗');list.type='button';list.addEventListener('click',()=>openVisualEditor(key+':list',true));row.append(list);
  }
 }
 function visualModuleTarget(){
- if(researchLocationTarget?.isConnected&&researchLocationTarget.dataset.visualTarget&&researchLocationTarget.closest('[hidden]')===null)return researchLocationTarget.dataset.visualTarget;
+ const locationKey=locationVisualKey(researchLocationTarget);if(locationKey)return locationKey;
  if(module==='paper'&&typeof selected==='number')return 'paper:'+selected;
  if(module==='archive')return 'archive:'+archiveKind;
  if(module==='members')return selectedMemberPublicCategory()==='alumni'?'alumni':'members:'+selectedMemberPublicCategory();
