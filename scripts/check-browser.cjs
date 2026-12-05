@@ -222,7 +222,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await editor.locator('#tabHome').click();
   const homeGroup=editor.locator('#homeFields > details[data-visual-target="home:research"]');
   if(!(await homeGroup.evaluate(e=>e.open)))await homeGroup.locator(':scope > summary').click();
-  const homeField=homeGroup.locator('input:not([type=hidden]),textarea').last();
+  const homeField=homeGroup.locator('input:not([type=hidden]):visible,textarea:visible').last();
   await homeField.scrollIntoViewIfNeeded();
   await homeField.evaluate(e=>window.scrollTo(0,Math.max(0,scrollY+e.getBoundingClientRect().top-170)));
   await checkPrimaryContext(homeField,'#homeFields > details[data-visual-target="home:research"]');
