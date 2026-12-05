@@ -21,363 +21,434 @@
       {
         "date": "Mar. 1988 - Feb. 1992",
         "en": "Bachelor of Science Department of Chemistry, Seoul National University, KOREA",
-        "ko": "서울대학교 화학과 이학사"
+        "ko": "서울대학교 화학과 이학사",
+        "piId": "education-1"
       },
       {
         "date": "Mar. 1992 - Feb. 1994",
         "en": "Master of Science Department of Chemistry, Seoul National University, KOREA",
-        "ko": "서울대학교 화학과 이학석사"
+        "ko": "서울대학교 화학과 이학석사",
+        "piId": "education-2"
       },
       {
         "date": "Mar. 1994 - Aug. 1998",
         "en": "Ph. D. in Chemistry Department of Chemistry, Seoul National University, KOREA",
         "thesis": "Development of New High-Tc Superconducting Nanohybrids with Various Crystal Structures and Electronic Configurations",
-        "ko": "서울대학교 화학과 이학박사"
+        "ko": "서울대학교 화학과 이학박사",
+        "piId": "education-3"
       },
       {
         "date": "Oct. 1997 - Jun. 2001",
         "en": "Ph. D. in Physico-Chimie de la Matière Condensée I.C.M.C.B.-C.N.R.S. Université Bordeaux I, FRANCE",
         "thesis": "Relations entre la Nature de la Liaison Chimique et les Propriétes Electrochimiques d’Oxydes Doubles de Lithium et Manganèse",
-        "ko": "프랑스 보르도 I 대학교 응집물질 물리화학 박사, ICMCB–CNRS"
+        "ko": "프랑스 보르도 I 대학교 응집물질 물리화학 박사, ICMCB–CNRS",
+        "piId": "education-4"
       }
     ],
     "career": [
       {
         "date": "2001-2002",
         "en": "Post-doc. Fellow, Department of Chemistry, Michigan State University, USA",
-        "ko": "미국 미시간주립대학교 화학과 박사후연구원"
+        "ko": "미국 미시간주립대학교 화학과 박사후연구원",
+        "piId": "career-1"
       },
       {
         "date": "2002-2005",
         "en": "Assistant Professor, Department of Applied Chemistry, Konkuk University, Republic of Korea",
-        "ko": "건국대학교 응용화학과 조교수"
+        "ko": "건국대학교 응용화학과 조교수",
+        "piId": "career-2"
       },
       {
         "date": "2004-2005",
         "en": "Adjunct Professor, Department of New Technology Fusion, Konkuk University, Republic of Korea",
-        "ko": "건국대학교 신기술융합학과 겸임교수"
+        "ko": "건국대학교 신기술융합학과 겸임교수",
+        "piId": "career-3"
       },
       {
         "date": "2005-2019",
         "en": "Assistant, Associate, and Full Professor, Ewha Womans University, Republic of Korea",
-        "ko": "이화여자대학교 조교수, 부교수 및 정교수"
+        "ko": "이화여자대학교 조교수, 부교수 및 정교수",
+        "piId": "career-4"
       },
       {
         "date": "2014-2015",
         "en": "Department Head, Department of Chemistry and Nanoscience, Ewha Womans University, Republic of Korea",
-        "ko": "이화여자대학교 화학·나노과학과 학과장"
+        "ko": "이화여자대학교 화학·나노과학과 학과장",
+        "piId": "career-5"
       },
       {
         "date": "2014-2016",
         "en": "Vice-Dean of College of Natural Sciences, Ewha Womans University, Korea",
-        "ko": "이화여자대학교 자연과학대학 부학장"
+        "ko": "이화여자대학교 자연과학대학 부학장",
+        "piId": "career-6"
       },
       {
         "date": "2014-2019",
         "en": "Ewha Fellow, Ewha Womans University, Republic of Korea",
-        "ko": "이화여자대학교 Ewha Fellow"
+        "ko": "이화여자대학교 Ewha Fellow",
+        "piId": "career-7"
       },
       {
         "date": "2014-2019",
         "en": "Director, Materials Research Institute for Clean Energy, Ewha Womans University, Republic of Korea",
-        "ko": "이화여자대학교 청정에너지 소재 연구소장"
+        "ko": "이화여자대학교 청정에너지 소재 연구소장",
+        "piId": "career-8"
       },
       {
         "date": "2017-2019",
         "en": "Director, Center for Hybrid Interfacial Chemical Structure (SRC center designated by Korean Research Foundation, Republic of Korea)",
-        "ko": "계면 혼성 화학구조 연구센터장 (한국연구재단 SRC)"
+        "ko": "계면 혼성 화학구조 연구센터장 (한국연구재단 SRC)",
+        "piId": "career-9"
       },
       {
         "date": "2004-Present",
         "en": "Specialized Director of the Committee of EXAFS Beamline, Pohang Light Source, Republic of Korea",
-        "ko": "포항방사광가속기 EXAFS 빔라인 전문위원"
+        "ko": "포항방사광가속기 EXAFS 빔라인 전문위원",
+        "piId": "career-10"
       },
       {
         "date": "2009-2012",
         "en": "Assistant administrator, Materials Chemistry Division of Korean Chemical Society, Republic of Korea",
-        "ko": "대한화학회 재료화학분과 간사"
+        "ko": "대한화학회 재료화학분과 간사",
+        "piId": "career-11"
       },
       {
         "date": "2010-2013",
         "en": "Member of board of directors, Korean Electrochemical Society, Republic of Korea",
-        "ko": "한국전기화학회 이사"
+        "ko": "한국전기화학회 이사",
+        "piId": "career-12"
       },
       {
         "date": "2010-2010",
         "en": "Member of Organizing Committee, 18th International Conference on Photochemical Conversion and Storage of Solar Energy (IPS-18)",
-        "ko": "제18회 광화학적 태양에너지 변환 및 저장 국제학회(IPS-18) 조직위원"
+        "ko": "제18회 광화학적 태양에너지 변환 및 저장 국제학회(IPS-18) 조직위원",
+        "piId": "career-13"
       },
       {
         "date": "2012-2015",
         "en": "Chairman for Academy Committee, Korean Society of Photoscience, Republic of Korea",
-        "ko": "한국광과학회 학술위원장"
+        "ko": "한국광과학회 학술위원장",
+        "piId": "career-14"
       },
       {
         "date": "2012-2012",
         "en": "Member of Organizing Committee, 16th International Meeting on Lithium Batteries (IMLB 2012)",
-        "ko": "제16회 국제 리튬전지 학회(IMLB 2012) 조직위원"
+        "ko": "제16회 국제 리튬전지 학회(IMLB 2012) 조직위원",
+        "piId": "career-15"
       },
       {
         "date": "2013-Present",
         "en": "Leading Scientist, Korean Academy of Science and Technology, Republic of Korea",
-        "ko": "한국과학기술한림원 선도과학자"
+        "ko": "한국과학기술한림원 선도과학자",
+        "piId": "career-16"
       },
       {
         "date": "2013-Present",
         "en": "Associate Editor, Journal of Solid State Chemistry (Elsevier Science)",
-        "ko": "Journal of Solid State Chemistry (Elsevier) 부편집장"
+        "ko": "Journal of Solid State Chemistry (Elsevier) 부편집장",
+        "piId": "career-17"
       },
       {
         "date": "2013-2013",
         "en": "Session Organizer, 15th Asian Chemical Congress (ACC15)",
-        "ko": "제15회 아시아 화학 학술대회(ACC15) 세션 조직위원"
+        "ko": "제15회 아시아 화학 학술대회(ACC15) 세션 조직위원",
+        "piId": "career-18"
       },
       {
         "date": "2015-2015",
         "en": "Member of Organizing Committee, 27th International conference on Photochemistry (ICP2015)",
-        "ko": "제27회 국제광화학 학술대회(ICP 2015) 조직위원"
+        "ko": "제27회 국제광화학 학술대회(ICP 2015) 조직위원",
+        "piId": "career-19"
       },
       {
         "date": "2015-2015",
         "en": "Member of Organizing Committee, 2015 Inter-Academy Seoul Science Forum (IASSF)",
-        "ko": "2015 Inter-Academy Seoul Science Forum(IASSF) 조직위원"
+        "ko": "2015 Inter-Academy Seoul Science Forum(IASSF) 조직위원",
+        "piId": "career-20"
       },
       {
         "date": "2015-Present",
         "en": "Member of board of directors, Korean XAFS Society, Republic of Korea",
-        "ko": "한국 XAFS 학회 이사"
+        "ko": "한국 XAFS 학회 이사",
+        "piId": "career-21"
       },
       {
         "date": "2015-Present",
         "en": "International Advisory Board Member, International Symposium on Intercalation Compounds (ISIC)",
-        "ko": "국제 층간삽입화합물 심포지엄(ISIC) 국제자문위원"
+        "ko": "국제 층간삽입화합물 심포지엄(ISIC) 국제자문위원",
+        "piId": "career-22"
       },
       {
         "date": "2015-Present",
         "en": "Operation committee member, Pohang Light Source, Republic of Korea",
-        "ko": "포항방사광가속기 운영위원"
+        "ko": "포항방사광가속기 운영위원",
+        "piId": "career-23"
       },
       {
         "date": "2016-Present",
         "en": "Editorial Board Member, Topics in Current Chemistry (Springer)",
-        "ko": "Topics in Current Chemistry (Springer) 편집위원"
+        "ko": "Topics in Current Chemistry (Springer) 편집위원",
+        "piId": "career-24"
       },
       {
         "date": "2017-Present",
         "en": "Editorial Board Member, Journal of Korean Ceramic Society",
-        "ko": "Journal of Korean Ceramic Society 편집위원"
+        "ko": "Journal of Korean Ceramic Society 편집위원",
+        "piId": "career-25"
       },
       {
         "date": "2018-Present",
         "en": "International Advisory Board Member, Particle & Particle Systems Characterization (Wiley)",
-        "ko": "Particle & Particle Systems Characterization (Wiley) 국제자문위원"
+        "ko": "Particle & Particle Systems Characterization (Wiley) 국제자문위원",
+        "piId": "career-26"
       },
       {
         "date": "2019-2019",
         "en": "Guest Editor, Coordination Chemistry Reviews (Elsevier Science)",
-        "ko": "Coordination Chemistry Reviews (Elsevier) 객원편집위원"
+        "ko": "Coordination Chemistry Reviews (Elsevier) 객원편집위원",
+        "piId": "career-27"
       },
       {
         "date": "2019-Present",
         "en": "Full Professor, Yonsei University, Republic of Korea",
-        "ko": "연세대학교 정교수"
+        "ko": "연세대학교 정교수",
+        "piId": "career-28"
       },
       {
         "date": "2020-2020",
         "en": "Guest Editor, Materials Chemistry Frontiers (Royal Society of Chemistry), “Functional materials for sustainable future-vision from Korea scientists”",
-        "ko": "Materials Chemistry Frontiers (Royal Society of Chemistry) 객원편집위원 – Functional materials for sustainable future-vision from Korea scientists"
+        "ko": "Materials Chemistry Frontiers (Royal Society of Chemistry) 객원편집위원 – Functional materials for sustainable future-vision from Korea scientists",
+        "piId": "career-29"
       },
       {
         "date": "2020-Present",
         "en": "Editorial Board Member, Materials Today Energy (Elsevier Science)",
-        "ko": "Materials Today Energy (Elsevier) 편집위원"
+        "ko": "Materials Today Energy (Elsevier) 편집위원",
+        "piId": "career-30"
       },
       {
         "date": "2021-Present",
         "en": "Editorial Board Member, CHAIN (Youke Publishing)",
-        "ko": "CHAIN (Youke Publishing) 편집위원"
+        "ko": "CHAIN (Youke Publishing) 편집위원",
+        "piId": "career-31"
       },
       {
         "date": "2022-2023",
         "en": "Vice-president, Korean Chemical Society, Republic of Korea",
-        "ko": "대한화학회 부회장"
+        "ko": "대한화학회 부회장",
+        "piId": "career-32"
       },
       {
         "date": "2022-2023",
         "en": "Vice-president, Korean Society of Photoscience, Republic of Korea",
-        "ko": "한국광과학회 부회장"
+        "ko": "한국광과학회 부회장",
+        "piId": "career-33"
       },
       {
         "date": "2022-2024",
         "en": "Department Head, Department of Materials Science & Engineering, Yonsei University, Republic of Korea",
-        "ko": "연세대학교 신소재공학과 학과장"
+        "ko": "연세대학교 신소재공학과 학과장",
+        "piId": "career-34"
       },
       {
         "date": "2023-2024",
         "en": "Vice-president, Division of Materials Chemistry of the Korean Chemical Society, Republic of Korea",
-        "ko": "대한화학회 재료화학분과 부회장"
+        "ko": "대한화학회 재료화학분과 부회장",
+        "piId": "career-35"
       },
       {
         "date": "2024-2024",
         "en": "President, Korean Society of Photoscience, Republic of Korea",
-        "ko": "한국광과학회 회장"
+        "ko": "한국광과학회 회장",
+        "piId": "career-36"
       },
       {
         "date": "2025-Present",
         "en": "President, Division of Materials Chemistry of the Korean Chemical Society, Republic of Korea",
-        "ko": "대한화학회 재료화학분과 회장"
+        "ko": "대한화학회 재료화학분과 회장",
+        "piId": "career-37"
       },
       {
         "date": "2026-Present",
         "en": "Director, Research Institute for Defectronics Energy Materials (Leader Research Project, KRF)",
-        "ko": "디펙트로닉스 에너지 소재 연구소장 (한국연구재단 리더연구)"
+        "ko": "디펙트로닉스 에너지 소재 연구소장 (한국연구재단 리더연구)",
+        "piId": "career-38"
       }
     ],
     "awards": [
       {
         "date": "1992",
         "en": "Graduated with Honor at Seoul National University",
-        "ko": "서울대학교 우등 졸업"
+        "ko": "서울대학교 우등 졸업",
+        "piId": "awards-1"
       },
       {
         "date": "1994",
         "en": "Received the Scholarship for Young Scientific Researchers, Korean Research Foundation",
-        "ko": "한국학술진흥재단 신진과학자 장학금"
+        "ko": "한국학술진흥재단 신진과학자 장학금",
+        "piId": "awards-2"
       },
       {
         "date": "1995",
         "en": "Received the Bronze Prize for Samsung HumanTech Thesis, Samsung Electronics Co.",
-        "ko": "삼성전자 휴먼테크 논문대상 동상"
+        "ko": "삼성전자 휴먼테크 논문대상 동상",
+        "piId": "awards-3"
       },
       {
         "date": "1997",
         "en": "Received the Pasteur Scholarship, French Government",
-        "ko": "프랑스 정부 파스퇴르 장학금"
+        "ko": "프랑스 정부 파스퇴르 장학금",
+        "piId": "awards-4"
       },
       {
         "date": "1997",
         "en": "Received the LeeTaeKyu's Scholarship, LeeTaeKyu Memorial Foundation",
-        "ko": "이태규 기념재단 장학금"
+        "ko": "이태규 기념재단 장학금",
+        "piId": "awards-5"
       },
       {
         "date": "2004",
         "en": "Received the Award for teaching Excellence, Konkuk University",
-        "ko": "건국대학교 우수강의상"
+        "ko": "건국대학교 우수강의상",
+        "piId": "awards-6"
       },
       {
         "date": "2005",
         "en": "Awarded by Prize for Young Chemist, Korean Chemical Society-Wiley VCH",
-        "ko": "대한화학회–Wiley VCH 젊은 화학자상"
+        "ko": "대한화학회–Wiley VCH 젊은 화학자상",
+        "piId": "awards-7"
       },
       {
         "date": "2006",
         "en": "Awarded by Prize for Excellent Researcher, Division of Materials Chemistry in Korean Chemical Society",
-        "ko": "대한화학회 재료화학분과 우수연구자상"
+        "ko": "대한화학회 재료화학분과 우수연구자상",
+        "piId": "awards-8"
       },
       {
         "date": "2007",
         "en": "Selected as 100 Excellent National Research Works in 2007 by Korean Ministry of Science and Technology",
-        "ko": "과학기술부 국가연구개발 우수성과 100선 선정"
+        "ko": "과학기술부 국가연구개발 우수성과 100선 선정",
+        "piId": "awards-9"
       },
       {
         "date": "2007",
         "en": "Selected as 51 Excellent Research Works in 2007 by Korean Research Foundation",
-        "ko": "한국학술진흥재단 우수연구성과 51선 선정"
+        "ko": "한국학술진흥재단 우수연구성과 51선 선정",
+        "piId": "awards-10"
       },
       {
         "date": "2008",
         "en": "Selected as Excellent Research Works in 2008 by Korean Research Foundation",
-        "ko": "한국학술진흥재단 우수연구성과 선정"
+        "ko": "한국학술진흥재단 우수연구성과 선정",
+        "piId": "awards-11"
       },
       {
         "date": "2010",
         "en": "Awarded by Asian and Oceanian Photochemistry Association (APA) Prize for Young Scientists",
-        "ko": "아시아·오세아니아 광화학협회(APA) 젊은 과학자상"
+        "ko": "아시아·오세아니아 광화학협회(APA) 젊은 과학자상",
+        "piId": "awards-12"
       },
       {
         "date": "2011",
         "en": "Awarded by ShimGye Science Prize, Pohang Light Source",
-        "ko": "포항방사광가속기 심계과학상"
+        "ko": "포항방사광가속기 심계과학상",
+        "piId": "awards-13"
       },
       {
         "date": "2012",
         "en": "Awarded as the Best Environmental Technology of the Year, Korean Ministry of Environment",
-        "ko": "환경부 올해의 우수 환경기술 선정"
+        "ko": "환경부 올해의 우수 환경기술 선정",
+        "piId": "awards-14"
       },
       {
         "date": "2012",
         "en": "Awarded by the President of National Science & Technology Commission",
-        "ko": "국가과학기술위원회 위원장상"
+        "ko": "국가과학기술위원회 위원장상",
+        "piId": "awards-15"
       },
       {
         "date": "2013",
         "en": "Awarded by Prize for Excellent Environmental Technology, Korean Ministry of Environment",
-        "ko": "환경부 우수 환경기술상"
+        "ko": "환경부 우수 환경기술상",
+        "piId": "awards-16"
       },
       {
         "date": "2013",
         "en": "Awarded by Hanlim Leading Scientist Prize, The Korean Academy of Science and Technology",
-        "ko": "한국과학기술한림원 한림선도과학자상"
+        "ko": "한국과학기술한림원 한림선도과학자상",
+        "piId": "awards-17"
       },
       {
         "date": "2014",
         "en": "Awarded by Academic Prize, Korean XAFS Society",
-        "ko": "한국 XAFS 학회 학술상"
+        "ko": "한국 XAFS 학회 학술상",
+        "piId": "awards-18"
       },
       {
         "date": "2015",
         "en": "Selected as 100 Excellent National Research Works in 2015, Ministry of Science, ICT and Future Planning",
-        "ko": "미래창조과학부 국가연구개발 우수성과 100선 선정"
+        "ko": "미래창조과학부 국가연구개발 우수성과 100선 선정",
+        "piId": "awards-19"
       },
       {
         "date": "2016",
         "en": "Awarded by Best Lecture in Summer School of PLS, Pohang Light Source",
-        "ko": "포항방사광가속기 여름학교 우수강의상"
+        "ko": "포항방사광가속기 여름학교 우수강의상",
+        "piId": "awards-20"
       },
       {
         "date": "2019",
         "en": "Awarded by Best Lecture in Summer School of PLS, Pohang Light Source",
-        "ko": "포항방사광가속기 여름학교 우수강의상"
+        "ko": "포항방사광가속기 여름학교 우수강의상",
+        "piId": "awards-21"
       },
       {
         "date": "2021",
         "en": "Awarded by Man Jung Han Academic Award, Korean Chemical Society",
-        "ko": "대한화학회 한만정 학술상"
+        "ko": "대한화학회 한만정 학술상",
+        "piId": "awards-22"
       },
       {
         "date": "2021",
         "en": "Awarded by the Minister for Science and ICT Award, Ministry of Science and ICT/KoNTRS",
-        "ko": "과학기술정보통신부 장관상 (KoNTRS)"
+        "ko": "과학기술정보통신부 장관상 (KoNTRS)",
+        "piId": "awards-23"
       },
       {
         "date": "2021",
         "en": "Awarded by Best Lecture in Summer School of PLS, Pohang Light Source",
-        "ko": "포항방사광가속기 여름학교 우수강의상"
+        "ko": "포항방사광가속기 여름학교 우수강의상",
+        "piId": "awards-24"
       },
       {
         "date": "2022",
         "en": "Awarded by Teaching Excellence, Yonsei University",
-        "ko": "연세대학교 우수강의상"
+        "ko": "연세대학교 우수강의상",
+        "piId": "awards-25"
       },
       {
         "date": "2022",
         "en": "Selected as One of the 50 Representative Technologies among the Developed Technologies in 1992~2021, Ministry of Environment",
-        "ko": "환경부 1992~2021년 개발 기술 중 대표 환경기술 50선 선정"
+        "ko": "환경부 1992~2021년 개발 기술 중 대표 환경기술 50선 선정",
+        "piId": "awards-26"
       },
       {
         "date": "2023",
         "en": "Awarded by Teaching Excellence, Yonsei University",
-        "ko": "연세대학교 우수강의상"
+        "ko": "연세대학교 우수강의상",
+        "piId": "awards-27"
       },
       {
         "date": "2023",
         "en": "Nominated as Underwood Distinguished Professor, Yonsei University, Republic of Korea",
-        "ko": "연세대학교 Underwood Distinguished Professor 선정"
+        "ko": "연세대학교 Underwood Distinguished Professor 선정",
+        "piId": "awards-28"
       },
       {
         "date": "2024",
         "en": "Awarded by Teaching Excellence, Yonsei University",
-        "ko": "연세대학교 우수강의상"
+        "ko": "연세대학교 우수강의상",
+        "piId": "awards-29"
       }
     ]
   },
@@ -421,11 +492,13 @@
   "personal": [
     {
       "en": "Listening to classical music and collecting discs (favorite composers: Bach, Beethoven, Mahler, Bruckner, Prokofiev, Shostakovich, etc.).",
-      "ko": "클래식 음악 감상 및 음반 수집 (좋아하는 작곡가: 바흐, 베토벤, 말러, 브루크너, 프로코피예프, 쇼스타코비치 등)."
+      "ko": "클래식 음악 감상 및 음반 수집 (좋아하는 작곡가: 바흐, 베토벤, 말러, 브루크너, 프로코피예프, 쇼스타코비치 등).",
+      "piId": "personal-1"
     },
     {
       "en": "Tasting good wines, especially French red wines with dry taste and a complex bouquet.",
-      "ko": "와인 감상, 특히 드라이한 맛과 복합적인 향을 지닌 프랑스 레드 와인."
+      "ko": "와인 감상, 특히 드라이한 맛과 복합적인 향을 지닌 프랑스 레드 와인.",
+      "piId": "personal-2"
     }
   ],
   "lectures": [],
@@ -1697,5 +1770,51 @@
       ]
     }
   },
-  "siteLabels": {}
+  "siteLabels": {},
+  "piSummary": [
+    {
+      "titleKo": "학력",
+      "titleEn": "Education",
+      "items": [
+        "education-4",
+        "education-3",
+        "education-2",
+        "education-1"
+      ],
+      "showDate": true,
+      "showThesis": false
+    },
+    {
+      "titleKo": "주요 대학 경력",
+      "titleEn": "Academic Career",
+      "items": [
+        "career-28",
+        "career-4",
+        "career-2",
+        "career-1"
+      ],
+      "showDate": true,
+      "showThesis": false
+    },
+    {
+      "titleKo": "연구 관심 분야",
+      "titleEn": "Research Interests",
+      "items": [
+        "interests"
+      ],
+      "showDate": false,
+      "showThesis": false
+    },
+    {
+      "titleKo": "주요 수상 및 영예",
+      "titleEn": "Selected Honors & Awards",
+      "items": [
+        "awards-28",
+        "awards-23",
+        "awards-22"
+      ],
+      "showDate": true,
+      "showThesis": false
+    }
+  ]
 }

@@ -91,6 +91,15 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await page.goto(origin+'/section-professor.html');
   await page.waitForFunction(()=>document.querySelector('.professor-name'));
   assert.equal(new URL(page.url()).pathname,'/section-professor.html');
+  assert.equal(await page.locator('.professor-summary-group').count(),4);
+  assert.equal(await page.locator('.professor-section details[open]').count(),0);
+  assert.equal(await page.locator('#professor-section-2 .professor-cv-row').count(),38);
+  assert.equal(await page.locator('#professor-section-3 .professor-cv-row').count(),29);
+  assert.equal(await page.locator('.professor-summary-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
+  await page.setViewportSize({width:1440,height:900});
+  assert.equal(await page.locator('.professor-summary-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),2);
+  assert.equal(await page.locator('.professor-photo').getAttribute('src'),JSON.parse(read('data/professor.json')).photo);
+  await page.setViewportSize({width:390,height:844});
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://anml21.github.io/section-professor.html');
   await page.goto(origin+'/section-research-materials.html');
   await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-research-topic-pending')&&document.getElementById('detail-title')?.textContent.includes('Functional Nanomaterials'));
@@ -147,6 +156,20 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   editor.on('dialog',d=>d.accept());
   await editor.goto(adminOrigin+'/admin.html');
   try{await editor.locator('#workspace').waitFor({state:'visible'})}catch(e){console.error('Admin bootstrap:',await editor.locator('#authDetails').textContent().catch(()=>''));throw e}
+  await editor.locator('#tabPI').click();
+  const slot=editor.locator('[data-pi-summary-slot="0"]');
+  await slot.waitFor({state:'visible'});
+  await slot.getByLabel('소주제 제목 (한글)',{exact:true}).fill('검수용 학력 및 경력');
+  await slot.getByLabel('원본 항목 검색',{exact:true}).fill('연세대학교 정교수');
+  await slot.getByRole('button',{name:'+ 항목 추가',exact:true}).click();
+  assert.equal(await slot.locator('[data-pi-summary-id="career-28"]').count(),1);
+  const moved=slot.locator('[data-pi-summary-id="career-28"]');
+  await moved.getByLabel('이동 또는 복사 대상').selectOption('2');
+  await moved.getByRole('button',{name:'이동',exact:true}).click();
+  assert.equal(await editor.locator('[data-pi-summary-slot="2"] [data-pi-summary-id="career-28"]').count(),1);
+  assert.equal(await slot.locator('[data-pi-summary-id="career-28"]').count(),0);
+  assert((await editor.locator('.pi-summary-preview').textContent()).includes('검수용 학력 및 경력'));
+  await editor.locator('#piReset').click();
   await editor.locator('#tabGallery').click();
   await editor.locator('#boardAdd').click();
   await editor.locator('#boardTitleKo').fill('Fixture first tab');
