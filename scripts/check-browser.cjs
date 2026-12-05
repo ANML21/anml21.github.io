@@ -235,6 +235,24 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await newsGroup.locator('.home-section-labels').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(215, 241, 223)');
   if(await newsGroup.locator('[data-admin-role="preview"]').count())assert.equal(await newsGroup.locator('[data-admin-role="preview"]').evaluate(n=>getComputedStyle(n).borderTopStyle),'dashed');
   assert.equal(await homeGroup.locator('label:visible').first().evaluate(n=>getComputedStyle(n).fontSize),'16px');
+  // Floating controls apply only to the current module and never mutate a draft.
+  const nav=editor.locator('#adminFloatingNav');
+  await nav.waitFor({state:'visible'});
+  assert.equal(await nav.evaluate(n=>getComputedStyle(n).position),'fixed');
+  await editor.locator('#adminExpandAll').click();
+  await editor.waitForFunction(()=>Array.from(document.querySelectorAll('#homeLayout details')).filter(n=>!n.closest('[hidden]')).every(n=>n.open));
+  await editor.waitForFunction(()=>document.getElementById('adminExpandAll').disabled);
+  assert.equal(await editor.locator('#adminSaveBar').isVisible(),false);
+  await editor.locator('#adminScrollBottom').click();
+  await editor.waitForFunction(()=>Math.abs(document.scrollingElement.scrollHeight-innerHeight-scrollY)<5);
+  await editor.locator('#adminScrollTop').click();
+  await editor.waitForFunction(()=>scrollY<5);
+  await editor.locator('#adminCollapseAll').click();
+  await editor.waitForFunction(()=>Array.from(document.querySelectorAll('#homeLayout details')).filter(n=>!n.closest('[hidden]')).every(n=>!n.open));
+  await editor.waitForFunction(()=>document.getElementById('adminCollapseAll').disabled);
+  await editor.setViewportSize({width:390,height:844});
+  assert(await nav.evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<100}));
+  await editor.setViewportSize({width:1440,height:900});
   await editor.locator('#tabGallery').click();
   await editor.locator('#boardAdd').click();
   await editor.locator('#boardTitleKo').fill('Fixture first tab');
