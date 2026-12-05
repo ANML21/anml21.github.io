@@ -75,6 +75,12 @@ if(require.main===module){
  reject("data/papers.json",d=>d[0].url='javascript:alert(1)');
  reject("data/professor.json",d=>d.sitePages.facilities.categories[0].ids.push(d.sitePages.facilities.categories[0].ids[0]));
  reject("data/professor.json",d=>d.sitePages.research.fields[0].overviewImg='../unsafe.png');
+ const piSource=fs.readFileSync('admin.html','utf8').match(/\/\* BEGIN PI SUMMARY MODEL \*\/[\s\S]*?\/\* END PI SUMMARY MODEL \*\//)[0];
+ assert.ok(fs.readFileSync('section.html','utf8').includes(piSource),'PI summary model mismatch');
+ const {validatePISummary}=new Function(piSource+'\nreturn {validatePISummary}')();
+ const pi=records.get('data/professor.json');validatePISummary(pi);
+ for(const mutate of [d=>d.piSummary.pop(),d=>d.piSummary[0].titleKo='',d=>d.piSummary[0].items.push('nonexistent'),d=>d.cv.career[0].piId=d.cv.education[0].piId]){const d=structuredClone(pi);mutate(d);assert.throws(()=>validatePISummary(d))}
+ const legacyPI=structuredClone(pi);delete legacyPI.piSummary;for(const r of [...legacyPI.cv.education,...legacyPI.cv.career,...legacyPI.cv.awards,...legacyPI.personal])delete r.piId;validatePISummary(legacyPI);
  const checkOverviewFiles=v=>{
   if(!v||typeof v!=='object')return;
   for(const [k,x] of Object.entries(v)){
