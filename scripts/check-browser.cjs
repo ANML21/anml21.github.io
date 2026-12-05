@@ -22,7 +22,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'no-preference'});
   const policy=await adminScriptPolicy(admin);
   let failPath='',failAfterSave=false,dropSaveResponse=false,saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false,applyMockSaves=false;
-  let savedHead='d'.repeat(40);const fixtureCommits=new Map();
+  let savedHead='d'.repeat(40);const fixtureCommits=new Map(),fixtureDiffs=new Map();let applyMaintenanceRestore=false,restoreCalls=0,deleteCalls=0,unusedFixture=[];
   let historicalPapers=null;
   await context.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
@@ -40,9 +40,26 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    }
    if(p==='/api/git/ref/heads/main')return json({object:{sha:manifest.head}});
    if(p.startsWith('/api/git/commits/')&&fixtureCommits.has(p.split('/').at(-1)))return json(fixtureCommits.get(p.split('/').at(-1)));
-   if(p==='/api/maintenance/scan'&&req.method()==='POST')return json({head,proof:'fixture',treeSHA:'c'.repeat(40),scanComplete:true,scannedFiles:1,protectedCount:0,groups:{images:0,data:0,other:0,thumbnails:0},total:0,count:1,unused:[],legacy:[],largest:[]});
+   if(p.startsWith('/api/compare/')&&fixtureDiffs.has(p.split('...').at(-1)))return json(fixtureDiffs.get(p.split('...').at(-1)));
+   if(p==='/api/maintenance/scan'&&req.method()==='POST')return json({head:manifest.head,proof:'fixture',treeSHA:'c'.repeat(40),scanComplete:true,scannedFiles:1,protectedCount:0,groups:{images:0,data:0,other:0,thumbnails:0},total:0,count:1,unused:unusedFixture,legacy:[],largest:[]});
    if(p==='/api/maintenance/history')return json([manifest.head,old].map(sha=>({sha,commit:{message:'Fixture '+sha.slice(0,7),author:{name:'fixture',date:'2026-12-05T00:00:00Z'}}})));
-   if(p==='/api/maintenance/restore'&&req.method()==='POST'){restoreBody=req.postDataJSON();return json({message:'Fixture: no real restore'},409)}
+   if(p==='/api/maintenance/restore'&&req.method()==='POST'){
+    restoreCalls++;restoreBody=req.postDataJSON();
+    if(!applyMaintenanceRestore)return json({message:'Fixture: no real restore'},409);
+    const f=restoreBody,bytes=Buffer.from(f.content),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+    fileMap.set(f.path,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[f.path]={sha,size:bytes.length};
+    fixtureCommits.set(savedHead,{sha:savedHead,message:'Restore '+f.path+' · '+f.label+' from '+f.source.slice(0,12),parents:[{sha:f.head}]});manifest.head=savedHead;
+    if(dropSaveResponse){failPath='/api/git/ref/heads/main';return route.abort('failed')}
+    return json({sha:savedHead,previous:f.head});
+   }
+   if(p==='/api/maintenance/delete'&&req.method()==='POST'){
+    deleteCalls++;const b=req.postDataJSON();
+    fixtureCommits.set(savedHead,{sha:savedHead,message:'Remove '+b.paths.length+' unreferenced image files',parents:[{sha:b.head}]});
+    fixtureDiffs.set(savedHead,{total_commits:1,commits:[{sha:savedHead}],files:b.paths.map(filename=>({filename,status:'removed'}))});
+    unusedFixture=unusedFixture.filter(f=>!b.paths.includes(f.path));manifest.head=savedHead;
+    if(dropSaveResponse){failPath='/api/git/ref/heads/main';return route.abort('failed')}
+    return json({sha:savedHead,deleted:b.paths.length});
+   }
    if(p==='/api/upload'&&req.method()==='POST'){if(uploadDelay)await new Promise(r=>setTimeout(r,120));return json({receipt:'fixture-only'})}
    if(p==='/api/save'&&req.method()==='POST'){saveCalls++;lastSaveBody=req.postDataJSON();if(saveStatus===200&&applyMockSaves){for(const f of lastSaveBody.files){const bytes=Buffer.from(f.content),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');fileMap.set(f.path,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[f.path]={sha,size:bytes.length}}fixtureCommits.set(savedHead,{sha:savedHead,message:lastSaveBody.message,parents:[{sha:lastSaveBody.head}]});manifest.head=savedHead;if(failAfterSave)failPath='/api/data-manifest';if(dropSaveResponse){failPath='/api/git/ref/heads/main';return route.abort('failed')}}return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
    if(p==='/api/actions/runs'){deployCalls++;return json({workflow_runs:[{name:'pages build and deployment',head_sha:savedHead,status:deployStatus==='in_progress'?'in_progress':'completed',conclusion:deployStatus==='in_progress'?null:deployStatus,created_at:'2026-12-05T00:00:00Z',html_url:'https://github.com/ANML21/anml21.github.io/actions/runs/123'}]})}
@@ -867,6 +884,60 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert(!JSON.parse(lastSaveBody.files.find(f=>f.path==='data/professor.json').content).homepage.featured.some(row=>row.num===featured));
   console.log('Independent same-file partial save and confirmed reference detachment in one commit passed.');
   console.log('Individual record drafts: existing/new drafts, recovery, partial commit and unique record numbers passed.');
+  // Direct new-record save and delete must reconcile without duplicate writes.
+  const direct=await context.newPage();direct.on('dialog',d=>d.accept());await direct.goto(adminOrigin+'/admin.html');await direct.locator('#workspace').waitFor();
+  await direct.locator('#tabPaper').click();await direct.locator('#add').click();
+  await direct.locator('#titleEditor').fill('Fixture single lost response');await direct.locator('#authors').fill('S.-J. Hwang');
+  const directWrites=saveCalls;savedHead='1'.repeat(40);dropSaveResponse=true;
+  await direct.locator('#adminSaveNow').click();
+  await direct.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중')&&!document.getElementById('reload').disabled);
+  assert.equal(await direct.locator('#adminSaveNow').isDisabled(),true);
+  assert.equal(saveCalls,directWrites+1);
+  await direct.reload();await direct.locator('#workspace').waitFor();
+  await direct.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중'));
+  assert.equal(await direct.locator('#adminDraftRestore').isDisabled(),true);
+  dropSaveResponse=false;failPath='';
+  await direct.locator('#reload').click();
+  await direct.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 완료'));
+  assert.equal(saveCalls,directWrites+1);
+  assert.equal(await direct.locator('#adminDraftRecovery').isVisible(),false);
+  const committedRows=JSON.parse(Buffer.from(fileMap.get('data/papers.json').content,'base64'));
+  const newDirect=committedRows.filter(p=>p.title==='Fixture single lost response');assert.equal(newDirect.length,1);
+  await direct.locator('#list [data-draft-key="paper:'+newDirect[0].num+'"]').click();
+  savedHead='2'.repeat(40);dropSaveResponse=true;
+  await direct.locator('#delete').click();
+  await direct.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중')&&!document.getElementById('reload').disabled);
+  dropSaveResponse=false;failPath='';await direct.locator('#reload').click();
+  await direct.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 완료'));
+  assert.equal(saveCalls,directWrites+2);assert(!JSON.parse(Buffer.from(fileMap.get('data/papers.json').content,'base64')).some(p=>p.num===newDirect[0].num));
+  await direct.close();
+  console.log('Single record insert, refresh recovery and deletion reconciled exactly once.');
+  // Existing Worker restore label supplies the transaction marker. Delete
+  // proves the exact removed paths in its single-child compare instead.
+  const maint=await context.newPage();maint.on('dialog',d=>d.accept());await maint.goto(adminOrigin+'/admin.html');await maint.locator('#workspace').waitFor();
+  await maint.locator('#tabSystem').click();await maint.locator('#historyFile').selectOption('professor');await maint.locator('#historyLoad').click();
+  await maint.getByRole('button',{name:'비교 및 복원',exact:true}).last().click();
+  await maint.locator('#historyPreview .history-change summary').first().click();
+  const beforeRestore=restoreCalls;savedHead='3'.repeat(40);applyMaintenanceRestore=true;dropSaveResponse=true;
+  await maint.locator('#historyPreview .history-change').first().getByRole('button',{name:'이전 내용 적용',exact:true}).click();
+  await maint.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중')&&!document.getElementById('reload').disabled);
+  assert.equal(restoreCalls,beforeRestore+1);assert.match(restoreBody.label,/^ANML write /);
+  dropSaveResponse=false;failPath='';applyMaintenanceRestore=false;
+  await maint.locator('#reload').click();await maint.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 완료'));
+  assert.equal(restoreCalls,beforeRestore+1);
+  await maint.waitForFunction(()=>!document.getElementById('systemScan').disabled);
+  unusedFixture=[{path:'covers/paper-admin-fixture-unused.webp',size:123}];
+  await maint.locator('#systemScan').click();
+  await maint.locator('#systemUnused input[type=checkbox]').check();
+  const beforeDelete=deleteCalls;savedHead='4'.repeat(40);dropSaveResponse=true;
+  await maint.getByRole('button',{name:'선택한 이미지 삭제 (1)',exact:true}).click();
+  await maint.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중')&&!document.getElementById('reload').disabled);
+  assert.equal(deleteCalls,beforeDelete+1);
+  dropSaveResponse=false;failPath='';
+  await maint.locator('#reload').click();await maint.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 완료'));
+  assert.equal(deleteCalls,beforeDelete+1);assert.equal(unusedFixture.length,0);
+  await maint.close();
+  console.log('Maintenance restore and exact removed-path verification after lost responses passed.');
   await context.close();
   console.log('Chromium: keyboard focus, home and PI failure isolation, mobile lectures/research history, admin CSP, 22-image draft tab isolation, mock 409/401 and overview restore passed.');
  }finally{await browser.close()}
