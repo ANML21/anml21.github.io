@@ -111,8 +111,8 @@ window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
   menu.setAttribute('aria-expanded',String(open));
   nav.inert=!open;
   blockBackground(open);
-  if(open){nav.scrollTop=0;focusables().find(n=>n!==menu)?.focus({preventScroll:true})}
-  else closeGroups();
+  if(open){nav.scrollTop=0;menu.focus({preventScroll:true})}
+  else{nav.classList.remove('keyboard-navigation');closeGroups();}
  }
 
  groups.forEach(group=>{
@@ -136,11 +136,15 @@ window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
    const index=nodes.indexOf(document.activeElement),step=event.shiftKey?-1:1;
    const next=index<0?(event.shiftKey?nodes.length-1:0):(index+step+nodes.length)%nodes.length;
    event.preventDefault();
+   if(nodes[next]!==menu)nav.classList.add('keyboard-navigation');
    nodes[next].focus();
   }
  });
  document.addEventListener('focusin',event=>{
-  if(open()&&event.target!==menu&&!nav.contains(event.target))menu.focus({preventScroll:true})
+  if(!open()||event.target===menu)return;
+  if(nav.contains(event.target)){
+   if(event.target.matches(':focus-visible'))nav.classList.add('keyboard-navigation');
+  }else menu.focus({preventScroll:true});
  });
  const skip=document.querySelector('.skip-link');
  skip?.addEventListener('click',event=>{const target=document.querySelector('main');if(!target)return;event.preventDefault();target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'instant'})});
@@ -248,11 +252,16 @@ async function loadPublications(){
  return papers.map(p=>({...p,citation:formatPaperCitation(p.citation)}));
 }
 const layoutReady=!isHome&&view==='research'?[]:[window.ANMLTypographyReady];
+const dataErrors=new Set();
 const dataReady=keys.map(async k=>{
  const value=k==='publications'?await loadPublications():await readPublicData(k);
  if(['members','professor'].includes(k)?!value||typeof value!=='object'||Array.isArray(value):!Array.isArray(value))throw Error('Invalid data: '+files[k]);
  records[k]=value;
-});
+}).map((request,i)=>request.catch(error=>{
+ dataErrors.add(keys[i]);
+ // Home panels and PI statistics are optional; other pages retain their existing error path.
+ if(!isHome&&(view!=='professor'||keys[i]==='professor'))throw error;
+}));
 window.ANMLContentReady=Promise.all([...layoutReady,...dataReady]).then(()=>{function ordered(items){return items.slice().sort((a,b)=>b.date.localeCompare(a.date))}
 function node(tag,text,ko){const e=document.createElement(tag);e.textContent=text;if(ko)e.dataset.ko=ko;return e}
 const titleScriptChars=new Map();
@@ -268,8 +277,8 @@ function paperDate(p){return formatArchiveDate(p.date||p.dateLabel||(p.status===
 function conferenceDate(r){if(r.startDate)return formatArchiveRange(r.startDate,r.endDate);if(r.partialDate)return formatArchiveDate(r.partialDate);const raw=String(r.legacyDateLabel||'').trim();const months={jan:'01',feb:'02',mar:'03',apr:'04',may:'05',jun:'06',jul:'07',aug:'08',sep:'09',oct:'10',nov:'11',dec:'12'};const m=raw.match(/^([a-z]+)\.?\s*(\d{1,2})(?:\s*[-–]\s*(?:([a-z]+)\.?\s*)?(\d{1,2}))?$/i);if(m){const a=months[m[1].slice(0,3).toLowerCase()],b=m[3]?months[m[3].slice(0,3).toLowerCase()]:a;if(a&&b){const year=/^\d{4}$/.test(String(r.year))?String(r.year):'';const first=a+'.'+m[2].padStart(2,'0'),last=m[4]?b+'.'+m[4].padStart(2,'0'):'';if(year){return formatArchiveRange(year+'.'+first,last?(b<a?String(Number(year)+1):year)+'.'+last:'')}return first+(last&&last!==first?'–'+(a===b?last.slice(3):last):'')}}return raw||formatArchiveDate(r.year)}
 function bookDetails(r){return String(r.details||'').replace(/\b\d{4}[-./]\d{1,2}(?:[-./]\d{1,2})?\b/g,formatArchiveDate)}
 function render(target,type,limit){if(!target)return;let list=type==='publications'?records.publications.filter(r=>r.status==='published'||r.status==='in press').sort((a,b)=>b.num-a.num):ordered(records[type]);if(limit)list=list.slice(0,limit);const fragment=document.createDocumentFragment();for(const r of list){const item=document.createElement('article');item.className='item';const h=node('h3','');if(type==='publications'){const a=node('a','');renderTitle(a,r);a.href=r.url||('section.html?view=paper#paper-'+r.num);a.target='_blank';a.rel='noopener noreferrer';h.append(a);item.append(h,node('small',[r.journal,r.citation,r.status==='in press'?'In press':null,paperDate(r)||String(r.year)].filter(Boolean).join(' · ')));}else{item.append(node('small',formatArchiveRange(r.date,r.endDate)));window.ANMLRenderInline(h,r.title);h.dataset.en=r.title;h.dataset.ko=r.ko;item.append(h);}fragment.append(item)}target.replaceChildren(fragment)}
-function professorMetrics(){return records.professor.stats.map(r=>{if(r.key==='paper')return {...r,value:String(records.publications.filter(p=>p.status==='published').length)};const entries=records[r.key];if(!Array.isArray(entries))return r;const count=entries.length;if(r.key==='international'||r.key==='local'){const invited=entries.filter(p=>p.invited===true).length;return {...r,value:String(count),sub:invited+' invited talks',subko:'초청 발표 '+invited+'건'}}return {...r,value:String(count)}})}
-window.ANMLContent={professorMetrics,render,renderTitle,loadPublications,formatArchiveDate,formatArchiveRange,paperDate,conferenceDate,bookDetails,publications:records.publications,members:records.members,news:records.news,professor:records.professor,patent:records.patent,international:records.international,local:records.local,book:records.book,gallery:records.gallery,seminars:records.seminars};
+function professorMetrics(){return records.professor.stats.map(r=>{const source=r.key==='paper'?'publications':r.key;if(dataErrors.has(source))return {...r,value:'—',sub:'Unable to load · open list to retry',subko:'불러오지 못함 · 목록에서 다시 확인',unavailable:true};if(r.key==='paper')return {...r,value:String(records.publications.filter(p=>p.status==='published').length)};const entries=records[r.key];if(!Array.isArray(entries))return r;const count=entries.length;if(r.key==='international'||r.key==='local'){const invited=entries.filter(p=>p.invited===true).length;return {...r,value:String(count),sub:invited+' invited talks',subko:'초청 발표 '+invited+'건'}}return {...r,value:String(count)}})}
+window.ANMLContent={dataErrors,professorMetrics,render,renderTitle,loadPublications,formatArchiveDate,formatArchiveRange,paperDate,conferenceDate,bookDetails,publications:records.publications,members:records.members,news:records.news,professor:records.professor,patent:records.patent,international:records.international,local:records.local,book:records.book,gallery:records.gallery,seminars:records.seminars};
 return window.ANMLContent});})();
 
 

@@ -271,6 +271,7 @@ header.top #nav-links.open{transform:translateX(0);visibility:visible;transition
 header.top #nav-links::before{content:"NAVIGATION";font-size:var(--site-size-meta);letter-spacing:.2em;color:#a5c6d1;margin-bottom:12px}
 header.top #nav-links>*{opacity:0;transform:translateX(65px);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1);transition-delay:0s;flex-shrink:0}
 header.top #nav-links.open>*{opacity:1;transform:translateX(0);transition-delay:calc(100ms + var(--nav-index,0)*70ms)}
+header.top #nav-links.open.keyboard-navigation,header.top #nav-links.open.keyboard-navigation>*{transition:none;transform:none;opacity:1}
 header.top #nav-links>.nav-group{display:block;align-self:stretch;border-bottom:1px solid #ffffff24}
 header.top #nav-links>.nav-single,header.top #nav-links>.nav-group>.nav-parent{display:flex;width:100%;justify-content:space-between;align-items:center;padding:13px 0;min-height:0;color:#fff;font-size:inherit;line-height:1.5;font-weight:500}
 header.top #nav-links>.nav-single{border-bottom:1px solid #ffffff24}
@@ -742,7 +743,7 @@ main[tabindex="-1"]{scroll-margin-top:90px}
 <script>
 window.ANMLLanguage.initialize();
 </script>
-<script src="site-content.js?v=25" data-page="home"></script>
+<script src="site-content.js?v=26" data-page="home"></script>
 <script>
 /* Prepare the hero independently of the publications/news fetch. */
 window.ANMLHomeHeroReady=Promise.resolve(window.ANMLProfessorSettingsReady).then(p=>{
@@ -759,10 +760,16 @@ Promise.allSettled([window.ANMLHomeHeroReady,window.ANMLTypographyReady,Promise.
 (async()=>{try{await window.ANMLContentReady;
 if(window.ANMLContent){
 const papers=ANMLContent.publications||[],news=ANMLContent.news||[];
+const papersFailed=ANMLContent.dataErrors.has('publications'),newsFailed=ANMLContent.dataErrors.has('news');
 const eligible=p=>['published','in press'].includes(p.status);
 const safeImage=v=>typeof v==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(webp|png|jpe?g)$/i.test(v);
 const make=(tag,cls='',value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e};
 const bilingual=(tag,cls,en,ko)=>{const e=make(tag,cls);e.dataset.en=en;e.dataset.ko=ko||en;renderInline(e,document.documentElement.lang==='ko'?e.dataset.ko:en);return e};
+function showLoadError(target,en,ko){
+ const message=bilingual('p','editorial-loading',en,ko);message.setAttribute('role','status');
+ const retry=bilingual('button','section-more','Try again','다시 시도');retry.type='button';retry.addEventListener('click',()=>location.reload());
+ target.replaceChildren(message,retry);
+}
 const read=async(path)=>{
  const data=await window.ANMLReadPublishedJSON(path);
  if(path==='data/gallery.json'&&!Array.isArray(data))throw Error('Invalid gallery');
@@ -832,9 +839,11 @@ function renderList(target,rows,type){
  target.append(item)}
 }
 const recent=listFor(latestPapers,homeConfig.recent,p=>p.num),notices=selectHomeNews(latestNews,homeConfig.news);
-renderList(document.getElementById('recent-publications'),recent,'paper');
-renderList(document.getElementById('recent-news'),notices,'news');
-document.getElementById('home-paper-count').textContent=papers.filter(p=>p.status==='published').length.toLocaleString('en-US');
+if(papersFailed)showLoadError(document.getElementById('recent-publications'),'Unable to load publications.','논문을 불러오지 못했습니다.');
+else renderList(document.getElementById('recent-publications'),recent,'paper');
+if(newsFailed)showLoadError(document.getElementById('recent-news'),'Unable to load news.','소식을 불러오지 못했습니다.');
+else renderList(document.getElementById('recent-news'),notices,'news');
+document.getElementById('home-paper-count').textContent=papersFailed?'—':papers.filter(p=>p.status==='published').length.toLocaleString('en-US');
 // Each metadata group is built from available values; missing groups create no element.
 function featuredMetadata(p,show=()=>true){
  const value=k=>show(k)?String(p[k]??'').trim():'';
@@ -870,7 +879,8 @@ for(const {p,c} of picks){
  if(show('note')&&(noteEn||noteKo||sourceNote))copy.append(bilingual('p','featured-note',noteEn||noteKo||sourceNote,noteKo||noteEn||sourceNote));
  if(show('link')){const more=paperLink(p,'featured-read');more.textContent='Read publication ↗';more.dataset.ko='논문 보기 ↗';copy.append(more)}if(copy.childElementCount)card.append(copy);else card.classList.add('featured-image-only');target.append(card)
 }
-if(!picks.length)document.getElementById('featured-research').hidden=true;
+if(papersFailed)showLoadError(target,'Unable to load research highlights.','대표 연구 성과를 불러오지 못했습니다.');
+else if(!picks.length)document.getElementById('featured-research').hidden=true;
 function mountHomeSlideshow(preview,slides){
  if(!preview||!slides.length)return;
  const caption=preview.querySelector('.gallery-preview-caption span'),old=preview.querySelector(':scope > a');
@@ -920,7 +930,7 @@ const order=Array.isArray(homeConfig.order)?unique([...homeConfig.order.filter(k
 const hidden=Array.isArray(homeConfig.hidden)?homeConfig.hidden:[];
 for(const k of order){const section=sections[k];if(section){section.hidden=section.hidden||hidden.includes(k);document.getElementById('home').append(section)}}
 const newsPanel=document.getElementById('news'),recentPanel=document.getElementById('publications');
-newsPanel.hidden=homeConfig.news?.enabled===false||!notices.length;recentPanel.hidden=homeConfig.recent?.enabled===false||!recent.length;
+newsPanel.hidden=homeConfig.news?.enabled===false||(!newsFailed&&!notices.length);recentPanel.hidden=homeConfig.recent?.enabled===false||(!papersFailed&&!recent.length);
 const updates=document.querySelector('#home > .home-updates-section');if(newsPanel.hidden&&recentPanel.hidden)updates.hidden=true;
 if(newsPanel.hidden!==recentPanel.hidden)updates.classList.add('single-update');
 if(document.querySelector('.home-gallery-preview')?.hidden)document.querySelector('.people-editorial')?.classList.add('no-gallery');

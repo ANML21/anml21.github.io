@@ -33,6 +33,38 @@ const {adminScriptBodies,adminScriptPolicy}=new Function('crypto','TextEncoder',
  const directive=policy.split(';').find(s=>s.trim().startsWith('script-src ')).trim();
  assert.equal(directive,'script-src '+hashes.join(' '));
  assert(policy.includes("script-src-attr 'none'"));
+ assert(policy.includes("img-src 'self' data: blob: https://yssmc.yonsei.ac.kr;"));
+ assert(admin.includes("img-src 'self' data: blob: https://yssmc.yonsei.ac.kr;"));
+ assert(!policy.includes("img-src 'self' data: blob: https:;"));
+ assert(admin.includes("new URL(path).origin==='https://yssmc.yonsei.ac.kr'"));
+ for(const page of [home,section])assert(page.includes('open.keyboard-navigation>*{transition:none;transform:none;opacity:1}'));
+ assert(shared.includes("if(nodes[next]!==menu)nav.classList.add('keyboard-navigation')"));
+ assert(shared.includes("if(!isHome&&(view!=='professor'||keys[i]==='professor'))throw error"));
+ assert(home.includes("(!newsFailed&&!notices.length)")&&home.includes("(!papersFailed&&!recent.length)"));
+ // Exercise the actual loader with one unavailable dataset at a time.
+ const loaderStart=shared.indexOf('(()=>{const files=');
+ const loaderEnd=shared.indexOf('/* Shared bilingual classification labels.',loaderStart);
+ const loader=shared.slice(loaderStart,loaderEnd);
+ const profileFixture={stats:[{key:'paper'},{key:'local',value:'611'},{key:'patent',value:'113'}]};
+ async function loadWithFailure(page,view,failed){
+  const w={ANMLTypographyReady:Promise.resolve(),ANMLReadPublishedJSON:async path=>{
+   if(path.includes(failed))throw Error('simulated request failure');
+   if(path.includes('professor'))return profileFixture;
+   if(path.includes('papers'))return [{num:1,status:'published'}];
+   return [{date:'2026-12-05'}];
+  }};
+  new Function('window','document','location',loader)(w,{currentScript:{dataset:{page}}},{search:'?view='+view});
+  return w.ANMLContentReady;
+ }
+ const homePaperFailure=await loadWithFailure('home','introduction','papers');
+ assert(homePaperFailure.dataErrors.has('publications'));assert.equal(homePaperFailure.news.length,1);
+ const homeNewsFailure=await loadWithFailure('home','introduction','news');
+ assert(homeNewsFailure.dataErrors.has('news'));assert.equal(homeNewsFailure.publications.length,1);
+ const piFailure=await loadWithFailure('section','professor','local-conferences');
+ const metrics=piFailure.professorMetrics();
+ assert.equal(metrics[0].value,'1');assert.equal(metrics[1].value,'—');assert(metrics[1].unavailable);assert.equal(metrics[2].value,'1');
+ await assert.rejects(loadWithFailure('section','professor','professor'));
+
  assert(policy.includes("frame-ancestors 'none'"));
  assert(!directive.includes('unsafe-inline')&&!directive.includes('unsafe-eval'));
  assert.equal(await adminScriptPolicy(admin.replace(/\n/g,'\r\n')),policy);
