@@ -743,7 +743,7 @@ main[tabindex="-1"]{scroll-margin-top:90px}
 <script>
 window.ANMLLanguage.initialize();
 </script>
-<script src="site-content.js?v=28" data-page="home"></script>
+<script src="site-content.js?v=29" data-page="home"></script>
 <script>
 /* Prepare the hero independently of the publications/news fetch. */
 window.ANMLHomeHeroReady=Promise.resolve(window.ANMLProfessorSettingsReady).then(p=>{
@@ -938,6 +938,7 @@ window.ANMLReadPublishedJSON('scholar-metrics.json').then(d=>{if(d.author_id!=='
 }
 }catch(error){console.error(error);for(const id of ['recent-publications','recent-news']){const e=document.getElementById(id);if(e){e.dataset.en='Unable to load records. Please refresh.';e.dataset.ko='자료를 불러오지 못했습니다. 새로고침해 주세요.';renderInline(e,document.documentElement.lang==='ko'?e.dataset.ko:e.dataset.en)}}}
 window.ANMLApplySiteLabels?.();
+window.ANMLFocusDraftPreview?.();
 
 })();
 </script>

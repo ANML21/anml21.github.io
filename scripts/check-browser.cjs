@@ -181,6 +181,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await preview.setViewportSize({width:1440,height:900});
   assert.equal(await preview.locator('.professor-summary-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),2);
   assert((await preview.locator('.professor-summary-grid').textContent()).includes('검수용 학력 및 경력')||await preview.locator('.professor-summary-grid [data-ko]').evaluateAll(nodes=>nodes.some(n=>n.dataset.ko?.includes('검수용 학력 및 경력'))));
+  await preview.locator('#professor-summary-1[data-preview-located=true]').waitFor();
   assert.equal(saveCalls,previewWrites);
   const cleanPage=await context.newPage();await cleanPage.goto(adminOrigin+'/section.html?view=professor');
   await cleanPage.waitForFunction(()=>window.ANMLDetailRendered===true&&document.querySelector('.professor-summary-grid'));
@@ -308,10 +309,52 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    assert.equal(url.searchParams.get('tab'),tab);
    assert.equal(url.searchParams.get('topic'),topic);
    assert(await detailPreview.locator('.research-topic-subsection-body').evaluateAll(nodes=>nodes.some(n=>n.textContent.includes('Preview regression')||n.dataset.ko?.includes('Preview regression')||n.dataset.en?.includes('Preview regression'))));
+   await detailPreview.locator('.research-topic-subsection[data-visual-sub="0"][data-preview-located=true]').waitFor();
    await detailPreview.close();
    await editor.locator('#sitePageReset').click();
   }
+  // End-to-end routing for nested content, a paginated record, and a label.
+  async function locatedPreview(selector,view,button='#adminRenderPreview'){
+   const [p]=await Promise.all([context.waitForEvent('page'),editor.locator(button).click()]);
+   await p.locator(selector+'[data-preview-located=true]').waitFor();
+   assert.equal(new URL(p.url()).searchParams.get('view'),view);
+   await p.close();
+  }
+  await editor.locator('#tabIntro').click();
+  const intro=editor.locator('[data-visual-target="introduction:section:1:card:0"]');
+  await intro.evaluate(n=>{for(let p=n;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true});
+  await intro.locator('.inline-rich-editor').first().fill('Preview intro card');
+  await locatedPreview('.intro-editorial-chapter:nth-child(2) .intro-application:first-child','introduction');
+  await editor.locator('#sitePageReset').click();
+  await editor.locator('#tabFacilities').click();
+  const equipment=editor.locator('[data-visual-target^="facilities:item:"]').first();
+  const equipmentKey=await equipment.getAttribute('data-visual-target');
+  await equipment.evaluate(n=>{for(let p=n;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true});
+  await equipment.locator('.inline-rich-editor').first().fill('Preview equipment');
+  await locatedPreview('#facility-item-'+equipmentKey.split(':')[2],'facilities','#adminRenderPreviewMobile');
+  await editor.locator('#sitePageReset').click();
+  await editor.locator('#tabLabels').click();
+  const label=editor.locator('[data-preview-edit-target="labels:pi.career"]');
+  await label.evaluate(n=>{for(let p=n;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true});
+  await label.locator('.inline-rich-editor').first().fill('Preview career title');
+  await locatedPreview('#professor-section-2','professor');
+  await editor.locator('#labelsReset').click();
+  await editor.locator('#tabAlumni').click();
+  await editor.locator('#extraList .paper-row').nth(25).click();
+  await editor.locator('#memberKo').fill('Preview alumni');
+  const [alumniPreview]=await Promise.all([context.waitForEvent('page'),editor.locator('#adminRenderPreview').click()]);
+  await alumniPreview.locator('.alumni-table tr[data-preview-located=true]').waitFor();
+  assert.equal(new URL(alumniPreview.url()).searchParams.get('page'),'2');
+  await alumniPreview.close();
+  await editor.locator('#extraReset').click();
   await editor.locator('#tabGallery').click();
+  await editor.locator('#boardList .paper-row').nth(15).click();
+  await editor.locator('#boardTitleKo').fill('Preview existing album');
+  const [oldAlbumPreview]=await Promise.all([context.waitForEvent('page'),editor.locator('#adminRenderPreview').click()]);
+  await oldAlbumPreview.locator('.album-card[open][data-preview-located=true]').waitFor();
+  assert.equal(new URL(oldAlbumPreview.url()).searchParams.get('page'),'2');
+  await oldAlbumPreview.close();
+  await editor.locator('#boardReset').click();
   await editor.locator('#boardAdd').click();
   await editor.locator('#boardDate').fill('');
   await editor.locator('#boardTitleKo').fill('Fixture invalid');
@@ -335,6 +378,8 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   const [galleryPreview]=await Promise.all([context.waitForEvent('page'),editor.locator('#adminRenderPreview').click()]);
   await galleryPreview.waitForFunction(()=>window.ANMLDetailRendered===true&&document.querySelector('.album-card img[src^="data:image/webp"]'));
   assert((await galleryPreview.locator('.album-grid').textContent()).includes('Fixture first tab'));
+  await galleryPreview.locator('.album-card[open][data-preview-located=true]').waitFor();
+  assert.equal(await galleryPreview.locator('.album-card[open] .album-photos img').count(),22);
   await galleryPreview.close();
 
   await editor.locator('#adminReviewNow').click();
