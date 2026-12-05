@@ -743,7 +743,7 @@ main[tabindex="-1"]{scroll-margin-top:90px}
 <script>
 window.ANMLLanguage.initialize();
 </script>
-<script src="site-content.js?v=27" data-page="home"></script>
+<script src="site-content.js?v=28" data-page="home"></script>
 <script>
 /* Prepare the hero independently of the publications/news fetch. */
 window.ANMLHomeHeroReady=Promise.resolve(window.ANMLProfessorSettingsReady).then(p=>{
@@ -752,7 +752,7 @@ window.ANMLHomeHeroReady=Promise.resolve(window.ANMLProfessorSettingsReady).then
   const v=hero[key+suffix],node=document.querySelector(selector+' .hero-lang-'+lang);
   if(typeof v==='string'&&v.trim()&&v.trim().length<=1200&&node)renderInline(node,v.trim());
  }
- if(typeof hero.image==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(webp|png|jpe?g)$/i.test(hero.image))document.getElementById('home').style.setProperty('--home-hero-image','url("'+hero.image+'")');
+ if(typeof hero.image==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(webp|png|jpe?g)$/i.test(hero.image))document.getElementById('home').style.setProperty('--home-hero-image','url("'+window.ANMLPreviewAsset(hero.image)+'")');
 }).catch(()=>{});
 Promise.allSettled([window.ANMLHomeHeroReady,window.ANMLTypographyReady,Promise.race([window.ANMLLatinFontsReady,new Promise(resolve=>setTimeout(resolve,350))])]).then(()=>window.ANMLHeroIntroStart?.());
 </script>
@@ -866,7 +866,7 @@ for(const {p,c} of picks){
   const classify=()=>{if(img.naturalWidth>0&&img.naturalHeight>0)card.classList.toggle('featured-wide-image',img.naturalWidth/img.naturalHeight>=1.3)};
   img.addEventListener('load',classify,{once:true});
   img.addEventListener('error',()=>{imageLink.hidden=true;card.classList.remove('featured-wide-image');card.classList.add('no-featured-image')},{once:true});
-  img.src=c.image;imageLink.append(img);card.append(imageLink);
+  img.src=window.ANMLPreviewAsset(c.image);imageLink.append(img);card.append(imageLink);
   if(img.complete&&img.naturalWidth>0)classify();
  }else card.classList.add('no-featured-image');
  const show=k=>typeof c.show?.[k]==='boolean'?c.show[k]:!['publisher','citation'].includes(k);
@@ -888,7 +888,7 @@ function mountHomeSlideshow(preview,slides){
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const frames=slides.map((slide,i)=>{
   const frame=make('a','home-slide');frame.href='section.html?view=gallery';frame.setAttribute('aria-label',slide.en||slide.ko||'Gallery');
-  const img=make('img');img.src=slide.image;img.alt=slide.en||slide.ko||'';img.loading=i===0?'eager':'lazy';img.decoding='async';frame.append(img);track.append(frame);return frame
+  const img=make('img');img.src=window.ANMLPreviewAsset(slide.image);img.alt=slide.en||slide.ko||'';img.loading=i===0?'eager':'lazy';img.decoding='async';frame.append(img);track.append(frame);return frame
  });
  old?.replaceWith(viewport);
  let index=0,timer=null,paused=reduced.matches,hover=false,focused=false,pointer=null;
@@ -1035,7 +1035,7 @@ window.ANMLApplySiteLabels?.();
   resize();stage.dataset.fallback='false';sync();
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script>if(location.hostname==='anml21.github.io'){const beacon=document.createElement('script');beacon.type='module';beacon.src='https://static.cloudflareinsights.com/beacon.min.js';beacon.setAttribute('data-cf-beacon',"{\"token\": \"191fcbd567a04eeba6c420c362908dd2\"}");document.head.append(beacon)}</script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics --><script>if(location.hostname==='anml21.github.io'&&!window.ANMLDraftPreview){const beacon=document.createElement('script');beacon.type='module';beacon.src='https://static.cloudflareinsights.com/beacon.min.js';beacon.setAttribute('data-cf-beacon',"{\"token\": \"191fcbd567a04eeba6c420c362908dd2\"}");document.head.append(beacon)}</script><!-- End Cloudflare Web Analytics -->
 <script src="back-to-top.js"></script>
 <script id="site-scroll-reveal-script">
 (()=>{
@@ -1143,4 +1143,4 @@ window.ANMLApplySiteLabels?.();
  });
 })();
 </script>
-<script src="editor-navigation.js?v=10" defer></script></body></html>
+<script src="editor-navigation.js?v=11" defer></script></body></html>

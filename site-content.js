@@ -168,7 +168,7 @@ window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
   window.ANMLLanguage.initialize();
   syncAccessibleLabels();
   window.ANMLSEO?.apply(lang);
-  try{localStorage.setItem('anml21-language',lang)}catch{}
+  try{if(!window.ANMLDraftPreview)localStorage.setItem('anml21-language',lang)}catch{}
  }));
 })();
 
@@ -183,12 +183,53 @@ window.ANMLShowScholarSource=(container,d)=>{
  label.textContent=document.documentElement.lang==='ko'?label.dataset.ko:label.dataset.en;
  p.append(a,label);container.append(p);
 };
+/* Local preview handshake. Only the authenticated admin popup opener can supply
+   a snapshot; no draft is read from query strings, persistent storage or APIs. */
+(()=>{
+ const nonce=new URLSearchParams(location.search).get('anml-draft-preview');
+ window.ANMLDraftPreview=nonce!==null;
+ let assets=Object.create(null);
+ window.ANMLPreviewAsset=path=>typeof path==='string'&&Object.hasOwn(assets,path)?assets[path]:path;
+ if(nonce===null)return;
+ const trusted='https://anml21-auth.mseanml21.workers.dev',opener=window.opener;
+ const status=document.createElement('aside');status.id='anml-draft-preview-status';status.setAttribute('role','status');
+ status.style.cssText='position:fixed;bottom:12px;left:12px;z-index:2147483646;max-width:calc(100% - 24px);padding:10px 12px;background:#173b58;color:#fff;border:1px solid #8eb1cf;border-radius:6px;box-shadow:0 4px 16px #0003;font:13px/1.5 system-ui,sans-serif';
+ const label=document.createElement('span');label.textContent='저장 전 미리보기 · 작성 내용 연결 중…';
+ const close=document.createElement('button');close.type='button';close.textContent='닫기';close.style.cssText='margin-left:10px;padding:4px 9px;background:white;color:#173b58;border:0;border-radius:3px;cursor:pointer';close.addEventListener('click',()=>window.close());status.append(label,close);document.body.append(status);
+ const cover=document.createElement('div');cover.id='anml-draft-preview-cover';cover.style.cssText='position:fixed;inset:0;background:#f5f8fb;z-index:2147483645';document.body.append(cover);
+ const expected=['data/papers.json','data/patents.json','data/international-conferences.json','data/local-conferences.json','data/books.json','data/members.json','data/professor.json','data/news.json','data/gallery.json','data/seminars.json'];
+ // Prevent navigation outside the isolated snapshot; same-page anchors and UI
+ // controls (including language and accordion controls) remain functional.
+ document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(!a)return;let u;try{u=new URL(a.href,location.href)}catch{}if(u&&u.origin===location.origin&&u.pathname===location.pathname&&u.search===location.search&&u.hash&&!a.target)return;e.preventDefault();e.stopImmediatePropagation();label.textContent='저장 전 미리보기 · 다른 페이지나 외부 링크는 관리자에서 열어 주세요.'},true);
+ document.addEventListener('submit',e=>e.preventDefault(),true);
+ window.ANMLDraftPreviewReady=new Promise((resolve,reject)=>{
+  let timer,settled=false;
+  const fail=message=>{if(settled)return;settled=true;clearTimeout(timer);window.removeEventListener('message',receive);label.textContent=message;reject(Error(message))};
+  function receive(e){
+   if(e.origin!==trusted||e.source!==opener||e.data?.type!=='ANML_DRAFT_PREVIEW_DATA'||e.data.nonce!==nonce||settled)return;
+   try{
+    const files=Object.create(null),received=e.data.files;
+    for(const path of expected)files[path]=validateANMLData(path,JSON.stringify(received[path]));
+    for(const [path,value] of Object.entries(e.data.assets||{}))if(/^covers\/[A-Za-z0-9_.-]+\.(?:png|webp|jpe?g)$/i.test(path)&&typeof value==='string'&&/^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(value))assets[path]=value;
+    settled=true;clearTimeout(timer);window.removeEventListener('message',receive);cover.remove();
+    label.textContent='저장 전 미리보기 · 공개되지 않음 · 다시 보려면 관리자에서 미리보기를 여세요.';resolve(files);
+   }catch{fail('미리보기 데이터 검증 실패 · 관리자 입력 내용을 확인하세요.')}
+  }
+  if(location.origin!==trusted||!opener||!/^[a-f0-9-]{36}$/i.test(nonce)){fail('미리보기는 로그인된 관리자 화면에서만 열 수 있습니다.');return}
+  window.addEventListener('message',receive);timer=setTimeout(()=>fail('관리자 미리보기 연결 실패 · 관리자에서 다시 열어 주세요.'),15000);
+  opener.postMessage({type:'ANML_DRAFT_PREVIEW_REQUEST',nonce},trusted);
+ });
+ // Data loader consumers handle rejection; suppress an unhandled rejection if
+ // a page does not request data before the connection timeout.
+ window.ANMLDraftPreviewReady.catch(()=>{});
+})();
 /* ANML21 public data loader: read only the published site's own files.
    Never combine unpublished main-branch data with deployed assets. */
 (()=>{
  const requests=new Map();
  window.ANMLReadPublishedJSON=path=>{
   if(!/^(?:data\/[a-z-]+\.json|scholar-metrics\.json)$/.test(path))return Promise.reject(Error('Invalid public data path'));
+  if(window.ANMLDraftPreview&&path.startsWith('data/'))return window.ANMLDraftPreviewReady.then(files=>{if(!Object.hasOwn(files,path))throw Error('Preview file not available');return files[path]});
   if(requests.has(path))return requests.get(path);
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
   const request=fetch(path,{cache:'no-cache',credentials:'omit',signal:controller.signal}).then(r=>{
@@ -212,7 +253,7 @@ window.ANMLShowScholarSource=(container,d)=>{
   img.dataset.brandApplied=path;
   if(key==='symbol'&&explicit)img.classList.add('custom-brand-symbol');
   if(original&&path!==original)img.addEventListener('error',()=>{img.classList.remove('custom-brand-symbol');img.src=original},{once:true});
-  img.src=path;
+  img.src=window.ANMLPreviewAsset(path);
  };
  const bases={display:43.2,heading:28.8,item:18,body:17.1,meta:15.3,nav:14.4};
  const legacy={display:['display',49.68],heading:['heading',28.8],item:['item',15.84],body:['body',14.4],meta:['meta',14.4],nav:['link',14.4]};
@@ -231,7 +272,7 @@ window.ANMLShowScholarSource=(container,d)=>{
    const prop='--site-px-'+key,px=Number((base*scale).toFixed(4)),value=px+'px';values[key]=px;
    if(computed.getPropertyValue(prop).trim()!==value)root.style.setProperty(prop,value);
   }
-  try{localStorage.setItem('anml21-font-px-v1',JSON.stringify(values))}catch(e){}
+  try{if(!window.ANMLDraftPreview)localStorage.setItem('anml21-font-px-v1',JSON.stringify(values))}catch(e){}
  });
  window.ANMLLatinFontsReady=document.fonts?Promise.allSettled([400,500,600,650,700,750,800].map(weight=>document.fonts.load(weight+' 16px "Manrope Refined"','Aa0123'))):Promise.resolve();
  window.ANMLBrandReady=settings.then(config=>config.logos||{});
