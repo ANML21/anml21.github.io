@@ -556,7 +556,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await multi.locator('#adminBatchDialog').isVisible(),false);
   assert.equal(saveCalls,batchWrites);
   await multi.locator('#boardDate').fill('2026-12-05');
-  await multi.locator('#adminSaveErrorsClose').click();
+  await multi.locator('#adminSaveErrors').waitFor({state:'hidden'});
   await multi.locator('#adminBatchOpen').click();
   saveStatus=409;
   await multi.locator('#adminBatchSave').click();
