@@ -235,6 +235,25 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await newsGroup.locator('.home-section-labels').evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(215, 241, 223)');
   if(await newsGroup.locator('[data-admin-role="preview"]').count())assert.equal(await newsGroup.locator('[data-admin-role="preview"]').evaluate(n=>getComputedStyle(n).borderTopStyle),'dashed');
   assert.equal(await homeGroup.locator('label:visible').first().evaluate(n=>getComputedStyle(n).fontSize),'16px');
+  // Card drag uses ordinary non-control content, not a six-dot handle.
+  const orderBlock=editor.locator('#homeFields > details[data-visual-target="home:order"]');
+  if(!(await orderBlock.evaluate(e=>e.open)))await orderBlock.locator(':scope > summary').click();
+  const orderCards=orderBlock.locator('.home-config-row[data-reorder-card]');
+  assert((await orderCards.count())>=2);
+  const orderBefore=await orderCards.locator('strong').allTextContents();
+  const secondTitle=orderCards.nth(1).locator('strong');
+  await secondTitle.scrollIntoViewIfNeeded();
+  await orderCards.first().scrollIntoViewIfNeeded();
+  // Use the title as drag source and the first row's upper half as destination.
+  await secondTitle.dragTo(orderCards.first(),{targetPosition:{x:12,y:3}});
+  await editor.waitForFunction(expected=>document.querySelector('#homeFields [data-visual-target="home:order"] .home-config-row strong')?.textContent===expected,orderBefore[1]);
+  assert.equal(await orderCards.nth(1).locator('strong').textContent(),orderBefore[0]);
+  assert.equal(await editor.locator('.admin-reorder-source,.admin-reorder-before,.admin-reorder-after').count(),0);
+  assert.equal(await editor.locator('#adminSaveBar').isVisible(),true);
+  // The arrow buttons remain accessible and can undo the drag without saving.
+  await orderCards.first().getByRole('button',{name:'아래로 이동',exact:true}).click();
+  assert.deepEqual(await orderCards.locator('strong').allTextContents(),orderBefore);
+  await editor.waitForFunction(()=>document.getElementById('adminSaveBar').hidden);
   // Floating controls apply only to the current module and never mutate a draft.
   const nav=editor.locator('#adminFloatingNav');
   await nav.waitFor({state:'visible'});
