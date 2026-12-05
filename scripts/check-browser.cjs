@@ -21,7 +21,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
  try{
   const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'no-preference'});
   const policy=await adminScriptPolicy(admin);
-  let failPath='',saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false;
+  let failPath='',saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false,applyMockSaves=false;
   const savedHead='d'.repeat(40);
   await context.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
@@ -41,7 +41,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(p==='/api/maintenance/history')return json([head,old].map(sha=>({sha,commit:{message:'Fixture '+sha.slice(0,7),author:{name:'fixture',date:'2026-12-05T00:00:00Z'}}})));
    if(p==='/api/maintenance/restore'&&req.method()==='POST'){restoreBody=req.postDataJSON();return json({message:'Fixture: no real restore'},409)}
    if(p==='/api/upload'&&req.method()==='POST'){if(uploadDelay)await new Promise(r=>setTimeout(r,120));return json({receipt:'fixture-only'})}
-   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;lastSaveBody=req.postDataJSON();return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
+   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;lastSaveBody=req.postDataJSON();if(saveStatus===200&&applyMockSaves){for(const f of lastSaveBody.files){const bytes=Buffer.from(f.content),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');fileMap.set(f.path,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[f.path]={sha,size:bytes.length}}manifest.head=savedHead}return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
    if(p==='/api/actions/runs'){deployCalls++;return json({workflow_runs:[{name:'pages build and deployment',head_sha:savedHead,status:deployStatus==='in_progress'?'in_progress':'completed',conclusion:deployStatus==='in_progress'?null:deployStatus,created_at:'2026-12-05T00:00:00Z',html_url:'https://github.com/ANML21/anml21.github.io/actions/runs/123'}]})}
    if(p==='/api/maintenance/history-tree')return json(u.searchParams.get('ref')===old?[[img1,'old1'],[img2,'old2']]:[[img2,'new2']]);
    if(p.startsWith('/api/'))return json({message:'Unexpected mock API'},404);
@@ -509,7 +509,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await multi.locator('#tabPI').click();
   assert.equal(await multi.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true}).inputValue(),'Batch PI title');
   await multi.locator('#adminBatchOpen').click();
-  assert.equal(await multi.locator('#adminBatchRows input:checked').count(),3);
+  assert.equal(await multi.locator('#adminBatchRows .admin-batch-row input:checked').count(),3);
   const batchWrites=saveCalls;
   await multi.locator('#adminBatchSave').click();
   await multi.locator('#adminSaveErrors').waitFor({state:'visible'});
@@ -523,7 +523,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await multi.locator('#adminBatchSave').click();
   await multi.waitForFunction(()=>document.getElementById('adminBatchIssues').textContent.includes('저장 실패'));
   assert.equal(saveCalls,batchWrites+1);
-  assert.equal(await multi.locator('#adminBatchRows input:checked').count(),3);
+  assert.equal(await multi.locator('#adminBatchRows .admin-batch-row input:checked').count(),3);
   saveStatus=200;uploadDelay=false;
   await multi.locator('#adminBatchSave').click();
   await multi.locator('#adminBatchDialog').waitFor({state:'hidden'});
@@ -537,6 +537,50 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await multi.waitForFunction(()=>document.getElementById('adminSaveBar').hidden);
   await multi.close();
   console.log('Multi-menu drafts: combined preview, image recovery, same-file merge and one atomic save with conflict retry passed.');
+  // Same-menu drafts, multiple new records, a partial save and a remaining draft rebase.
+  applyMockSaves=true;
+  const items=await context.newPage();items.on('dialog',d=>d.accept());items.setDefaultTimeout(30000);
+  await items.goto(adminOrigin+'/admin.html');await items.locator('#workspace').waitFor({state:'visible'});await items.locator('#tabPaper').click();
+  const existingKeys=await items.locator('#list .paper-row[data-draft-key]').evaluateAll(nodes=>nodes.slice(0,2).map(n=>n.dataset.draftKey));
+  assert.equal(existingKeys.length,2);
+  const byKey=k=>items.locator('#list .paper-row[data-draft-key="'+k+'"]');
+  await byKey(existingKeys[0]).click();await items.locator('#note').fill('Existing draft A');
+  await byKey(existingKeys[1]).click();await items.locator('#note').fill('Existing draft B');
+  await byKey(existingKeys[0]).click();assert.equal(await items.locator('#note').inputValue(),'Existing draft A');
+  await items.waitForFunction(()=>document.querySelectorAll('#list .paper-row.admin-has-draft').length===2);
+  await items.locator('#add').click();
+  await items.locator('#titleEditor').fill('Fixture new paper A');await items.locator('#authors').fill('S.-J. Hwang');
+  await items.locator('#add').click();
+  await items.locator('#titleEditor').fill('Fixture new paper B');await items.locator('#authors').fill('S.-J. Hwang');
+  await items.waitForFunction(()=>document.getElementById('adminSaveState').textContent.includes('4개 항목')&&document.getElementById('adminSaveContext').textContent.includes('임시 보관됨'));
+  await items.reload();await items.locator('#adminDraftRestore').click();
+  assert.equal(await items.locator('#titleEditor').textContent(),'Fixture new paper B');
+  await items.locator('#adminBatchOpen').click();
+  assert.equal(await items.locator('#adminBatchRows .admin-batch-row input:checked').count(),4);
+  // Only one selected record is committed, with the other three drafts retained.
+  const group=items.locator('#adminBatchRows [data-batch-group="paper"]');
+  await group.uncheck();
+  await items.locator('#adminBatchRows .admin-batch-row input').first().check();
+  const firstSelected=await items.locator('#adminBatchRows .admin-batch-row input:checked').inputValue();
+  const recordWrites=saveCalls;
+  await items.locator('#adminBatchSave').click();
+  await items.locator('#adminBatchDialog').waitFor({state:'hidden'});
+  assert.equal(saveCalls,recordWrites+1);
+  assert.equal(lastSaveBody.files.length,1);
+  assert.equal(lastSaveBody.files[0].path,'data/papers.json');
+  await items.waitForFunction(()=>document.getElementById('adminSaveState').textContent.includes('3개 항목'));
+  await items.locator('#adminBatchOpen').click();
+  assert.equal(await items.locator('#adminBatchRows .admin-batch-row input:checked').count(),3);
+  assert.equal(await items.locator('#adminBatchRows .admin-batch-row input').evaluateAll((nodes,k)=>nodes.some(n=>n.value===k),firstSelected),false);
+  await items.locator('#adminBatchSave').click();await items.locator('#adminBatchDialog').waitFor({state:'hidden'});
+  assert.equal(saveCalls,recordWrites+2);
+  const recordsSaved=JSON.parse(lastSaveBody.files.find(x=>x.path==='data/papers.json').content);
+  assert(recordsSaved.some(x=>x.note==='Existing draft A'));assert(recordsSaved.some(x=>x.note==='Existing draft B'));
+  const created=recordsSaved.filter(x=>x.title.startsWith('Fixture new paper '));
+  assert.equal(created.length,2);assert.equal(new Set(created.map(x=>x.num)).size,2);
+  await items.waitForFunction(()=>document.getElementById('adminSaveBar').hidden);
+  await items.close();
+  console.log('Individual record drafts: existing/new drafts, recovery, partial commit and unique record numbers passed.');
   await context.close();
   console.log('Chromium: keyboard focus, home and PI failure isolation, mobile lectures/research history, admin CSP, 22-image draft tab isolation, mock 409/401 and overview restore passed.');
  }finally{await browser.close()}
