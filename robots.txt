@@ -2,3 +2,5 @@
 # Admin page uses a noindex meta tag; allow crawlers to read that directive.
 User-agent: *
 Allow: /
+
+Sitemap: https://anml21.github.io/sitemap.xml

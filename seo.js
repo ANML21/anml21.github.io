@@ -194,7 +194,7 @@ const pages={
     ]
   ]
 };
-const root=new URL('./',location.href).href;
+const root='https://anml21.github.io/';
 const labName='Advanced Nano-energy Materials Laboratory',alt=['ANML21','나노에너지신소재연구실'];
 const isSection=location.pathname.endsWith('/section.html');
 const route=new URL(location.href),requested=route.searchParams.get('view')||'introduction';
@@ -205,14 +205,24 @@ if(isSection){
  if(key==='research'&&route.searchParams.has('tab')&&!['general','leader'].includes(route.searchParams.get('tab'))){route.searchParams.set('tab','general');changed=true;window.ANMLRouteNotice='tab'}
  if(changed)history.replaceState(history.state,'',route.href);
 }
-const current=isSection?new URL('section.html?view='+encodeURIComponent(key),root).href:root;
+function canonical(){
+ const u=new URL(isSection?'section.html?view='+encodeURIComponent(key):'./',root);
+ if(isSection&&key==='research'){
+  const p=new URLSearchParams(location.search);
+  if(p.get('tab')==='leader')u.searchParams.set('tab','leader');
+  if(p.get('topic')&&/^[a-z0-9-]{1,100}$/i.test(p.get('topic'))){if(!u.searchParams.has('tab'))u.searchParams.set('tab','general');u.searchParams.set('topic',p.get('topic'))}
+ }
+ return u.href;
+}
+function updateCanonical(){let link=document.querySelector('link[rel="canonical"]');if(!link){link=document.createElement('link');link.rel='canonical';document.head.append(link)}link.href=canonical();return link.href}
 function meta(name,value,property=false){const attr=property?'property':'name';let tag=document.querySelector('meta['+attr+'="'+name+'"]');if(!tag){tag=document.createElement('meta');tag.setAttribute(attr,name);document.head.append(tag)}tag.content=value}
-function apply(lang='en'){const ko=lang==='ko',i=ko?1:0;let [title,description]=home[ko?'ko':'en'];if(isSection){const entry=pages[key];const heading=document.getElementById('detail-title');const custom=heading?.dataset[ko?'ko':'en'];title=(window.ANMLPlainInline?.(custom||entry[0][i])||custom||entry[0][i])+(ko?' | ANML21 · 연세대학교':' | ANML21 · Yonsei University');description=entry[1][i]}document.title=title;meta('description',description);meta('og:title',title,true);meta('og:description',description,true);meta('og:site_name','ANML21',true);meta('og:type','website',true);meta('og:url',current,true);meta('twitter:card','summary_large_image');}
-function structured(){const graph=[];const lab={'@type':'Organization','@id':root+'#lab',name:labName,alternateName:alt,url:root,parentOrganization:{'@type':'CollegeOrUniversity',name:'Yonsei University',alternateName:'연세대학교',url:'https://www.yonsei.ac.kr/'},address:{'@type':'PostalAddress',streetAddress:'50 Yonsei-ro, Seodaemun-gu',addressLocality:'Seoul',postalCode:'03722',addressCountry:'KR'}};
+function apply(lang='en'){const current=updateCanonical();const ko=lang==='ko',i=ko?1:0;let [title,description]=home[ko?'ko':'en'];if(isSection){const entry=pages[key];const heading=document.getElementById('detail-title');const custom=heading?.dataset[ko?'ko':'en'];title=(window.ANMLPlainInline?.(custom||entry[0][i])||custom||entry[0][i])+(ko?' | ANML21 · 연세대학교':' | ANML21 · Yonsei University');description=entry[1][i]}document.title=title;meta('description',description);meta('og:title',title,true);meta('og:description',description,true);meta('og:site_name','ANML21',true);meta('og:type','website',true);meta('og:url',current,true);meta('twitter:card','summary_large_image');}
+function structured(){const current=canonical(),graph=[];const lab={'@type':'Organization','@id':root+'#lab',name:labName,alternateName:alt,url:root,parentOrganization:{'@type':'CollegeOrUniversity',name:'Yonsei University',alternateName:'연세대학교',url:'https://www.yonsei.ac.kr/'},address:{'@type':'PostalAddress',streetAddress:'50 Yonsei-ro, Seodaemun-gu',addressLocality:'Seoul',postalCode:'03722',addressCountry:'KR'}};
 const person={'@type':'Person','@id':root+'#seong-ju-hwang',name:'Seong-Ju Hwang',alternateName:'황성주',jobTitle:'Professor',url:new URL('section.html?view=professor',root).href,affiliation:{'@id':root+'#lab'},sameAs:['https://scholar.google.co.kr/citations?view_op=list_works&hl=ko&user=puxEOJwAAAAJ']};
 if(!isSection){graph.push(lab,{'@type':'WebSite','@id':root+'#website',name:'ANML21',alternateName:[labName,'나노에너지신소재연구실'],url:root,publisher:{'@id':root+'#lab'},inLanguage:['en','ko']});}
 else if(key==='professor'){graph.push(lab,person,{'@type':'ProfilePage',url:current,mainEntity:{'@id':person['@id']},inLanguage:['en','ko']});}
 else{graph.push({'@type':'WebPage',url:current,name:pages[key][0][0],description:pages[key][1][0],isPartOf:{'@id':root+'#website'},inLanguage:['en','ko']});}
-const node=document.createElement('script');node.type='application/ld+json';node.id='anml-search-schema';node.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph});document.head.append(node);}
+const node=document.getElementById('anml-search-schema')||document.createElement('script');node.type='application/ld+json';node.id='anml-search-schema';node.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph});document.head.append(node);}
 window.ANMLSEO={apply};apply(document.documentElement.lang||'en');structured();
+const refresh=()=>{apply(document.documentElement.lang||'en');structured()};window.addEventListener('popstate',refresh);window.addEventListener('research-tab-change',refresh);document.addEventListener('anml-detail-rendered',refresh);
 })();
