@@ -177,13 +177,30 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await contextField.scrollIntoViewIfNeeded();await contextField.focus();
   await editor.waitForFunction(()=>document.getElementById('researchLocationCurrent').textContent.includes('좌측 상단'));
   assert((await editor.locator('#researchLocationPublic').getAttribute('href')).endsWith('#professor-summary-1'));
+  // A jump from the fourth PI career record must return to the career group,
+  // not to the previous record nor to whichever row gets focus after clicking.
+  const career=editor.locator('#piSections > details[data-visual-target="professor:career"]');
+  await career.locator('summary').click();
+  const fourth=career.locator('.pi-entry').nth(3);
+  await fourth.locator('input,textarea').first().scrollIntoViewIfNeeded();
+  await fourth.locator('input,textarea').first().focus();
+  await editor.waitForFunction(()=>document.getElementById('researchLocationCurrent').textContent.startsWith('4 ·'));
+  assert.equal(await editor.locator('#researchLocationJump').textContent(),'분류 처음으로 ↑');
+  assert.equal(await editor.locator('#researchLocationJump').evaluate(n=>parseFloat(getComputedStyle(n).fontSize)),15);
+  await editor.locator('#researchLocationJump').click();
+  await editor.waitForFunction(()=>{
+    const group=document.querySelector('#piSections > details[data-visual-target="professor:career"]'),bar=document.getElementById('researchEditorLocation');
+    return group?.open&&Math.abs(group.getBoundingClientRect().top-bar.getBoundingClientRect().bottom-10)<6;
+  });
   await editor.locator('#tabLectures').click();
-  const lectureGroup=editor.locator('#lectureGroups details:has(input)').first();
+  // The repository may have no registered courses: focus the group's add
+  // button without creating a record or mutating the real data.
+  const lectureGroup=editor.locator('#lectureGroups details[data-visual-target]').first();
   const lectureKey=await lectureGroup.getAttribute('data-visual-target');
   assert(lectureKey?.startsWith('lectures:group:'));
   if(!(await lectureGroup.evaluate(e=>e.open)))await lectureGroup.locator('summary').click();
-  await lectureGroup.locator('input').first().scrollIntoViewIfNeeded();
-  await lectureGroup.locator('input').first().focus();
+  const addLecture=lectureGroup.getByRole('button',{name:'+ 강의 추가',exact:true});
+  await addLecture.scrollIntoViewIfNeeded();await addLecture.focus();
   await editor.waitForFunction(key=>document.getElementById('researchLocationPublic').href.endsWith('#lecture-'+key.split(':').slice(2).join('-')),lectureKey);
   await editor.locator('#tabGallery').click();
   await editor.locator('#boardAdd').click();

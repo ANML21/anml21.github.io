@@ -454,8 +454,11 @@ body.admin-saving-bar #deployProgress{max-height:calc(100dvh - 150px)}
 .research-location-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;align-items:center;flex:none}
 #researchEditorLocation .research-location-actions :is(button,a){border:1px solid #b5c8d8;background:#fff;color:#193d60;border-radius:4px;padding:7px 10px;font-size:12px;line-height:1.4;text-decoration:none;white-space:nowrap;min-height:34px;box-sizing:border-box}
 #researchEditorLocation #researchLocationVisual{background:#193d60;color:white;border-color:#193d60}
+#researchEditorLocation #researchLocationJump{font-size:15px;font-weight:650;min-height:40px;padding:8px 13px;color:#193d60;border-color:#9db5c8}
+#researchEditorLocation #researchLocationJump:hover{background:#e5eef5}
+@media(max-width:700px){#researchEditorLocation #researchLocationJump{font-size:14px;min-height:38px;padding:7px 10px}}
 #researchEditorLocation [hidden]{display:none!important}
-@media(max-width:700px){#researchEditorLocation{flex-wrap:wrap;gap:7px;padding:9px 10px}#researchLocationCurrent{font-size:13px}.research-location-copy{flex-basis:100%}.research-location-actions{justify-content:flex-start;width:100%}#researchEditorLocation .research-location-actions :is(button,a){padding:5px 8px;min-height:30px;font-size:11px}}
+@media(max-width:700px){#researchEditorLocation{flex-wrap:wrap;gap:7px;padding:9px 10px}#researchLocationCurrent{font-size:13px}.research-location-copy{flex-basis:100%}.research-location-actions{justify-content:flex-start;width:100%}#researchEditorLocation .research-location-actions :is(button,a){padding:6px 9px;min-height:34px;font-size:12px}}
 </style></head><body>
 <header><div><h1>ANML21 · Admin</h1><small>Website content management</small></div><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">연구실 홈페이지 ↗</a></header>
 <main class="wrap"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section id="adminRecoveryActions" hidden aria-label="저장 오류 대응"><h3 id="adminRecoveryTitle"></h3><p id="adminRecoveryDetail" role="status"></p><div class="row"><a id="adminRelogin" href="/login" target="_blank" rel="noopener noreferrer" hidden>GitHub 다시 로그인 ↗</a><button type="button" id="adminRecheckSession" hidden>로그인 상태 확인</button><button type="button" id="adminCompareLatest" hidden>최신 데이터 비교</button><button type="button" id="adminRecoveryBackup">현재 작성 백업</button><a id="adminConflictDiff" target="_blank" rel="noopener noreferrer" hidden>GitHub 변경 내역 ↗</a><button type="button" id="adminRecoveryDismiss">안내 닫기</button></div></section><section id="deployProgress" class="site-save-progress publish-status" hidden aria-label="홈페이지 반영 진행 상황">
@@ -549,7 +552,7 @@ body.admin-saving-bar #deployProgress{max-height:calc(100dvh - 150px)}
 <p class="hint">학부와 대학원의 1·2학기 강의를 각각 편집하세요. 과목코드는 선택 입력이며, 한글·영문 강의명 중 하나 이상 입력해야 합니다. 등록 항목이 없으면 공개 페이지에 '등록된 강의 없음'이 표시됩니다.</p>
 <div id="lectureGroups" class="lecture-admin-grid"></div>
 <div class="actions"><small id="lectureDirty"></small><button id="lectureReset" type="button">변경 취소</button><button id="lectureSave" type="button" class="primary">홈페이지에 반영</button></div>
-</fieldset><fieldset id="labelsLayout" class="panel" hidden><div class="editor-head"><div><h2>메뉴 및 제목 관리</h2><p class="hint">한영 명칭을 수정하면 관련 메뉴, 페이지 제목과 세부 분류에 함께 반영됩니다. 페이지 주소와 실적 데이터는 변경하지 않습니다.</p></div></div><div id="labelsFields"></div><div class="actions"><small id="labelsDirty"></small><button type="button" id="labelsReset">변경 취소</button><button type="button" class="primary" id="labelsSave">홈페이지에 반영</button></div></fieldset><fieldset id="homeLayout" class="panel" hidden><div class="editor-head"><div><h2>메인 페이지 및 공통 로고 관리</h2><p class="hint">홈페이지 공통 로고를 직접 교체할 수 있습니다. 상세 페이지 원본을 참조합니다. 대표 연구 성과의 전용 이미지와 소개 문구는 논문 페이지와 별도로 관리됩니다.</p></div></div><div id="homeFields"></div><div class="actions"><small id="homeDirty"></small><button id="homeReset" type="button">변경 취소</button><button id="homeSave" class="primary" type="button">홈페이지에 반영</button></div><p class="hint">저장 후 GitHub Pages 배포가 완료되면 메인 페이지에 반영됩니다.</p></fieldset><fieldset id="sitePageLayout" class="panel" hidden><div class="editor-head"><h2 id="sitePageHeading">연구실 정보 편집</h2></div><p class="hint" id="sitePageHint"></p><div id="siteFacilityTools" class="site-facility-tools" hidden><div><label for="siteFacilityQuery">장비 검색</label><input id="siteFacilityQuery" type="search" placeholder="한글·영문 장비명, 모델 및 사양"></div><div><label for="siteFacilityCategory">분류</label><select id="siteFacilityCategory"></select></div><button type="button" id="siteFacilityAdd">+ 장비 추가</button></div><section id="researchEditorLocation" hidden aria-label="현재 편집 위치"><div class="research-location-copy"><span id="researchLocationParent">편집 위치</span><strong id="researchLocationCurrent">편집 항목 선택</strong><small id="researchLocationScope">현재 공개된 내용 기준</small></div><div class="research-location-actions"><button type="button" id="researchLocationJump">항목 처음 ↑</button><button type="button" id="researchLocationVisual" hidden>공개 위치 확인 ↗</button><a id="researchLocationPublic" href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">공개 페이지 보기 ↗</a></div></section><div id="sitePageFields"></div><div class="actions"><small id="sitePageDirty"></small><button type="button" id="sitePageReset">변경 취소</button><button type="button" class="primary" id="sitePageSave">홈페이지에 반영</button></div></fieldset><fieldset id="systemLayout" class="panel" hidden><div class="editor-head"><h2>시스템 유지보수</h2><button type="button" id="systemScan" class="primary">홈페이지 파일 점검</button></div><p id="systemStatus" class="hint">총괄 관리자 전용</p><div id="maintenanceProgress" class="maintenance-progress" hidden><div class="maintenance-progress-head"><strong id="maintenanceProgressTitle"></strong><button id="maintenanceProgressDismiss" type="button" hidden>닫기</button></div><div id="maintenanceProgressStep" role="status" aria-live="polite"></div><progress id="maintenanceProgressBar" max="100" value="0" aria-label="유지보수 작업 진행률"></progress><div class="maintenance-progress-head"><small id="maintenanceProgressCount"></small><small id="maintenanceProgressElapsed"></small></div></div><section class="maintenance-section" aria-labelledby="historyHeading">
+</fieldset><fieldset id="labelsLayout" class="panel" hidden><div class="editor-head"><div><h2>메뉴 및 제목 관리</h2><p class="hint">한영 명칭을 수정하면 관련 메뉴, 페이지 제목과 세부 분류에 함께 반영됩니다. 페이지 주소와 실적 데이터는 변경하지 않습니다.</p></div></div><div id="labelsFields"></div><div class="actions"><small id="labelsDirty"></small><button type="button" id="labelsReset">변경 취소</button><button type="button" class="primary" id="labelsSave">홈페이지에 반영</button></div></fieldset><fieldset id="homeLayout" class="panel" hidden><div class="editor-head"><div><h2>메인 페이지 및 공통 로고 관리</h2><p class="hint">홈페이지 공통 로고를 직접 교체할 수 있습니다. 상세 페이지 원본을 참조합니다. 대표 연구 성과의 전용 이미지와 소개 문구는 논문 페이지와 별도로 관리됩니다.</p></div></div><div id="homeFields"></div><div class="actions"><small id="homeDirty"></small><button id="homeReset" type="button">변경 취소</button><button id="homeSave" class="primary" type="button">홈페이지에 반영</button></div><p class="hint">저장 후 GitHub Pages 배포가 완료되면 메인 페이지에 반영됩니다.</p></fieldset><fieldset id="sitePageLayout" class="panel" hidden><div class="editor-head"><h2 id="sitePageHeading">연구실 정보 편집</h2></div><p class="hint" id="sitePageHint"></p><div id="siteFacilityTools" class="site-facility-tools" hidden><div><label for="siteFacilityQuery">장비 검색</label><input id="siteFacilityQuery" type="search" placeholder="한글·영문 장비명, 모델 및 사양"></div><div><label for="siteFacilityCategory">분류</label><select id="siteFacilityCategory"></select></div><button type="button" id="siteFacilityAdd">+ 장비 추가</button></div><section id="researchEditorLocation" hidden aria-label="현재 편집 위치"><div class="research-location-copy"><span id="researchLocationParent">편집 위치</span><strong id="researchLocationCurrent">편집 항목 선택</strong><small id="researchLocationScope">현재 공개된 내용 기준</small></div><div class="research-location-actions"><button type="button" id="researchLocationJump">항목 처음으로 ↑</button><button type="button" id="researchLocationVisual" hidden>공개 위치 확인 ↗</button><a id="researchLocationPublic" href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">공개 페이지 보기 ↗</a></div></section><div id="sitePageFields"></div><div class="actions"><small id="sitePageDirty"></small><button type="button" id="sitePageReset">변경 취소</button><button type="button" class="primary" id="sitePageSave">홈페이지에 반영</button></div></fieldset><fieldset id="systemLayout" class="panel" hidden><div class="editor-head"><h2>시스템 유지보수</h2><button type="button" id="systemScan" class="primary">홈페이지 파일 점검</button></div><p id="systemStatus" class="hint">총괄 관리자 전용</p><div id="maintenanceProgress" class="maintenance-progress" hidden><div class="maintenance-progress-head"><strong id="maintenanceProgressTitle"></strong><button id="maintenanceProgressDismiss" type="button" hidden>닫기</button></div><div id="maintenanceProgressStep" role="status" aria-live="polite"></div><progress id="maintenanceProgressBar" max="100" value="0" aria-label="유지보수 작업 진행률"></progress><div class="maintenance-progress-head"><small id="maintenanceProgressCount"></small><small id="maintenanceProgressElapsed"></small></div></div><section class="maintenance-section" aria-labelledby="historyHeading">
 <h3 id="historyHeading">데이터 변경 이력 및 복원</h3>
 <p class="hint">선택한 파일의 GitHub 버전을 비교하고, 개별 항목 또는 파일 전체를 복원합니다. 복원 직전 버전은 GitHub 이력에 남습니다.</p>
 <div class="maintenance-action history-actions">
@@ -1613,19 +1616,27 @@ function locationPublicURL(key=''){
  if(p[0]==='facilities'&&p[1]==='item')url.hash='facility-item-'+p[2];
  return url.href;
 }
-let contextVisualKey='';
+let contextVisualKey='',contextJumpTarget=null,pointerJumpTarget=null;
 function renderEditContext(parent,current,target,key=''){
  $('researchLocationParent').textContent=parent;$('researchLocationCurrent').textContent=current;$('researchLocationCurrent').title=current;
  researchLocationTarget=target;contextVisualKey=key;
+ // The location label can identify an individual record, but the jump action
+ // returns to the beginning of its containing editor section.
+ const accordion=target?.closest('details');
+ const withinAccordion=accordion&&$(editorLocationRoots[module])?.contains(accordion);
+ contextJumpTarget=target?.dataset.piSummarySlot!==undefined?target:withinAccordion?accordion:target;
+ const jump=$('researchLocationJump');
+ jump.textContent=withinAccordion&&contextJumpTarget===accordion?'분류 처음으로 ↑':'항목 처음으로 ↑';
+ jump.title=withinAccordion&&contextJumpTarget===accordion?'현재 분류의 제목 및 첫 항목으로 이동':'현재 편집 항목의 처음으로 이동';
  $('researchLocationScope').textContent=key?'공개 위치 확인 · 현재 배포된 내용':'공개 목록/페이지 기준 · 미저장 내용 제외';
- $('researchLocationJump').disabled=!target?.isConnected;
+ $('researchLocationJump').disabled=!contextJumpTarget?.isConnected;
  $('researchLocationVisual').hidden=!key||busy;$('researchLocationVisual').disabled=busy;
  $('researchLocationPublic').href=locationPublicURL(key);
  refreshPublicLink();
 }
 function syncEditorLocation(){
  const bar=$('researchEditorLocation'),root=$(editorLocationRoots[module])||$(recordLocationRoots[module]?.[0]);
- if(!root){bar.hidden=true;researchLocationTarget=null;contextVisualKey='';return}
+ if(!root){bar.hidden=true;researchLocationTarget=null;contextVisualKey='';contextJumpTarget=null;pointerJumpTarget=null;return}
  if(bar.parentElement!==root.parentElement||bar.nextElementSibling!==root)root.parentElement.insertBefore(bar,root);
  bar.hidden=false;scheduleResearchLocation();
 }
@@ -1656,9 +1667,9 @@ function editorLocationAt(nodes,line){
 }
 function updateResearchLocation(){
  const bar=$('researchEditorLocation'),root=$(editorLocationRoots[module]),record=recordLocation();
- if(bar.hidden||$('workspace').hidden){researchLocationTarget=null;contextVisualKey='';return}
+ if(bar.hidden||$('workspace').hidden){researchLocationTarget=null;contextVisualKey='';contextJumpTarget=null;pointerJumpTarget=null;return}
  if(record){renderEditContext(record.parent,record.current,record.target,record.key);return}
- if(!root){researchLocationTarget=null;contextVisualKey='';return}
+ if(!root){researchLocationTarget=null;contextVisualKey='';contextJumpTarget=null;pointerJumpTarget=null;return}
  const line=Math.max(bar.getBoundingClientRect().bottom+12,0);
  let group=moduleNames[module],groupNode=null,topic=null;
  if(module==='research'){
@@ -1701,7 +1712,14 @@ function scrollToAdminItem(target){
  const offset=hasBar?stickyTop+bar.getBoundingClientRect().height+10:18;
  window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
-$('researchLocationJump').addEventListener('click',()=>scrollToAdminItem(researchLocationTarget));
+// Capture the destination before clicking moves focus out of the edited row.
+$('researchLocationJump').addEventListener('pointerdown',()=>{pointerJumpTarget=contextJumpTarget});
+$('researchLocationJump').addEventListener('pointercancel',()=>{pointerJumpTarget=null});
+$('researchLocationJump').addEventListener('click',event=>{
+ const target=event.detail>0&&pointerJumpTarget?.isConnected?pointerJumpTarget:contextJumpTarget;
+ pointerJumpTarget=null;
+ if(target?.isConnected&&!target.closest('[hidden]'))scrollToAdminItem(target);
+});
 $('researchLocationVisual').addEventListener('click',()=>{if(contextVisualKey&&!busy)openVisualEditor(contextVisualKey,false)});
 window.addEventListener('scroll',scheduleResearchLocation,{passive:true});
 window.addEventListener('resize',scheduleResearchLocation,{passive:true});
