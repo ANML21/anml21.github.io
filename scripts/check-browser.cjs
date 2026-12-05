@@ -779,6 +779,34 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(saveCalls,uncertainWrites+2);
   await uncertain.close();
   console.log('Lost write response, failed first lookup, read-only retry and remaining draft recovery passed.');
+  // A browser refresh must retain the unresolved transaction, not silently
+  // offer the already published record as a new editable draft.
+  const interrupted=await context.newPage();interrupted.on('dialog',d=>d.accept());
+  await interrupted.goto(adminOrigin+'/admin.html');await interrupted.locator('#workspace').waitFor();
+  await interrupted.locator('#tabPaper').click();
+  const interruptedRows=interrupted.locator('#list .paper-row[data-draft-key]');
+  await interruptedRows.nth(0).click();await interrupted.locator('#note').fill('Fixture committed before browser reload');
+  await interruptedRows.nth(1).click();await interrupted.locator('#note').fill('Fixture pending after browser reload');
+  await interrupted.locator('#adminBatchOpen').click();
+  await interrupted.locator('#adminBatchRows .admin-batch-row input').last().uncheck();
+  const interruptedWrites=saveCalls;savedHead='f'.repeat(40);dropSaveResponse=true;
+  await interrupted.locator('#adminBatchSave').click();
+  await interrupted.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중')&&!document.getElementById('reload').disabled);
+  await interrupted.reload();await interrupted.locator('#workspace').waitFor();
+  await interrupted.waitForFunction(()=>document.getElementById('adminDraftInfo').textContent.includes('저장 결과 확인 중'));
+  assert.equal(await interrupted.locator('#adminDraftRestore').isDisabled(),true);
+  assert.equal(await interrupted.locator('#adminDraftDiscard').isDisabled(),true);
+  assert.equal(saveCalls,interruptedWrites+1);
+  dropSaveResponse=false;failPath='';
+  await interrupted.locator('#reload').click();
+  await interrupted.locator('#adminDraftRestore').click();
+  assert.equal(await interrupted.locator('#note').inputValue(),'Fixture pending after browser reload');
+  assert.equal(saveCalls,interruptedWrites+1);
+  await interrupted.locator('#adminSaveNow').click();
+  await interrupted.waitForFunction(()=>document.getElementById('adminSaveBar').hidden);
+  assert.equal(saveCalls,interruptedWrites+2);
+  await interrupted.close();
+  console.log('Unresolved write journal survives browser refresh and restores only the remaining draft.');
   const selection=await context.newPage();selection.on('dialog',d=>d.accept());
   await selection.goto(adminOrigin+'/admin.html');await selection.locator('#workspace').waitFor();
   await selection.locator('#tabPI').click();
