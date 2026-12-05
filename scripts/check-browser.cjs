@@ -445,6 +445,20 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    await editor.keyboard.press('Enter');
    await editor.waitForFunction(()=>{const input=document.getElementById('boardDate'),r=input.getBoundingClientRect(),p=document.getElementById('adminSaveErrors').getBoundingClientRect();return document.activeElement===input&&r.bottom<=p.top&&r.top>=0});
   }
+  // Mobile fixed bars must remain compact even with every optional action.
+  for(const width of [320,390,540,768]){
+   await editor.setViewportSize({width,height:844});
+   const geometry=await editor.evaluate(()=>{
+    const bar=document.getElementById('adminSaveBar'),batch=document.getElementById('adminBatchOpen'),wasHidden=batch.hidden;batch.hidden=false;
+    const nav=document.getElementById('adminFloatingNav'),location=document.getElementById('researchEditorLocation');
+    const visible=n=>!n.hidden&&n.getClientRects().length>0;
+    const controls=[...bar.querySelectorAll('button'),...nav.querySelectorAll('button'),...location.querySelectorAll('.research-location-actions button,.research-location-actions a')].filter(visible);
+    const bad=controls.filter(n=>n.scrollWidth>n.clientWidth+1||n.getBoundingClientRect().height>48||n.getBoundingClientRect().left<0||n.getBoundingClientRect().right>innerWidth+1).map(n=>n.id);
+    const result={bottom:bar.getBoundingClientRect().height,top:nav.getBoundingClientRect().height,context:visible(location)?location.getBoundingClientRect().height:0,bad};batch.hidden=wasHidden;return result;
+   });
+   assert(geometry.bottom<=150&&geometry.top<=64&&geometry.context<=95,width+' compact bars '+JSON.stringify(geometry));
+   assert.deepEqual(geometry.bad,[],width+' clipped controls');
+  }
   await editor.locator('#boardDate').fill('2026-12-05');
   await editor.waitForFunction(()=>!document.getElementById('adminSaveErrorsList').textContent.includes('날짜'));
   assert.equal(await editor.locator('#adminSaveErrorsList button').filter({hasText:'사진을 한 장 이상'}).count(),1);
