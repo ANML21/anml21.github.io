@@ -791,7 +791,7 @@ function validateANMLData(path,content){
   for(const [k,x] of Object.entries(v)){
    requireOK(!['__proto__','constructor','prototype'].includes(k),'허용되지 않은 필드');
    if(['url','scholar'].includes(k))requireOK(safeUrl(x),'허용되지 않은 링크 주소');
-   if(['img','cover','thumbnail','photo'].includes(k))requireOK(safeImage(x,k==='photo'),'허용되지 않은 이미지 주소');
+   if(['img','overviewImg','cover','thumbnail','photo'].includes(k))requireOK(safeImage(x,k==='photo'),'허용되지 않은 이미지 주소');
    walk(x,depth+1)
   }
  }
@@ -1708,7 +1708,7 @@ function historyImages(value){
   if(Array.isArray(item)){item.forEach(scan);return}
   if(!item||typeof item!=='object')return;
   for(const [field,child] of Object.entries(item)){
-   if(['img','image','photo','cover','thumbnail'].includes(field))add(child);
+   if(['img','overviewImg','image','photo','cover','thumbnail'].includes(field))add(child);
    else if(field==='images'&&Array.isArray(child))child.forEach(add);
    else scan(child);
   }
@@ -2418,10 +2418,21 @@ let adminDraftAccount='',pendingAdminDraft=null,adminDraftTimer=0,adminDraftStat
 let adminDraftRevision=0,queuedDraftJSON='',adminDraftQueue=Promise.resolve(),adminDraftDB=null,adminDraftReadError='';
 const adminDraftDBName='anml21-admin-draft-images-v1',adminDraftStore='drafts',adminDraftTTL=7*86400000;
 function adminDraftSlotKey(account=adminDraftAccount){return 'anml21-admin-draft-slot-v1:'+account}
+// sessionStorage can be cloned by another tab. Only this document may write its own slot.
+const adminDraftOwnedSlots=new Map();
 function adminDraftSlot(create=false,account=adminDraftAccount){
- const key=adminDraftSlotKey(account);let id=sessionStorage.getItem(key);
- if(!id&&create){id=crypto.randomUUID();sessionStorage.setItem(key,id)}
- return id?account+':'+id:'';
+ let slot=adminDraftOwnedSlots.get(account);
+ if(!slot&&create){slot=account+':'+crypto.randomUUID();adminDraftOwnedSlots.set(account,slot)}
+ return slot||'';
+}
+function validAdminDraftSlot(slot,account){
+ return typeof slot==='string'&&slot.startsWith(account+':')&&/^[a-f0-9-]{36}$/i.test(slot.slice(account.length+1));
+}
+async function forkAdminDraftRecord(pointer,record){
+ // Copy before offering recovery, even on a normal reload. Never modify the inherited snapshot.
+ const slot=adminDraftSlot(true,pointer.account);
+ await adminDraftDBAction('readwrite',store=>store.put(record,slot));
+ sessionStorage.setItem(adminDraftKey(),JSON.stringify({...pointer,slot}));
 }
 function openAdminDraftDB(){
  if(adminDraftDB)return adminDraftDB;
@@ -2490,9 +2501,10 @@ function setAdminDraftStatus(status){
 }
 function removeAdminDraftImages(account){
  try{
-  const slot=adminDraftSlot(false,account);
+  adminDraftOwnedSlots.delete(account);
   sessionStorage.removeItem(adminDraftSlotKey(account));
-  if(slot)queueAdminDraftTask(()=>adminDraftDBAction('readwrite',store=>store.delete(slot))).catch(()=>{});
+  // Another tab may still be opening a cloned pointer. Leave detached snapshots
+  // for the existing TTL cleanup; never delete another document's recovery data.
  }catch{}
 }
 function adminDraftKey(){return 'anml21-admin-draft-v1:'+adminDraftAccount}
@@ -2577,9 +2589,13 @@ async function loadAdminDraftOffer(){
  try{
   let d=JSON.parse(sessionStorage.getItem(adminDraftKey())||'null');
   if(d?.version===2){
-   if(d.account!==adminDraftAccount||d.slot!==adminDraftSlot(false))throw Error('현재 탭의 이미지 임시 보관 정보와 일치하지 않습니다.');
-   d=await unpackAdminDraft(await adminDraftDBAction('readonly',store=>store.get(d.slot)));
+   if(d.account!==adminDraftAccount||!validAdminDraftSlot(d.slot,adminDraftAccount))throw Error('현재 계정의 이미지 임시 보관 정보와 일치하지 않습니다.');
+   const pointer=d,record=await adminDraftDBAction('readonly',store=>store.get(pointer.slot));
+   d=await unpackAdminDraft(record);
    if(d?.version!==1||d.account!==adminDraftAccount||!adminSaveIds[d.module]||!d.content)throw Error('저장된 작성 내용이 올바르지 않습니다.');
+   // If copying fails (e.g. quota), keep the old pointer intact and allow download/recovery
+   // from the loaded snapshot. Later edits still write only to a new document-owned slot.
+   try{await forkAdminDraftRecord(pointer,record)}catch{}
   }
   if(d?.version===1&&d.account===adminDraftAccount&&adminSaveIds[d.module]&&d.content)pendingAdminDraft=d;
  }catch(e){adminDraftReadError='임시 작성 내용을 불러오지 못했습니다. '+e.message+' 새로고침하여 다시 시도하거나 기존 임시 내용을 삭제하세요.'}
