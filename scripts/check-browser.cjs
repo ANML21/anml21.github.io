@@ -45,7 +45,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(p.startsWith('/api/'))return json({message:'Unexpected mock API'},404);
    if(req.method()!=='GET')return json({message:'No actual writes permitted'},403);
    const rel=p==='/'?'index.html':p.replace(/^\/admin-assets\//,'/').slice(1);
-   const target=path.resolve(root,rel);
+   const target=path.resolve(root,/^section-[a-z0-9-]+\.html$/.test(rel)?'_site/'+rel:rel);
    if(!target.startsWith(root+path.sep)||!fs.existsSync(target)||!fs.statSync(target).isFile())return route.fulfill({status:404,body:'Not found'});
    const headers=rel==='admin.html'?{'Content-Security-Policy':policy}:{};
    return route.fulfill({path:target,contentType:mime[path.extname(target)]||'application/octet-stream',headers});
@@ -88,6 +88,21 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await page.locator('#research-tab-leader').getAttribute('aria-selected'),'true');
   await page.goBack();
   await page.waitForFunction(()=>document.getElementById('research-tab-general')?.getAttribute('aria-selected')==='true');
+  await page.goto(origin+'/section-professor.html');
+  await page.waitForFunction(()=>document.querySelector('.professor-name'));
+  assert.equal(new URL(page.url()).pathname,'/section-professor.html');
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://anml21.github.io/section-professor.html');
+  await page.goto(origin+'/section-research-materials.html');
+  await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-research-topic-pending')&&document.getElementById('detail-title')?.textContent.includes('Functional Nanomaterials'));
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://anml21.github.io/section-research-materials.html');
+  await page.goto(origin+'/section-research-leader.html');
+  await page.waitForFunction(()=>document.getElementById('research-tab-leader')?.getAttribute('aria-selected')==='true');
+  await page.locator('#research-tab-general').click();
+  assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://anml21.github.io/section-research.html');
+  await page.goBack();
+  await page.waitForFunction(()=>document.getElementById('research-tab-leader')?.getAttribute('aria-selected')==='true');
+  await page.goto(origin+'/section-gallery.html');
+  await page.waitForFunction(()=>document.getElementById('detail-content')?.textContent.includes('November 2026'));
   await page.close();
   console.log('Public Chromium checks passed.');
 

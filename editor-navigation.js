@@ -1,7 +1,7 @@
 /* ANML21 visual editor: authenticated same-origin activation or explicit related admin preview. */
 (async function(){
  'use strict';
- const params=new URLSearchParams(location.search);
+ const params=(window.ANMLRouteParams?window.ANMLRouteParams():new URLSearchParams(location.search));
  const admin='https://anml21-auth.mseanml21.workers.dev';
  const unified=location.origin===admin;
  const requestedEntry=unified&&params.get('anml-admin-entry')==='1';
@@ -9,7 +9,7 @@
  const historyKey='anml21-admin-visited-v1',returnKey='anml21-admin-return-v1';
  const remembered=()=>{try{return localStorage.getItem(historyKey)==='1'}catch{return false}};
  const remember=()=>{try{localStorage.setItem(historyKey,'1');return true}catch{return false}};
- function publicRoute(){const u=new URL(location.href);for(const key of ['anml-admin-entry','anml-admin-remember','anml-edit','anml-focus'])u.searchParams.delete(key);return u.pathname+u.search+u.hash}
+ function publicRoute(){const u=new URL(location.href);if(document.documentElement.dataset.anmlRoute){u.pathname='/section.html';u.search=(window.ANMLRouteParams?window.ANMLRouteParams():new URLSearchParams(location.search)).toString()}for(const key of ['anml-admin-entry','anml-admin-remember','anml-edit','anml-focus'])u.searchParams.delete(key);return u.pathname+u.search+u.hash}
  function beginLogin(){try{sessionStorage.setItem(returnKey,publicRoute())}catch{}location.assign(admin+'/login')}
  function entryButton(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='position:fixed;bottom:20px;left:18px;z-index:2147483000;background:#102946;color:white;border:1px solid #8fb2c6;border-radius:5px;padding:8px 12px;font:13px system-ui,sans-serif;cursor:pointer';b.addEventListener('click',action);document.body.append(b);return b}
  if(!unified){

@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /section-lecture.html
+route_query: "view=lecture"
+route_title: "Lectures"
+route_title_ko: "강의"
+route_desc: "Courses and lecture information from Professor Seong-Ju Hwang at Yonsei University."
+route_desc_ko: "연세대학교 황성주 교수의 강의 및 교과목 정보입니다."
+---
+{%- capture section -%}{% include_relative section.html %}{%- endcapture -%}
+{% include route-page.html template=section %}
