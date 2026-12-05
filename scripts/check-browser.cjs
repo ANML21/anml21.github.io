@@ -290,6 +290,27 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await editor.setViewportSize({width:390,height:844});
   assert(await nav.evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<100}));
   await editor.setViewportSize({width:1440,height:900});
+  // The primary sticky heading must not override the last edited research topic.
+  await editor.locator('#tabResearch').click();
+  for(const [tab,topic] of [['general','materials'],['leader','lattice-defects']]){
+   const sub=editor.locator('details[data-visual-target="research:'+tab+':topic:'+topic+':sub:0"]');
+   await sub.evaluate(n=>{for(let p=n;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true});
+   const body=sub.locator(':scope > .site-page-inner .inline-rich-editor').nth(2);
+   const marker='Preview regression '+topic;
+   await body.fill(marker);
+   await editor.waitForFunction(()=>!document.getElementById('adminSaveBar').hidden);
+   // Moving focus to the fixed toolbar must not change the destination.
+   await editor.locator('#adminRenderPreview').focus();
+   const [detailPreview]=await Promise.all([context.waitForEvent('page'),editor.locator('#adminRenderPreview').click()]);
+   await detailPreview.waitForFunction(()=>window.ANMLDetailRendered===true);
+   const url=new URL(detailPreview.url());
+   assert.equal(url.searchParams.get('view'),'research');
+   assert.equal(url.searchParams.get('tab'),tab);
+   assert.equal(url.searchParams.get('topic'),topic);
+   assert(await detailPreview.locator('.research-topic-subsection-body').evaluateAll(nodes=>nodes.some(n=>n.textContent.includes('Preview regression')||n.dataset.ko?.includes('Preview regression')||n.dataset.en?.includes('Preview regression'))));
+   await detailPreview.close();
+   await editor.locator('#sitePageReset').click();
+  }
   await editor.locator('#tabGallery').click();
   await editor.locator('#boardAdd').click();
   await editor.locator('#boardDate').fill('');
