@@ -306,6 +306,8 @@ html[lang="ko"] .hero h1{line-height:1.18;letter-spacing:normal}
 .weekly-upcoming h2{margin:0 0 14px}.weekly-history{margin-top:28px;border:1px solid #dce5ed;border-radius:6px;background:white}.weekly-history>summary{cursor:pointer;font-weight:600;padding:16px;color:#102946}.weekly-history-body{padding:0 16px 16px}.weekly-history .record-pagination{margin-bottom:0}
 .weekly-speakers{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}.weekly-role-group{border:1px solid #cbd9e7;border-radius:7px;background:#fff;overflow:hidden;min-width:0}.weekly-role-group h3{font-size:var(--site-size-item);font-weight:700;margin:0;padding:10px 14px;background:#e6edf5;color:#173957}.weekly-journal-group{border-color:#acd8d6}.weekly-journal-group h3{background:#d9f0ee;color:#006e72}.weekly-research-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.weekly-role-group .weekly-speaker{border:0;border-radius:0;background:transparent;min-height:70px;padding:14px;gap:8px}.weekly-research-people .weekly-speaker+.weekly-speaker{border-left:1px solid #e1e8ef}.weekly-role-group .weekly-slot-index{font-size:var(--site-size-meta);color:#4e6c86}.weekly-journal-group .weekly-slot-index{color:#007f83}.weekly-role-group .weekly-speaker>span:last-child{font-size:var(--site-size-item)}.weekly-schedule thead .weekly-research-head,.weekly-schedule thead .weekly-research-subhead{background:#294967;text-align:center}.weekly-schedule thead .weekly-research-subhead{padding-top:5px;padding-bottom:7px;font-size:var(--site-size-meta);border-top:1px solid #52708b}.weekly-schedule thead .weekly-journal-head{background:#007f83;border-left:3px solid white}.weekly-schedule .weekly-journal-cell{background:#f0f9f8;border-left:2px solid #b9dcda;color:#075b60;font-weight:500}.weekly-schedule .weekly-current .weekly-journal-cell{background:#d9f0ee}.weekly-schedule .weekly-past .weekly-journal-cell{color:#557b7d;background:#f5f9f9}.weekly-schedule .weekly-research-cell{font-weight:500}.weekly-schedule .weekly-research-cell+.weekly-research-cell{border-left:1px solid #e8eef3}@media(max-width:600px){.weekly-speakers{grid-template-columns:1fr;gap:12px}.weekly-role-group .weekly-speaker{display:flex;min-height:60px;gap:6px}.weekly-role-group .weekly-speaker>span:last-child{grid-column:auto}}
 .gallery-scroll-room{height:0;min-height:0;overflow:hidden;pointer-events:none;overflow-anchor:none}.album-grid{overflow-anchor:none}
+html.gallery-aligning{overflow-anchor:none}
+html.scroll-reveal-enabled .album-card[open][data-scroll-reveal]{opacity:1;translate:none;transition:none}
 .album-card:not([open]) > summary { height: 100%; }
 .album-card > summary > h3 { letter-spacing: normal; line-height: 1.4; }
 .album-card > summary > p { margin-top: auto; padding-top: 10px; }
@@ -1377,8 +1379,94 @@ const foldYears=category!=='book';const archivePager=foldYears?null:pager(list,3
  if(key==='gallery'){
   const tools=make('div','news-controls'),sw=make('div'),yw=make('div'),search=make('input'),year=make('select');search.type='search';search.id='gallery-search';year.id='gallery-year';const sl=bi('label','Search albums','앨범 검색'),yl=bi('label','Year','연도');sl.htmlFor=search.id;yl.htmlFor=year.id;const all=bi('option','All years','전체 연도');all.value='';year.append(all);for(const y of [...new Set(records.map(r=>r.date.slice(0,4)))].sort().reverse()){const op=make('option','',y);op.value=y;year.append(op)}sw.append(sl,search);yw.append(yl,year);tools.append(sw,yw);main.append(tools);
   const grid=make('div','album-grid'),message=empty('No matching albums.','검색 결과가 없습니다.');main.append(grid,message);const galleryPager=pager(grid,12,()=>render(false));const scrollRoom=make('div','gallery-scroll-room');scrollRoom.setAttribute('aria-hidden','true');main.append(scrollRoom);const sorted=records.slice().sort((a,b)=>b.date.localeCompare(a.date));const valid=p=>typeof p==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(jpg|jpeg|png|webp)$/i.test(p);
-  function cardFor(r){const paths=(r.images||[]).filter(valid),card=make('details','album-card'),summary=make('summary');if(paths.length){const img=make('img');img.src=valid(r.thumbnail)?r.thumbnail:paths[0];img.loading='lazy';img.decoding='async';img.alt=r.titleEn||r.titleKo||'';if(valid(r.thumbnail))img.addEventListener('error',()=>{if(img.getAttribute('src')!==paths[0])img.src=paths[0]},{once:true});summary.append(img)}const metadata=make('small');metadata.append(make('span','album-date',window.ANMLContent.formatArchiveDate(r.date)),' · '+paths.length);summary.append(metadata,bi('h3',r.titleEn,r.titleKo),bi('p','View album','앨범 보기'));card.append(summary);const body=make('div','album-body');if(r.descriptionEn||r.descriptionKo)body.append(bi('p',r.descriptionEn,r.descriptionKo));const photos=make('div','album-photos');body.append(photos);card.append(body);card.addEventListener('toggle',()=>{if(!card.open){if(!grid.querySelector('details.album-card[open]'))scrollRoom.style.height='0px';return}for(const other of grid.querySelectorAll('details.album-card[open]')){if(other!==card)other.open=false}requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!card.open||!card.isConnected)return;scrollRoom.style.height='0px';const title=summary.querySelector('small')||summary.querySelector('h3')||summary;const header=document.querySelector('header');const offset=header&&getComputedStyle(header).position==='sticky'?header.getBoundingClientRect().height:0;const top=Math.max(0,window.scrollY+title.getBoundingClientRect().top-offset-16);const scroller=document.scrollingElement||document.documentElement;const maxTop=Math.max(0,scroller.scrollHeight-scroller.clientHeight);const deficit=Math.max(0,Math.ceil(top-maxTop));if(deficit)scrollRoom.style.height=(deficit+4)+'px';const target=Math.max(0,window.scrollY+title.getBoundingClientRect().top-offset-16);window.scrollTo({top:target,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}));if(photos.childElementCount)return;for(const p of paths){const a=make('a');a.href=p;a.target='_blank';a.rel='noopener noreferrer';const img=make('img');img.src=p;img.loading='lazy';img.decoding='async';img.alt=r.titleEn||r.titleKo||'';a.append(img);photos.append(a)}});return card}
-  function render(reset=true){if(reset)galleryPager.reset();const q=search.value.trim().normalize('NFKC').toLowerCase(),matched=sorted.filter(r=>(!year.value||r.date.startsWith(year.value))&&[r.titleKo,r.titleEn,r.descriptionKo,r.descriptionEn,r.date,window.ANMLContent.formatArchiveDate(r.date)].join(' ').normalize('NFKC').toLowerCase().includes(q));scrollRoom.style.height='0px';grid.replaceChildren(...galleryPager.slice(matched).map(cardFor));message.hidden=!!matched.length}
+  // Keep gallery navigation deterministic even when a previous album collapses,
+  // late image layout shifts occur, or the native smooth scroll is interrupted.
+  let activeAlbum=null,alignment=null;
+  function cancelAlbumAlignment(interrupt=false){
+   if(!alignment)return;
+   cancelAnimationFrame(alignment.frame);alignment=null;
+   document.documentElement.classList.remove('gallery-aligning');
+   if(interrupt)window.scrollTo({top:window.scrollY,behavior:'instant'});
+  }
+  function closeAlbum(card){
+   card.open=false;
+   if(activeAlbum===card){activeAlbum=null;cancelAlbumAlignment(true);scrollRoom.style.height='0px'}
+  }
+  function alignAlbum(card,summary){
+   cancelAlbumAlignment(true);
+   const job={card,frame:0};alignment=job;
+   document.documentElement.classList.add('gallery-aligning');
+   const title=summary.querySelector('small')||summary.querySelector('h3')||summary;
+   const position=()=>{
+    const header=document.querySelector('header.top'),mode=header&&getComputedStyle(header).position;
+    const offset=mode==='sticky'||mode==='fixed'?header.getBoundingClientRect().height:0;
+    return Math.max(0,window.scrollY+title.getBoundingClientRect().top-offset-16);
+   };
+   function target(){
+    const top=position(),scroller=document.scrollingElement||document.documentElement;
+    const room=scrollRoom.getBoundingClientRect().height;
+    const maxWithoutRoom=Math.max(0,scroller.scrollHeight-scroller.clientHeight-room);
+    const deficit=Math.max(0,Math.ceil(top-maxWithoutRoom));
+    const height=deficit?deficit+4:0;
+    if(Math.abs(room-height)>1)scrollRoom.style.height=height+'px';
+    return position();
+   }
+   const valid=()=>alignment===job&&activeAlbum===card&&card.open&&card.isConnected;
+   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+   job.frame=requestAnimationFrame(()=>{
+    if(!valid())return;
+    job.frame=requestAnimationFrame(()=>{
+     if(!valid())return;
+     const started=performance.now();let lastMoved=started,lastY=window.scrollY,alignedSince=null;
+     window.scrollTo({top:target(),behavior:reduce.matches?'instant':'smooth'});
+     function settle(now){
+      if(!valid())return;
+      const desired=target(),y=window.scrollY;
+      if(Math.abs(y-lastY)>.5){lastY=y;lastMoved=now}
+      if(Math.abs(desired-y)<=2){
+       alignedSince??=now;
+       if(now-alignedSince>=120){cancelAlbumAlignment();return}
+      }else{
+       alignedSince=null;
+       // The native smooth scroll can be cancelled by layout/focus changes;
+       // verify the actual destination instead of assuming it completed.
+       if(now-lastMoved>=140||now-started>=1100||reduce.matches){
+        window.scrollTo({top:desired,behavior:'instant'});lastY=window.scrollY;lastMoved=now;
+       }
+      }
+      if(now-started>=1500){window.scrollTo({top:target(),behavior:'instant'});cancelAlbumAlignment();return}
+      job.frame=requestAnimationFrame(settle);
+     }
+     job.frame=requestAnimationFrame(settle);
+    });
+   });
+  }
+  // Do not fight intentional scrolling or the user's next click.
+  for(const event of ['wheel','touchstart','pointerdown'])window.addEventListener(event,()=>cancelAlbumAlignment(true),{passive:true,capture:true});
+  window.addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))cancelAlbumAlignment(true)},true);
+  function cardFor(r){
+   const paths=(r.images||[]).filter(valid),card=make('details','album-card'),summary=make('summary');
+   if(paths.length){const img=make('img');img.src=valid(r.thumbnail)?r.thumbnail:paths[0];img.loading='lazy';img.decoding='async';img.alt=r.titleEn||r.titleKo||'';if(valid(r.thumbnail))img.addEventListener('error',()=>{if(img.getAttribute('src')!==paths[0])img.src=paths[0]},{once:true});summary.append(img)}
+   const metadata=make('small');metadata.append(make('span','album-date',window.ANMLContent.formatArchiveDate(r.date)),' · '+paths.length);summary.append(metadata,bi('h3',r.titleEn,r.titleKo),bi('p','View album','앨범 보기'));card.append(summary);
+   const body=make('div','album-body');if(r.descriptionEn||r.descriptionKo)body.append(bi('p',r.descriptionEn,r.descriptionKo));const photos=make('div','album-photos');body.append(photos);card.append(body);
+   function openAlbum(){
+    if(activeAlbum===card&&card.open)return;
+    cancelAlbumAlignment(true);
+    activeAlbum=card;
+    for(const other of grid.querySelectorAll('details.album-card[open]'))if(other!==card)other.open=false;
+    card.open=true;
+    // A reveal translation must not change the position of the selected heading.
+    card.classList.add('is-visible');
+    if(!photos.childElementCount)for(const p of paths){const a=make('a');a.href=p;a.target='_blank';a.rel='noopener noreferrer';const img=make('img');img.src=p;img.loading='lazy';img.decoding='async';img.alt=r.titleEn||r.titleKo||'';a.append(img);photos.append(a)}
+    alignAlbum(card,summary);
+   }
+   // Native toggle events are asynchronous; select the latest clicked album
+   // synchronously. Retain toggle support for keyboard/programmatic state changes.
+   summary.addEventListener('click',event=>{if(event.defaultPrevented)return;event.preventDefault();if(card.open)closeAlbum(card);else openAlbum()});
+   card.addEventListener('toggle',()=>{if(!card.isConnected)return;if(card.open){if(activeAlbum!==card)openAlbum()}else if(activeAlbum===card)closeAlbum(card)});
+   return card;
+  }
+  function render(reset=true){if(reset)galleryPager.reset();const q=search.value.trim().normalize('NFKC').toLowerCase(),matched=sorted.filter(r=>(!year.value||r.date.startsWith(year.value))&&[r.titleKo,r.titleEn,r.descriptionKo,r.descriptionEn,r.date,window.ANMLContent.formatArchiveDate(r.date)].join(' ').normalize('NFKC').toLowerCase().includes(q));cancelAlbumAlignment(true);activeAlbum=null;scrollRoom.style.height='0px';grid.replaceChildren(...galleryPager.slice(matched).map(cardFor));message.hidden=!!matched.length}
   bindListFilters({q:search,year});search.addEventListener('input',render);year.addEventListener('change',render);render(false);
 
  }else{
