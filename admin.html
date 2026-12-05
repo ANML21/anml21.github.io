@@ -1215,6 +1215,7 @@ async function commitData(next,latest,message,img,onProgress=null){
  const progress=onProgress;onProgress=(stage,n,total)=>{publishSaveProgress(stage,n,total);progress?.(stage,n,total)};
  if(publishJob?.writing){publishJob.failedStage=1;publishRender('saving','데이터 저장을 준비하고 있습니다. 페이지를 닫지 마세요.')}
  validateData(next);const previous=JSON.parse(latest.snapshot),tree=[];
+ authorizeReferenceChanges(previous,next);
  for(const [k,path] of Object.entries(dataFiles)){if(JSON.stringify(next[k])!==JSON.stringify(previous[k])){const content=encodeData(next[k]);validateANMLData(path,content);if(new TextEncoder().encode(content).length>=990000)throw Error(path+' 파일이 읽기 한도에 근접했습니다. 연도별 분리가 필요합니다.');tree.push({path,mode:'100644',type:'blob',content})}}
  if(workerVersion>=7){
   if(latest.legacy||latest.canActivate)throw Error('데이터 분리 전환이 필요합니다.');
@@ -2229,9 +2230,11 @@ async function restoreFileHistory(preview,change=null){
    throw Error('비교 후 GitHub에 새 변경이 저장되었습니다. 이력을 다시 불러오고 다시 비교해 주세요.');
   }
   const current=latest.data[preview.key],target=change?change.after?.value:preview.historical;
+  const next={...latest.data,[preview.key]:change?applyHistoryItem(current,change,target):target};
+  validateReferenceChanges(latest.data,next);
   const {value,images}=await restoreHistoryImages(preview,change?change.before?.value:current,target);
-  const next=latest.data;
   next[preview.key]=change?applyHistoryItem(current,change,value):value;
+  validateReferenceChanges(latest.data,next);
   validateData(next);validateHistoryRestore(preview.key,next[preview.key]);validateANMLData(path,encodeData(next[preview.key]));
   const action=change?.action||'파일 전체 복원';
   const message=action+' · '+label+'\n\n현재 '+preview.head.slice(0,7)+' → 선택 버전 '+preview.sha.slice(0,7)
@@ -3390,22 +3393,65 @@ function openBatchDialog(onlyCurrent=false){
  $('adminBatchSave').disabled=!selectedBatchModules().length;
  if(!$('adminBatchDialog').open)$('adminBatchDialog').showModal();
 }
-function batchReferenceIssues(data){
- const bad=new Set(),p=data.professor,home=p.homepage||{},papers=new Set(data.publications.filter(x=>['published','in press'].includes(x.status)).map(x=>String(x.num))),news=new Set(data.news.map(homeNewsKey));
- for(const r of home.featured||[])if(!papers.has(String(r.num)))bad.add('대표 연구 논문 #'+r.num);
- for(const id of home.recent?.ids||[])if(['manual','pinned'].includes(home.recent.mode)&&!papers.has(String(id)))bad.add('최근 논문 #'+id);
- for(const id of home.news?.ids||[])if(['manual','pinned'].includes(home.news.mode)&&!news.has(String(id)))bad.add('메인 소식 '+id);
- for(const photo of home.gallery?.photos||[])if(!data.gallery.some(a=>String(a.id)===String(photo.albumId)&&a.images.includes(photo.image)))bad.add('메인 갤러리 사진 '+photo.image);
- for(const field of [...(p.sitePages?.research?.fields||[]),...(p.sitePages?.research?.leader?.fields||[])])for(const row of [field,...(field.detailSections||[])])for(const n of row.paperNums||[])if(!papers.has(String(n)))bad.add('연구분야 관련 논문 #'+n);
+function brokenAdminReferences(data){
+ const issues=new Map(),p=data.professor,home=p.homepage||{};
+ const papers=new Set(data.publications.filter(x=>['published','in press'].includes(x.status)).map(x=>String(x.num)));
+ const news=new Set(data.news.map(homeNewsKey));
+ const add=(id,label,detach)=>issues.set(id,{label,detach});
+ const checkList=(owner,field,valid,key,id,label)=>{
+  const values=owner?.[field]||[];
+  for(const item of values){
+   if(valid(item))continue;
+   const value=key(item);
+   add(JSON.stringify([id,value]),label(item),()=>{owner[field]=owner[field].filter(candidate=>key(candidate)!==value)});
+  }
+ };
+ checkList(home,'featured',r=>papers.has(String(r.num)),r=>String(r.num),'home.featured',r=>'메인 페이지 › 대표 연구 › 논문 #'+r.num);
+ if(['manual','pinned'].includes(home.recent?.mode))checkList(home.recent,'ids',id=>papers.has(String(id)),String,'home.recent',id=>'메인 페이지 › 최근 논문 › #'+id);
+ if(['manual','pinned'].includes(home.news?.mode))checkList(home.news,'ids',id=>news.has(String(id)),String,'home.news',id=>'메인 페이지 › 공지 및 소식 › '+id);
+ checkList(home.gallery,'photos',photo=>data.gallery.some(album=>String(album.id)===String(photo.albumId)&&album.images.includes(photo.image)),
+  photo=>JSON.stringify([String(photo.albumId),photo.image]),'home.gallery',photo=>'메인 페이지 › 구성원 및 갤러리 › '+photo.image);
+ const research=p.sitePages?.research;
+ for(const [tab,fields] of [['연구실 연구분야',research?.fields],['리더연구과제',research?.leader?.fields]]){
+  for(const [i,field] of (fields||[]).entries()){
+   const topic=field.topicId||field.frameworkRole||field.ko||field.en||i;
+   const label='연구 분야 › '+tab+' › '+plainInline(field.ko||field.en||'주제 '+(i+1));
+   checkList(field,'paperNums',num=>papers.has(String(num)),String,[tab,topic],num=>label+' › 관련 논문 #'+num);
+   for(const [j,row] of (field.detailSections||[]).entries()){
+    const heading=plainInline(row.ko||row.en||'소주제 '+(j+1));
+    checkList(row,'paperNums',num=>papers.has(String(num)),String,[tab,topic,j],num=>label+' › '+heading+' › 관련 논문 #'+num);
+   }
+  }
+ }
  const people=['research-professor','postdoc','student','researcher'].flatMap(k=>data.members[k]||[]);
- for(const r of data.seminars)if(r.status!=='off'&&r.date>=todaySeoul())for(const k of weeklySlots)if(weeklyName(r[k])&&!people.some(p=>sameWeeklyPerson(p,r[k])))bad.add('세미나 '+r.date+' '+weeklyName(r[k]));
- return bad;
+ const slots={research1:'연구 발표 1',research2:'연구 발표 2',journal:'논문 발표'};
+ for(const r of data.seminars){
+  if(r.status==='off'||r.date<todaySeoul())continue;
+  for(const k of weeklySlots){
+   const name=weeklyName(r[k]);
+   if(name&&!people.some(person=>sameWeeklyPerson(person,r[k])))add(JSON.stringify(['seminar',r.id||r.date,k,name]),'세미나 일정 › '+r.date+' › '+slots[k]+' › '+name,()=>{r[k]=''});
+  }
+ }
+ return issues;
+}
+function introducedReferenceIssues(base,next){
+ const old=brokenAdminReferences(base);
+ return [...brokenAdminReferences(next)].filter(([key])=>!old.has(key)).map(([,issue])=>issue);
+}
+function validateReferenceChanges(base,next){
+ const issues=introducedReferenceIssues(base,next);
+ if(issues.length)throw Error('복원하면 연결이 끊깁니다. 연결된 공개 위치에서 먼저 해제하거나 교체하세요.\n'+issues.map(issue=>issue.label).join('\n'));
+}
+function authorizeReferenceChanges(base,next){
+ const issues=introducedReferenceIssues(base,next);
+ if(!issues.length)return;
+ const list=issues.map(issue=>'• '+issue.label).join('\n');
+ if(!confirm('이 변경으로 아래 공개 연결이 끊깁니다. 해당 연결을 해제하고 변경사항을 같은 커밋에 저장할까요?\n\n'+list+'\n\n취소하면 저장하지 않습니다. 교체하려면 관련 관리 메뉴에서 새 항목을 선택하세요.'))throw Error('연결 해제와 저장을 취소했습니다. 작성 내용은 유지됩니다.');
+ for(const issue of issues)issue.detach();
 }
 function validateBatchCandidate(base,next){
  validateData(next);
  for(const [k,path] of Object.entries(dataFiles))if(!draftEqual(base[k],next[k]))validateANMLData(path,encodeData(next[k]));
- const old=batchReferenceIssues(base),introduced=[...batchReferenceIssues(next)].filter(x=>!old.has(x));
- if(introduced.length)throw Error('변경 후 연결이 끊기는 항목: '+introduced.join(', '));
 }
 async function prepareBatchDraft(d){
  if(!singleDraftMatches(d))throw Error('원본 또는 관련 데이터가 변경되었습니다.');
@@ -3440,7 +3486,8 @@ async function reviewBatch(){
   if(!errors){
    validateBatchCandidate(records,merged);
    const writes=Object.keys(dataFiles).filter(k=>!draftEqual(records[k],merged[k]));
-   for(const d of drafts.filter(x=>!selected.includes(draftKey(x)))){const overlap=adminScope(d.module,d.content?.kind).filter(k=>writes.includes(k));if(overlap.some(k=>k!==recordDraftFile(d)))throw Error(draftTitle(d)+'의 관련 파일도 함께 변경됩니다. 해당 항목까지 함께 저장하거나 먼저 변경을 취소하세요.');}
+   const linked=introducedReferenceIssues(records,merged);
+   if(linked.length)messages.push('저장 시 연결 해제 확인 · '+linked.map(issue=>issue.label).join(' / '));
    if(uploads.size>160)throw Error('한 번에 저장할 이미지는 최대 160개입니다. 메뉴를 나누어 저장하세요.');
    if(!writes.length&&!uploads.size)throw Error('저장할 실제 변경사항이 없습니다.');
    batchPlan={selected,base:sourceSha,original:draftCopy(records),data:merged,images:[...uploads.values()],drafts:draftCopy(drafts),start,active,warnings};
@@ -3463,6 +3510,8 @@ function rebaseRemainingDraft(d,original,expected,fresh,originalSha){
  const scope=adminScope(d.module,d.content?.kind);
  if(!adminScopeMatches(d.base,originalSha,scope))return d;
  if(!scope.every(k=>draftEqual(expected[k],fresh.data[k])))return d;
+ const settings=settingsDraftSource(d.module,original.professor);
+ if(settings!==undefined&&!draftEqual(original.professor,fresh.data.professor))return rebaseSettingsDraft(d,fresh);
  const copy=draftCopy(d),c=copy.content,k=recordDraftFile(copy);
  if(k&&['news','members','alumni'].includes(copy.module)&&c.selected.index>=0){
   const oldRows=k==='news'?original.news:original.members[c.selected.category];
@@ -3537,13 +3586,19 @@ async function saveBatch(){
   if(latest.legacy||latest.canActivate)throw Error('분리 데이터 모드에서만 일괄 저장할 수 있습니다.');
   for(const d of plan.drafts.filter(x=>plan.selected.includes(draftKey(x))))if(!adminScopeMatches(d.base,latest.sha,adminScope(d.module,d.content?.kind)))throw Error('같은 데이터 또는 관련 데이터가 다른 관리자에 의해 변경되었습니다. 초안은 유지됩니다.');
   const next=mergeAdminDraftValue(plan.original,latest.data,plan.data);
+  authorizeReferenceChanges(latest.data,next);
   validateBatchCandidate(latest.data,next);
   const expected={data:next,sha:await committedDraftVersion(latest,next)};
   const remaining=plan.drafts.filter(d=>!plan.selected.includes(draftKey(d)));
   const rebased=remaining.map(d=>rebaseRemainingDraft(d,plan.original,next,expected,plan.base));
   const commit=await commitData(next,latest,'Update '+[...new Set(plan.drafts.filter(d=>plan.selected.includes(draftKey(d))).map(d=>d.module))].join(', ')+' content in one batch',plan.images);
   // Keep a small receipt while the updated backup replaces the old snapshot.
-  const offsets=rebased.map((d,i)=>[draftKey(remaining[i]),{key:draftKey(d),base:d.base,index:d.content.selected?.index,order:d.content.values?.order}]);
+  const offsets=rebased.map((d,i)=>{
+   const original=remaining[i];
+   // A changed settings form is merged again from its baseline if the old backup is restored.
+   const base=draftEqual(d.content.data,original.content.data)?d.base:original.base;
+   return [draftKey(original),{key:draftKey(d),base,index:d.content.selected?.index,order:d.content.values?.order}];
+  });
   try{sessionStorage.setItem(draftReceiptKey(),JSON.stringify({transaction,commit,selected:plan.selected,offsets}))}catch{}
   draftTransaction='';
   storeParkedDrafts(rebased);
@@ -3643,14 +3698,34 @@ function clearActiveAdminDraft(){
  }
 }
 function singleDraftMatches(d){return !!d&&d.version===1&&d.account===adminDraftAccount&&adminSaveIds[d.module]&&adminScopeMatches(d.base,sourceSha,adminScope(d.module,d.content?.kind))}
+function settingsDraftSource(m,p){
+ if(m==='professor'||m==='labels')return p;
+ if(m==='lectures')return p.lectures||[];
+ if(m==='home')return {...homeDefaults(p.homepage||{}),sectionLabels:homeSectionLabels(p.siteLabels)};
+ if(m==='research')return {...p.sitePages.research,_frameworkLabels:labFrameworkLabels(p.siteLabels)};
+ if(m==='introduction'||m==='facilities')return p.sitePages[m];
+}
+function rebaseSettingsDraft(d,fresh){
+ if(d.basis===undefined)return d;
+ try{
+  const latest=settingsDraftSource(d.module,fresh.data.professor);
+  const data=mergeAdminDraftValue(d.basis,latest,d.content.data);
+  const copy={...d,base:fresh.sha,basis:draftCopy(latest),content:{...d.content,data}};
+  delete copy.preview;delete copy.previewError;
+  return copy;
+ }catch{return d}
+}
 function recordRecoveryBasis(m,c){
  if(m==='paper'&&typeof c.selected==='number')return records.publications.find(r=>r.num===c.selected);
  if(m==='archive'&&c.id!==null)return records[c.kind].find(r=>r.id===c.id);
  if(m==='gallery'&&c.selected!=='new')return records.gallery.find(r=>r.id===c.selected);
  if(m==='news'&&c.selected.index>=0)return records.news[c.selected.index];
+ return settingsDraftSource(m,records.professor);
 }
 function rebaseUnchangedRecord(d,fresh){
  if(singleDraftMatches(d)||!d.basis||fresh.legacy||fresh.canActivate||d.base.split(':')[0]!==fresh.sha.split(':')[0])return d;
+ const scope=adminScope(d.module,d.content?.kind);
+ if(scope.includes('professor')&&scope.filter(k=>k!=='professor').every(k=>adminScopeMatches(d.base,fresh.sha,[k])))return rebaseSettingsDraft(d,fresh);
  const k=recordDraftFile(d),rows=fresh.data[k];
  if(!Array.isArray(rows))return d;
  const matches=rows.reduce((found,row,i)=>{if(draftEqual(row,d.basis))found.push(i);return found},[]);

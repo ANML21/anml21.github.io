@@ -23,6 +23,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   const policy=await adminScriptPolicy(admin);
   let failPath='',failAfterSave=false,saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false,applyMockSaves=false;
   const savedHead='d'.repeat(40);
+  let historicalPapers=null;
   await context.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
    if(u.origin!==origin&&u.origin!==adminOrigin)return route.abort();
@@ -34,11 +35,12 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(p==='/api/data-manifest')return json(manifest);
    if(p.startsWith('/api/contents/')){
     if(p==='/api/contents/data/professor.json'&&u.searchParams.get('ref')===old)return json(historyFixture);
+    if(p==='/api/contents/data/papers.json'&&u.searchParams.get('ref')===old&&historicalPapers)return json({encoding:'base64',content:Buffer.from(JSON.stringify(historicalPapers)).toString('base64')});
     const file=fileMap.get(p.slice('/api/contents/'.length));return file?json(file):json({},404)
    }
-   if(p==='/api/git/ref/heads/main')return json({object:{sha:head}});
+   if(p==='/api/git/ref/heads/main')return json({object:{sha:manifest.head}});
    if(p==='/api/maintenance/scan'&&req.method()==='POST')return json({head,proof:'fixture',treeSHA:'c'.repeat(40),scanComplete:true,scannedFiles:1,protectedCount:0,groups:{images:0,data:0,other:0,thumbnails:0},total:0,count:1,unused:[],legacy:[],largest:[]});
-   if(p==='/api/maintenance/history')return json([head,old].map(sha=>({sha,commit:{message:'Fixture '+sha.slice(0,7),author:{name:'fixture',date:'2026-12-05T00:00:00Z'}}})));
+   if(p==='/api/maintenance/history')return json([manifest.head,old].map(sha=>({sha,commit:{message:'Fixture '+sha.slice(0,7),author:{name:'fixture',date:'2026-12-05T00:00:00Z'}}})));
    if(p==='/api/maintenance/restore'&&req.method()==='POST'){restoreBody=req.postDataJSON();return json({message:'Fixture: no real restore'},409)}
    if(p==='/api/upload'&&req.method()==='POST'){if(uploadDelay)await new Promise(r=>setTimeout(r,120));return json({receipt:'fixture-only'})}
    if(p==='/api/save'&&req.method()==='POST'){saveCalls++;lastSaveBody=req.postDataJSON();if(saveStatus===200&&applyMockSaves){for(const f of lastSaveBody.files){const bytes=Buffer.from(f.content),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');fileMap.set(f.path,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[f.path]={sha,size:bytes.length}}manifest.head=savedHead;if(failAfterSave)failPath='/api/data-manifest'}return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
@@ -625,6 +627,65 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await recovering.locator('#adminBatchRows .admin-batch-row input:checked').count(),1);
   assert.equal(saveCalls,beforeRetry+1);
   console.log('Read-only refresh retry and partial restoration with an independent conflict passed.');
+  const selection=await context.newPage();selection.on('dialog',d=>d.accept());
+  await selection.goto(adminOrigin+'/admin.html');await selection.locator('#workspace').waitFor();
+  await selection.locator('#tabPI').click();
+  await selection.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true}).fill('Fixture PI to retain');
+  await selection.locator('#tabIntro').click();
+  const selectedChapter=selection.locator('[data-visual-target="introduction:section:0"]');
+  await selectedChapter.evaluate(n=>{n.open=true});
+  await selectedChapter.locator('.inline-rich-editor').first().fill('Fixture intro to publish');
+  const beforeSelection=saveCalls;
+  await selection.locator('#adminBatchOpen').click();
+  await selection.locator('[data-batch-module="professor"]').uncheck();
+  await selection.locator('#adminBatchSave').click();
+  await selection.locator('#adminBatchDialog').waitFor({state:'hidden'});
+  assert.equal(saveCalls,beforeSelection+1);
+  let selectedProfessor=JSON.parse(lastSaveBody.files.find(f=>f.path==='data/professor.json').content);
+  assert.equal(selectedProfessor.sitePages.introduction.sections[0].ko,'Fixture intro to publish');
+  assert.notEqual(selectedProfessor.piSummary[0].titleKo,'Fixture PI to retain');
+  await selection.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true}).waitFor();
+  assert.equal(await selection.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true}).inputValue(),'Fixture PI to retain');
+  await selection.locator('#adminSaveNow').click();
+  await selection.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 완료'));
+  selectedProfessor=JSON.parse(lastSaveBody.files.find(f=>f.path==='data/professor.json').content);
+  assert.equal(selectedProfessor.sitePages.introduction.sections[0].ko,'Fixture intro to publish');
+  assert.equal(selectedProfessor.piSummary[0].titleKo,'Fixture PI to retain');
+
+  const featured=selectedProfessor.homepage.featured[0].num;
+  historicalPapers=JSON.parse(Buffer.from(fileMap.get('data/papers.json').content,'base64')).filter(row=>row.num!==featured);
+  const restoration=await context.newPage();
+  await restoration.goto(adminOrigin+'/admin.html');await restoration.locator('#workspace').waitFor();
+  await restoration.locator('#tabSystem').click();await restoration.locator('#historyFile').selectOption('publications');
+  await restoration.locator('#historyLoad').click();await restoration.getByRole('button',{name:'비교 및 복원',exact:true}).last().click();
+  const previousRestore=restoreBody;
+  await restoration.getByRole('button',{name:'파일 전체를 이 버전으로 복원',exact:true}).click();
+  await restoration.waitForFunction(()=>document.getElementById('historyStatus').textContent.includes('복원하면 연결이 끊깁니다'));
+  assert((await restoration.locator('#historyStatus').textContent()).includes('대표 연구 › 논문 #'+featured));
+  assert.equal(restoreBody,previousRestore);
+
+  const reference=await context.newPage();let allowDetach=false,referencePrompt='';
+  reference.on('dialog',d=>{
+   if(d.message().includes('아래 공개 연결이 끊깁니다')){referencePrompt=d.message();return allowDetach?d.accept():d.dismiss()}
+   return d.accept();
+  });
+  await reference.goto(adminOrigin+'/admin.html');await reference.locator('#workspace').waitFor();
+  await reference.locator('#tabPaper').click();
+  await reference.locator('#list [data-draft-key="paper:'+featured+'"]').click();
+  await reference.locator('#status').selectOption('submitted');
+  const beforeDetach=saveCalls;
+  await reference.locator('#adminSaveNow').click();
+  await reference.waitForFunction(()=>document.getElementById('notice').textContent.includes('연결 해제와 저장을 취소'));
+  assert(referencePrompt.includes('메인 페이지 › 대표 연구 › 논문 #'+featured));
+  assert.equal(saveCalls,beforeDetach);
+  assert.equal(await reference.locator('#status').inputValue(),'submitted');
+  allowDetach=true;
+  await reference.locator('#adminSaveNow').click();
+  await reference.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 완료'));
+  assert.equal(saveCalls,beforeDetach+1);
+  assert.equal(JSON.parse(lastSaveBody.files.find(f=>f.path==='data/papers.json').content).find(row=>row.num===featured).status,'submitted');
+  assert(!JSON.parse(lastSaveBody.files.find(f=>f.path==='data/professor.json').content).homepage.featured.some(row=>row.num===featured));
+  console.log('Independent same-file partial save and confirmed reference detachment in one commit passed.');
   console.log('Individual record drafts: existing/new drafts, recovery, partial commit and unique record numbers passed.');
   await context.close();
   console.log('Chromium: keyboard focus, home and PI failure isolation, mobile lectures/research history, admin CSP, 22-image draft tab isolation, mock 409/401 and overview restore passed.');
