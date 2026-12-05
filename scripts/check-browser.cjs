@@ -21,7 +21,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
  try{
   const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'no-preference'});
   const policy=await adminScriptPolicy(admin);
-  let failPath='',saveStatus=409,saveCalls=0,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false;
+  let failPath='',saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false,applyMockSaves=false;
   const savedHead='d'.repeat(40);
   await context.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
@@ -41,7 +41,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(p==='/api/maintenance/history')return json([head,old].map(sha=>({sha,commit:{message:'Fixture '+sha.slice(0,7),author:{name:'fixture',date:'2026-12-05T00:00:00Z'}}})));
    if(p==='/api/maintenance/restore'&&req.method()==='POST'){restoreBody=req.postDataJSON();return json({message:'Fixture: no real restore'},409)}
    if(p==='/api/upload'&&req.method()==='POST'){if(uploadDelay)await new Promise(r=>setTimeout(r,120));return json({receipt:'fixture-only'})}
-   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
+   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;lastSaveBody=req.postDataJSON();if(saveStatus===200&&applyMockSaves){for(const f of lastSaveBody.files){const bytes=Buffer.from(f.content),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');fileMap.set(f.path,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[f.path]={sha,size:bytes.length}}manifest.head=savedHead}return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
    if(p==='/api/actions/runs'){deployCalls++;return json({workflow_runs:[{name:'pages build and deployment',head_sha:savedHead,status:deployStatus==='in_progress'?'in_progress':'completed',conclusion:deployStatus==='in_progress'?null:deployStatus,created_at:'2026-12-05T00:00:00Z',html_url:'https://github.com/ANML21/anml21.github.io/actions/runs/123'}]})}
    if(p==='/api/maintenance/history-tree')return json(u.searchParams.get('ref')===old?[[img1,'old1'],[img2,'old2']]:[[img2,'new2']]);
    if(p.startsWith('/api/'))return json({message:'Unexpected mock API'},404);
@@ -358,6 +358,13 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await editor.locator('#boardAdd').click();
   await editor.locator('#boardDate').fill('');
   await editor.locator('#boardTitleKo').fill('Fixture invalid');
+  const invalidSaveCalls=saveCalls;
+  await editor.locator('#adminSaveNow').click();
+  await editor.locator('#adminSaveErrors').waitFor({state:'visible'});
+  assert((await editor.locator('#adminSaveErrorsList li').count())>=2);
+  await editor.waitForFunction(()=>document.activeElement.id==='boardDate');
+  assert.equal(saveCalls,invalidSaveCalls);
+  await editor.locator('#adminSaveErrorsClose').click();
   await editor.locator('#adminReviewNow').click();
   await editor.locator('#adminReviewDialog').waitFor({state:'visible'});
   assert((await editor.locator('#adminReviewErrorList li').count())>=2);
@@ -472,6 +479,114 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   const restored=JSON.parse(restoreBody.content).sitePages.research.fields[0];
   assert.equal(restored.img,img1);
   assert.match(restored.overviewImg,/^covers\/restored-[a-f0-9-]+\.webp$/);
+  // A second administrator tab exercises the entire multi-menu flow independently.
+  const multi=await context.newPage();multi.on('dialog',d=>d.accept());multi.setDefaultTimeout(30000);
+  await multi.goto(adminOrigin+'/admin.html');await multi.locator('#workspace').waitFor({state:'visible'});
+  await multi.locator('#tabPI').click();
+  await multi.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true}).fill('Batch PI title');
+  await multi.locator('#tabIntro').click();
+  const chapter=multi.locator('[data-visual-target="introduction:section:0"]');
+  await chapter.evaluate(n=>{for(let p=n;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true});
+  await chapter.locator('.inline-rich-editor').first().fill('Batch intro title');
+  await multi.locator('#tabGallery').click();
+  await multi.locator('#boardAdd').click();
+  await multi.locator('#boardDate').fill('2026-12-05');
+  await multi.locator('#boardTitleKo').fill('Batch album');
+  await multi.locator('#boardTitleEn').fill('Batch album EN');
+  await multi.locator('#boardPhotos').setInputFiles([{name:'batch.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')}]);
+  await multi.waitForFunction(()=>document.querySelectorAll('.board-photo img').length===1);
+  await multi.waitForFunction(()=>document.getElementById('adminSaveState').textContent.includes('3개 메뉴')&&document.getElementById('adminSaveContext').textContent.includes('이미지 포함 임시 보관됨'));
+  const [batchPreview]=await Promise.all([context.waitForEvent('page'),multi.locator('#adminRenderPreview').click()]);
+  await batchPreview.waitForFunction(()=>window.ANMLDetailRendered===true);
+  const batchPreviewPI=await batchPreview.evaluate(async()=>{const files=await window.ANMLDraftPreviewReady;return files['data/professor.json']});
+  assert.equal(batchPreviewPI.piSummary[0].titleKo,'Batch PI title');
+  assert.equal(batchPreviewPI.sitePages.introduction.sections[0].ko,'Batch intro title');
+  await batchPreview.close();
+  await multi.reload();await multi.locator('#adminDraftRestore').click();
+  await multi.waitForFunction(()=>document.getElementById('adminSaveState').textContent.includes('3개 메뉴'));
+  assert.equal(await multi.locator('#boardTitleKo').inputValue(),'Batch album');
+  await multi.locator('#boardDate').fill('');
+  await multi.locator('#tabPI').click();
+  assert.equal(await multi.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true}).inputValue(),'Batch PI title');
+  await multi.locator('#adminBatchOpen').click();
+  assert.equal(await multi.locator('#adminBatchRows .admin-batch-row input:checked').count(),3);
+  const batchWrites=saveCalls;
+  await multi.locator('#adminBatchSave').click();
+  await multi.locator('#adminSaveErrors').waitFor({state:'visible'});
+  await multi.waitForFunction(()=>document.activeElement.id==='boardDate');
+  assert.equal(await multi.locator('#adminBatchDialog').isVisible(),false);
+  assert.equal(saveCalls,batchWrites);
+  await multi.locator('#boardDate').fill('2026-12-05');
+  await multi.locator('#adminSaveErrorsClose').click();
+  await multi.locator('#adminBatchOpen').click();
+  saveStatus=409;
+  await multi.locator('#adminBatchSave').click();
+  await multi.waitForFunction(()=>document.getElementById('adminBatchIssues').textContent.includes('저장 실패'));
+  assert.equal(saveCalls,batchWrites+1);
+  assert.equal(await multi.locator('#adminBatchRows .admin-batch-row input:checked').count(),3);
+  saveStatus=200;uploadDelay=false;
+  await multi.locator('#adminBatchSave').click();
+  await multi.locator('#adminBatchDialog').waitFor({state:'hidden'});
+  assert.equal(saveCalls,batchWrites+2);
+  assert.equal(lastSaveBody.files.length,2);
+  const mergedProfessor=JSON.parse(lastSaveBody.files.find(f=>f.path==='data/professor.json').content);
+  assert.equal(mergedProfessor.piSummary[0].titleKo,'Batch PI title');
+  assert.equal(mergedProfessor.sitePages.introduction.sections[0].ko,'Batch intro title');
+  assert(JSON.parse(lastSaveBody.files.find(f=>f.path==='data/gallery.json').content).some(x=>x.titleKo==='Batch album'));
+  assert.equal(lastSaveBody.images.length,2);
+  await multi.waitForFunction(()=>document.getElementById('adminSaveBar').hidden);
+  await multi.close();
+  console.log('Multi-menu drafts: combined preview, image recovery, same-file merge and one atomic save with conflict retry passed.');
+  // Same-menu drafts, multiple new records, a partial save and a remaining draft rebase.
+  applyMockSaves=true;
+  const items=await context.newPage();items.on('dialog',d=>d.accept());items.setDefaultTimeout(30000);
+  await items.goto(adminOrigin+'/admin.html');await items.locator('#workspace').waitFor({state:'visible'});await items.locator('#tabPaper').click();
+  const existingKeys=await items.locator('#list .paper-row[data-draft-key]').evaluateAll(nodes=>nodes.slice(0,2).map(n=>n.dataset.draftKey));
+  assert.equal(existingKeys.length,2);
+  const byKey=k=>items.locator('#list .paper-row[data-draft-key="'+k+'"]');
+  await byKey(existingKeys[0]).click();await items.locator('#note').fill('Existing draft A');
+  await byKey(existingKeys[1]).click();await items.locator('#note').fill('Existing draft B');
+  await byKey(existingKeys[0]).click();assert.equal(await items.locator('#note').inputValue(),'Existing draft A');
+  await items.waitForFunction(()=>document.querySelectorAll('#list .paper-row.admin-has-draft').length===2);
+  await items.locator('#add').click();
+  await items.locator('#titleEditor').fill('Fixture new paper A');await items.locator('#authors').fill('S.-J. Hwang');
+  await items.locator('#add').click();
+  await items.locator('#titleEditor').fill('Fixture new paper B');await items.locator('#authors').fill('S.-J. Hwang');
+  await items.waitForFunction(async()=>{
+   if(!document.getElementById('adminSaveState').textContent.includes('4개 항목'))return false;
+   const pointer=JSON.parse(sessionStorage.getItem('anml21-admin-draft-v1:42')||'null');if(!pointer)return false;
+   if(!pointer.slot)return JSON.stringify(pointer).includes('Fixture new paper B');
+   const record=await new Promise((resolve,reject)=>{const request=indexedDB.open('anml21-admin-draft-images-v1',1);request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts','readonly'),get=tx.objectStore('drafts').get(pointer.slot);get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close()}});
+   return record?.json.includes('Fixture new paper B')&&record.json.includes('Fixture new paper A')&&record.json.includes('Existing draft A')&&record.json.includes('Existing draft B');
+  });
+  await items.reload();await items.locator('#adminDraftRestore').click();
+  assert.equal(await items.locator('#titleEditor').textContent(),'Fixture new paper B');
+  await items.locator('#adminBatchOpen').click();
+  assert.equal(await items.locator('#adminBatchRows .admin-batch-row input:checked').count(),4);
+  // Only one selected record is committed, with the other three drafts retained.
+  const group=items.locator('#adminBatchRows [data-batch-group="paper"]');
+  await group.uncheck();
+  await items.locator('#adminBatchRows .admin-batch-row input').first().check();
+  const firstSelected=await items.locator('#adminBatchRows .admin-batch-row input:checked').inputValue();
+  const recordWrites=saveCalls;
+  await items.locator('#adminBatchSave').click();
+  await items.locator('#adminBatchDialog').waitFor({state:'hidden'});
+  assert.equal(saveCalls,recordWrites+1);
+  assert.equal(lastSaveBody.files.length,1);
+  assert.equal(lastSaveBody.files[0].path,'data/papers.json');
+  await items.waitForFunction(()=>document.getElementById('adminSaveState').textContent.includes('3개 항목'));
+  await items.locator('#adminBatchOpen').click();
+  assert.equal(await items.locator('#adminBatchRows .admin-batch-row input:checked').count(),3);
+  assert.equal(await items.locator('#adminBatchRows .admin-batch-row input').evaluateAll((nodes,k)=>nodes.some(n=>n.value===k),firstSelected),false);
+  await items.locator('#adminBatchSave').click();await items.locator('#adminBatchDialog').waitFor({state:'hidden'});
+  assert.equal(saveCalls,recordWrites+2);
+  const recordsSaved=JSON.parse(lastSaveBody.files.find(x=>x.path==='data/papers.json').content);
+  assert(recordsSaved.some(x=>x.note==='Existing draft A'));assert(recordsSaved.some(x=>x.note==='Existing draft B'));
+  const created=recordsSaved.filter(x=>x.title.startsWith('Fixture new paper '));
+  assert.equal(created.length,2);assert.equal(new Set(created.map(x=>x.num)).size,2);
+  await items.waitForFunction(()=>document.getElementById('adminSaveBar').hidden);
+  await items.close();
+  console.log('Individual record drafts: existing/new drafts, recovery, partial commit and unique record numbers passed.');
   await context.close();
   console.log('Chromium: keyboard focus, home and PI failure isolation, mobile lectures/research history, admin CSP, 22-image draft tab isolation, mock 409/401 and overview restore passed.');
  }finally{await browser.close()}

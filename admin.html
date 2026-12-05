@@ -555,7 +555,7 @@ body.admin-saving-bar #deployProgress{max-height:calc(100dvh - 150px)}
 #workspace .admin-reorder-append{background:#e6f1fa!important;outline:2px dashed #1768aa!important}
 #workspace .admin-reorder-grip{font-size:19px;color:#53758e;line-height:1;user-select:none;cursor:grab}
 body.admin-reordering,body.admin-reordering *{cursor:grabbing!important}
-</style></head><body>
+</style><style>.admin-has-draft::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#c98220;vertical-align:middle}#adminBatchDialog{width:min(640px,calc(100vw - 32px));max-height:85vh;border:1px solid #9eb2c2;border-radius:8px;padding:22px;overflow:auto;color:#17334b}#adminBatchDialog::backdrop{background:#112b4355}#adminBatchRows{display:grid;gap:8px;margin:16px 0}.admin-batch-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #c9d7e1;border-radius:4px}.admin-batch-group{font-weight:700;background:#edf3f7;padding:8px;border-radius:4px}.admin-batch-group input{width:auto}.admin-batch-row label{flex:1}.admin-batch-row input{width:auto}.admin-batch-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}#adminBatchIssues{white-space:pre-wrap;line-height:1.5;font-size:14px}</style><style>#adminSaveErrors{position:fixed;right:16px;bottom:calc(var(--admin-savebar-height,100px) + 24px);width:min(420px,calc(100vw - 32px));max-height:36vh;overflow:auto;z-index:1001;background:#fff;border:1px solid #b94b4b;border-radius:6px;padding:12px;box-shadow:0 5px 18px #18334b22}#adminSaveErrors[hidden]{display:none!important}.admin-error-heading{display:flex;justify-content:space-between;align-items:center;color:#a32d2d}#adminSaveErrorsList{margin:6px 0;padding-left:20px}#adminSaveErrorsList li{margin:5px 0}#adminSaveErrorsList button{white-space:normal;text-align:left;width:100%;font-size:14px;padding:7px;color:#9a2b2b}#adminSaveErrors .hint{margin:6px 0}@media(max-width:999px){#adminSaveErrors{right:8px;width:calc(100vw - 16px);max-height:28vh;bottom:150px}}</style></head><body>
 <header><div><h1>ANML21 · Admin</h1><small>Website content management</small></div><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">연구실 홈페이지 ↗</a></header>
 <main class="wrap"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section id="adminRecoveryActions" hidden aria-label="저장 오류 대응"><h3 id="adminRecoveryTitle"></h3><p id="adminRecoveryDetail" role="status"></p><div class="row"><a id="adminRelogin" href="/login" target="_blank" rel="noopener noreferrer" hidden>GitHub 다시 로그인 ↗</a><button type="button" id="adminRecheckSession" hidden>로그인 상태 확인</button><button type="button" id="adminCompareLatest" hidden>최신 데이터 비교</button><button type="button" id="adminRecoveryBackup">현재 작성 백업</button><a id="adminConflictDiff" target="_blank" rel="noopener noreferrer" hidden>GitHub 변경 내역 ↗</a><button type="button" id="adminRecoveryDismiss">안내 닫기</button></div></section><section id="deployProgress" class="site-save-progress publish-status" hidden aria-label="홈페이지 반영 진행 상황">
  <div class="publish-head"><span id="publishIcon" class="publish-icon" aria-hidden="true"></span><div class="publish-heading"><strong id="deployTitle" role="status" aria-live="polite">변경사항 확인 중</strong><small id="publishSubject"></small></div><button id="publishMinimize" type="button" aria-expanded="true" aria-controls="publishBody" aria-label="진행 상황 최소화">−</button><button id="deployDismiss" type="button" aria-label="알림 닫기" hidden>×</button></div>
@@ -660,7 +660,7 @@ body.admin-reordering,body.admin-reordering *{cursor:grabbing!important}
 <button type="button" id="historyMore" hidden>이전 버전 더 보기</button>
 <div id="historyPreview" class="history-preview" hidden></div>
 </section>
-<div id="systemSummary"></div><div id="systemLargest"></div><div id="systemFigures"></div><div id="systemUnused"></div><section class="maintenance-section"><h3>방문자 통계</h3><p>Cloudflare Web Analytics에서 방문 수, 페이지 조회 및 성능을 확인할 수 있습니다. 실제 전송 용량과는 다른 지표이며, 사이트 등록 및 추적 코드 설치가 필요합니다.</p><p><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare 대시보드 ↗</a> · <a href="https://developers.cloudflare.com/web-analytics/get-started/" target="_blank" rel="noopener noreferrer">Web Analytics 설정 안내 ↗</a></p></section></fieldset><div id="adminSaveBar" hidden><div class="admin-save-copy"><strong id="adminSaveState">저장되지 않은 변경사항</strong><small id="adminSaveContext"></small><small id="adminSaveMessage" role="status"></small></div><button type="button" id="adminRenderPreview">PC 미리보기 ↗</button><button type="button" id="adminRenderPreviewMobile">모바일 미리보기 ↗</button><button type="button" id="adminReviewNow">저장 전 검수</button><button type="button" id="adminDraftBackup">작성 백업</button><button type="button" id="adminSaveCancel">변경 취소</button><button class="primary" type="button" id="adminSaveNow">홈페이지에 반영</button></div><nav id="adminFloatingNav" aria-label="관리 화면 빠른 이동 및 분류 제어" hidden>
+<div id="systemSummary"></div><div id="systemLargest"></div><div id="systemFigures"></div><div id="systemUnused"></div><section class="maintenance-section"><h3>방문자 통계</h3><p>Cloudflare Web Analytics에서 방문 수, 페이지 조회 및 성능을 확인할 수 있습니다. 실제 전송 용량과는 다른 지표이며, 사이트 등록 및 추적 코드 설치가 필요합니다.</p><p><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare 대시보드 ↗</a> · <a href="https://developers.cloudflare.com/web-analytics/get-started/" target="_blank" rel="noopener noreferrer">Web Analytics 설정 안내 ↗</a></p></section></fieldset><div id="adminSaveBar" hidden><div class="admin-save-copy"><strong id="adminSaveState">저장되지 않은 변경사항</strong><small id="adminSaveContext"></small><small id="adminSaveMessage" role="status"></small></div><button type="button" id="adminRenderPreview">PC 미리보기 ↗</button><button type="button" id="adminRenderPreviewMobile">모바일 미리보기 ↗</button><button type="button" id="adminReviewNow">저장 전 검수</button><button type="button" id="adminBatchOpen" hidden>미저장 변경사항 ↗</button><button type="button" id="adminDraftBackup">작성 백업</button><button type="button" id="adminSaveCancel">변경 취소</button><button class="primary" type="button" id="adminSaveNow">홈페이지에 반영</button></div><aside id="adminSaveErrors" hidden aria-labelledby="adminSaveErrorsTitle"><div class="admin-error-heading"><strong id="adminSaveErrorsTitle" role="status">저장할 수 없는 오류</strong><button type="button" id="adminSaveErrorsClose" aria-label="오류 목록 닫기">닫기</button></div><p class="hint">아래 오류를 수정한 뒤 다시 저장하세요. 목록을 누르면 해당 위치로 이동합니다.</p><ol id="adminSaveErrorsList"></ol></aside><dialog id="adminBatchDialog" aria-labelledby="adminBatchTitle"><h2 id="adminBatchTitle">미저장 변경사항</h2><p>저장할 항목을 선택하세요. 저장을 누르면 자동으로 검사하고 하나의 커밋으로 반영합니다.</p><div id="adminBatchRows"></div><div id="adminBatchIssues" role="status"></div><div class="admin-batch-actions"><button type="button" id="adminBatchClose">닫기</button><button class="primary" type="button" id="adminBatchSave">선택 항목 저장</button></div></dialog><nav id="adminFloatingNav" aria-label="관리 화면 빠른 이동 및 분류 제어" hidden>
  <button type="button" id="adminScrollTop" title="페이지 맨 위로 이동"><span class="admin-float-icon" aria-hidden="true">↑</span>맨 위로</button>
  <button type="button" id="adminScrollBottom" title="페이지 맨 아래로 이동"><span class="admin-float-icon" aria-hidden="true">↓</span>맨 아래로</button>
  <span class="admin-float-divider" aria-hidden="true"></span>
@@ -1059,7 +1059,7 @@ $('publishRecovery').addEventListener('click',()=>{const target=$('adminRecovery
 $('deployDismiss').addEventListener('click',()=>{clearTimeout(publishCollapseTimer);stopDeployWatch();deployWatch=null;deployRemember();publishJob=null;$('deployProgress').hidden=true});
 function resumeDeploymentCheck(){try{const item=JSON.parse(sessionStorage.getItem(deployStorageKey)||'null');if(item&&isCommitSHA(item.sha)&&Number.isFinite(Number(item.started))&&Date.now()-Number(item.started)<15*60*1000)trackDeploy(item.sha,Number(item.started),item);else sessionStorage.removeItem(deployStorageKey)}catch{}}
 
-function notify(message,type='',commit=''){if(type==='error'||commit)publishFinish(message,type,commit);if(type==='error'){ $('adminSaveMessage').textContent=message;const status=String(message).match(/GitHub (401|403|409):/)?.[1]||(/같은 데이터 또는 관련 데이터가 다른 관리자/.test(message)?'409':'');if(status)showAdminRecovery(status,!!commit); }else $('adminSaveMessage').textContent='';if(commit&&type==='success'){clearActiveAdminDraft();$('adminRecoveryActions').hidden=true;}scheduleAdminUX();const n=$('notice');n.hidden=!message;n.className='notice'+(type?' '+type:'');n.textContent=message;if(commit){const a=el('a','','변경 이력 확인 ↗');a.href='https://github.com/'+repo+'/commit/'+commit;a.target='_blank';a.rel='noopener noreferrer';n.append(a);trackDeploy(commit)}}
+function notify(message,type='',commit=''){if(type==='error'||commit)publishFinish(message,type,commit);if(type==='error'){ $('adminSaveMessage').textContent=message;const status=String(message).match(/GitHub (401|403|409):/)?.[1]||(/같은 데이터 또는 관련 데이터가 다른 관리자/.test(message)?'409':'');if(status)showAdminRecovery(status,!!commit); }else $('adminSaveMessage').textContent='';if(commit&&type==='success'){hideSaveErrors();clearActiveAdminDraft();$('adminRecoveryActions').hidden=true;}scheduleAdminUX();const n=$('notice');n.hidden=!message;n.className='notice'+(type?' '+type:'');n.textContent=message;if(commit){const a=el('a','','변경 이력 확인 ↗');a.href='https://github.com/'+repo+'/commit/'+commit;a.target='_blank';a.rel='noopener noreferrer';n.append(a);trackDeploy(commit)}}
 function setBusy(value,protect=true){busy=value;busyProtect=value&&protect;$('boardPhotoDrop').setAttribute('aria-disabled',String(value));if(value)$('boardPhotoDrop').classList.remove('drag-active');for(const id of ['adminDashboardButton','adminVisualOpen','reload','activateSplit','logout','add','query','filter','paperLeaderOnly','tabPaper','tabNews','tabMembers','tabAlumni','tabPI','tabArchive','tabGallery','tabSeminars','tabLectures','tabHome','tabLabels','tabIntro','tabResearch','tabFacilities','tabSystem','boardSearch','boardAdd','extraAdd','extraQuery','extraFilter'])$(id).disabled=value;$('editor').disabled=value;$('extraEditor').disabled=value;$('piLayout').disabled=value;$('archiveLayout').disabled=value;$('boardLayout').disabled=value;$('weeklyLayout').disabled=value;$('lectureLayout').disabled=value;$('sitePageLayout').disabled=value;$('homeLayout').disabled=value;$('labelsLayout').disabled=value;$('systemLayout').disabled=value;titleEditor.contentEditable=String(!value);document.querySelectorAll('.inline-rich-editor').forEach(e=>e.contentEditable=String(!value));if($('arc-title'))$('arc-title').contentEditable=String(!value);for(const id of ['list','extraList'])$(id).style.pointerEvents=value?'none':'';scheduleAdminUX();}
 async function gh(path,method='GET',body,signal){if(method!=='GET'&&adminRecoveryAuthBlocked)throw Error('GitHub 401: 기존 관리자 계정의 로그인 상태를 먼저 확인하세요.');const res=await fetch('/api'+path,{method,signal,headers:{Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',redirect:'error'});let data;try{data=await res.json()}catch{data={}}if(!res.ok){throw Error('GitHub '+res.status+': '+(data.message||res.statusText))}return data}
 function decode(b64){return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
@@ -1164,7 +1164,7 @@ async function readLatest(signal){
 }
 function install(latest){records=latest.data;source=latest.src;sourceSha=latest.sha;installedHead=latest.head;splitCanActivate=latest.canActivate;$('activateSplit').hidden=!splitCanActivate;$('storageStatus').textContent=latest.legacy?'호환 모드 · 분리 파일과 동시 저장':latest.canActivate?'분리 파일 검증 완료 · 전환 버튼 또는 다음 저장 시 호환 파일 제거':'분리 데이터 모드 · 변경된 파일만 저장'}
 function normalize(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').replace(/\.\s*-/g,'.-').trim()}
-function renderList(){if(!records)return;const q=normalize($('query').value),status=$('filter').value;const list=records.publications.filter(p=>(!$('paperLeaderOnly').checked||p.leaderProject===true)&&(!status||p.status===status)&&normalize([p.num,p.title,p.authors,p.journal,p.year].join(' ')).includes(q)).sort((a,b)=>b.num-a.num);$('stats').textContent='전체 '+records.publications.length+'편 · Published '+records.publications.filter(p=>p.status==='published').length+'편';$('matchCount').textContent=list.length+'건';const frag=document.createDocumentFragment();for(const p of list){const b=el('button','paper-row'+(selected===p.num?' selected':''));b.type='button';const meta=el('div','meta');meta.append(el('span','','#'+p.num+' · '+p.year+(p.leaderProject===true?' · 리더과제':'')),el('span','status',p.status));const name=el('span','name');renderTitle(name,p);b.append(meta,name,el('span','muted',p.journal||'—'));b.addEventListener('click',()=>choose(p.num));frag.append(b)}$('list').replaceChildren(frag)}
+function renderList(){if(!records)return;const q=normalize($('query').value),status=$('filter').value;const list=records.publications.filter(p=>(!$('paperLeaderOnly').checked||p.leaderProject===true)&&(!status||p.status===status)&&normalize([p.num,p.title,p.authors,p.journal,p.year].join(' ')).includes(q)).sort((a,b)=>b.num-a.num);$('stats').textContent='전체 '+records.publications.length+'편 · Published '+records.publications.filter(p=>p.status==='published').length+'편';$('matchCount').textContent=list.length+'건';const frag=document.createDocumentFragment();for(const p of list){const b=el('button','paper-row'+(selected===p.num?' selected':''));b.type='button';const meta=el('div','meta');meta.append(el('span','','#'+p.num+' · '+p.year+(p.leaderProject===true?' · 리더과제':'')),el('span','status',p.status));const name=el('span','name');renderTitle(name,p);b.append(meta,name,el('span','muted',p.journal||'—'));b.dataset.draftKey=recordKey('paper',p.num);b.addEventListener('click',()=>choose(p.num));frag.append(b)}appendNewDraftRows(frag,'paper');$('list').replaceChildren(frag)}
 function formatPaperCitation(value){return String(value??'').replace(/^(\d+)\s+\(/,'$1(').replace(/(^|,\s*)pp?(?:\.\s*|\s+)(?=\d)/gi,'$1')}
 function formatPaperDate(value){return String(value??'').replace(/[-/]/g,'.')}
 function values(){const fields=Object.fromEntries(fieldNames.map(k=>[k,$(k).value.trim()]));fields.date=fields.date.replace(/\./g,'-');fields.citation=formatPaperCitation(fields.citation);return {...fields,...collectTitle(),leaderProject:$('paperLeaderProject').checked,doi:normalizeDoi($('doi').value),doiAuto:$('doiAuto').checked,doiLocked:doiSyncFields.filter(doiLocked)}}
@@ -1173,9 +1173,9 @@ function discardOK(){if(!changed())return true;if(!confirm('저장하지 않은 
 function current(){return records?.publications.find(p=>p.num===selected)}
 function resetCover(){coverData='';coverRemoved=false;$('coverFile').value=''}
 function choose(num,force=false){
- if(busy||(!force&&!discardOK()))return;
+ if(busy||(!force&&!beginRecordSelection(num==='new'?'':num===null?'':recordKey('paper',num))))return;
  cancelDoiLookup();
- selected=num;
+ selected=num;activeRecordDraftKey=num===null?'':num==='new'?'paper:new:'+crypto.randomUUID():recordKey('paper',num);
  const p=current(),fresh=num==='new';
  resetCover();
  $('doi').value=p?.doi||'';
@@ -1235,10 +1235,10 @@ async function commitData(next,latest,message,img,onProgress=null){
  const tr=await gh('/git/trees','POST',{base_tree:currentCommit.tree.sha,tree});const commit=await gh('/git/commits','POST',{message,tree:tr.sha,parents:[latest.head]});await gh('/git/refs/heads/'+branch,'PATCH',{sha:commit.sha,force:false});publishSaved(commit.sha);return commit.sha
 }
 $('activateSplit').addEventListener('click',async()=>{if(busy||!splitCanActivate||!discardOK())return;if(!confirm('분리된 데이터 파일을 사용하도록 전환할까요? 기존 데이터는 그대로 유지됩니다.'))return;setBusy(true);notify('데이터 구조 전환 중…');let commit='';try{const latest=await readLatest();if(!latest.canActivate||latest.sha!==sourceSha)throw Error('최신 데이터를 다시 불러오세요.');commit=await commitData(latest.data,latest,'Finalize split data storage',null);install(await readLatest());setBusy(false);setModule(module,true);notify('데이터 분리 전환 완료.','success',commit)}catch(e){notify(e.message,'error',commit)}finally{setBusy(false)}});
-async function save(remove=false){if(busy||selected===null||!records||(!remove&&pendingDoiLookup))return;let v=values();if(!remove){try{validate(v)}catch(e){notify(e.message,'error');return}}const base=current();if(remove&&(!base||!confirm('#'+base.num+' 논문을 삭제할까요? GitHub 커밋 이력에는 남습니다.')))return;if(!remove&&!confirm('이 변경사항을 공개 홈페이지에 반영할까요?'))return;cancelDoiLookup();publishBegin();publishJob.writing=true;setBusy(true);notify('GitHub에 저장 중…');let committed='';let num=selected;try{const latest=await readLatest();assertAdminWriteScope(latest);const next=latest.data;if(remove){next.publications=next.publications.filter(p=>p.num!==num)}else{if(num==='new')num=Math.max(0,...next.publications.map(p=>p.num))+1;const p=buildRecord(v,base,num);const idx=next.publications.findIndex(x=>x.num===num);if(idx<0)next.publications.unshift(p);else next.publications[idx]=p}const img=!remove&&coverData?{path:'covers/paper-admin-'+num+'.webp',data:coverData}:null;committed=await commitData(next,latest,(remove?'Delete':base?'Update':'Add')+' publication #'+num,img);const refreshed=await readLatest();install(refreshed);baseline=null;resetCover();setBusy(false);choose(remove?null:num,true);notify('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){notify(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{setBusy(false);if(selected!==null)updatePreview()}}
-async function reload(){if(busy||!discardOK())return;cancelDoiLookup();if(module==='paper'&&selected!==null)updatePreview();setBusy(true,false);notify('최신 데이터 확인 중…');try{const latest=await readLatest();install(latest);baseline=null;resetCover();setBusy(false);if(module==='dashboard')renderAdminDashboard();else if(module==='paper')choose(typeof selected==='number'?selected:null,true);else if(module==='labels')loadLabels();else if(module==='home')loadHome();else if(module==='professor')loadPI();else if(module==='archive')loadArchive(false);else if(module==='lectures')loadLectures();else if(isSitePage(module))loadSitePage();else if(module==='system'){resetFileHistory();figureDraft=[];maintenanceResult=null;renderMaintenance();await scanMaintenance()}else if(module==='seminars')loadWeekly($('weeklyTerm').value);else if(isBoard(module))boardChoose(null,true);else extraChoose(null,true);notify('최신 데이터 로드 완료.','success')}catch(e){notify(e.message,'error')}finally{setBusy(false)}}
+async function save(remove=false,preparation=null){const prep=preparation?.batch===true?preparation:null;const report=prep?(message,type)=>{if(type==='error')prep.error=message}:notify;if(remove&&!prep&&parkedAdminDrafts.size){notify('다른 메뉴에 작성 중인 변경사항을 먼저 저장 또는 취소한 뒤 삭제하세요.','error');return;}if(busy||selected===null||!records||(!remove&&pendingDoiLookup))return;let v=values();if(!remove){try{validate(v)}catch(e){report(e.message,'error');return}}const base=current();if(remove&&(!base||!prep&&!confirm('#'+base.num+' 논문을 삭제할까요? GitHub 커밋 이력에는 남습니다.')))return;if(!remove&&!prep&&!confirm('이 변경사항을 공개 홈페이지에 반영할까요?'))return;cancelDoiLookup();if(!prep){publishBegin();publishJob.writing=true;setBusy(true);}report('GitHub에 저장 중…');let committed='';let num=selected;try{const latest=prep?prep.latest:await readLatest();assertAdminWriteScope(latest);const next=latest.data;if(remove){next.publications=next.publications.filter(p=>p.num!==num)}else{if(num==='new')num=Math.max(0,...next.publications.map(p=>p.num))+1;const p=buildRecord(v,base,num);const idx=next.publications.findIndex(x=>x.num===num);if(idx<0)next.publications.unshift(p);else next.publications[idx]=p}const img=!remove&&coverData?{path:'covers/paper-admin-'+num+'.webp',data:coverData}:null;if(prep){prep.result={data:latest.data,images:img};return;}committed=await commitData(next,latest,(remove?'Delete':base?'Update':'Add')+' publication #'+num,img);const refreshed=await readLatest();install(refreshed);baseline=null;resetCover();setBusy(false);choose(remove?null:num,true);report('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){report(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{if(!prep)setBusy(false);if(selected!==null)updatePreview()}}
+async function reload(){if(busy||batchRunning)return;if(parkedAdminDrafts.size){notify('다른 메뉴에 보관된 변경사항을 먼저 저장하거나 취소하세요.','error');return}if(!discardOK())return;cancelDoiLookup();if(module==='paper'&&selected!==null)updatePreview();setBusy(true,false);notify('최신 데이터 확인 중…');try{const latest=await readLatest();install(latest);baseline=null;resetCover();setBusy(false);if(module==='dashboard')renderAdminDashboard();else if(module==='paper')choose(typeof selected==='number'?selected:null,true);else if(module==='labels')loadLabels();else if(module==='home')loadHome();else if(module==='professor')loadPI();else if(module==='archive')loadArchive(false);else if(module==='lectures')loadLectures();else if(isSitePage(module))loadSitePage();else if(module==='system'){resetFileHistory();figureDraft=[];maintenanceResult=null;renderMaintenance();await scanMaintenance()}else if(module==='seminars')loadWeekly($('weeklyTerm').value);else if(isBoard(module))boardChoose(null,true);else extraChoose(null,true);notify('최신 데이터 로드 완료.','success')}catch(e){notify(e.message,'error')}finally{setBusy(false)}}
 async function logout(){
- if(busy||!discardOK())return;
+ if(busy||batchRunning)return;if(parkedAdminDrafts.size&&!confirm('다른 메뉴에 보관 중인 작성 내용도 있습니다. 모두 취소하고 로그아웃할까요?'))return;if(!discardOK())return;
  closeRenderedPreview();
  cancelDoiLookup();
  setBusy(true);
@@ -1251,7 +1251,7 @@ async function logout(){
  }finally{
   setBusy(false);
  }
- records=null;source='';sourceSha='';installedHead='';adminReadCache.clear();baseline=null;selected=null;
+ parkedAdminDrafts.clear();records=null;source='';sourceSha='';installedHead='';adminReadCache.clear();baseline=null;selected=null;
  resetCover();setTitle({title:''});$('list').replaceChildren();clearExtra();setModule('paper',true);
  $('workspace').hidden=true;$('login').hidden=false;$('editor').hidden=true;$('empty').hidden=false;sessionRole='';showAuthState('login');
  clearTimeout(publishCollapseTimer);stopDeployWatch();deployWatch=null;publishJob=null;deployRemember();$('deployProgress').hidden=true;pendingAdminDraft=null;adminDraftReadError='';clearActiveAdminDraft();adminDraftAccount='';$('adminDraftRecovery').hidden=true;if(visualWindow&&!visualWindow.closed){visualWindow.postMessage({type:'ANML_VISUAL_END'},visualSite)}if(adminChannel){adminChannel.postMessage({type:'logout',id:adminTabId});adminChannel.close();adminChannel=null}visualWindow=null;visualPreview=false;clearTimeout(visualReadyTimer);notify('로그아웃 완료.','success');
@@ -1490,7 +1490,7 @@ const interests=piFields(piSection('연구 관심 분야'));piBilingual(interest
 const statPanel=piSection('연구 실적 (자동 집계)');const statGrid=piFields(statPanel);for(const r of piDraft.stats){const entries=records[r.key];const linked=r.key==='paper'||Array.isArray(entries);const n=r.key==='paper'?records.publications.filter(x=>x.status==='published').length:linked?entries.length:r.value;const wrap=el('div','pi-entry');wrap.append(el('strong','',r.ko+' · '+n+'건'));if(r.key==='international'||r.key==='local')wrap.append(el('p','hint',linked?'초청 발표 '+entries.filter(x=>x.invited===true).length+'건':r.subko));wrap.append(el('p','hint',linked?'등록 목록 자동 집계':'목록 이전 전 · 기존 기록 수치 유지'));statGrid.append(wrap)}statPanel.append(el('p','hint','논문은 출판 완료 항목만 집계하며, 특허·학회는 등록 목록 기준으로 자동 집계합니다. Invited, Keynote, Plenary는 초청 발표에 포함됩니다.'));
 const personal=piSection('기타 관심사');piEntries(personal,piDraft.personal,[{key:'en',label:'영문 내용',area:true},{key:'ko',label:'한글 내용',area:true}],()=>({en:'',ko:''}));piStatus();syncEditorLocation()}
 function validatePI(d){validatePISummary(d);for(const k of ['name','position','affiliation'])if(!d[k].en.trim()||!d[k].ko.trim())throw Error('이름, 직함 및 소속의 한글·영문 내용을 입력하세요.');if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))throw Error('이메일 형식을 확인하세요.');if(d.scholar&&!validPIHttps(d.scholar))throw Error('Google Scholar 주소는 HTTPS URL이어야 합니다.');if(!piPhotoData&&!validPIPhoto(d.photo))throw Error('사진은 HTTPS 주소 또는 covers/ 이미지 경로를 사용하세요.');for(const [k,label] of Object.entries(piLabels))for(const r of d.cv[k])if(!r.date.trim()||!r.en.trim()||!r.ko.trim())throw Error(label+'의 모든 항목에 기간, 영문 및 한글 내용을 입력하세요.');for(const r of d.personal)if(!r.en.trim()||!r.ko.trim())throw Error('기타 관심사의 한글·영문 내용을 입력하세요.')}
-async function savePI(){if(busy||module!=='professor'||!piChanged())return;const draft=JSON.parse(JSON.stringify(piDraft));try{validatePI(draft)}catch(e){notify(e.message,'error');return}if(!confirm('PI 프로필 변경사항을 공개 홈페이지에 반영할까요?'))return;publishBegin();publishJob.writing=true;setBusy(true);notify('GitHub에 저장 중…');let committed='';try{const latest=await readLatest();assertAdminWriteScope(latest);let img=null;if(piPhotoData){draft.photo='covers/pi-admin-'+crypto.randomUUID()+'.webp';img={path:draft.photo,data:piPhotoData}}if(JSON.stringify(historyPIProfile(latest.data.professor))!==JSON.stringify(historyPIProfile(records.professor)))throw Error('다른 관리자가 PI 정보를 변경했습니다. 최신 데이터를 다시 불러오세요.');Object.assign(latest.data.professor,historyPIProfile(draft));committed=await commitData(latest.data,latest,'Update PI profile',img);install(await readLatest());loadPI();notify('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){notify(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{setBusy(false);piStatus()}}
+async function savePI(preparation=null){const prep=preparation?.batch===true?preparation:null;const report=prep?(message,type)=>{if(type==='error')prep.error=message}:notify;if(busy||module!=='professor'||!piChanged())return;const draft=JSON.parse(JSON.stringify(piDraft));try{validatePI(draft)}catch(e){report(e.message,'error');return}if(!prep&&!confirm('PI 프로필 변경사항을 공개 홈페이지에 반영할까요?'))return;if(!prep){publishBegin();publishJob.writing=true;setBusy(true);}report('GitHub에 저장 중…');let committed='';try{const latest=prep?prep.latest:await readLatest();assertAdminWriteScope(latest);let img=null;if(piPhotoData){draft.photo='covers/pi-admin-'+crypto.randomUUID()+'.webp';img={path:draft.photo,data:piPhotoData}}if(JSON.stringify(historyPIProfile(latest.data.professor))!==JSON.stringify(historyPIProfile(records.professor)))throw Error('다른 관리자가 PI 정보를 변경했습니다. 최신 데이터를 다시 불러오세요.');Object.assign(latest.data.professor,historyPIProfile(draft));if(prep){prep.result={data:latest.data,images:img};return;}committed=await commitData(latest.data,latest,'Update PI profile',img);install(await readLatest());loadPI();report('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){report(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{if(!prep)setBusy(false);piStatus()}}
 $('piReset').addEventListener('click',()=>{if(!busy&&discardOK())loadPI()});$('piSave').addEventListener('click',savePI);
 
 
@@ -1505,7 +1505,7 @@ function clearArchive(){archiveId=null;archiveDraft=null;archiveBaseline=null;$(
 function archiveStatus(){if(module!=='archive')return;$('archiveDirty').textContent=archiveChanged()?'저장되지 않은 변경사항':'';$('archiveSave').disabled=busy||!archiveChanged();$('archiveDelete').hidden=archiveId===null}
 function archiveYears(){const select=$('archiveYearFilter'),old=select.value;select.replaceChildren();for(const [v,t] of [['','전체 연도'],...[...new Set(archiveRows().map(r=>r.year||'?'))].sort((a,b)=>b.localeCompare(a)).map(y=>[y,y==='?'?'연도 미기재':y])]){const o=el('option','',t);o.value=v;select.append(o)}if([...select.options].some(o=>o.value===old))select.value=old}
 function renderArchiveList(){if(module!=='archive')return;const all=archiveRows().slice().sort((a,b)=>b.num-a.num),q=normalize($('archiveQuery').value),year=$('archiveYearFilter').value,inv=isConference()&&$('archiveInvitedOnly').checked;
-const rows=all.filter(r=>(archiveKind!=='patent'||!$('archiveLeaderOnly').checked||r.leaderProject===true)&&(!year||(r.year||'?')===year)&&(!inv||r.invited===true)&&normalize(JSON.stringify(r)).includes(q));$('stats').textContent='전체 '+all.length+'건'+(isConference()?' · 초청 발표 '+all.filter(r=>r.invited===true).length+'건':'');$('archiveCount').textContent=rows.length+'건';const frag=document.createDocumentFragment();for(const r of rows){const b=el('button','paper-row'+(r.id===archiveId?' selected':''));b.type='button';b.append(el('span','muted','#'+r.num+' · '+(r.year||'연도 미기재')+(r.invited?' · Invited':'')+(archiveKind==='patent'&&r.leaderProject===true?' · 리더과제':'')),el('span','name',r.title),el('span','muted',r.authors||''));b.addEventListener('click',()=>{if(!busy&&discardOK())chooseArchive(r.id)});frag.append(b)}$('archiveList').replaceChildren(frag)}
+const rows=all.filter(r=>(archiveKind!=='patent'||!$('archiveLeaderOnly').checked||r.leaderProject===true)&&(!year||(r.year||'?')===year)&&(!inv||r.invited===true)&&normalize(JSON.stringify(r)).includes(q));$('stats').textContent='전체 '+all.length+'건'+(isConference()?' · 초청 발표 '+all.filter(r=>r.invited===true).length+'건':'');$('archiveCount').textContent=rows.length+'건';const frag=document.createDocumentFragment();for(const r of rows){const b=el('button','paper-row'+(r.id===archiveId?' selected':''));b.type='button';b.append(el('span','muted','#'+r.num+' · '+(r.year||'연도 미기재')+(r.invited?' · Invited':'')+(archiveKind==='patent'&&r.leaderProject===true?' · 리더과제':'')),el('span','name',r.title),el('span','muted',r.authors||''));b.dataset.draftKey=recordKey('archive',r.id,archiveKind);b.addEventListener('click',()=>{if(beginRecordSelection(b.dataset.draftKey))chooseArchive(r.id)});frag.append(b)}appendNewDraftRows(frag,'archive',archiveKind);$('archiveList').replaceChildren(frag)}
 function loadArchive(reset){if(!records)return;clearArchive();if(reset){archiveKind='patent';$('archiveQuery').value='';$('archiveYearFilter').value='';$('archiveInvitedOnly').checked=false}$('archiveKind').value=archiveKind;$('archiveInvitedWrap').hidden=!isConference();$('archiveLeaderWrap').hidden=archiveKind!=='patent';archiveYears();renderArchiveList()}
 function archiveField(label,key,area=false,placeholder=''){const wrap=el('div',area?'full':'');const lab=el('label','',label);const input=el(area?'textarea':'input');const id='arc-'+key;input.id=id;lab.htmlFor=id;input.value=archiveDraft[key]||'';input.placeholder=placeholder;if(area)input.rows=key==='title'?3:4;input.addEventListener('input',()=>{archiveDraft[key]=input.value;archiveStatus()});wrap.append(lab,input);$('archiveFields').append(wrap)}
 
@@ -1522,7 +1522,7 @@ function archiveTitleField(){
  wrap.append(lab,toolbar,editor,el('p','hint','글자를 드래그해 선택한 뒤 서식 버튼을 누르세요. 붙여넣기는 일반 텍스트로 처리합니다.'));$('archiveFields').append(wrap)
 }
 
-function chooseArchive(id,recovered=null){const r=archiveRows().find(r=>r.id===id);if(id!==null&&!r)return;archiveId=id;archiveDraft=r?JSON.parse(JSON.stringify(r)):{id:'',num:Math.max(0,...archiveRows().map(x=>x.num))+1,title:'',authors:'',year:String(new Date().getFullYear()),...(isConference()?{conference:'',location:'',startDate:'',endDate:'',type:'unspecified',invited:false}:archiveKind==='patent'?{year:'',applicationNumber:'',applicationDate:'',filingCountry:'',registrationNumber:'',registrationDate:''}:{details:''})};archiveBaseline=r?JSON.stringify(archiveDraft):null;if(recovered)archiveDraft=recovered;
+function chooseArchive(id,recovered=null){activeRecordDraftKey=id===null?'archive:new:'+crypto.randomUUID():recordKey('archive',id,archiveKind);const r=archiveRows().find(r=>r.id===id);if(id!==null&&!r)return;archiveId=id;archiveDraft=r?JSON.parse(JSON.stringify(r)):{id:'',num:Math.max(0,...archiveRows().map(x=>x.num))+1,title:'',authors:'',year:String(new Date().getFullYear()),...(isConference()?{conference:'',location:'',startDate:'',endDate:'',type:'unspecified',invited:false}:archiveKind==='patent'?{year:'',applicationNumber:'',applicationDate:'',filingCountry:'',registrationNumber:'',registrationDate:''}:{details:''})};archiveBaseline=r?JSON.stringify(archiveDraft):null;if(recovered)archiveDraft=recovered;
 $('archiveEditor').hidden=false;$('archiveEmpty').hidden=true;$('archiveHeading').textContent=archiveNames[archiveKind]+(r?' 편집 · #'+r.num:' 추가');$('archiveInfo').textContent=r?'기존 번호는 유지됩니다.':'새 항목의 번호는 자동으로 부여됩니다.';$('archiveFields').replaceChildren();
 archiveTitleField();archiveField(isConference()?'저자 / 발표자':'저자 / 발명자','authors',true);if(archiveKind!=='patent'&&!isConference())archiveField('연도','year',false,'YYYY (불명확하면 비워두기)');
 if(isConference()){archiveField('학회명','conference',true);archiveField('개최 장소','location');const dateField=(label,key)=>{const wrap=el('div');const lab=el('label','',label);const input=el('input');input.type='date';input.id='arc-'+key;lab.htmlFor=input.id;input.min='1900-01-01';input.max='2099-12-31';input.value=archiveDraft[key]||'';input.addEventListener('input',()=>{archiveDraft[key]=input.value;const end=$('arc-endDate');if(end)end.min=$('arc-startDate').value||'1900-01-01';archiveStatus()});wrap.append(lab,input);$('archiveFields').append(wrap)};dateField('시작일','startDate');dateField('종료일 (하루 일정이면 공란)','endDate');$('arc-endDate').min=$('arc-startDate').value||'1900-01-01';$('archiveFields').append(el('p','hint full','날짜는 YYYY-MM-DD 형식으로 저장되며, 연도는 시작일에서 자동 집계됩니다.'));if(!archiveDraft.startDate&&archiveDraft.legacyDateLabel)$('archiveFields').append(el('p','hint full','기존 날짜: '+archiveDraft.legacyDateLabel+' · 정확한 날짜가 확인되면 입력하세요.'));
@@ -1536,9 +1536,9 @@ $('archiveFields').append(el('p','hint full','연도는 출원일자에서 자�
 if(archiveDraft.migrationNote){const notice=el('p','hint full',archiveDraft.migrationNote+' 원문: '+archiveDraft.legacyDetails);$('archiveFields').append(notice)}
 }else archiveField('출판 정보 (출판사, 페이지, 날짜 등)','details',true);
 archiveStatus();renderArchiveList()}
-$('archiveKind').addEventListener('change',()=>{const next=$('archiveKind').value;if(busy||!discardOK()){$('archiveKind').value=archiveKind;return}archiveKind=next;$('archiveQuery').value='';$('archiveYearFilter').value='';$('archiveInvitedOnly').checked=false;loadArchive(false)});
-$('archiveQuery').addEventListener('input',renderArchiveList);$('archiveYearFilter').addEventListener('change',renderArchiveList);$('archiveInvitedOnly').addEventListener('change',renderArchiveList);$('archiveLeaderOnly').addEventListener('change',renderArchiveList);$('archiveAdd').addEventListener('click',()=>{if(!busy&&discardOK())chooseArchive(null)});
-async function saveArchive(remove=false){if(busy||module!=='archive'||!archiveDraft||remove&&archiveId===null)return;const kind=archiveKind,id=archiveId,draft=JSON.parse(JSON.stringify(archiveDraft));for(const k of Object.keys(draft))if(typeof draft[k]==='string')draft[k]=draft[k].trim();if(!remove&&(!draft.title||!draft.authors||(kind==='book'&&!draft.details)||(kind==='patent'&&(!draft.applicationNumber||!draft.applicationDate||!draft.filingCountry))||(isConference(kind)&&!draft.conference))){notify('제목, 저자 및 실적 정보를 입력하세요.','error');return}if(!remove&&isConference(kind)){const valid=v=>{if(!/^(?:19|20)\d{2}-\d{2}-\d{2}$/.test(v))return false;const t=new Date(v+'T00:00:00Z');return Number.isFinite(t.getTime())&&t.toISOString().slice(0,10)===v};const existing=archiveRows().find(r=>r.id===id);const keepLegacy=existing&&!existing.startDate&&!draft.startDate&&!draft.endDate&&existing.legacyDateLabel;if(!keepLegacy&&(!valid(draft.startDate)||draft.endDate&&(!valid(draft.endDate)||draft.endDate<draft.startDate))){notify('시작일과 종료일을 확인하세요. 종료일은 시작일보다 빠를 수 없습니다.','error');return}if(!keepLegacy){draft.year=draft.startDate.slice(0,4);if(draft.endDate===draft.startDate)draft.endDate='';delete draft.partialDate}draft.conference=draft.conference.replace(conferenceTagPattern,'').trim();if(!draft.conference){notify('학회명을 입력하세요.','error');return}draft.invited=(draft.legacyTypes||[draft.type]).some(t=>['invited','keynote','plenary'].includes(t));}if(!remove&&kind==='patent'){const validDate=v=>{if(!v)return true;if(!/^(?:19|20)\d{2}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/.test(v))return false;if(v.length!==10)return true;const t=new Date(v+'T00:00:00Z');return Number.isFinite(t.getTime())&&t.toISOString().slice(0,10)===v};if(!validDate(draft.applicationDate)||!validDate(draft.registrationDate)){notify('날짜는 YYYY-MM-DD, YYYY-MM 또는 YYYY 형식으로 입력하세요.','error');return}if(draft.registrationDate&&!draft.registrationNumber){notify('등록일자를 입력하려면 등록번호도 입력하세요.','error');return}if(draft.registrationDate&&draft.registrationDate.slice(0,Math.min(draft.registrationDate.length,draft.applicationDate.length))<draft.applicationDate.slice(0,Math.min(draft.registrationDate.length,draft.applicationDate.length))){notify('등록일자는 출원일자보다 빠를 수 없습니다.','error');return}draft.year=draft.applicationDate.slice(0,4);if(draft.migrationNote){delete draft.migrationNote}}if(!remove&&draft.year&&!/^(?:19|20)\d{2}(?:~(?:(?:19|20)\d{2})?)?$/.test(draft.year)){notify('연도는 YYYY 형식으로 입력하세요.','error');return}if(!confirm(remove?'이 실적을 삭제할까요?':'이 실적을 공개 홈페이지에 반영할까요?'))return;publishBegin();publishJob.writing=true;setBusy(true);notify('GitHub에 저장 중…');let committed='';try{const latest=await readLatest();assertAdminWriteScope(latest);const arr=latest.data[kind];const index=id===null?-1:arr.findIndex(r=>r.id===id);if(id!==null&&index<0)throw Error('기존 항목을 찾을 수 없습니다.');if(remove)arr.splice(index,1);else{if(id===null){draft.id='admin-'+crypto.randomUUID();draft.num=Math.max(0,...arr.map(r=>r.num))+1;arr.unshift(draft)}else arr[index]=draft}committed=await commitData(latest.data,latest,(remove?'Delete ':'Save ')+kind+' record',null);install(await readLatest());loadArchive(false);if(!remove)chooseArchive(draft.id);notify('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){notify(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{setBusy(false);archiveStatus()}}
+$('archiveKind').addEventListener('change',()=>{const next=$('archiveKind').value;if(busy||batchRunning||!parkCurrentAdminDraft()){$('archiveKind').value=archiveKind;return}activeRecordDraftKey='';archiveKind=next;$('archiveQuery').value='';$('archiveYearFilter').value='';$('archiveInvitedOnly').checked=false;loadArchive(false)});
+$('archiveQuery').addEventListener('input',renderArchiveList);$('archiveYearFilter').addEventListener('change',renderArchiveList);$('archiveInvitedOnly').addEventListener('change',renderArchiveList);$('archiveLeaderOnly').addEventListener('change',renderArchiveList);$('archiveAdd').addEventListener('click',()=>{if(beginRecordSelection(''))chooseArchive(null)});
+async function saveArchive(remove=false,preparation=null){const prep=preparation?.batch===true?preparation:null;const report=prep?(message,type)=>{if(type==='error')prep.error=message}:notify;if(remove&&!prep&&parkedAdminDrafts.size){notify('다른 메뉴에 작성 중인 변경사항을 먼저 저장 또는 취소한 뒤 삭제하세요.','error');return;}if(busy||module!=='archive'||!archiveDraft||remove&&archiveId===null)return;const kind=archiveKind,id=archiveId,draft=JSON.parse(JSON.stringify(archiveDraft));for(const k of Object.keys(draft))if(typeof draft[k]==='string')draft[k]=draft[k].trim();if(!remove&&(!draft.title||!draft.authors||(kind==='book'&&!draft.details)||(kind==='patent'&&(!draft.applicationNumber||!draft.applicationDate||!draft.filingCountry))||(isConference(kind)&&!draft.conference))){report('제목, 저자 및 실적 정보를 입력하세요.','error');return}if(!remove&&isConference(kind)){const valid=v=>{if(!/^(?:19|20)\d{2}-\d{2}-\d{2}$/.test(v))return false;const t=new Date(v+'T00:00:00Z');return Number.isFinite(t.getTime())&&t.toISOString().slice(0,10)===v};const existing=archiveRows().find(r=>r.id===id);const keepLegacy=existing&&!existing.startDate&&!draft.startDate&&!draft.endDate&&existing.legacyDateLabel;if(!keepLegacy&&(!valid(draft.startDate)||draft.endDate&&(!valid(draft.endDate)||draft.endDate<draft.startDate))){report('시작일과 종료일을 확인하세요. 종료일은 시작일보다 빠를 수 없습니다.','error');return}if(!keepLegacy){draft.year=draft.startDate.slice(0,4);if(draft.endDate===draft.startDate)draft.endDate='';delete draft.partialDate}draft.conference=draft.conference.replace(conferenceTagPattern,'').trim();if(!draft.conference){report('학회명을 입력하세요.','error');return}draft.invited=(draft.legacyTypes||[draft.type]).some(t=>['invited','keynote','plenary'].includes(t));}if(!remove&&kind==='patent'){const validDate=v=>{if(!v)return true;if(!/^(?:19|20)\d{2}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/.test(v))return false;if(v.length!==10)return true;const t=new Date(v+'T00:00:00Z');return Number.isFinite(t.getTime())&&t.toISOString().slice(0,10)===v};if(!validDate(draft.applicationDate)||!validDate(draft.registrationDate)){report('날짜는 YYYY-MM-DD, YYYY-MM 또는 YYYY 형식으로 입력하세요.','error');return}if(draft.registrationDate&&!draft.registrationNumber){report('등록일자를 입력하려면 등록번호도 입력하세요.','error');return}if(draft.registrationDate&&draft.registrationDate.slice(0,Math.min(draft.registrationDate.length,draft.applicationDate.length))<draft.applicationDate.slice(0,Math.min(draft.registrationDate.length,draft.applicationDate.length))){report('등록일자는 출원일자보다 빠를 수 없습니다.','error');return}draft.year=draft.applicationDate.slice(0,4);if(draft.migrationNote){delete draft.migrationNote}}if(!remove&&draft.year&&!/^(?:19|20)\d{2}(?:~(?:(?:19|20)\d{2})?)?$/.test(draft.year)){report('연도는 YYYY 형식으로 입력하세요.','error');return}if(!prep&&!confirm(remove?'이 실적을 삭제할까요?':'이 실적을 공개 홈페이지에 반영할까요?'))return;if(!prep){publishBegin();publishJob.writing=true;setBusy(true);}report('GitHub에 저장 중…');let committed='';try{const latest=prep?prep.latest:await readLatest();assertAdminWriteScope(latest);const arr=latest.data[kind];const index=id===null?-1:arr.findIndex(r=>r.id===id);if(id!==null&&index<0)throw Error('기존 항목을 찾을 수 없습니다.');if(remove)arr.splice(index,1);else{if(id===null){draft.id='admin-'+crypto.randomUUID();draft.num=Math.max(0,...arr.map(r=>r.num))+1;arr.unshift(draft)}else arr[index]=draft}if(prep){prep.result={data:latest.data,images:null};return;}committed=await commitData(latest.data,latest,(remove?'Delete ':'Save ')+kind+' record',null);install(await readLatest());loadArchive(false);if(!remove)chooseArchive(draft.id);report('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){report(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{if(!prep)setBusy(false);archiveStatus()}}
 $('archiveSave').addEventListener('click',()=>saveArchive(false));$('archiveDelete').addEventListener('click',()=>saveArchive(true));
 
 const moduleNames={dashboard:'관리 홈',labels:'메뉴·제목 관리',home:'메인 페이지 관리',paper:'논문 관리',news:'공지·소식 관리',members:'현재 구성원 관리',alumni:'졸업생 관리',professor:'PI 관리',archive:'특허·학회·저서 관리',gallery:'갤러리 관리',seminars:'세미나 일정 관리',lectures:'강의 관리',introduction:'연구실 소개 관리',research:'연구 분야 관리',facilities:'연구 시설 관리',system:'시스템 유지보수'};
@@ -1547,7 +1547,7 @@ const memberLabels={'research-professor':'연구교수',postdoc:'박사후연구
 const extraInputs=['newsCategory','newsDate','newsEndDate','newsEn','newsKo','newsUrl','memberCategory','memberOrder','memberEn','memberKo','memberRole','memberEmail','memberNation','memberGrade','alumniDestination'];
 function memberGroup(category){return records?.members?.[category]||[]}
 function clearExtra(){extraSelected=null;extraBaseline=null;extraImageData='';extraRemoved=false;$('alumniHistory').replaceChildren();$('extraPhoto').value='';$('newsPhoto').value='';$('extraEditor').hidden=true;$('extraEmpty').hidden=false}
-function setModule(next,force=false){if(next==='system'&&sessionRole!=='owner')return;if(!force&&(busy||!discardOK()))return;lastPreviewEdit=null;closeRenderedPreview();cancelDoiLookup();baseline=null;selected=null;resetCover();clearExtra();clearArchive();clearBoard();clearWeekly();clearLectures();clearSitePage();figureDraft=[];clearHome();clearLabels();module=next;$('adminDashboard').hidden=next!=='dashboard';$('labelsLayout').hidden=next!=='labels';$('homeLayout').hidden=next!=='home';$('moduleHeading').textContent=moduleNames[next];$('paperLayout').hidden=next!=='paper';$('extraLayout').hidden=next==='dashboard'||next==='labels'||next==='home'||next==='paper'||next==='professor'||next==='archive'||next==='seminars'||next==='lectures'||next==='system'||isSitePage(next)||isBoard(next);$('boardLayout').hidden=!isBoard(next);$('weeklyLayout').hidden=next!=='seminars';$('lectureLayout').hidden=next!=='lectures';$('sitePageLayout').hidden=!isSitePage(next);$('systemLayout').hidden=next!=='system';$('archiveLayout').hidden=next!=='archive';$('piLayout').hidden=next!=='professor';document.querySelectorAll('[data-module]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.module===next)));if(next==='dashboard'){renderAdminDashboard()}else if(next==='paper'){if(records)choose(null,true);else{$('stats').textContent='';$('editor').hidden=true;$('empty').hidden=false}}else if(next==='labels'){loadLabels()}else if(next==='home'){loadHome()}else if(next==='professor'){loadPI()}else if(next==='archive'){loadArchive(true)}else if(next==='seminars'){loadWeekly()}else if(next==='lectures'){loadLectures()}else if(isSitePage(next)){loadSitePage()}else if(next==='system'){resetFileHistory();maintenanceResult=null;renderMaintenance();scanMaintenance()}else if(isBoard(next)){$('boardSearch').value='';$('boardAdd').textContent=next==='gallery'?'+ 앨범 추가':'+ 세미나 추가';renderBoardList()}else{$('extraQuery').value='';const extraFilter=$('extraFilter');extraFilter.replaceChildren();for(const [value,label] of [['','전체'],...Object.entries(next==='news'?newsCategoryLabels:memberLabels).filter(([key])=>next==='news'||key!=='alumni')]){const option=el('option','',label);option.value=value;extraFilter.append(option)}extraFilter.value='';extraFilter.setAttribute('aria-label',next==='news'?'소식 분류':'구성원 분류');extraFilter.hidden=!['members','news'].includes(next);$('extraAdd').textContent=next==='news'?'+ 소식 추가':next==='alumni'?'+ 졸업생 추가':'+ 구성원 추가';$('extraSearchLabel').textContent=next==='news'?'소식 검색':next==='alumni'?'졸업생 검색':'구성원 검색';renderExtraList()}updateAdminContext();syncEditorLocation();scheduleAdminUX()}
+function setModule(next,force=false){if(next==='system'&&sessionRole!=='owner')return;if(!force){if(busy||batchRunning)return;if(next===module)return;if(next==='system'&&(changed()||parkedAdminDrafts.size)){notify('변경사항을 저장 또는 취소한 후 시스템 유지보수로 이동하세요.','error');return}if(!parkCurrentAdminDraft())return;const pending=firstParkedFor(next);if(pending){const previous=currentDraftKey();if(!openParkedAdminDraft(draftKey(pending)))parkedAdminDrafts.delete(previous);return}}activeRecordDraftKey='';lastPreviewEdit=null;closeRenderedPreview();cancelDoiLookup();baseline=null;selected=null;resetCover();clearExtra();clearArchive();clearBoard();clearWeekly();clearLectures();clearSitePage();figureDraft=[];clearHome();clearLabels();module=next;$('adminDashboard').hidden=next!=='dashboard';$('labelsLayout').hidden=next!=='labels';$('homeLayout').hidden=next!=='home';$('moduleHeading').textContent=moduleNames[next];$('paperLayout').hidden=next!=='paper';$('extraLayout').hidden=next==='dashboard'||next==='labels'||next==='home'||next==='paper'||next==='professor'||next==='archive'||next==='seminars'||next==='lectures'||next==='system'||isSitePage(next)||isBoard(next);$('boardLayout').hidden=!isBoard(next);$('weeklyLayout').hidden=next!=='seminars';$('lectureLayout').hidden=next!=='lectures';$('sitePageLayout').hidden=!isSitePage(next);$('systemLayout').hidden=next!=='system';$('archiveLayout').hidden=next!=='archive';$('piLayout').hidden=next!=='professor';document.querySelectorAll('[data-module]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.module===next)));if(next==='dashboard'){renderAdminDashboard()}else if(next==='paper'){if(records)choose(null,true);else{$('stats').textContent='';$('editor').hidden=true;$('empty').hidden=false}}else if(next==='labels'){loadLabels()}else if(next==='home'){loadHome()}else if(next==='professor'){loadPI()}else if(next==='archive'){loadArchive(true)}else if(next==='seminars'){loadWeekly()}else if(next==='lectures'){loadLectures()}else if(isSitePage(next)){loadSitePage()}else if(next==='system'){resetFileHistory();maintenanceResult=null;renderMaintenance();scanMaintenance()}else if(isBoard(next)){$('boardSearch').value='';$('boardAdd').textContent=next==='gallery'?'+ 앨범 추가':'+ 세미나 추가';renderBoardList()}else{$('extraQuery').value='';const extraFilter=$('extraFilter');extraFilter.replaceChildren();for(const [value,label] of [['','전체'],...Object.entries(next==='news'?newsCategoryLabels:memberLabels).filter(([key])=>next==='news'||key!=='alumni')]){const option=el('option','',label);option.value=value;extraFilter.append(option)}extraFilter.value='';extraFilter.setAttribute('aria-label',next==='news'?'소식 분류':'구성원 분류');extraFilter.hidden=!['members','news'].includes(next);$('extraAdd').textContent=next==='news'?'+ 소식 추가':next==='alumni'?'+ 졸업생 추가':'+ 구성원 추가';$('extraSearchLabel').textContent=next==='news'?'소식 검색':next==='alumni'?'졸업생 검색':'구성원 검색';renderExtraList()}updateAdminContext();syncEditorLocation();scheduleAdminUX();if(!force)persistAdminDraft()}
 function extraRecord(){if(!extraSelected||extraSelected.index<0)return null;return module==='news'?records.news[extraSelected.index]:memberGroup(extraSelected.category)[extraSelected.index]}
 function extraValues(){const val=id=>$(id).value.trim();if(module==='news')return {category:val('newsCategory'),date:val('newsDate'),endDate:val('newsEndDate'),title:val('newsEn'),ko:val('newsKo'),url:val('newsUrl')};const category=val('memberCategory');return {category,order:val('memberOrder'),en:val('memberEn'),ko:val('memberKo'),role:val('memberRole'),email:val('memberEmail'),nation:val('memberNation'),grade:val('memberGrade'),...(category==='alumni'?{history:historyValues(),destination:val('alumniDestination')}:{})}}
 
@@ -1561,13 +1561,13 @@ $('addHistory').addEventListener('click',()=>{addHistoryRow();updateExtraPreview
 $('memberCategory').addEventListener('change',()=>{if(module!=='members'||!extraSelected)return;const previous=$('memberCategory').dataset.previous||extraSelected.category;const oldRole=$('memberRole').value;const category=$('memberCategory').value;if(category==='alumni'&&!$('alumniHistory').children.length)addHistoryRow({date:'',role:defaultHistoryRole(previous)});configureMemberCategory(category,category===previous?oldRole:'');$('memberCategory').dataset.previous=category;$('memberOrder').value=category===extraSelected.category&&extraSelected.index>=0?extraSelected.index+1:category==='alumni'?1:memberGroup(category).length+1;$('memberOrder').readOnly=category==='alumni'&&extraSelected.category!=='alumni';updateExtraPreview()});
 
 function extraDirty(){return extraBaseline!==null&&(JSON.stringify(extraValues())!==extraBaseline||!!extraImageData||extraRemoved)}
-function renderExtraList(){if(!records||module==='paper')return;const q=normalize($('extraQuery').value);let all;if(module==='news'){all=records.news.map((r,index)=>({r,index,category:''})).sort((a,b)=>b.r.date.localeCompare(a.r.date))}else{all=(module==='alumni'?['alumni']:Object.keys(memberLabels).filter(k=>k!=='alumni')).flatMap(category=>memberGroup(category).map((r,index)=>({r,index,category})))}const total=all.length;const filter=$('extraFilter').value;const shown=all.filter(({r,category})=>(!filter||(module==='news'?filter===(r.category==='highlight'?'highlight':'lab'):module!=='members'||filter===category))&&normalize(JSON.stringify(r)).includes(q));$('stats').textContent='전체 '+total+'건';$('extraCount').textContent=shown.length+'건';const frag=document.createDocumentFragment();for(const {r,index,category} of shown){const btn=el('button','paper-row'+(extraSelected?.index===index&&extraSelected?.category===category?' selected':''));btn.type='button';btn.append(el('span','muted',module==='news'?r.date+' · '+newsCategoryLabels[r.category==='highlight'?'highlight':'lab']:memberLabels[category]+' · '+(index+1)),el('span','name',module==='news'?r.ko:[r.ko,r.en!==r.ko?r.en:''].filter(Boolean).join(' · ')),el('span','muted',module==='news'?r.title:category==='alumni'?(r.history||[]).map(h=>h.date+' '+(historyRoles[h.role]||h.role)).join(' · '):r.role||''));btn.addEventListener('click',()=>extraChoose({index,category}));frag.append(btn)}$('extraList').replaceChildren(frag)}
-function extraChoose(item,force=false){if(busy||(!force&&!discardOK()))return;clearExtra();if(!item){renderExtraList();return}extraSelected=item;const r=extraRecord()||{};const fresh=item.index<0;$('extraHeading').textContent=(fresh?'신규 ':'')+(module==='news'?'소식 편집':module==='alumni'?'졸업생 편집':'구성원 편집');$('newsFields').hidden=module!=='news';$('memberFields').hidden=module==='news';if(module==='news'){$('newsCategory').value=r.category==='highlight'?'highlight':fresh&&$('extraFilter').value==='highlight'?'highlight':'lab';$('newsDate').value=r.date||new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());$('newsEndDate').value=r.endDate||'';$('newsEn').value=r.title||'';$('newsKo').value=r.ko||'';refreshInlineEditor($('newsEn'));refreshInlineEditor($('newsKo'));$('newsUrl').value=r.url||''}else{const category=item.category||'student';const categorySelect=$('memberCategory');categorySelect.replaceChildren();for(const k of (module==='alumni'?['alumni']:Object.keys(memberLabels).filter(k=>k!=='alumni'||!fresh))){const opt=el('option','',k==='alumni'&&module==='members'?'졸업생으로 이동':memberLabels[k]);opt.value=k;categorySelect.append(opt)}categorySelect.value=category;$('memberOrder').value=fresh?(category==='alumni'?1:memberGroup(category).length+1):item.index+1;$('memberOrder').readOnly=false;$('memberEn').value=r.en||'';$('memberKo').value=r.ko||'';$('memberCategory').dataset.previous=category;configureMemberCategory(category,r.role||'',!fresh);$('alumniDestination').value=r.destination||'';for(const h of r.history||[])addHistoryRow(h);if(category==='alumni'&&!$('alumniHistory').children.length)addHistoryRow();const details=Object.fromEntries(r.details||[]);$('memberEmail').value=details['E-mail']||'';$('memberNation').value=details.Nation||'';$('memberGrade').value=details.Grade||''}extraBaseline=JSON.stringify(extraValues());$('extraEditor').hidden=false;$('extraEmpty').hidden=true;$('extraDelete').disabled=fresh;updateExtraPreview();renderExtraList()}
+function renderExtraList(){if(!records||module==='paper')return;const q=normalize($('extraQuery').value);let all;if(module==='news'){all=records.news.map((r,index)=>({r,index,category:''})).sort((a,b)=>b.r.date.localeCompare(a.r.date))}else{all=(module==='alumni'?['alumni']:Object.keys(memberLabels).filter(k=>k!=='alumni')).flatMap(category=>memberGroup(category).map((r,index)=>({r,index,category})))}const total=all.length;const filter=$('extraFilter').value;const shown=all.filter(({r,category})=>(!filter||(module==='news'?filter===(r.category==='highlight'?'highlight':'lab'):module!=='members'||filter===category))&&normalize(JSON.stringify(r)).includes(q));$('stats').textContent='전체 '+total+'건';$('extraCount').textContent=shown.length+'건';const frag=document.createDocumentFragment();for(const {r,index,category} of shown){const btn=el('button','paper-row'+(extraSelected?.index===index&&extraSelected?.category===category?' selected':''));btn.type='button';btn.append(el('span','muted',module==='news'?r.date+' · '+newsCategoryLabels[r.category==='highlight'?'highlight':'lab']:memberLabels[category]+' · '+(index+1)),el('span','name',module==='news'?r.ko:[r.ko,r.en!==r.ko?r.en:''].filter(Boolean).join(' · ')),el('span','muted',module==='news'?r.title:category==='alumni'?(r.history||[]).map(h=>h.date+' '+(historyRoles[h.role]||h.role)).join(' · '):r.role||''));btn.dataset.draftKey=extraKey(module,{index,category});btn.addEventListener('click',()=>extraChoose({index,category}));frag.append(btn)}appendNewDraftRows(frag,module);$('extraList').replaceChildren(frag)}
+function extraChoose(item,force=false){if(busy||(!force&&!beginRecordSelection(item?.index<0?'':extraKey(module,item))))return;activeRecordDraftKey=!item?'':item.index<0?module+':new:'+crypto.randomUUID():extraKey(module,item);clearExtra();if(!item){renderExtraList();return}extraSelected=item;const r=extraRecord()||{};const fresh=item.index<0;$('extraHeading').textContent=(fresh?'신규 ':'')+(module==='news'?'소식 편집':module==='alumni'?'졸업생 편집':'구성원 편집');$('newsFields').hidden=module!=='news';$('memberFields').hidden=module==='news';if(module==='news'){$('newsCategory').value=r.category==='highlight'?'highlight':fresh&&$('extraFilter').value==='highlight'?'highlight':'lab';$('newsDate').value=r.date||new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());$('newsEndDate').value=r.endDate||'';$('newsEn').value=r.title||'';$('newsKo').value=r.ko||'';refreshInlineEditor($('newsEn'));refreshInlineEditor($('newsKo'));$('newsUrl').value=r.url||''}else{const category=item.category||'student';const categorySelect=$('memberCategory');categorySelect.replaceChildren();for(const k of (module==='alumni'?['alumni']:Object.keys(memberLabels).filter(k=>k!=='alumni'||!fresh))){const opt=el('option','',k==='alumni'&&module==='members'?'졸업생으로 이동':memberLabels[k]);opt.value=k;categorySelect.append(opt)}categorySelect.value=category;$('memberOrder').value=fresh?(category==='alumni'?1:memberGroup(category).length+1):item.index+1;$('memberOrder').readOnly=false;$('memberEn').value=r.en||'';$('memberKo').value=r.ko||'';$('memberCategory').dataset.previous=category;configureMemberCategory(category,r.role||'',!fresh);$('alumniDestination').value=r.destination||'';for(const h of r.history||[])addHistoryRow(h);if(category==='alumni'&&!$('alumniHistory').children.length)addHistoryRow();const details=Object.fromEntries(r.details||[]);$('memberEmail').value=details['E-mail']||'';$('memberNation').value=details.Nation||'';$('memberGrade').value=details.Grade||''}extraBaseline=JSON.stringify(extraValues());$('extraEditor').hidden=false;$('extraEmpty').hidden=true;$('extraDelete').disabled=fresh;updateExtraPreview();renderExtraList()}
 function safeMemberPhoto(path){return typeof path==='string'&&/^(?:covers\/)?[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)$/i.test(path)?path:''}
 function updateExtraPreview(){if(!extraSelected||module==='paper')return;const v=extraValues(),news=module==='news';renderInline($('extraPreviewTitle'),(news?v.title:v.en)||'영문 미리보기');renderInline($('extraPreviewKo'),v.ko||'한글 미리보기');$('extraPreviewDetails').textContent=news?([newsCategoryLabels[v.category],v.date+(v.endDate?'–'+v.endDate:'')].filter(Boolean).join(' · ')):(v.category==='alumni'?[memberLabels.alumni,...(v.history||[]).map(h=>h.date+' '+(historyRoles[h.role]||h.role)),v.destination]:[memberLabels[v.category],v.role,v.email,v.nation,v.grade]).filter(Boolean).join(' · ');const photo=extraRemoved?'':safeMemberPhoto(extraRecord()?.img);if(news){$('newsImageField').hidden=v.category!=='highlight';showImage('newsImage',extraImageData||safeCover(photo));$('newsPhotoInfo').textContent=extraImageData?'새 이미지 선택됨 (아직 저장되지 않음)':photo?'현재 이미지: '+photo:'이미지 없음';$('newsPhotoRemove').disabled=!photo&&!extraImageData;}showImage('extraImage',extraImageData||safeCover(photo));$('extraPhotoInfo').textContent=extraImageData?'새 사진 선택됨 (아직 저장되지 않음)':photo?'현재 사진: '+photo:'사진 없음';$('extraPhotoLink').hidden=!photo||!!extraImageData;if(photo)$('extraPhotoLink').href='https://anml21.github.io/'+photo;else $('extraPhotoLink').removeAttribute('href');$('extraDirty').textContent=extraDirty()?'저장되지 않은 변경사항':'';$('extraSave').disabled=extraSelected.index>=0&&!extraDirty()}
 function validNewsDate(d){if(!/^\d{4}-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?$/.test(d))return false;if(d.length===7)return true;const date=new Date(d+'T00:00:00Z');return Number.isFinite(+date)&&date.toISOString().slice(0,10)===d}
 async function readMemberPhoto(){const file=$('extraPhoto').files[0];if(!file||busy||module!=='members')return;setBusy(true);try{extraImageData=await optimizeUpload(file,'portrait');extraRemoved=false;notify('WebP 사진 준비 완료 · '+Math.ceil(imageByteLength(extraImageData)/1000)+'KB','success')}catch(e){notify(e.message,'error')}finally{setBusy(false);updateExtraPreview()}}
-async function saveExtra(remove=false){if(busy||!records||!extraSelected||module==='paper')return;const v=extraValues(),news=module==='news',old=extraRecord(),fresh=extraSelected.index<0;if(remove&&!old)return;if(!remove){if(news&&(!Object.hasOwn(newsCategoryLabels,v.category)||!v.title||!v.ko||((!/^\d{4}$/.test(v.date)&&!validNewsDate(v.date))||v.endDate&&(!validNewsDate(v.endDate)||v.endDate<v.date)||v.url&&!/^https?:\/\/[^\s]+$/i.test(v.url)))){notify('날짜, 종료일, 한글·영문 소식 및 관련 기사 링크를 확인하세요.','error');return}if(!news&&((!v.en&&v.category!=='alumni')||!v.ko||!Object.hasOwn(memberLabels,v.category)||!Number.isInteger(Number(v.order))||Number(v.order)<1||(v.category==='student'&&!currentRoles.student.some(([role])=>role===v.role))||v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)||(v.category==='alumni'&&(!v.history?.length||v.history.some(h=>!/^\d{4}\.(0[1-9]|1[0-2])$/.test(h.date)||!Object.hasOwn(historyRoles,h.role)))))){notify('이름, 분류, 학위 과정, 순서, 이메일 및 졸업 이력(YYYY.MM)을 확인하세요.','error');return}}if(!confirm(remove?'선택한 항목을 삭제할까요?':!news&&module==='members'&&v.category==='alumni'?'현재 구성원 목록에서 제외하고 졸업생 목록으로 이동할까요?':'이 변경사항을 공개 홈페이지에 반영할까요?'))return;publishBegin();publishJob.writing=true;setBusy(true);notify('GitHub에 저장 중…');let committed='',nextSelection=null;try{const latest=await readLatest();assertAdminWriteScope(latest);const next=latest.data;let img=null;if(news){if(remove)next.news.splice(extraSelected.index,1);else{const entry={...(old||{}),...v,id:old?.id||old?.legacyId||crypto.randomUUID()};if(extraRemoved)delete entry.img;if(extraImageData&&v.category==='highlight'){entry.img='covers/thumb-news-'+crypto.randomUUID()+'.webp';img={path:entry.img,data:extraImageData}}if(fresh){next.news.unshift(entry);nextSelection={category:'',index:0}}else{next.news[extraSelected.index]=entry;nextSelection={category:'',index:extraSelected.index}}}}else{if(!next.members)throw Error('구성원 데이터가 없습니다.');if(!fresh)next.members[extraSelected.category].splice(extraSelected.index,1);if(!remove){const {category,order,en,ko,role,email,nation,grade}=v;const details=(old?.details||[]).filter(([k])=>!['E-mail','Nation','Grade'].includes(k));if(nation)details.push(['Nation',nation]);if(email)details.push(['E-mail',email]);if(grade)details.push(['Grade',grade]);let photo=extraRemoved?'':(old?.img||'');if(extraImageData){photo='covers/member-admin-'+crypto.randomUUID()+'.webp';img={path:photo,data:extraImageData}}const group=next.members[category];const index=category==='alumni'&&extraSelected.category!=='alumni'?0:Math.min(Number(order)-1,group.length);group.splice(index,0,{...(old||{}),en,ko,role,details,img:photo,...(category==='alumni'?{history:v.history,destination:v.destination}:{})});nextSelection={category,index}}}committed=await commitData(next,latest,(remove?'Delete':fresh?'Add':'Update')+(news?' lab news':' lab member'),img);install(await readLatest());clearExtra();setBusy(false);if(!news&&nextSelection){const target=nextSelection.category==='alumni'?'alumni':'members';if(module!==target)setModule(target,true);else if(module==='members'&&$('extraFilter').value)$('extraFilter').value=nextSelection.category}extraChoose(nextSelection,true);notify('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){notify(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{setBusy(false);updateExtraPreview()}}
+async function saveExtra(remove=false,preparation=null){const prep=preparation?.batch===true?preparation:null;const report=prep?(message,type)=>{if(type==='error')prep.error=message}:notify;if(remove&&!prep&&parkedAdminDrafts.size){notify('다른 메뉴에 작성 중인 변경사항을 먼저 저장 또는 취소한 뒤 삭제하세요.','error');return;}if(busy||!records||!extraSelected||module==='paper')return;const v=extraValues(),news=module==='news',old=extraRecord(),fresh=extraSelected.index<0;if(remove&&!old)return;if(!remove){if(news&&(!Object.hasOwn(newsCategoryLabels,v.category)||!v.title||!v.ko||((!/^\d{4}$/.test(v.date)&&!validNewsDate(v.date))||v.endDate&&(!validNewsDate(v.endDate)||v.endDate<v.date)||v.url&&!/^https?:\/\/[^\s]+$/i.test(v.url)))){report('날짜, 종료일, 한글·영문 소식 및 관련 기사 링크를 확인하세요.','error');return}if(!news&&((!v.en&&v.category!=='alumni')||!v.ko||!Object.hasOwn(memberLabels,v.category)||!Number.isInteger(Number(v.order))||Number(v.order)<1||(v.category==='student'&&!currentRoles.student.some(([role])=>role===v.role))||v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)||(v.category==='alumni'&&(!v.history?.length||v.history.some(h=>!/^\d{4}\.(0[1-9]|1[0-2])$/.test(h.date)||!Object.hasOwn(historyRoles,h.role)))))){report('이름, 분류, 학위 과정, 순서, 이메일 및 졸업 이력(YYYY.MM)을 확인하세요.','error');return}}if(!prep&&!confirm(remove?'선택한 항목을 삭제할까요?':!news&&module==='members'&&v.category==='alumni'?'현재 구성원 목록에서 제외하고 졸업생 목록으로 이동할까요?':'이 변경사항을 공개 홈페이지에 반영할까요?'))return;if(!prep){publishBegin();publishJob.writing=true;setBusy(true);}report('GitHub에 저장 중…');let committed='',nextSelection=null;try{const latest=prep?prep.latest:await readLatest();assertAdminWriteScope(latest);const next=latest.data;let img=null;if(news){if(remove)next.news.splice(extraSelected.index,1);else{const entry={...(old||{}),...v,id:old?.id||old?.legacyId||crypto.randomUUID()};if(extraRemoved)delete entry.img;if(extraImageData&&v.category==='highlight'){entry.img='covers/thumb-news-'+crypto.randomUUID()+'.webp';img={path:entry.img,data:extraImageData}}if(fresh){next.news.unshift(entry);nextSelection={category:'',index:0}}else{next.news[extraSelected.index]=entry;nextSelection={category:'',index:extraSelected.index}}}}else{if(!next.members)throw Error('구성원 데이터가 없습니다.');if(!fresh)next.members[extraSelected.category].splice(extraSelected.index,1);if(!remove){const {category,order,en,ko,role,email,nation,grade}=v;const details=(old?.details||[]).filter(([k])=>!['E-mail','Nation','Grade'].includes(k));if(nation)details.push(['Nation',nation]);if(email)details.push(['E-mail',email]);if(grade)details.push(['Grade',grade]);let photo=extraRemoved?'':(old?.img||'');if(extraImageData){photo='covers/member-admin-'+crypto.randomUUID()+'.webp';img={path:photo,data:extraImageData}}const group=next.members[category];const index=category==='alumni'&&extraSelected.category!=='alumni'?0:Math.min(Number(order)-1,group.length);group.splice(index,0,{...(old||{}),en,ko,role,details,img:photo,...(category==='alumni'?{history:v.history,destination:v.destination}:{})});nextSelection={category,index}}}if(prep){prep.result={data:latest.data,images:img};return;}committed=await commitData(next,latest,(remove?'Delete':fresh?'Add':'Update')+(news?' lab news':' lab member'),img);install(await readLatest());clearExtra();setBusy(false);if(!news&&nextSelection){const target=nextSelection.category==='alumni'?'alumni':'members';if(module!==target)setModule(target,true);else if(module==='members'&&$('extraFilter').value)$('extraFilter').value=nextSelection.category}extraChoose(nextSelection,true);report('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){report(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{if(!prep)setBusy(false);updateExtraPreview()}}
 
 const isBoard=k=>k==='gallery';
 let boardSelected=null,boardBaseline=null,boardPhotos=[];
@@ -1635,7 +1635,7 @@ function setWeeklyStatus(r,status){
 
 function renderWeekly(){const body=$('weeklyRows'),term=$('weeklyTerm').value;body.replaceChildren();const rows=weeklyDraft.filter(r=>!term||termOf(r.date)===term);$('weeklyEmpty').hidden=!!rows.length;for(const r of rows){const tr=el('tr',r.status==='off'?'weekly-off':'');tr.dataset.previewEditTarget='seminars:'+r.date;tr.editorLocationRow=r;const td=el('td','weekly-date',r.date);tr.append(td);const inputs=[];for(const slot of weeklySlots){const cell=el('td',slot==='journal'?'weekly-journal-cell':'weekly-research-cell'),input=el('input');input.type='text';input.setAttribute('list','weeklyMembers');input.setAttribute('aria-label',r.date+' '+({research1:'연구발표 1',research2:'연구발표 2',journal:'논문소개'}[slot]));input.placeholder='발표자';input.value=weeklyName(r[slot]);input.disabled=r.status==='off';input.addEventListener('input',()=>{const candidate=resolveWeeklyName(input.value);if(!candidate){input.setCustomValidity('현재 구성원 목록에서 발표자를 선택하세요.');input.setAttribute('aria-invalid','true');weeklyUpdate();return}const duplicate=duplicateWeeklySlot(r,slot,candidate);if(duplicate){input.setCustomValidity('같은 주에 동일한 발표자를 중복 지정할 수 없습니다.');input.setAttribute('aria-invalid','true');weeklyUpdate();return}input.setCustomValidity('');input.removeAttribute('aria-invalid');r[slot]=candidate;weeklyUpdate()});input.addEventListener('change',()=>{const candidate=resolveWeeklyName(input.value);if(!candidate){notify('현재 구성원 목록에 없는 이름이거나 이름이 중복됩니다. 목록에서 선택하세요. 기존 값으로 복원합니다.','error')}else if(duplicateWeeklySlot(r,slot,candidate)){notify('같은 주에 동일한 발표자를 중복 지정할 수 없습니다. 기존 값으로 복원합니다.','error')}else{r[slot]=candidate}input.value=weeklyName(r[slot]);input.setCustomValidity('');input.removeAttribute('aria-invalid');weeklyUpdate()});inputs.push(input);cell.append(input);tr.append(cell)}const statusCell=el('td'),status=el('select');status.setAttribute('aria-label',r.date+' 상태');for(const [v,label] of [['scheduled','정상'],['off','휴회']]){const o=el('option','',label);o.value=v;status.append(o)}status.value=r.status==='off'?'off':'scheduled';status.addEventListener('change',()=>setWeeklyStatus(r,status.value));statusCell.append(status);const removeCell=el('td'),remove=el('button','','삭제');remove.type='button';remove.className='danger';remove.addEventListener('click',()=>{if(r.status==='off'){if(!confirm('이 주의 휴회 일정을 삭제할까요? 이미 이월된 발표 순서는 변경하지 않습니다.'))return}else if(hasWeeklyPayload(r)&&!confirm('이 주의 발표조를 삭제할까요? 이후 순서는 변경하지 않습니다.'))return;weeklyDraft=weeklyDraft.filter(x=>x!==r);refreshWeeklyTerms();renderWeekly()});removeCell.append(remove);tr.append(statusCell,removeCell);body.append(tr)}weeklyUpdate()}
 function generateWeekly(){if(busy||!records)return;const from=$('weeklyFrom').value,to=$('weeklyTo').value;if(!validNewsDate(from)||!validNewsDate(to)||from.length!==10||to.length!==10||from>to){notify('시작일과 종료일을 확인하세요.','error');return}const first=new Date(from+'T00:00:00Z'),last=new Date(to+'T00:00:00Z');if(last-first>366*86400000){notify('한 번에 최대 1년 범위까지 생성할 수 있습니다.','error');return}const existing=new Set(weeklyDraft.map(r=>r.date));first.setUTCDate(first.getUTCDate()+(8-first.getUTCDay())%7);let n=0,lastTerm='';for(let day=first;day<=last;day.setUTCDate(day.getUTCDate()+7)){const date=dayISO(day);if(existing.has(date))continue;weeklyDraft.push(blankWeekly(date));lastTerm=termOf(date);n++}weeklyDraft.sort((a,b)=>a.date.localeCompare(b.date));refreshWeeklyTerms('');renderWeekly();notify(n?n+'주 일정 추가. 발표자를 지정한 뒤 저장하세요.':'추가할 월요일이 없습니다.',n?'success':'')}
-async function saveWeekly(){if(busy||module!=='seminars'||!weeklyChanged())return;if(weeklyDraft.some(r=>!monday(r.date))||new Set(weeklyDraft.map(r=>r.date)).size!==weeklyDraft.length){notify('월요일 날짜 및 중복 여부를 확인하세요.','error');return}const duplicated=weeklyDraft.find(duplicateWeeklyRow);if(duplicated){notify(duplicated.date+' · 한 주에 동일한 발표자를 중복 지정할 수 없습니다.','error');return}const invalid=weeklyDraft.find(unregisteredWeeklySlot);if(invalid){notify(invalid.date+' · 현재 구성원에 등록되지 않은 발표자를 수정하세요.','error');return}if($('weeklyRows').querySelector('[aria-invalid="true"]')){notify('발표자 입력값을 확인하세요.','error');return}if(!confirm('변경된 세미나 일정표를 공개 홈페이지에 반영할까요?'))return;const preferred=$('weeklyTerm').value;publishBegin();publishJob.writing=true;setBusy(true);let commit='';try{const latest=await readLatest();assertAdminWriteScope(latest);const next=latest.data;next.seminars=JSON.parse(JSON.stringify(weeklyDraft));commit=await commitData(next,latest,'Update weekly seminar schedule',null);install(await readLatest());setBusy(false);loadWeekly(preferred);notify('세미나 일정 저장 완료.','success',commit)}catch(e){notify(e.message,'error',commit)}finally{setBusy(false);weeklyUpdate()}}
+async function saveWeekly(preparation=null){const prep=preparation?.batch===true?preparation:null;const report=prep?(message,type)=>{if(type==='error')prep.error=message}:notify;if(busy||module!=='seminars'||!weeklyChanged())return;if(weeklyDraft.some(r=>!monday(r.date))||new Set(weeklyDraft.map(r=>r.date)).size!==weeklyDraft.length){report('월요일 날짜 및 중복 여부를 확인하세요.','error');return}const duplicated=weeklyDraft.find(duplicateWeeklyRow);if(duplicated){report(duplicated.date+' · 한 주에 동일한 발표자를 중복 지정할 수 없습니다.','error');return}const invalid=weeklyDraft.find(unregisteredWeeklySlot);if(invalid){report(invalid.date+' · 현재 구성원에 등록되지 않은 발표자를 수정하세요.','error');return}if($('weeklyRows').querySelector('[aria-invalid="true"]')){report('발표자 입력값을 확인하세요.','error');return}if(!prep&&!confirm('변경된 세미나 일정표를 공개 홈페이지에 반영할까요?'))return;const preferred=$('weeklyTerm').value;if(!prep){publishBegin();publishJob.writing=true;setBusy(true);}let commit='';try{const latest=prep?prep.latest:await readLatest();assertAdminWriteScope(latest);const next=latest.data;next.seminars=JSON.parse(JSON.stringify(weeklyDraft));if(prep){prep.result={data:latest.data,images:null};return;}commit=await commitData(next,latest,'Update weekly seminar schedule',null);install(await readLatest());setBusy(false);loadWeekly(preferred);report('세미나 일정 저장 완료.','success',commit)}catch(e){report(e.message,'error',commit)}finally{if(!prep)setBusy(false);weeklyUpdate()}}
 $('weeklyGenerate').addEventListener('click',generateWeekly);$('weeklyTerm').addEventListener('change',renderWeekly);$('weeklyReset').addEventListener('click',()=>{if(discardOK())loadWeekly($('weeklyTerm').value)});$('weeklySave').addEventListener('click',saveWeekly);
 
 const lectureCategories=[['undergraduate',1,'학부 · 1학기','Undergraduate · Semester 1'],['undergraduate',2,'학부 · 2학기','Undergraduate · Semester 2'],['graduate',1,'대학원 · 1학기','Graduate · Semester 1'],['graduate',2,'대학원 · 2학기','Graduate · Semester 2']];
@@ -1651,7 +1651,7 @@ function renderLectures(){const root=$('lectureGroups'),opened=captureAccordionS
  buttons.append(lectureButton('삭제',()=>{lectureDraft.splice(lectureDraft.indexOf(r),1);renderLectures()}));row.append(head);
  for(const [k,label,max] of [['code','과목코드 (선택)',60],['ko','강의명 (한글)',300],['en','강의명 (영문)',300]]){const lab=el('label','',label),input=el('input');input.type='text';input.maxLength=max;input.value=r[k];input.addEventListener('input',()=>{r[k]=input.value;lectureStatus()});lab.append(input);row.append(lab)}bindAdminReorder(row,group,i,()=>{let next=0;lectureDraft=lectureDraft.map(item=>item.level===level&&item.semester===semester?group[next++]:item);renderLectures()});box.append(row)});
  box.append(lectureButton('+ 강의 추가',()=>{lectureDraft.push({level,semester,code:'',ko:'',en:''});renderLectures()}));root.append(d)}restoreAccordionState(root,opened);lectureStatus();syncEditorLocation()}
-async function saveLectures(){if(busy||module!=='lectures'||!lectureChanged())return;const draft=lectureDraft.map(r=>({...r,ko:r.ko.trim(),en:r.en.trim(),code:r.code.trim()}));try{validateLectures(draft)}catch(e){notify(e.message,'error');return}if(!confirm('변경된 강의 정보를 공개 홈페이지에 반영할까요?'))return;publishBegin();publishJob.writing=true;setBusy(true);let commit='';try{const latest=await readLatest();assertAdminWriteScope(latest);latest.data.professor.lectures=draft;commit=await commitData(latest.data,latest,'Update annual lecture schedule',null);install(await readLatest());setBusy(false);loadLectures();notify('강의 정보 저장 완료.','success',commit)}catch(e){notify(commit?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',commit)}finally{setBusy(false);lectureStatus()}}
+async function saveLectures(preparation=null){const prep=preparation?.batch===true?preparation:null;const report=prep?(message,type)=>{if(type==='error')prep.error=message}:notify;if(busy||module!=='lectures'||!lectureChanged())return;const draft=lectureDraft.map(r=>({...r,ko:r.ko.trim(),en:r.en.trim(),code:r.code.trim()}));try{validateLectures(draft)}catch(e){report(e.message,'error');return}if(!prep&&!confirm('변경된 강의 정보를 공개 홈페이지에 반영할까요?'))return;if(!prep){publishBegin();publishJob.writing=true;setBusy(true);}let commit='';try{const latest=prep?prep.latest:await readLatest();assertAdminWriteScope(latest);latest.data.professor.lectures=draft;if(prep){prep.result={data:latest.data,images:null};return;}commit=await commitData(latest.data,latest,'Update annual lecture schedule',null);install(await readLatest());setBusy(false);loadLectures();report('강의 정보 저장 완료.','success',commit)}catch(e){report(commit?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',commit)}finally{if(!prep)setBusy(false);lectureStatus()}}
 $('lectureReset').addEventListener('click',()=>{if(!busy&&discardOK())loadLectures()});$('lectureSave').addEventListener('click',saveLectures);
 
 let sitePageDraft=null,sitePageBaseline=null,sitePageImages=new Map(),siteFieldCounter=0;
@@ -1884,7 +1884,7 @@ $('workspace').addEventListener('input',scheduleResearchLocation);
 $('workspace').addEventListener('focusin',scheduleResearchLocation);
 if(typeof window.ResizeObserver==='function'){try{const observer=new ResizeObserver(scheduleResearchLocation);for(const id of new Set(Object.values(editorLocationRoots)))observer.observe($(id))}catch{}}
 function addSiteFacility(){if(module!=='facilities'||busy||!sitePageDraft)return;const f=sitePageDraft,category=Number($('siteFacilityCategory').value||0),r={id:Math.max(0,...f.equipment.map(x=>x.id))+1,ko:'',en:'',spec:[],img:''};f.equipment.push(r);f.categories[category].ids.push(r.id);$('siteFacilityQuery').value='';$('siteFacilityCategory').value=String(category);renderSitePage(r)}
-async function saveSitePage(){if(busy||!isSitePage(module)||!sitePageChanged())return;const key=module,draft=JSON.parse(JSON.stringify(sitePageDraft)),frameworkLabels=key==='research'?draft._frameworkLabels:null;delete draft._frameworkLabels;if(key==='facilities')for(const r of draft.equipment)r.spec=r.spec.map(x=>x.trim()).filter(Boolean);const all={...records.professor.sitePages,[key]:draft};try{validateSitePages(all);if(frameworkLabels)for(const v of Object.values(frameworkLabels))for(const lang of ['ko','en']){v[lang]=String(v[lang]||'').trim();if(!plainInline(v[lang]).trim()||plainInline(v[lang]).length>240)throw Error('연구 체계의 한영 문구를 확인하세요. (1~240자)')}}catch(e){notify(e.message,'error');return}if(!confirm('변경 내용을 공개 홈페이지에 반영할까요?'))return;const used=new Set(key==='research'?[...draft.fields,...(draft.leader?.fields||[])].flatMap(r=>[r.img,r.overviewImg]):key==='facilities'?draft.equipment.map(r=>r.img):key==='introduction'?[draft.banner?.img]:[]);const images=[...sitePageImages.values()].filter(img=>used.has(img.path));publishBegin();publishJob.writing=true;setBusy(true);let commit='';try{const latest=await readLatest();assertAdminWriteScope(latest);latest.data.professor.sitePages[key]=draft;if(frameworkLabels){const original=JSON.parse(sitePageBaseline)._frameworkLabels||{};latest.data.professor.siteLabels={...latest.data.professor.siteLabels};for(const [k,v] of Object.entries(frameworkLabels))if(JSON.stringify(v)!==JSON.stringify(original[k]))latest.data.professor.siteLabels[k]=v}commit=await commitData(latest.data,latest,'Update '+key+' page content',images);install(await readLatest());setBusy(false);loadSitePage();notify('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',commit)}catch(e){const message=commit?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message;notify(message,'error',commit)}finally{setBusy(false);sitePageStatus()}}
+async function saveSitePage(preparation=null){const prep=preparation?.batch===true?preparation:null;const report=prep?(message,type)=>{if(type==='error')prep.error=message}:notify;if(busy||!isSitePage(module)||!sitePageChanged())return;const key=module,draft=JSON.parse(JSON.stringify(sitePageDraft)),frameworkLabels=key==='research'?draft._frameworkLabels:null;delete draft._frameworkLabels;if(key==='facilities')for(const r of draft.equipment)r.spec=r.spec.map(x=>x.trim()).filter(Boolean);const all={...records.professor.sitePages,[key]:draft};try{validateSitePages(all);if(frameworkLabels)for(const v of Object.values(frameworkLabels))for(const lang of ['ko','en']){v[lang]=String(v[lang]||'').trim();if(!plainInline(v[lang]).trim()||plainInline(v[lang]).length>240)throw Error('연구 체계의 한영 문구를 확인하세요. (1~240자)')}}catch(e){report(e.message,'error');return}if(!prep&&!confirm('변경 내용을 공개 홈페이지에 반영할까요?'))return;const used=new Set(key==='research'?[...draft.fields,...(draft.leader?.fields||[])].flatMap(r=>[r.img,r.overviewImg]):key==='facilities'?draft.equipment.map(r=>r.img):key==='introduction'?[draft.banner?.img]:[]);const images=[...sitePageImages.values()].filter(img=>used.has(img.path));if(!prep){publishBegin();publishJob.writing=true;setBusy(true);}let commit='';try{const latest=prep?prep.latest:await readLatest();assertAdminWriteScope(latest);latest.data.professor.sitePages[key]=draft;if(frameworkLabels){const original=JSON.parse(sitePageBaseline)._frameworkLabels||{};latest.data.professor.siteLabels={...latest.data.professor.siteLabels};for(const [k,v] of Object.entries(frameworkLabels))if(JSON.stringify(v)!==JSON.stringify(original[k]))latest.data.professor.siteLabels[k]=v}if(prep){prep.result={data:latest.data,images:images};return;}commit=await commitData(latest.data,latest,'Update '+key+' page content',images);install(await readLatest());setBusy(false);loadSitePage();report('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',commit)}catch(e){const message=commit?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message;report(message,'error',commit)}finally{if(!prep)setBusy(false);sitePageStatus()}}
 $('siteFacilityQuery').addEventListener('input',()=>renderSitePage());$('siteFacilityCategory').addEventListener('change',()=>renderSitePage());$('siteFacilityAdd').addEventListener('click',addSiteFacility);$('sitePageReset').addEventListener('click',()=>{if(!busy&&discardOK())loadSitePage()});$('sitePageSave').addEventListener('click',saveSitePage);
 
 
@@ -2266,8 +2266,8 @@ $('systemScan').addEventListener('click',scanMaintenance);
 function boardValues(){const v=Object.fromEntries(Object.entries(boardFields).map(([k,id])=>[k,$(id).value.trim()]));if(module==='gallery'){delete v.time;delete v.speaker;delete v.affiliation;delete v.venue;v.images=boardPhotos.map(p=>p.path)}return v}
 function boardChanged(){return boardBaseline!==null&&(JSON.stringify(boardValues())!==boardBaseline||boardPhotos.some(p=>p.data))}
 function clearBoard(){boardSelected=null;boardBaseline=null;boardPhotos=[];$('boardPhotos').value='';$('boardEditor').hidden=true;$('boardEmpty').hidden=false;$('boardPhotoList').replaceChildren()}
-function renderBoardList(){if(!records||!isBoard(module))return;const missing=module==='gallery'?records.gallery.filter(r=>String(r.id).startsWith('legacy-')&&r.images?.length&&!safeCover(r.thumbnail)).length:0;$('galleryThumbWrap').hidden=missing===0;$('galleryThumbs').disabled=!missing;$('galleryThumbProgress').textContent='썸네일 미생성 기존 앨범: '+missing+'개';const q=normalize($('boardSearch').value);const all=records[module].slice().sort((a,b)=>b.date.localeCompare(a.date)||String(a.id).localeCompare(String(b.id)));const filtered=all.filter(r=>normalize(JSON.stringify(r)).includes(q));$('stats').textContent='전체 '+all.length+'건';$('boardCount').textContent=filtered.length+'건';const frag=document.createDocumentFragment();for(const r of filtered){const btn=el('button','paper-row'+(boardSelected===r.id?' selected':''));btn.type='button';btn.append(el('span','muted',r.date+(r.time?' · '+r.time:'')),el('span','name',r.titleKo||r.titleEn),el('span','muted',module==='gallery'?(r.images||[]).length+'장':[r.speaker,r.venue].filter(Boolean).join(' · ')));btn.addEventListener('click',()=>boardChoose(r.id));frag.append(btn)}$('boardList').replaceChildren(frag)}
-function boardChoose(id,force=false){if(busy||!isBoard(module)||(!force&&!discardOK()))return;clearBoard();if(id===null){renderBoardList();return}const r=records[module].find(x=>x.id===id);if(id!=='new'&&!r){renderBoardList();return}boardSelected=id;for(const [k,input] of Object.entries(boardFields))$(input).value=r?.[k]|| (k==='date'?todaySeoul():'');boardPhotos=module==='gallery'?(r?.images||[]).filter(safeCover).map(path=>({path})):[];$('boardTimeField').hidden=module==='gallery';$('boardSeminarFields').hidden=module==='gallery';$('boardGalleryFields').hidden=module!=='gallery';$('boardHeading').textContent=(id==='new'?'신규 ':'')+(module==='gallery'?'앨범 편집':'세미나 편집');$('boardEditor').hidden=false;$('boardEmpty').hidden=true;$('boardDelete').disabled=id==='new';boardBaseline=JSON.stringify(boardValues());renderBoardPhotos();renderBoardList();updateBoard()}
+function renderBoardList(){if(!records||!isBoard(module))return;const missing=module==='gallery'?records.gallery.filter(r=>String(r.id).startsWith('legacy-')&&r.images?.length&&!safeCover(r.thumbnail)).length:0;$('galleryThumbWrap').hidden=missing===0;$('galleryThumbs').disabled=!missing;$('galleryThumbProgress').textContent='썸네일 미생성 기존 앨범: '+missing+'개';const q=normalize($('boardSearch').value);const all=records[module].slice().sort((a,b)=>b.date.localeCompare(a.date)||String(a.id).localeCompare(String(b.id)));const filtered=all.filter(r=>normalize(JSON.stringify(r)).includes(q));$('stats').textContent='전체 '+all.length+'건';$('boardCount').textContent=filtered.length+'건';const frag=document.createDocumentFragment();for(const r of filtered){const btn=el('button','paper-row'+(boardSelected===r.id?' selected':''));btn.type='button';btn.append(el('span','muted',r.date+(r.time?' · '+r.time:'')),el('span','name',r.titleKo||r.titleEn),el('span','muted',module==='gallery'?(r.images||[]).length+'장':[r.speaker,r.venue].filter(Boolean).join(' · ')));btn.dataset.draftKey=recordKey(module,r.id);btn.addEventListener('click',()=>boardChoose(r.id));frag.append(btn)}appendNewDraftRows(frag,module);$('boardList').replaceChildren(frag)}
+function boardChoose(id,force=false){if(busy||!isBoard(module)||(!force&&!beginRecordSelection(id==='new'||id===null?'':recordKey(module,id))))return;activeRecordDraftKey=id===null?'':id==='new'?module+':new:'+crypto.randomUUID():recordKey(module,id);clearBoard();if(id===null){renderBoardList();return}const r=records[module].find(x=>x.id===id);if(id!=='new'&&!r){renderBoardList();return}boardSelected=id;for(const [k,input] of Object.entries(boardFields))$(input).value=r?.[k]|| (k==='date'?todaySeoul():'');boardPhotos=module==='gallery'?(r?.images||[]).filter(safeCover).map(path=>({path})):[];$('boardTimeField').hidden=module==='gallery';$('boardSeminarFields').hidden=module==='gallery';$('boardGalleryFields').hidden=module!=='gallery';$('boardHeading').textContent=(id==='new'?'신규 ':'')+(module==='gallery'?'앨범 편집':'세미나 편집');$('boardEditor').hidden=false;$('boardEmpty').hidden=true;$('boardDelete').disabled=id==='new';boardBaseline=JSON.stringify(boardValues());renderBoardPhotos();renderBoardList();updateBoard()}
 function updateBoard(){if(boardSelected===null)return;$('boardDirty').textContent=boardChanged()?'저장되지 않은 변경사항':'';$('boardSave').disabled=busy||(boardSelected!=='new'&&!boardChanged())}
 function renderBoardPhotos(){const frag=document.createDocumentFragment();boardPhotos.forEach((p,i)=>{const box=el('div','board-photo'),im=el('img');im.src=p.data||previewAsset(p.path);im.alt='사진 '+(i+1);const buttons=el('div','row');for(const [label,action,disabled] of [['←',()=>{[boardPhotos[i-1],boardPhotos[i]]=[boardPhotos[i],boardPhotos[i-1]]},i===0],['→',()=>{[boardPhotos[i+1],boardPhotos[i]]=[boardPhotos[i],boardPhotos[i+1]]},i===boardPhotos.length-1],['삭제',()=>boardPhotos.splice(i,1),false]]){const b=el('button','',label);b.type='button';b.disabled=disabled;b.setAttribute('aria-label',label==='←'?'앞으로 이동':label==='→'?'뒤로 이동':'사진 삭제');b.addEventListener('click',()=>{if(busy)return;action();renderBoardPhotos();updateBoard()});buttons.append(b)}box.append(im,el('small','',(i===0?'대표 사진':'사진 '+(i+1))+(p.data?' · '+Math.ceil(imageByteLength(p.data)/1000)+'KB':'')),buttons);bindAdminReorder(box,boardPhotos,i,()=>{renderBoardPhotos();updateBoard()},{grid:true});frag.append(box)});$('boardPhotoList').replaceChildren(frag)}
 function imageByteLength(data){const b=data.split(',')[1]||'';return Math.floor(b.length*3/4)-(b.endsWith('==')?2:b.endsWith('=')?1:0)}
@@ -2284,10 +2284,10 @@ async function makeGalleryThumb(path,dataUrl=''){
  const bmp=await createImageBitmap(blob);try{const scale=Math.min(1,480/Math.max(bmp.width,bmp.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bmp,0,0,canvas.width,canvas.height);let data=canvas.toDataURL('image/webp',.8),ext='webp';if(!data.startsWith('data:image/webp;base64,')){data=canvas.toDataURL('image/jpeg',.8);ext='jpg'}return {path:'covers/thumb-'+path.split('/').pop().replace(/\.[^.]+$/,'')+'.'+ext,data}}finally{bmp.close()}
 }
 async function backfillGalleryThumbs(){
- if(busy||module!=='gallery'||!records||!discardOK())return;const count=records.gallery.filter(r=>String(r.id).startsWith('legacy-')&&r.images?.length&&!safeCover(r.thumbnail)).length;if(!count||!confirm('기존 '+count+'개 앨범의 목록용 썸네일을 생성할까요? 원본 사진은 변경하지 않습니다.'))return;setBusy(true);let commit='';const progress=$('galleryThumbProgress');try{const latest=await readLatest();if(latest.sha!==sourceSha)throw Error('최신 데이터를 다시 불러오세요.');const next=latest.data,rows=next.gallery.filter(r=>String(r.id).startsWith('legacy-')&&r.images?.length&&!safeCover(r.thumbnail)),images=[];let i=0;for(const r of rows){progress.textContent='썸네일 생성 '+(++i)+' / '+rows.length;const thumb=await makeGalleryThumb(r.images[0]);r.thumbnail=thumb.path;images.push(thumb)}progress.textContent='GitHub에 썸네일 저장 중…';commit=await commitData(next,latest,'Generate '+images.length+' gallery thumbnails',images);install(await readLatest());setBusy(false);boardChoose(null,true);notify('썸네일 '+images.length+'개 생성 완료.','success',commit)}catch(e){notify(e.message,'error',commit);progress.textContent=e.message}finally{setBusy(false);updateBoard()}}
+ if(busy||module!=='gallery'||!records)return;if(parkedAdminDrafts.size){notify('다른 메뉴의 변경사항을 먼저 저장하거나 취소하세요.','error');return}if(!discardOK())return;const count=records.gallery.filter(r=>String(r.id).startsWith('legacy-')&&r.images?.length&&!safeCover(r.thumbnail)).length;if(!count||!confirm('기존 '+count+'개 앨범의 목록용 썸네일을 생성할까요? 원본 사진은 변경하지 않습니다.'))return;setBusy(true);let commit='';const progress=$('galleryThumbProgress');try{const latest=await readLatest();if(latest.sha!==sourceSha)throw Error('최신 데이터를 다시 불러오세요.');const next=latest.data,rows=next.gallery.filter(r=>String(r.id).startsWith('legacy-')&&r.images?.length&&!safeCover(r.thumbnail)),images=[];let i=0;for(const r of rows){progress.textContent='썸네일 생성 '+(++i)+' / '+rows.length;const thumb=await makeGalleryThumb(r.images[0]);r.thumbnail=thumb.path;images.push(thumb)}progress.textContent='GitHub에 썸네일 저장 중…';commit=await commitData(next,latest,'Generate '+images.length+' gallery thumbnails',images);install(await readLatest());setBusy(false);boardChoose(null,true);notify('썸네일 '+images.length+'개 생성 완료.','success',commit)}catch(e){notify(e.message,'error',commit);progress.textContent=e.message}finally{setBusy(false);updateBoard()}}
 $('galleryThumbs').addEventListener('click',backfillGalleryThumbs);
 
-async function saveBoard(remove=false){if(busy||!isBoard(module)||boardSelected===null)return;const kind=module,id=boardSelected,v=boardValues(),fresh=id==='new';if(remove&&fresh)return;if(!remove&&(!validNewsDate(v.date)||v.date.length!==10||(!v.titleKo&&!v.titleEn)||(kind==='gallery'&&!v.images.length))){notify('정확한 날짜와 한글 또는 영문 제목을 입력하세요. 갤러리는 사진이 한 장 이상 필요합니다.','error');return}if(!confirm(remove?'선택한 항목을 공개 홈페이지에서 삭제할까요?':'공개 홈페이지에 반영할까요?'))return;publishBegin();publishJob.writing=true;setBusy(true);notify('GitHub에 저장 중…');let committed='';try{const latest=await readLatest();assertAdminWriteScope(latest);const next=latest.data,key=fresh?crypto.randomUUID():id,uploads=remove?[]:boardPhotos.filter(p=>p.data);if(remove)next[kind]=next[kind].filter(r=>r.id!==id);else{const entry={id:key,...v};if(kind==='gallery'){const old=next.gallery.find(r=>r.id===id),first=boardPhotos[0];if(first&&(!old||old.images?.[0]!==first.path||!safeCover(old.thumbnail))){const thumb=await makeGalleryThumb(first.path,first.data||'');entry.thumbnail=thumb.path;uploads.push(thumb)}}if(fresh)next[kind].unshift(entry);else{const i=next[kind].findIndex(r=>r.id===id);if(i<0)throw Error('항목이 존재하지 않습니다.');next[kind][i]={...next[kind][i],...entry}}}committed=await commitData(next,latest,(remove?'Delete':fresh?'Add':'Update')+' '+kind+' entry',uploads);install(await readLatest());setBusy(false);boardChoose(remove?null:key,true);notify('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){notify(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{setBusy(false);updateBoard()}}
+async function saveBoard(remove=false,preparation=null){const prep=preparation?.batch===true?preparation:null;const report=prep?(message,type)=>{if(type==='error')prep.error=message}:notify;if(remove&&!prep&&parkedAdminDrafts.size){notify('다른 메뉴에 작성 중인 변경사항을 먼저 저장 또는 취소한 뒤 삭제하세요.','error');return;}if(busy||!isBoard(module)||boardSelected===null)return;const kind=module,id=boardSelected,v=boardValues(),fresh=id==='new';if(remove&&fresh)return;if(!remove&&(!validNewsDate(v.date)||v.date.length!==10||(!v.titleKo&&!v.titleEn)||(kind==='gallery'&&!v.images.length))){report('정확한 날짜와 한글 또는 영문 제목을 입력하세요. 갤러리는 사진이 한 장 이상 필요합니다.','error');return}if(!prep&&!confirm(remove?'선택한 항목을 공개 홈페이지에서 삭제할까요?':'공개 홈페이지에 반영할까요?'))return;if(!prep){publishBegin();publishJob.writing=true;setBusy(true);}report('GitHub에 저장 중…');let committed='';try{const latest=prep?prep.latest:await readLatest();assertAdminWriteScope(latest);const next=latest.data,key=fresh?crypto.randomUUID():id,uploads=remove?[]:boardPhotos.filter(p=>p.data);if(remove)next[kind]=next[kind].filter(r=>r.id!==id);else{const entry={id:key,...v};if(kind==='gallery'){const old=next.gallery.find(r=>r.id===id),first=boardPhotos[0];if(first&&(!old||old.images?.[0]!==first.path||!safeCover(old.thumbnail))){const thumb=await makeGalleryThumb(first.path,first.data||'');entry.thumbnail=thumb.path;uploads.push(thumb)}}if(fresh)next[kind].unshift(entry);else{const i=next[kind].findIndex(r=>r.id===id);if(i<0)throw Error('항목이 존재하지 않습니다.');next[kind][i]={...next[kind][i],...entry}}}if(prep){prep.result={data:latest.data,images:uploads};return;}committed=await commitData(next,latest,(remove?'Delete':fresh?'Add':'Update')+' '+kind+' entry',uploads);install(await readLatest());setBusy(false);boardChoose(remove?null:key,true);report('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){report(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{if(!prep)setBusy(false);updateBoard()}}
 
 
 
@@ -2529,7 +2529,7 @@ function renderHome(){
  });
  restoreAccordionState(root,opened);homeStatus();syncEditorLocation()
 }
-async function saveHome(){
+async function saveHome(preparation=null){const prep=preparation?.batch===true?preparation:null;const report=prep?(message,type)=>{if(type==='error')prep.error=message}:notify;
  if(busy||module!=='home'||!homeChanged())return;
  const draft=JSON.parse(JSON.stringify(homeDraft));
  try{
@@ -2545,20 +2545,20 @@ async function saveHome(){
   if(Array.isArray(draft.featured))for(const r of draft.featured){if(!homePapers().some(p=>p.num===r.num))throw Error('대표 연구의 원본 논문을 다시 선택하세요.');if(!safeCover(r.image)||!r.image.startsWith('covers/research-admin-'))throw Error('선택한 대표 연구마다 메인 전용 이미지를 업로드하세요.');for(const k of ['titleEn','titleKo','noteEn','noteKo'])r[k]=r[k].trim();r.show=homeFeatureVisibility(r.show)}
   for(const [key,source,id] of [['news',homeNews(),homeNewsKey],['recent',homePapers(),p=>p.num]]){const c=draft[key];if(['manual','pinned'].includes(c.mode)&&c.ids.some(v=>!source.some(r=>String(id(r))===v)))throw Error('삭제되거나 상태가 변경된 '+(key==='news'?'소식':'논문')+' 선택을 제거하세요.');if(c.mode==='pinned'&&c.ids.length>c.count)throw Error('고정 소식 수가 표시 개수보다 많습니다.')}
   if(draft.gallery.photos.length>10||new Set(draft.gallery.photos.map(r=>r.image)).size!==draft.gallery.photos.length)throw Error('슬라이드 사진은 중복 없이 최대 10장 선택하세요.');for(const r of draft.gallery.photos){const album=homeAlbums().find(a=>String(a.id)===String(r.albumId));if(!album||!safeCover(r.image)||!album.images.includes(r.image))throw Error('삭제된 갤러리 사진을 제거하거나 다시 선택하세요.')}
- }catch(e){notify(e.message,'error');return}
- if(!confirm('메인 페이지 및 공통 로고 설정을 공개 홈페이지에 반영할까요?'))return;
+ }catch(e){report(e.message,'error');return}
+ if(!prep&&!confirm('메인 페이지 및 공통 로고 설정을 공개 홈페이지에 반영할까요?'))return;
  const used=new Set([draft.hero.image,...(draft.featured||[]).map(r=>r.image),...Object.values(draft.logos).map(r=>r.img)]),images=[...homeImages.values()].filter(x=>used.has(x.path));
- let commit='';publishBegin();publishJob.writing=true;setBusy(true);
+ let commit='';if(!prep){publishBegin();publishJob.writing=true;setBusy(true);}
  try{
-  const latest=await readLatest();assertAdminWriteScope(latest);
+  const latest=prep?prep.latest:await readLatest();assertAdminWriteScope(latest);
   const sectionLabels=draft.sectionLabels;delete draft.sectionLabels;
   const original=JSON.parse(homeBaseline).sectionLabels||{};
   latest.data.professor.siteLabels={...latest.data.professor.siteLabels};
   for(const [key,v] of Object.entries(sectionLabels||{}))if(JSON.stringify(v)!==JSON.stringify(original[key]))latest.data.professor.siteLabels[key]=v;
   latest.data.professor.homepage=draft;
-  commit=await commitData(latest.data,latest,'Update homepage display settings',images);
-  install(await readLatest());setBusy(false);loadHome();notify('메인 페이지 저장 완료.','success',commit)
- }catch(e){const msg=commit?'커밋은 생성됐지만 재조회하지 못했습니다. '+e.message:e.message;notify(msg,'error',commit)}finally{setBusy(false);homeStatus()}
+  if(prep){prep.result={data:latest.data,images:images};return;}commit=await commitData(latest.data,latest,'Update homepage display settings',images);
+  install(await readLatest());setBusy(false);loadHome();report('메인 페이지 저장 완료.','success',commit)
+ }catch(e){const msg=commit?'커밋은 생성됐지만 재조회하지 못했습니다. '+e.message:e.message;report(msg,'error',commit)}finally{if(!prep)setBusy(false);homeStatus()}
 }
 $('homeReset').addEventListener('click',()=>{if(!busy&&discardOK())loadHome()});
 $('homeSave').addEventListener('click',saveHome);
@@ -2626,12 +2626,12 @@ function renderLabels(){
  }
  restoreAccordionState(root,opened);labelsStatus();syncEditorLocation();
 }
-async function saveLabels(){
+async function saveLabels(preparation=null){const prep=preparation?.batch===true?preparation:null;const report=prep?(message,type)=>{if(type==='error')prep.error=message}:notify;
  if(busy||module!=='labels'||!labelsChanged())return;
- try{for(const rows of labelRows().values())for(const row of rows)for(const key of [row.enKey,row.koKey]){const v=String(row.obj[key]||'').trim();if(!plainInline(v).trim()||plainInline(v).length>240)throw Error(row.name+'의 한영 제목을 확인하세요. (1~240자)');row.obj[key]=v}validateSitePages(labelsDraft.sitePages)}catch(e){notify(e.message,'error');return}
- if(!confirm('메뉴와 페이지 제목을 공개 홈페이지에 반영할까요?'))return;
- const draft=JSON.parse(JSON.stringify(labelsDraft));let commit='';publishBegin();publishJob.writing=true;setBusy(true);notify('GitHub에 저장 중…');
- try{const latest=await readLatest();assertAdminWriteScope(latest);draft.homepage=latest.data.professor.homepage;draft.siteLabels={...draft.siteLabels};for(const [group,key] of siteLabelCatalog)if(group==='메인 페이지'){const v=latest.data.professor.siteLabels?.[key];if(v===undefined)delete draft.siteLabels[key];else draft.siteLabels[key]=v}draft.sitePages={...draft.sitePages,research:latest.data.professor.sitePages.research};for(const [key] of researchContentLabelCatalog){const v=latest.data.professor.siteLabels?.[key];if(v===undefined)delete draft.siteLabels[key];else draft.siteLabels[key]=v}latest.data.professor=draft;commit=await commitData(latest.data,latest,'Update bilingual navigation and page headings',null);install(await readLatest());setBusy(false);loadLabels();notify('제목 저장 완료. GitHub Pages 배포 후 반영됩니다.','success',commit)}catch(e){notify(commit?'커밋은 생성됐지만 재조회하지 못했습니다. '+e.message:e.message,'error',commit)}finally{setBusy(false);labelsStatus()}
+ try{for(const rows of labelRows().values())for(const row of rows)for(const key of [row.enKey,row.koKey]){const v=String(row.obj[key]||'').trim();if(!plainInline(v).trim()||plainInline(v).length>240)throw Error(row.name+'의 한영 제목을 확인하세요. (1~240자)');row.obj[key]=v}validateSitePages(labelsDraft.sitePages)}catch(e){report(e.message,'error');return}
+ if(!prep&&!confirm('메뉴와 페이지 제목을 공개 홈페이지에 반영할까요?'))return;
+ const draft=JSON.parse(JSON.stringify(labelsDraft));let commit='';if(!prep){publishBegin();publishJob.writing=true;setBusy(true);}report('GitHub에 저장 중…');
+ try{const latest=prep?prep.latest:await readLatest();assertAdminWriteScope(latest);draft.homepage=latest.data.professor.homepage;draft.siteLabels={...draft.siteLabels};for(const [group,key] of siteLabelCatalog)if(group==='메인 페이지'){const v=latest.data.professor.siteLabels?.[key];if(v===undefined)delete draft.siteLabels[key];else draft.siteLabels[key]=v}draft.sitePages={...draft.sitePages,research:latest.data.professor.sitePages.research};for(const [key] of researchContentLabelCatalog){const v=latest.data.professor.siteLabels?.[key];if(v===undefined)delete draft.siteLabels[key];else draft.siteLabels[key]=v}latest.data.professor=draft;if(prep){prep.result={data:latest.data,images:null};return;}commit=await commitData(latest.data,latest,'Update bilingual navigation and page headings',null);install(await readLatest());setBusy(false);loadLabels();report('제목 저장 완료. GitHub Pages 배포 후 반영됩니다.','success',commit)}catch(e){report(commit?'커밋은 생성됐지만 재조회하지 못했습니다. '+e.message:e.message,'error',commit)}finally{if(!prep)setBusy(false);labelsStatus()}
 }
 $('labelsReset').addEventListener('click',()=>{if(!busy&&discardOK())loadLabels()});
 $('labelsSave').addEventListener('click',saveLabels);
@@ -2662,7 +2662,7 @@ $('equalContribution').addEventListener('click',()=>{
  authors.focus();
  authors.setRangeText('†',position,position,'end');
  markDoiManual('authors');
-});$('doiAuto').addEventListener('change',updatePreview);for(const k of doiSyncFields)$('doi-lock-'+k).addEventListener('change',updatePreview);window.addEventListener('beforeunload',e=>{if(!$('workspace').hidden&&(changed()||busyProtect)){e.preventDefault();e.returnValue=''}});
+});$('doiAuto').addEventListener('change',updatePreview);for(const k of doiSyncFields)$('doi-lock-'+k).addEventListener('change',updatePreview);window.addEventListener('beforeunload',e=>{if(!$('workspace').hidden&&(changed()||parkedAdminDrafts.size||busyProtect||batchRunning)){e.preventDefault();e.returnValue=''}});
 function showAuthState(state,detail=''){
  const progress=$('authProgress'),loginActions=$('authLoginActions');
  const labels={
@@ -2858,14 +2858,20 @@ function refreshAdminUX(){
  syncEditorLocation();refreshPublicLink();
  const bar=$('adminSaveBar'),save=$(adminSaveIds[module]);
  let dirty=false;try{dirty=!!save&&changed()}catch{}
- const visible=!$('workspace').hidden&&dirty;
+ const count=parkedAdminDrafts.size+(dirty&&!parkedAdminDrafts.has(currentDraftKey())?1:0);
+ const menus=new Set([...parkedAdminDrafts.values()].map(d=>d.module));if(dirty)menus.add(module);
+ for(const n of $('workspace').querySelectorAll('[data-draft-key]'))n.classList.toggle('admin-has-draft',parkedAdminDrafts.has(n.dataset.draftKey)||(dirty&&n.dataset.draftKey===currentDraftKey()));
+ const visible=!$('workspace').hidden&&count>0;
+ for(const button of $('workspace').querySelectorAll('[data-module]'))button.classList.toggle('admin-has-draft',menus.has(button.dataset.module));
+ $('adminBatchOpen').hidden=count<2&&!parkedAdminDrafts.size;
+ $('adminBatchOpen').disabled=busy||batchRunning;
  bar.hidden=!visible;document.body.classList.toggle('admin-saving-bar',visible);
  refreshFloatingNavigation();
- if(!visible){$('adminSaveMessage').textContent='';return}
+ if(!visible){$('adminSaveMessage').textContent='';if(!batchRunning&&!busy&&(lastDraftJSON||queuedDraftJSON))clearActiveAdminDraft();return}
  scheduleAdminDraft();
- $('adminSaveState').textContent=busy?'작업 진행 중…':'저장되지 않은 변경사항';
+ $('adminSaveState').textContent=busy||batchRunning?'작업 진행 중…':menus.size+'개 메뉴 · '+count+'개 항목 · 저장되지 않은 변경사항';
  $('adminSaveContext').textContent=moduleNames[module]+(adminDraftStatus?' · '+adminDraftStatus:'');
- $('adminSaveNow').disabled=busy||save.disabled||adminRecoveryAuthBlocked;$('adminSaveCancel').disabled=busy;$('adminReviewNow').disabled=busy;$('adminRenderPreview').disabled=$('adminRenderPreviewMobile').disabled=busy||workerVersion<13||adminRecoveryAuthBlocked;
+ $('adminSaveNow').disabled=busy||batchRunning||(!dirty&&!parkedAdminDrafts.size)||adminRecoveryAuthBlocked;$('adminSaveCancel').disabled=busy||batchRunning||!dirty;$('adminReviewNow').disabled=busy||batchRunning||!dirty;$('adminRenderPreview').disabled=$('adminRenderPreviewMobile').disabled=busy||batchRunning||(!dirty&&!parkedAdminDrafts.size)||['dashboard','system'].includes(module)||workerVersion<13||adminRecoveryAuthBlocked;
 }
 function markAdminField(node,message){
  if(!node)return false;
@@ -3057,10 +3063,41 @@ function renderAdminReview(issues){
  $('adminReviewContinue').hidden=!!errors.length;$('adminReviewContinue').disabled=busy||!!$(adminSaveIds[module])?.disabled||adminRecoveryAuthBlocked;
  if(!dialog.open)dialog.showModal();
 }
+// Keep blocking errors visible without a modal that prevents editing.
+// Resolve the location again after a menu change because its form is rebuilt.
+function describeSaveIssue(issue,owner=module){
+ return {module:owner,key:currentDraftKey(),level:issue.level,message:issue.message,context:issue.context||'',fieldId:issue.node?.id||''};
+}
+function hideSaveErrors(){$('adminSaveErrors').hidden=true;$('adminSaveErrorsList').replaceChildren()}
+function jumpToSaveIssue(issue){
+ if(busy||batchRunning)return;
+ if(issue.key&&issue.key!==currentDraftKey()&&parkedAdminDrafts.has(issue.key)){if(!selectParkedRecord(issue.key))return}else if(issue.module&&issue.module!==module){setModule(issue.module);if(module!==issue.module)return}
+ const same=collectAdminReview().find(x=>x.level==='error'&&x.message===issue.message&&(x.context||'')===issue.context);
+ const node=same?.node||(issue.fieldId?$(issue.fieldId):null);
+ if(node?.isConnected&&!((inlineEditors.get(node)?.editor||node).closest('[hidden]'))){goToReviewIssue({...issue,node});return}
+ if(issue.module){$('moduleHeading').scrollIntoView({block:'start'});return}
+}
+function showSaveErrors(issues){
+ const errors=issues.filter(x=>x.level==='error');
+ if(!errors.length)return;
+ if($('adminReviewDialog').open)$('adminReviewDialog').close();
+ if($('adminBatchDialog').open)$('adminBatchDialog').close();
+ const list=$('adminSaveErrorsList');list.replaceChildren();
+ $('adminSaveErrorsTitle').textContent='저장 불가 · '+errors.length+'건';
+ for(const issue of errors){
+  const li=el('li'),b=el('button','',(issue.module?moduleNames[issue.module]+' · ':'')+(issue.key&&parkedAdminDrafts.has(issue.key)?draftTitle(parkedAdminDrafts.get(issue.key))+' · ':'')+issue.message+(issue.context?' · '+issue.context:''));
+  b.type='button';b.addEventListener('click',()=>jumpToSaveIssue(issue));li.append(b);list.append(li);
+ }
+ $('adminSaveErrors').hidden=false;
+ const first=errors.find(x=>x.module);if(first)jumpToSaveIssue(first);
+}
+$('adminSaveErrorsClose').addEventListener('click',hideSaveErrors);
 function preflightAdmin(){
  clearAdminFieldError();
  const issues=collectAdminReview();
- if(issues.some(x=>x.level==='error')||(!reviewApproved&&issues.some(x=>x.level==='warning'))){renderAdminReview(issues);return false}
+ if(issues.some(x=>x.level==='error')){showSaveErrors(issues.map(x=>describeSaveIssue(x)));return false}
+ hideSaveErrors();
+ if(!reviewApproved&&issues.some(x=>x.level==='warning')){renderAdminReview(issues);return false}
  return true;
 }
 $('adminReviewNow').addEventListener('click',()=>{if(!busy)renderAdminReview(collectAdminReview())});
@@ -3068,15 +3105,15 @@ $('adminReviewClose').addEventListener('click',()=>$('adminReviewDialog').close(
 $('adminReviewRecheck').addEventListener('click',()=>renderAdminReview(collectAdminReview()));
 $('adminReviewContinue').addEventListener('click',()=>{
  if(busy)return;const save=$(adminSaveIds[module]);if(!save||save.disabled||adminRecoveryAuthBlocked){$('adminReviewDialog').close();return}
- const issues=collectAdminReview();if(issues.some(x=>x.level==='error')){renderAdminReview(issues);return}
+ const issues=collectAdminReview();if(issues.some(x=>x.level==='error')){showSaveErrors(issues.map(x=>describeSaveIssue(x)));return}
  $('adminReviewDialog').close();reviewApproved=true;try{save.click()}finally{reviewApproved=false}
 });
 $('adminDashboardButton').addEventListener('click',()=>setModule('dashboard'));
 $('archiveKind').addEventListener('change',updateAdminContext);
 $('extraFilter').addEventListener('change',updateAdminContext);
-$('adminSaveNow').addEventListener('click',()=>{const b=$(adminSaveIds[module]);if(b&&!busy&&!b.disabled&&!adminRecoveryAuthBlocked)b.click()});
+$('adminSaveNow').addEventListener('click',()=>{const b=$(adminSaveIds[module]);if(busy||batchRunning||adminRecoveryAuthBlocked)return;if(parkedAdminDrafts.size){openBatchDialog();return}if(!b)return;if(b.disabled){preflightAdmin();return}b.click()});
 $('adminSaveCancel').addEventListener('click',()=>{if(busy)return;const b=$(adminResetIds[module]);if(b)b.click();else if(module==='archive'&&discardOK())chooseArchive(archiveId);scheduleAdminUX()});
-for(const id of new Set(Object.values(adminSaveIds)))$(id).addEventListener('click',e=>{if(adminRecoveryAuthBlocked){showAdminRecovery(adminRecoveryKind==='403'?'403':'401');e.preventDefault();e.stopImmediatePropagation()}else if(!preflightAdmin()){e.preventDefault();e.stopImmediatePropagation()}},true);
+for(const id of new Set(Object.values(adminSaveIds)))$(id).addEventListener('click',e=>{if(adminRecoveryAuthBlocked){showAdminRecovery(adminRecoveryKind==='403'?'403':'401');e.preventDefault();e.stopImmediatePropagation()}else if(parkedAdminDrafts.size){e.preventDefault();e.stopImmediatePropagation();openBatchDialog()}else if(!preflightAdmin()){e.preventDefault();e.stopImmediatePropagation()}},true);
 for(const event of ['input','change','click','toggle','focusin'])$('workspace').addEventListener(event,e=>{if((event==='input'||event==='change')&&e.target.classList?.contains('admin-invalid'))clearAdminFieldError();scheduleAdminUX()},true);
 if(typeof MutationObserver==='function'){const observer=new MutationObserver(scheduleAdminUX);for(const id of new Set(Object.values(adminSaveIds)))observer.observe($(id),{attributes:true,attributeFilter:['disabled']});for(const n of $('workspace').querySelectorAll('small[id$="Dirty"],#dirty'))observer.observe(n,{childList:true,characterData:true,subtree:true})}
 
@@ -3201,7 +3238,292 @@ function removeAdminDraftImages(account){
  }catch{}
 }
 function adminDraftKey(){return 'anml21-admin-draft-v1:'+adminDraftAccount}
-function captureAdminDraft(){
+const parkedAdminDrafts=new Map();
+let activeRecordDraftKey='';
+const recordDraftModules=new Set(['paper','archive','members','alumni','news','gallery']);
+function recordKey(m,id,kind=''){return m+':'+(kind?kind+':':'')+String(id)}
+function extraKey(m,item){return item?recordKey(m,item.index,item.category||'news'):''}
+function currentDraftKey(){return recordDraftModules.has(module)?activeRecordDraftKey:module}
+function draftKey(d){if(d.key)return d.key;const c=d.content||{};if(d.module==='paper'&&c.selected!=='new')return recordKey('paper',c.selected);if(d.module==='gallery'&&c.selected!=='new')return recordKey('gallery',c.selected);if(d.module==='archive'&&c.id!==null)return recordKey('archive',c.id,c.kind);if(['members','alumni','news'].includes(d.module)&&c.selected?.index>=0)return extraKey(d.module,c.selected);return d.module}
+function firstParkedFor(m){return [...parkedAdminDrafts.values()].find(d=>d.module===m)}
+function draftTitle(d){const c=d.content,v=c.values||c.data||{};const name=String(v.titleKo||v.ko||v.title||v.en||v.titleEn||'').replace(/<[^>]*>/g,'').slice(0,90);const prefix=d.module==='paper'?(c.selected==='new'?'신규 논문':'#'+c.selected):d.module==='archive'?(archiveNames[c.kind]+' '+(c.id===null?'신규':'#'+v.num)):recordDraftModules.has(d.module)?'':moduleNames[d.module];return [prefix,name].filter(Boolean).join(' · ')||'신규 항목'}
+function selectParkedRecord(key){if(!parkCurrentAdminDraft())return false;const previous=currentDraftKey();const opened=openParkedAdminDraft(key);if(!opened&&currentDraftKey()===previous)parkedAdminDrafts.delete(previous);return opened}
+function beginRecordSelection(key){if(busy||batchRunning)return false;if(key&&key===currentDraftKey())return false;if(key&&parkedAdminDrafts.has(key)){selectParkedRecord(key);return false}return parkCurrentAdminDraft()}
+function appendNewDraftRows(frag,m,kind=''){for(const d of parkedAdminDrafts.values()){if(d.module!==m||!draftKey(d).includes(':new:')||draftKey(d)===currentDraftKey()||(kind&&d.content.kind!==kind))continue;const b=el('button','paper-row admin-has-draft');b.type='button';b.dataset.draftKey=draftKey(d);b.append(el('span','muted','미저장 신규 항목'),el('span','name',draftTitle(d)));b.addEventListener('click',()=>selectParkedRecord(draftKey(d)));frag.append(b)}}
+let batchRunning=false,batchPlan=null;
+const draftCopy=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+const draftEqual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+// A three-way merge preserves edits to different fields in the same file.
+// Lists are atomic: ambiguous reorder/add/delete combinations must be resolved
+// by the editor instead of silently choosing a winner.
+function mergeAdminDraftValue(base,current,incoming,path='data'){
+ if(draftEqual(base,incoming))return draftCopy(current);
+ if(draftEqual(base,current)||draftEqual(current,incoming))return draftCopy(incoming);
+ const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ if(object(base)&&object(current)&&object(incoming)){
+  const result={};for(const k of new Set([...Object.keys(base),...Object.keys(current),...Object.keys(incoming)])){
+   const v=mergeAdminDraftValue(base[k],current[k],incoming[k],path+'.'+k);
+   if(v!==undefined)Object.defineProperty(result,k,{value:v,writable:true,enumerable:true,configurable:true});
+  }return result;
+ }
+ throw Error('같은 항목을 여러 메뉴에서 서로 다르게 수정했습니다. 각 변경을 확인하고 하나의 메뉴에서 정리하세요. ('+path+')');
+}
+// Merge individual records using their original identity, not an array index in
+// an already edited list. New numeric records receive their final number here.
+function mergeDraftRecord(base,current,incoming,d,images){
+ const c=d.content,m=d.module;
+ const put=(rows,index,row)=>{if(index<0)rows.unshift(draftCopy(row));else rows[index]=draftCopy(row)};
+ const locate=(rows,old)=>{const matches=rows.map((r,i)=>draftEqual(r,old)?i:-1).filter(i=>i>=0);if(matches.length!==1)throw Error('원본 항목을 정확히 식별할 수 없습니다. 중복 또는 변경된 항목을 확인하세요.');return matches[0]};
+ if(m==='paper'||m==='archive'||m==='gallery'){
+  const k=m==='paper'?'publications':m==='archive'?c.kind:'gallery',id=m==='paper'?c.selected:m==='archive'?c.id:c.selected;
+  const fresh=id==='new'||id===null,identity=m==='paper'?'num':'id';
+  const old=base[k].find(x=>x[identity]===id);
+  const row=draftCopy(fresh?incoming[k][0]:incoming[k].find(x=>x[identity]===id));
+  if(!row||!fresh&&!old)throw Error('원본 항목을 찾을 수 없습니다.');
+  if(fresh&&(m==='paper'||m==='archive')){
+   const num=Math.max(0,...current[k].map(x=>Number(x.num)||0))+1;
+   if(m==='paper'&&row.num!==num&&c.coverData){const from=row.cover,to='covers/paper-admin-'+num+'.webp';for(const img of images)if(img.path===from)img.path=to;row.cover=to}
+   row.num=num;
+  }
+  put(current[k],fresh?-1:locate(current[k],old),row);return current;
+ }
+ if(m==='news'){
+  const i=c.selected.index,old=base.news[i],row=incoming.news[i<0?0:i];
+  if(!row)throw Error('소식 항목을 찾을 수 없습니다.');
+  put(current.news,i<0?-1:locate(current.news,old),row);return current;
+ }
+ if(m==='members'||m==='alumni'){
+  const {index,category}=c.selected,v=c.values,dest=v.category,old=base.members[category]?.[index];
+  const baseLength=base.members[dest].length-(index>=0&&category===dest?1:0);
+  const target=dest==='alumni'&&category!=='alumni'?0:Math.max(0,Math.min(Number(v.order)-1,baseLength));
+  const row=incoming.members[dest][target];
+  if(!row)throw Error('구성원 항목을 찾을 수 없습니다.');
+  let pos=-1;
+  if(index>=0){pos=locate(current.members[category],old);current.members[category].splice(pos,1)}
+  const group=current.members[dest],unchanged=index>=0&&category===dest&&Number(v.order)===index+1;
+  const at=unchanged?pos:dest==='alumni'&&category!=='alumni'?0:index<0&&dest!=='alumni'&&Number(v.order)===baseLength+1?group.length:Math.max(0,Math.min(Number(v.order)-1,group.length));
+  group.splice(at,0,draftCopy(row));return current;
+ }
+ return mergeAdminDraftValue(base,current,incoming);
+}
+function makeDraftPreviewData(){
+ const p=makeSingleRenderedPreview();return {files:Object.fromEntries(Object.entries(dataFiles).filter(([k,path])=>!draftEqual(records[k],p.files[path])).map(([k,path])=>[k,p.files[path]])),assets:p.assets};
+}
+function parkCurrentAdminDraft(){
+ if(!changed())return true;
+ if(!adminSaveIds[module])return discardOK();
+ if(pendingAdminDraft||adminDraftReadError){notify('먼저 기존 임시 작성 내용의 복구 또는 삭제를 선택하세요.','error');return false}
+ if(module==='paper'&&pendingDoiLookup){notify('DOI 자동 입력이 완료된 후 이동하세요.','error');return false}
+ if(module==='seminars'&&$('weeklyRows').querySelector('[aria-invalid="true"]')){notify('올바르지 않은 발표자 입력을 먼저 수정하세요.','error');return false}
+ const d=captureCurrentDraft();if(!d){notify('작성 내용을 보관할 수 없습니다.','error');return false}
+ // Preview is kept separately from the original form data; invalid drafts
+ // can still be parked and corrected without publishing anything.
+ try{d.preview=makeDraftPreviewData()}
+ catch(e){d.previewError=e.message}
+ parkedAdminDrafts.set(draftKey(d),d);return true;
+}
+function openParkedAdminDraft(key){
+ const d=parkedAdminDrafts.get(key);
+ if(!d||!singleDraftMatches(d)){notify('원본 데이터가 변경된 항목입니다. 작성 백업을 내려받아 비교하세요.','error');return false}
+ try{applyAdminDraft(d);parkedAdminDrafts.delete(key);refreshRecordDraftList();persistAdminDraft();scheduleAdminUX();return true}
+ catch(e){notify('작성 내용을 복구하지 못했습니다. '+e.message,'error');return false}
+}
+function makeRenderedPreview(key){
+ const p=makeSingleRenderedPreview(key),active=captureCurrentDraft();
+ let merged=Object.fromEntries(Object.entries(dataFiles).map(([k,path])=>[k,p.files[path]]));
+ let memberTarget=null,memberGroupKey='';
+ if(active&&['members','alumni'].includes(active.module)){memberGroupKey=active.content.values.category;memberTarget=merged.members[memberGroupKey][Number(p.focus.split(':')[1])]}
+ for(const d of parkedAdminDrafts.values()){
+  if(active&&draftKey(d)===draftKey(active))continue;
+  if(!singleDraftMatches(d))throw Error(draftTitle(d)+'의 원본이 변경되었습니다.');
+  if(!d.preview)throw Error(draftTitle(d)+'의 미리보기 입력을 확인하세요. '+(d.previewError||''));
+  const incoming={...records,...d.preview.files},images=Object.entries(d.preview.assets||{}).map(([path,data])=>({path,data}));
+  merged=mergeDraftRecord(records,merged,incoming,d,images);
+  for(const img of images){if(p.assets[img.path]&&p.assets[img.path]!==img.data)throw Error('미리보기 이미지 경로가 충돌합니다.');p.assets[img.path]=img.data}
+ }
+ if(memberTarget){const i=merged.members[memberGroupKey].findIndex(r=>draftEqual(r,memberTarget));if(i>=0)p.focus='member:'+i}
+ p.files=Object.fromEntries(Object.entries(dataFiles).map(([k,path])=>[path,merged[k]]));
+ for(const [path,value] of Object.entries(p.files))validateANMLData(path,JSON.stringify(value));
+ return p;
+}
+function refreshRecordDraftList(){if(module==='paper')renderList();else if(module==='archive')renderArchiveList();else if(module==='gallery')renderBoardList();else if(['members','alumni','news'].includes(module))renderExtraList()}
+function recordDraftFile(d){return ({paper:'publications',news:'news',members:'members',alumni:'members',gallery:'gallery',archive:d.content.kind})[d.module]||''}
+function batchDraftList(){
+ const d=captureCurrentDraft();
+ return [...parkedAdminDrafts.values()].filter(x=>!d||draftKey(x)!==draftKey(d)).concat(d?[d]:[]);
+}
+function selectedBatchModules(){return [...$('adminBatchRows').querySelectorAll('.admin-batch-row input:checked')].map(x=>x.value)}
+function setBatchControls(running){
+ batchRunning=running;
+ $('adminBatchClose').disabled=running;
+ $('adminBatchSave').disabled=running||!selectedBatchModules().length;
+ for(const n of $('adminBatchRows').querySelectorAll('button,input'))n.disabled=running;
+ scheduleAdminUX();
+}
+function invalidateBatchPlan() {batchPlan=null;$('adminBatchSave').disabled=batchRunning||!selectedBatchModules().length;$('adminBatchIssues').textContent='';}
+function openBatchDialog(onlyCurrent=false){
+ if(busy||batchRunning||pendingAdminDraft||adminDraftReadError)return;
+ const drafts=batchDraftList();if(!drafts.length)return;
+ invalidateBatchPlan();const root=$('adminBatchRows');root.replaceChildren();
+ const grouped=new Map();for(const d of drafts){if(!grouped.has(d.module))grouped.set(d.module,[]);grouped.get(d.module).push(d)}
+ for(const [m,items] of grouped){const heading=el('div','admin-batch-group'),toggle=el('input'),label=el('label');toggle.type='checkbox';toggle.dataset.batchGroup=m;toggle.checked=items.every(d=>!onlyCurrent||draftKey(d)===currentDraftKey());toggle.indeterminate=!toggle.checked&&items.some(d=>draftKey(d)===currentDraftKey());label.append(toggle,document.createTextNode(' '+moduleNames[m]+' · '+items.length+'건'));heading.append(label);root.append(heading);toggle.addEventListener('change',()=>{for(const n of root.querySelectorAll('.admin-batch-row input'))if(n.dataset.batchModule===m)n.checked=toggle.checked;invalidateBatchPlan()});
+ for(const d of items){
+  const row=el('div','admin-batch-row'),label=el('label'),check=el('input');
+  check.type='checkbox';check.value=draftKey(d);check.dataset.batchModule=m;check.checked=!onlyCurrent||draftKey(d)===currentDraftKey();
+  label.append(check,document.createTextNode(' '+draftTitle(d)));
+  check.addEventListener('change',()=>{const checks=[...root.querySelectorAll('.admin-batch-row input')].filter(n=>n.dataset.batchModule===m);toggle.checked=checks.every(n=>n.checked);toggle.indeterminate=!toggle.checked&&checks.some(n=>n.checked);invalidateBatchPlan()});
+  const edit=el('button','','편집 ↗');edit.type='button';edit.addEventListener('click',()=>{$('adminBatchDialog').close();if(draftKey(d)!==currentDraftKey())selectParkedRecord(draftKey(d))});
+  const remove=el('button','','취소');remove.type='button';remove.addEventListener('click',()=>{
+   if(!confirm(draftTitle(d)+' 변경사항만 취소할까요?'))return;
+   if(draftKey(d)===currentDraftKey()){const target=module;setModule(target,true)}
+   else parkedAdminDrafts.delete(draftKey(d));
+   refreshRecordDraftList();
+   if(batchDraftList().length){persistAdminDraft();openBatchDialog()}else{clearActiveAdminDraft();$('adminBatchDialog').close()}
+   scheduleAdminUX();
+  });row.append(label,edit,remove);root.append(row);
+ }}
+ $('adminBatchSave').disabled=!selectedBatchModules().length;
+ if(!$('adminBatchDialog').open)$('adminBatchDialog').showModal();
+}
+function batchReferenceIssues(data){
+ const bad=new Set(),p=data.professor,home=p.homepage||{},papers=new Set(data.publications.filter(x=>['published','in press'].includes(x.status)).map(x=>String(x.num))),news=new Set(data.news.map(homeNewsKey));
+ for(const r of home.featured||[])if(!papers.has(String(r.num)))bad.add('대표 연구 논문 #'+r.num);
+ for(const id of home.recent?.ids||[])if(['manual','pinned'].includes(home.recent.mode)&&!papers.has(String(id)))bad.add('최근 논문 #'+id);
+ for(const id of home.news?.ids||[])if(['manual','pinned'].includes(home.news.mode)&&!news.has(String(id)))bad.add('메인 소식 '+id);
+ for(const photo of home.gallery?.photos||[])if(!data.gallery.some(a=>String(a.id)===String(photo.albumId)&&a.images.includes(photo.image)))bad.add('메인 갤러리 사진 '+photo.image);
+ for(const field of [...(p.sitePages?.research?.fields||[]),...(p.sitePages?.research?.leader?.fields||[])])for(const row of [field,...(field.detailSections||[])])for(const n of row.paperNums||[])if(!papers.has(String(n)))bad.add('연구분야 관련 논문 #'+n);
+ const people=['research-professor','postdoc','student','researcher'].flatMap(k=>data.members[k]||[]);
+ for(const r of data.seminars)if(r.status!=='off'&&r.date>=todaySeoul())for(const k of weeklySlots)if(weeklyName(r[k])&&!people.some(p=>sameWeeklyPerson(p,r[k])))bad.add('세미나 '+r.date+' '+weeklyName(r[k]));
+ return bad;
+}
+function validateBatchCandidate(base,next){
+ validateData(next);
+ for(const [k,path] of Object.entries(dataFiles))if(!draftEqual(base[k],next[k]))validateANMLData(path,encodeData(next[k]));
+ const old=batchReferenceIssues(base),introduced=[...batchReferenceIssues(next)].filter(x=>!old.has(x));
+ if(introduced.length)throw Error('변경 후 연결이 끊기는 항목: '+introduced.join(', '));
+}
+async function prepareBatchDraft(d){
+ if(!singleDraftMatches(d))throw Error('원본 또는 관련 데이터가 변경되었습니다.');
+ applyAdminDraft(d);
+ const issues=collectAdminReview().map(x=>describeSaveIssue(x,d.module));
+ if(issues.some(x=>x.level==='error'))return {issues};
+ const prep={batch:true,latest:{data:draftCopy(records),sha:sourceSha,legacy:false,canActivate:false}};
+ const fn=({paper:save,news:saveExtra,members:saveExtra,alumni:saveExtra,archive:saveArchive,gallery:saveBoard,seminars:saveWeekly,lectures:saveLectures,professor:savePI,labels:saveLabels,home:saveHome,introduction:saveSitePage,research:saveSitePage,facilities:saveSitePage})[d.module];
+ if(['paper','news','members','alumni','archive','gallery'].includes(d.module))await fn(false,prep);else await fn(prep);
+ if(!prep.result){issues.push({module:d.module,key:draftKey(d),level:'error',message:prep.error||'저장 조건을 충족하지 않습니다.',context:''});return {issues}}
+ return {issues,data:prep.result.data,images:prep.result.images};
+}
+async function reviewBatch(){
+ if(busy||batchRunning||adminRecoveryAuthBlocked)return;
+ if(module==='paper'&&pendingDoiLookup||module==='seminars'&&$('weeklyRows').querySelector('[aria-invalid="true"]')){$('adminBatchIssues').textContent='현재 입력 중인 DOI 또는 발표자를 먼저 확인하세요.';return}
+ persistAdminDraft();
+ const selected=selectedBatchModules(),drafts=batchDraftList(),active=captureCurrentDraft(),start=module;
+ if(!selected.length){$('adminBatchIssues').textContent='저장할 항목을 선택하세요.';return}
+ invalidateBatchPlan();setBatchControls(true);const messages=[],blocking=[],warnings=[];let errors=0,merged=draftCopy(records),uploads=new Map();
+ try{
+  for(const d of drafts.filter(x=>selected.includes(draftKey(x)))){
+   try{
+    const p=await prepareBatchDraft(d);
+    for(const x of p.issues){messages.push((x.level==='error'?'수정 필수':'확인 권장')+' · '+moduleNames[d.module]+' · '+x.message+(x.context?' ('+x.context+')':''));if(x.level==='error'){errors++;blocking.push(x)}else warnings.push(moduleNames[d.module]+' · '+x.message)}
+    if(!p.data)continue;
+    const images=draftCopy(Array.isArray(p.images)?p.images:p.images?[p.images]:[]);
+    merged=mergeDraftRecord(records,merged,p.data,d,images);
+    if(d.module==='paper'&&d.content.values.doi&&merged.publications.filter(r=>normalizeDoi(r.doi)===d.content.values.doi).length>1){errors++;blocking.push({module:d.module,key:draftKey(d),level:'error',message:'다른 작성 중인 논문과 DOI가 중복됩니다.',fieldId:'doi',context:''});continue}
+    for(const image of images){if(uploads.has(image.path)&&uploads.get(image.path).data!==image.data)throw Error('이미지 경로 충돌');uploads.set(image.path,image)}
+   }catch(e){errors++;messages.push('수정 필수 · '+moduleNames[d.module]+' · '+e.message);blocking.push({module:d.module,key:draftKey(d),level:'error',message:e.message,context:''})}
+  }
+  if(!errors){
+   validateBatchCandidate(records,merged);
+   const writes=Object.keys(dataFiles).filter(k=>!draftEqual(records[k],merged[k]));
+   for(const d of drafts.filter(x=>!selected.includes(draftKey(x)))){const overlap=adminScope(d.module,d.content?.kind).filter(k=>writes.includes(k));if(overlap.some(k=>k!==recordDraftFile(d)))throw Error(draftTitle(d)+'의 관련 파일도 함께 변경됩니다. 해당 항목까지 함께 저장하거나 먼저 변경을 취소하세요.');}
+   if(uploads.size>160)throw Error('한 번에 저장할 이미지는 최대 160개입니다. 메뉴를 나누어 저장하세요.');
+   if(!writes.length&&!uploads.size)throw Error('저장할 실제 변경사항이 없습니다.');
+   batchPlan={selected,base:sourceSha,original:draftCopy(records),data:merged,images:[...uploads.values()],drafts:draftCopy(drafts),start,active,warnings};
+   messages.unshift('검수 완료 · '+selected.length+'개 항목 · '+writes.length+'개 데이터 파일 · 이미지 '+uploads.size+'개');
+  }
+ }catch(e){errors++;messages.push('수정 필수 · '+e.message);blocking.push({level:'error',message:e.message,context:''})}
+ finally{
+  try{if(active)applyAdminDraft(active);else setModule(start,true)}
+  catch(e){errors++;batchPlan=null;messages.push('작성 화면 복원 오류 · '+e.message);if(active)parkedAdminDrafts.set(draftKey(active),active)}
+  if(errors)batchPlan=null;
+  $('adminBatchIssues').textContent=messages.join('\n');
+  setBatchControls(false);persistAdminDraft();
+  if(blocking.length)showSaveErrors(blocking);
+ }
+ return !!batchPlan;
+}
+// A partial save may shift member/news indexes. Re-identify remaining records
+// against the confirmed saved data and rebuild their preview on the new base.
+function rebaseRemainingDraft(d,original,expected,fresh,originalSha){
+ const scope=adminScope(d.module,d.content?.kind);
+ if(!adminScopeMatches(d.base,originalSha,scope))return d;
+ if(!scope.every(k=>draftEqual(expected[k],fresh.data[k])))return d;
+ const copy=draftCopy(d),c=copy.content,k=recordDraftFile(copy);
+ if(k&&['news','members','alumni'].includes(copy.module)&&c.selected.index>=0){
+  const oldRows=k==='news'?original.news:original.members[c.selected.category];
+  const newRows=k==='news'?fresh.data.news:fresh.data.members[c.selected.category];
+  const oldIndex=c.selected.index,old=oldRows[oldIndex];
+  const matches=newRows.map((r,i)=>draftEqual(r,old)?i:-1).filter(i=>i>=0);
+  if(matches.length!==1)return d;
+  const index=matches[0];
+  if(k==='members'&&c.values.category===c.selected.category&&Number(c.values.order)===oldIndex+1)c.values.order=String(index+1);
+  c.selected.index=index;copy.key=extraKey(copy.module,c.selected);
+ }
+ if(k==='members'&&c.selected.index<0&&c.values.category!=='alumni'&&Number(c.values.order)===original.members[c.values.category].length+1)c.values.order=String(fresh.data.members[c.values.category].length+1);
+ if(k&&['paper','archive','gallery'].includes(copy.module)){
+  const id=copy.module==='archive'?c.id:c.selected,field=copy.module==='paper'?'num':'id';
+  if(id!==null&&id!=='new'&&!draftEqual(original[k].find(r=>r[field]===id),fresh.data[k].find(r=>r[field]===id)))return d;
+ }
+ copy.base=fresh.sha;delete copy.preview;delete copy.previewError;return copy;
+}
+async function saveBatch(){
+ const plan=batchPlan;if(!plan||busy||batchRunning||adminRecoveryAuthBlocked)return;
+ if(!confirm(plan.selected.length+'개 항목의 변경사항을 하나의 커밋으로 공개 홈페이지에 반영할까요?'+(plan.warnings?.length?'\n\n확인 권장 사항:\n'+plan.warnings.join('\n'):'')))return;
+ hideSaveErrors();
+ // Persist the original forms before the network transaction.
+ persistAdminDraft();setBatchControls(true);setBusy(true);publishBegin();publishJob.subject='여러 메뉴 변경사항 저장';publishJob.writing=true;
+ let committed='';
+ try{
+  const latest=await readLatest();
+  if(latest.legacy||latest.canActivate)throw Error('분리 데이터 모드에서만 일괄 저장할 수 있습니다.');
+  for(const d of plan.drafts.filter(x=>plan.selected.includes(draftKey(x))))if(!adminScopeMatches(d.base,latest.sha,adminScope(d.module,d.content?.kind)))throw Error('같은 데이터 또는 관련 데이터가 다른 관리자에 의해 변경되었습니다. 초안은 유지됩니다.');
+  const next=mergeAdminDraftValue(plan.original,latest.data,plan.data);
+  validateBatchCandidate(latest.data,next);
+  committed=await commitData(next,latest,'Update '+[...new Set(plan.drafts.filter(d=>plan.selected.includes(draftKey(d))).map(d=>d.module))].join(', ')+' content in one batch',plan.images);
+  // Remove saved items immediately, even if the subsequent refresh fails.
+  const remaining=plan.drafts.filter(d=>!plan.selected.includes(draftKey(d)));
+  parkedAdminDrafts.clear();for(const d of remaining)parkedAdminDrafts.set(draftKey(d),d);
+  setBusy(false);setModule(plan.start,true);
+  const fresh=await readLatest();install(fresh);
+  parkedAdminDrafts.clear();
+  for(const d of remaining){
+   const rebased=rebaseRemainingDraft(d,plan.original,next,fresh,plan.base);
+   if(!rebased.preview&&singleDraftMatches(rebased)){
+    try{applyAdminDraft(rebased);rebased.preview=makeDraftPreviewData()}
+    catch(e){rebased.previewError=e.message}
+   }
+   parkedAdminDrafts.set(draftKey(rebased),rebased);
+  }
+  setModule(plan.start,true);
+  const pending=firstParkedFor(plan.start);if(pending&&singleDraftMatches(pending))openParkedAdminDraft(draftKey(pending));
+  batchPlan=null;$('adminBatchDialog').close();setBatchControls(false);
+  const stale=[...parkedAdminDrafts.values()].filter(d=>!singleDraftMatches(d));
+  notify('선택한 '+plan.selected.length+'개 항목 저장 완료.'+(stale.length?' · 남은 '+stale.length+'개 초안의 원본이 변경되어 자동 적용을 제한합니다. 작성 백업으로 보존하세요.':''),'success',committed);
+  if(remaining.length)persistAdminDraft();
+ }catch(e){
+  batchPlan=null;setBusy(false);setBatchControls(false);
+  if(committed){
+   $('adminBatchDialog').close();
+   if(batchDraftList().length)persistAdminDraft();else clearActiveAdminDraft();
+   notify('커밋은 생성됐지만 최신 데이터를 다시 읽지 못했습니다. 중복 저장하지 마세요. '+e.message,'error',committed);
+  }else{$('adminBatchIssues').textContent='저장 실패 · '+e.message;notify(e.message,'error');persistAdminDraft()}
+ }finally{setBusy(false);setBatchControls(false);scheduleAdminUX()}
+}
+$('adminBatchOpen').addEventListener('click',()=>openBatchDialog());
+$('adminBatchClose').addEventListener('click',()=>{if(!batchRunning){invalidateBatchPlan();$('adminBatchDialog').close()}});
+$('adminBatchDialog').addEventListener('cancel',e=>{if(batchRunning)e.preventDefault();else invalidateBatchPlan()});
+$('adminBatchSave').addEventListener('click',async()=>{if(await reviewBatch())await saveBatch()});
+function captureCurrentDraft(){
  if(!adminDraftAccount||!adminSaveIds[module]||!changed())return null;
  let content;
  if(module==='paper')content={selected,values:values(),coverData,coverRemoved};
@@ -3215,20 +3537,25 @@ function captureAdminDraft(){
  else if(module==='home')content={data:homeDraft,images:[...homeImages.entries()]};
  else if(isSitePage(module))content={data:sitePageDraft,images:[...sitePageImages.entries()]};
  if(!content)return null;
- return {version:1,account:adminDraftAccount,module,base:sourceSha,content,time:Date.now()};
+ return JSON.parse(JSON.stringify({version:1,account:adminDraftAccount,module,key:currentDraftKey(),base:sourceSha,content,previewKey:currentPreviewTarget(),time:Date.now()}));
+}
+function captureAdminDraft(){
+ const active=captureCurrentDraft(),parked=[...parkedAdminDrafts.values()].filter(d=>!active||draftKey(d)!==draftKey(active));
+ const primary=active||parked.shift();if(!primary)return null;
+ return {...primary,parked,focusModule:module,time:Date.now()};
 }
 function persistAdminDraft(){
  clearTimeout(adminDraftTimer);adminDraftTimer=0;
- if(pendingAdminDraft||adminDraftReadError||!adminDraftAccount)return;
+ if(pendingAdminDraft||adminDraftReadError||!adminDraftAccount||batchRunning)return;
  try{
-  const draft=captureAdminDraft();if(!draft)return;
+  const draft=captureAdminDraft();if(!draft){if(lastDraftJSON||queuedDraftJSON)clearActiveAdminDraft();return;}
   const stable=JSON.stringify({...draft,time:0});
   if(stable===queuedDraftJSON)return;
   if(stable===lastDraftJSON&&!queuedDraftJSON&&adminDraftStatus.startsWith('이 탭'))return;
   const revision=++adminDraftRevision,account=adminDraftAccount,key=adminDraftKey();
   const snapshot=JSON.parse(stable);snapshot.time=draft.time;
-  const hasImages=/data:image\/[a-z0-9.+-]+;base64,/i.test(stable);
-  if(!hasImages){
+  const hasImages=/data:image\/[a-z0-9.+-]+;base64,/i.test(stable),useDB=hasImages||stable.length>300000;
+  if(!useDB){
    queuedDraftJSON='';
    sessionStorage.setItem(key,JSON.stringify(snapshot));
    lastDraftJSON=stable;
@@ -3237,7 +3564,7 @@ function persistAdminDraft(){
    return;
   }
   // Store a single atomic snapshot with JSON metadata and binary image blobs.
-  queuedDraftJSON=stable;setAdminDraftStatus('이미지 포함 임시 보관 중… 완료 후 새로고침하세요');
+  queuedDraftJSON=stable;setAdminDraftStatus((hasImages?'이미지 포함 ':'')+'임시 보관 중… 완료 후 새로고침하세요');
   queueAdminDraftTask(async()=>{
    if(revision!==adminDraftRevision||account!==adminDraftAccount)return;
    try{
@@ -3246,7 +3573,7 @@ function persistAdminDraft(){
     if(revision!==adminDraftRevision||account!==adminDraftAccount)return;
     sessionStorage.setItem(key,JSON.stringify({version:2,account,slot,time:snapshot.time}));
     lastDraftJSON=stable;
-    setAdminDraftStatus('이 탭에 이미지 포함 임시 보관됨');
+    setAdminDraftStatus('이 탭에 '+(hasImages?'이미지 포함 ':'')+'임시 보관됨');
    }catch{
     if(revision!==adminDraftRevision||account!==adminDraftAccount)return;
     // A small draft can still be saved in the original storage if IndexedDB is unavailable.
@@ -3262,10 +3589,12 @@ function persistAdminDraft(){
  }catch{queuedDraftJSON='';setAdminDraftStatus('최신 작성 내용 임시 보관 실패 · 작성 백업을 내려받으세요')}
 }
 function scheduleAdminDraft(){
- if(adminDraftTimer||pendingAdminDraft||adminDraftReadError||!adminDraftAccount||busy)return;
+ if(adminDraftTimer||pendingAdminDraft||adminDraftReadError||!adminDraftAccount||busy||batchRunning)return;
  adminDraftTimer=setTimeout(persistAdminDraft,650);
 }
 function clearActiveAdminDraft(){
+ if(batchRunning)return;
+ if(parkedAdminDrafts.size){lastDraftJSON='';queuedDraftJSON='';adminDraftRevision++;scheduleAdminDraft();return}
  clearTimeout(adminDraftTimer);adminDraftTimer=0;
  if(pendingAdminDraft||adminDraftReadError)return;
  adminDraftRevision++;queuedDraftJSON='';lastDraftJSON='';adminDraftStatus='';
@@ -3274,9 +3603,8 @@ function clearActiveAdminDraft(){
   removeAdminDraftImages(adminDraftAccount);
  }
 }
-function draftMatches(d){
- return !!d&&d.version===1&&d.account===adminDraftAccount&&adminSaveIds[d.module]&&adminScopeMatches(d.base,sourceSha,adminScope(d.module,d.content?.kind));
-}
+function singleDraftMatches(d){return !!d&&d.version===1&&d.account===adminDraftAccount&&adminSaveIds[d.module]&&adminScopeMatches(d.base,sourceSha,adminScope(d.module,d.content?.kind))}
+function draftMatches(d){return singleDraftMatches(d)&&(!d.parked||Array.isArray(d.parked)&&d.parked.every(singleDraftMatches))}
 async function loadAdminDraftOffer(){
  pendingAdminDraft=null;lastDraftJSON='';queuedDraftJSON='';adminDraftStatus='';adminDraftReadError='';
  try{
@@ -3299,7 +3627,7 @@ function showAdminDraftOffer(){
  $('adminDraftDownload').disabled=!d;
  if(!d){$('adminDraftRestore').disabled=true;if(adminDraftReadError)$('adminDraftInfo').textContent=adminDraftReadError;return;}
  const safe=draftMatches(d);
- $('adminDraftInfo').textContent=(moduleNames[d.module]||d.module)+' · '+new Date(d.time).toLocaleString('ko-KR')+(safe?' · 이어서 편집할 수 있습니다.':' · 원본 또는 관련 데이터가 변경되어 자동 복구할 수 없습니다. 백업을 내려받아 변경 내용을 확인하세요.');
+ $('adminDraftInfo').textContent=(moduleNames[d.module]||d.module)+(d.parked?.length?' 외 '+d.parked.length+'개 항목':'')+' · '+new Date(d.time).toLocaleString('ko-KR')+(safe?' · 이어서 편집할 수 있습니다.':' · 원본 또는 관련 데이터가 변경되어 자동 복구할 수 없습니다. 백업을 내려받아 변경 내용을 확인하세요.');
  $('adminDraftRestore').disabled=!safe;
 }
 function downloadAdminDraft(d){
@@ -3312,7 +3640,13 @@ function restoreAdminDraft(){
  if(changed()&&!confirm('현재 작성 중인 내용 대신 이전 임시 작성 내용을 불러올까요?'))return;
  const c=d.content;
  try{
-  setModule(d.module,true);
+  parkedAdminDrafts.clear();for(const item of d.parked||[])parkedAdminDrafts.set(draftKey(item),item);
+  applyAdminDraft(d);
+  pendingAdminDraft=null;lastDraftJSON='';showAdminDraftOffer();persistAdminDraft();notify('임시 작성 내용을 복구했습니다. 확인 후 홈페이지에 반영하세요.','success');scheduleAdminUX();
+ }catch(e){notify('임시 작성 내용을 완전히 복구하지 못했습니다. 작성 백업을 이용하세요. '+e.message,'error')}
+}
+function applyAdminDraft(d){
+ const c=JSON.parse(JSON.stringify(d.content));if(module!==d.module||!recordDraftModules.has(d.module))setModule(d.module,true);else{lastPreviewEdit=null;closeRenderedPreview();cancelDoiLookup()}
   if(module==='paper'){
    choose(c.selected,true);for(const k of fieldNames)if(k!=='title')$(k).value=k==='date'?formatPaperDate(c.values[k]):c.values[k]??'';
    setTitle(c.values);$('doi').value=c.values.doi||'';$('doiAuto').checked=!!c.values.doiAuto;$('paperLeaderProject').checked=!!c.values.leaderProject;
@@ -3335,8 +3669,9 @@ function restoreAdminDraft(){
   else if(module==='labels'){labelsDraft=c.data;renderLabels()}
   else if(module==='home'){homeDraft=c.data;homeDraft.sectionLabels=homeSectionLabels(homeDraft.sectionLabels||records.professor.siteLabels);homeImages.clear();for(const [key,value] of c.images||[])homeImages.set(key,value);renderHome()}
   else if(isSitePage(module)){sitePageDraft=c.data;if(module==='research')sitePageDraft._frameworkLabels=labFrameworkLabels({...records.professor.siteLabels,...sitePageDraft._frameworkLabels});sitePageImages.clear();for(const [key,value] of c.images||[])sitePageImages.set(key,value);renderSitePage()}
-  pendingAdminDraft=null;lastDraftJSON='';showAdminDraftOffer();persistAdminDraft();notify('임시 작성 내용을 복구했습니다. 확인 후 홈페이지에 반영하세요.','success');scheduleAdminUX();
- }catch(e){notify('임시 작성 내용을 완전히 복구하지 못했습니다. 작성 백업을 이용하세요. '+e.message,'error')}
+  if(recordDraftModules.has(module)&&draftKey(d)!==d.module)activeRecordDraftKey=draftKey(d);
+  if(d.previewKey)lastPreviewEdit={module,key:d.previewKey,row:null,list:d.previewKey.endsWith(':list')};
+  scheduleAdminUX();
 }
 $('adminDraftRestore').addEventListener('click',restoreAdminDraft);
 $('adminDraftDownload').addEventListener('click',()=>downloadAdminDraft(pendingAdminDraft));
@@ -3419,7 +3754,7 @@ function labelPreviewRoute(key,data,route){
  return label.startsWith('footer.')?label:'navigation';
 }
 function closeRenderedPreview(){clearTimeout(renderedPreviewTimer);try{renderedPreviewWindow?.close()}catch{}renderedPreviewWindow=null;renderedPreviewNonce='';renderedPreviewSnapshot=null}
-function makeRenderedPreview(key){
+function makeSingleRenderedPreview(key){
  const data=JSON.parse(JSON.stringify(records)),assets=Object.create(null),copy=v=>JSON.parse(JSON.stringify(v));
  if(!key)key=currentPreviewTarget();
  let focus=key||'';
@@ -3438,14 +3773,14 @@ function makeRenderedPreview(key){
   replace(rows,rows.findIndex(r=>r.id===d.id),d);focus='archive:'+d.num;
  }else if(module==='news'&&extraSelected){
   const v=extraValues(),old=extraRecord(),entry={...(old||{}),...v,id:old?.id||old?.legacyId||'preview-'+crypto.randomUUID()};
-  if(extraRemoved)delete entry.img;if(extraImageData&&v.category==='highlight')entry.img=putImage('covers/preview-news.webp',extraImageData);
+  if(extraRemoved)delete entry.img;if(extraImageData&&v.category==='highlight')entry.img=putImage('covers/preview-news-'+crypto.randomUUID()+'.webp',extraImageData);
   replace(data.news,extraSelected.index,entry);focus='news:'+entry.id;if(v.category==='lab')route.searchParams.set('category','lab');else route.searchParams.delete('category');
  }else if(['members','alumni'].includes(module)&&extraSelected){
   const v=extraValues(),old=extraRecord(),{category,order,en,ko,role,email,nation,grade}=v;
   const details=(old?.details||[]).filter(([k])=>!['E-mail','Nation','Grade'].includes(k));
   if(nation)details.push(['Nation',nation]);if(email)details.push(['E-mail',email]);if(grade)details.push(['Grade',grade]);
   if(extraSelected.index>=0)data.members[extraSelected.category].splice(extraSelected.index,1);
-  let photo=extraRemoved?'':old?.img||'';if(extraImageData)photo=putImage('covers/preview-member.webp',extraImageData);
+  let photo=extraRemoved?'':old?.img||'';if(extraImageData)photo=putImage('covers/preview-'+module+'-'+crypto.randomUUID()+'.webp',extraImageData);
   const group=data.members[category];if(!group)throw Error('구성원 분류를 확인하세요.');
   const index=category==='alumni'&&extraSelected.category!=='alumni'?0:Math.max(0,Math.min(Number(order)-1,group.length));
   group.splice(index,0,{...(old||{}),en,ko,role,details,img:photo,...(category==='alumni'?{history:v.history,destination:v.destination}:{})});
@@ -3570,16 +3905,18 @@ function handleVisualAdminEntry(){
 function navigateVisualAdmin(key){
  const m=String(key).split(':')[0],targetKey=m==='research'?key.replace(/:overview-list-body$/,':overview-list'):key.replace(/:list$/,'');
  if(!['home','introduction','research','facilities','professor','paper','archive','members','alumni','news','gallery','seminars','lectures','labels'].includes(m))return false;
- if(busy){notify('현재 작업이 진행 중입니다. 완료 후 다시 선택하세요.','error');return false}
+ if(busy||batchRunning||$('adminBatchDialog').open){notify('현재 작업이 진행 중입니다. 완료 후 다시 선택하세요.','error');return false}
+ if(m!==module){setModule(m);if(module!==m)return false}
+ if(m==='paper'&&/^\d+$/.test(key.split(':')[1]||'')){const num=Number(key.split(':')[1]);if(selected!==num)choose(num);if(selected!==num)return false;try{window.focus()}catch{}return true}
  if(changed()){
   const same=Array.from($('workspace').querySelectorAll('[data-visual-target]')).find(n=>n.dataset.visualTarget===targetKey&&!n.closest('[hidden]'));
   if(module===m&&same){openVisualAdminNode(same);return true}
   notify('저장되지 않은 변경사항이 있습니다. 저장하거나 변경을 취소한 후 다른 항목으로 이동하세요.','error');return false;
  }
- if(module!==m)setModule(m,true);
+ if(module!==m)return false;
  if(m==='archive'){const kind=key.split(':')[1];if(Object.hasOwn(archiveNames,kind)){archiveKind=kind;loadArchive(false)}}
  if(m==='members'){const cat=key.split(':')[1];if(['research-professor','postdoc','student','researcher'].includes(cat)){$('extraFilter').value=cat;renderExtraList()}}
- if(m==='paper'&&/^\d+$/.test(key.split(':')[1]||''))choose(Number(key.split(':')[1]),true);
+ 
  if(m==='facilities'){$('siteFacilityQuery').value='';$('siteFacilityCategory').value='';renderSitePage()}
  const target=Array.from($('workspace').querySelectorAll('[data-visual-target]')).find(n=>n.dataset.visualTarget===targetKey&&!n.closest('[hidden]'));
  if(target)openVisualAdminNode(target);else $('moduleHeading').scrollIntoView({block:'start'});
