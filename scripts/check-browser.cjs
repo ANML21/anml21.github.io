@@ -552,7 +552,13 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await items.locator('#titleEditor').fill('Fixture new paper A');await items.locator('#authors').fill('S.-J. Hwang');
   await items.locator('#add').click();
   await items.locator('#titleEditor').fill('Fixture new paper B');await items.locator('#authors').fill('S.-J. Hwang');
-  await items.waitForFunction(()=>document.getElementById('adminSaveState').textContent.includes('4개 항목')&&document.getElementById('adminSaveContext').textContent.includes('임시 보관됨'));
+  await items.waitForFunction(async()=>{
+   if(!document.getElementById('adminSaveState').textContent.includes('4개 항목'))return false;
+   const pointer=JSON.parse(sessionStorage.getItem('anml21-admin-draft-v1:42')||'null');if(!pointer)return false;
+   if(!pointer.slot)return JSON.stringify(pointer).includes('Fixture new paper B');
+   const record=await new Promise((resolve,reject)=>{const request=indexedDB.open('anml21-admin-draft-images-v1',1);request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts','readonly'),get=tx.objectStore('drafts').get(pointer.slot);get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close()}});
+   return record?.json.includes('Fixture new paper B')&&record.json.includes('Fixture new paper A')&&record.json.includes('Existing draft A')&&record.json.includes('Existing draft B');
+  });
   await items.reload();await items.locator('#adminDraftRestore').click();
   assert.equal(await items.locator('#titleEditor').textContent(),'Fixture new paper B');
   await items.locator('#adminBatchOpen').click();
