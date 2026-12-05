@@ -311,6 +311,11 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await editor.locator('#boardPhotos').setInputFiles(Array.from({length:22},(_,i)=>({name:'fixture-'+i+'.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')})));
   await editor.waitForFunction(()=>document.querySelectorAll('.board-photo img').length===22);
   await editor.waitForFunction(()=>document.getElementById('adminSaveContext').textContent.includes('이미지 포함 임시 보관됨'));
+  const [galleryPreview]=await Promise.all([context.waitForEvent('page'),editor.locator('#adminRenderPreview').click()]);
+  await galleryPreview.waitForFunction(()=>window.ANMLDetailRendered===true&&document.querySelector('.album-card img[src^="data:image/webp"]'));
+  assert((await galleryPreview.locator('.album-grid').textContent()).includes('Fixture first tab'));
+  await galleryPreview.close();
+
   await editor.locator('#adminReviewNow').click();
   assert.equal(await editor.locator('#adminReviewErrors').isVisible(),false);
   assert.equal(await editor.locator('#adminReviewContinue').isVisible(),true);
