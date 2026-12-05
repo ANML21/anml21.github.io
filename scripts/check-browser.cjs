@@ -103,6 +103,43 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await page.waitForFunction(()=>document.getElementById('research-tab-leader')?.getAttribute('aria-selected')==='true');
   await page.goto(origin+'/section-gallery.html');
   await page.waitForFunction(()=>document.getElementById('detail-content')?.textContent.includes('November 2026'));
+  // Gallery: open, switch from a tall album, and reach the final row with
+  // a deliberately interrupted native smooth scroll. Keep legacy and static routes working.
+  async function albumAligned(index){
+   await page.waitForFunction(i=>{
+    const card=document.querySelectorAll('.album-grid .album-card')[i],header=document.querySelector('header.top');
+    if(!card?.open||document.querySelectorAll('.album-grid .album-card[open]').length!==1||document.documentElement.classList.contains('gallery-aligning'))return false;
+    const offset=['fixed','sticky'].includes(getComputedStyle(header).position)?header.getBoundingClientRect().height:0;
+    return Math.abs(card.querySelector('summary small').getBoundingClientRect().top-offset-16)<=3;
+   },index,{timeout:5000});
+  }
+  for(const width of [1440,390]){
+   await page.setViewportSize({width,height:844});
+   await page.goto(origin+(width===1440?'/section-gallery.html':'/section.html?view=gallery'));
+   await page.waitForFunction(()=>window.ANMLDetailRendered===true&&document.querySelectorAll('.album-card').length===12);
+   const cards=page.locator('.album-grid .album-card');
+   await cards.nth(0).locator('summary').click();await albumAligned(0);
+   await cards.nth(11).locator('summary').click();await albumAligned(11);
+   await cards.nth(3).locator('summary').click();await albumAligned(3);
+   // Simulate a smooth scroll that never moves (browser cancellation).
+   await page.evaluate(()=>{
+    const native=window.scrollTo.bind(window);
+    window.scrollTo=opts=>{if(opts?.behavior==='smooth')return;native(opts)};
+    window.__restoreGalleryScroll=()=>{window.scrollTo=native};
+    const cards=document.querySelectorAll('.album-card');
+    cards[1].querySelector('summary').click();
+    cards[10].querySelector('summary').click();
+   });
+   await albumAligned(10);
+   await page.evaluate(()=>window.__restoreGalleryScroll());
+   await cards.nth(10).locator('summary').click();
+   await page.waitForFunction(()=>!document.querySelector('.album-card[open]')&&document.querySelector('.gallery-scroll-room').getBoundingClientRect().height===0);
+   await page.locator('#gallery-search').fill('ENGE2026');
+   await page.waitForFunction(()=>document.querySelectorAll('.album-card').length===1);
+   await page.locator('.album-card summary').focus();
+   await page.keyboard.press('Enter');await albumAligned(0);
+  }
+  console.log('Gallery alignment: desktop/mobile, switching both directions, interrupted smooth scroll, rapid clicks, single result and keyboard passed.');
   await page.close();
   console.log('Public Chromium checks passed.');
 
