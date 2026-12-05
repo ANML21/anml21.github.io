@@ -933,7 +933,7 @@ function publishRender(phase,message,technical=''){
  $('deployMessage').textContent=message;$('publishTechnical').textContent=technical;
  $('deployRefresh').hidden=!['deploy','deploy-warning'].includes(phase);
  $('publishOpen').hidden=phase!=='done';$('publishOpen').href=job.route;
- $('publishRecovery').hidden=!['save-error','verifying'].includes(phase);$('publishRecovery').textContent=phase==='verifying'?'저장 결과 다시 확인':'오류 안내 확인';
+ $('publishRecovery').hidden=!['save-error','verifying'].includes(phase);$('publishRecovery').textContent=phase==='verifying'?'저장 결과 다시 확인':'오류 대응 방법 보기';
  $('deployDismiss').hidden=['checking','saving','saved'].includes(phase);
  $('deployActions').hidden=!job.sha;$('publishCommit').hidden=!job.sha;
  if(job.sha)$('publishCommit').href='https://github.com/'+repo+'/commit/'+job.sha;
@@ -3726,8 +3726,7 @@ async function resolveUncertainBatch(job){
   if(outcome.pending){showUncertainBatch('아직 저장 결과를 확정할 수 없습니다. 작성 내용은 보존됩니다. 최신 데이터 불러오기로 다시 확인하세요.');return}
   if(outcome.commit){
    if(job.recovery){
-    rememberBatchReceipt(job.journal,outcome.commit);
-    const fresh=await readLatest();install(fresh);batchRefresh=null;draftTransaction='';setBusy(false);
+    const fresh=await readLatest();install(fresh);rememberBatchReceipt(job.journal,outcome.commit);batchRefresh=null;draftTransaction='';setBusy(false);
     pendingAdminDraft=null;pendingAdminDraft=prepareDraftRecovery(job.recovery);showAdminDraftOffer();
     notify('저장 결과 확인 완료. 남은 초안만 복구할 수 있습니다.','success',outcome.commit);
    }else{setBusy(false);await finishConfirmedBatch(job,outcome.commit)}
@@ -3758,6 +3757,7 @@ async function saveBatch(){
  setBatchControls(true);setBusy(true);publishBegin();publishJob.subject='여러 메뉴 변경사항 저장';publishJob.writing=true;
  try{
   await backup;
+  if(!lastDraftJSON||JSON.parse(lastDraftJSON).transaction!==transaction)throw Error('저장 요청 전 작성 내용을 임시 보관하지 못했습니다. 작성 백업을 내려받은 뒤 다시 시도하세요.');
   const latest=await readLatest();
   if(latest.legacy||latest.canActivate)throw Error('분리 데이터 모드에서만 일괄 저장할 수 있습니다.');
   for(const d of plan.drafts.filter(x=>plan.selected.includes(draftKey(x))))if(!adminScopeMatches(d.base,latest.sha,adminScope(d.module,d.content?.kind)))throw Error('같은 데이터 또는 관련 데이터가 다른 관리자에 의해 변경되었습니다. 초안은 유지됩니다.');
@@ -3944,9 +3944,9 @@ async function loadAdminDraftOffer(){
    let journal;try{journal=JSON.parse(sessionStorage.getItem(draftReceiptKey())||'null')}catch{}
    if(journal?.pending&&d.transaction===journal.transaction&&isCommitSHA(journal.baseHead)&&Array.isArray(journal.selected)&&Array.isArray(journal.offsets)){
     let outcome;try{outcome=await findBatchOutcome(journal)}catch{}
-    if(outcome?.commit)rememberBatchReceipt(journal,outcome.commit);
-    else if(outcome?.notCommitted){try{sessionStorage.removeItem(draftReceiptKey())}catch{}}
-    else{batchRefresh={journal,uncertain:true,recovery:d};pendingAdminDraft=d;showAdminDraftOffer();return}
+    if(outcome?.commit){try{const fresh=await readLatest();install(fresh);rememberBatchReceipt(journal,outcome.commit)}catch{outcome=null}}
+    if(outcome?.notCommitted){try{sessionStorage.removeItem(draftReceiptKey())}catch{}}
+    else if(!outcome?.commit){batchRefresh={journal,uncertain:true,recovery:d};pendingAdminDraft=d;showAdminDraftOffer();return}
    }
    pendingAdminDraft=prepareDraftRecovery(d);
   }
