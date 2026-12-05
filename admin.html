@@ -555,7 +555,7 @@ body.admin-saving-bar #deployProgress{max-height:calc(100dvh - 150px)}
 #workspace .admin-reorder-append{background:#e6f1fa!important;outline:2px dashed #1768aa!important}
 #workspace .admin-reorder-grip{font-size:19px;color:#53758e;line-height:1;user-select:none;cursor:grab}
 body.admin-reordering,body.admin-reordering *{cursor:grabbing!important}
-</style><style>.admin-has-draft::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#c98220;vertical-align:middle}#adminBatchDialog{width:min(640px,calc(100vw - 32px));max-height:85vh;border:1px solid #9eb2c2;border-radius:8px;padding:22px;overflow:auto;color:#17334b}#adminBatchDialog::backdrop{background:#112b4355}#adminBatchRows{display:grid;gap:8px;margin:16px 0}.admin-batch-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #c9d7e1;border-radius:4px}.admin-batch-row label{flex:1}.admin-batch-row input{width:auto}.admin-batch-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}#adminBatchIssues{white-space:pre-wrap;line-height:1.5;font-size:14px}</style></head><body>
+</style><style>.admin-has-draft::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#c98220;vertical-align:middle}#adminBatchDialog{width:min(640px,calc(100vw - 32px));max-height:85vh;border:1px solid #9eb2c2;border-radius:8px;padding:22px;overflow:auto;color:#17334b}#adminBatchDialog::backdrop{background:#112b4355}#adminBatchRows{display:grid;gap:8px;margin:16px 0}.admin-batch-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #c9d7e1;border-radius:4px}.admin-batch-row label{flex:1}.admin-batch-row input{width:auto}.admin-batch-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}#adminBatchIssues{white-space:pre-wrap;line-height:1.5;font-size:14px}</style><style>#adminSaveErrors{position:fixed;right:16px;bottom:calc(var(--admin-savebar-height,100px) + 24px);width:min(420px,calc(100vw - 32px));max-height:36vh;overflow:auto;z-index:1001;background:#fff;border:1px solid #b94b4b;border-radius:6px;padding:12px;box-shadow:0 5px 18px #18334b22}#adminSaveErrors[hidden]{display:none!important}.admin-error-heading{display:flex;justify-content:space-between;align-items:center;color:#a32d2d}#adminSaveErrorsList{margin:6px 0;padding-left:20px}#adminSaveErrorsList li{margin:5px 0}#adminSaveErrorsList button{white-space:normal;text-align:left;width:100%;font-size:14px;padding:7px;color:#9a2b2b}#adminSaveErrors .hint{margin:6px 0}@media(max-width:999px){#adminSaveErrors{right:8px;width:calc(100vw - 16px);max-height:28vh;bottom:150px}}</style></head><body>
 <header><div><h1>ANML21 · Admin</h1><small>Website content management</small></div><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">연구실 홈페이지 ↗</a></header>
 <main class="wrap"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section id="adminRecoveryActions" hidden aria-label="저장 오류 대응"><h3 id="adminRecoveryTitle"></h3><p id="adminRecoveryDetail" role="status"></p><div class="row"><a id="adminRelogin" href="/login" target="_blank" rel="noopener noreferrer" hidden>GitHub 다시 로그인 ↗</a><button type="button" id="adminRecheckSession" hidden>로그인 상태 확인</button><button type="button" id="adminCompareLatest" hidden>최신 데이터 비교</button><button type="button" id="adminRecoveryBackup">현재 작성 백업</button><a id="adminConflictDiff" target="_blank" rel="noopener noreferrer" hidden>GitHub 변경 내역 ↗</a><button type="button" id="adminRecoveryDismiss">안내 닫기</button></div></section><section id="deployProgress" class="site-save-progress publish-status" hidden aria-label="홈페이지 반영 진행 상황">
  <div class="publish-head"><span id="publishIcon" class="publish-icon" aria-hidden="true"></span><div class="publish-heading"><strong id="deployTitle" role="status" aria-live="polite">변경사항 확인 중</strong><small id="publishSubject"></small></div><button id="publishMinimize" type="button" aria-expanded="true" aria-controls="publishBody" aria-label="진행 상황 최소화">−</button><button id="deployDismiss" type="button" aria-label="알림 닫기" hidden>×</button></div>
@@ -660,7 +660,7 @@ body.admin-reordering,body.admin-reordering *{cursor:grabbing!important}
 <button type="button" id="historyMore" hidden>이전 버전 더 보기</button>
 <div id="historyPreview" class="history-preview" hidden></div>
 </section>
-<div id="systemSummary"></div><div id="systemLargest"></div><div id="systemFigures"></div><div id="systemUnused"></div><section class="maintenance-section"><h3>방문자 통계</h3><p>Cloudflare Web Analytics에서 방문 수, 페이지 조회 및 성능을 확인할 수 있습니다. 실제 전송 용량과는 다른 지표이며, 사이트 등록 및 추적 코드 설치가 필요합니다.</p><p><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare 대시보드 ↗</a> · <a href="https://developers.cloudflare.com/web-analytics/get-started/" target="_blank" rel="noopener noreferrer">Web Analytics 설정 안내 ↗</a></p></section></fieldset><div id="adminSaveBar" hidden><div class="admin-save-copy"><strong id="adminSaveState">저장되지 않은 변경사항</strong><small id="adminSaveContext"></small><small id="adminSaveMessage" role="status"></small></div><button type="button" id="adminRenderPreview">PC 미리보기 ↗</button><button type="button" id="adminRenderPreviewMobile">모바일 미리보기 ↗</button><button type="button" id="adminReviewNow">저장 전 검수</button><button type="button" id="adminBatchOpen" hidden>여러 메뉴 변경사항 ↗</button><button type="button" id="adminDraftBackup">작성 백업</button><button type="button" id="adminSaveCancel">변경 취소</button><button class="primary" type="button" id="adminSaveNow">홈페이지에 반영</button></div><dialog id="adminBatchDialog" aria-labelledby="adminBatchTitle"><h2 id="adminBatchTitle">여러 메뉴 변경사항</h2><p>저장할 메뉴를 선택하세요. 검수 후 선택한 변경사항을 하나의 커밋으로 저장합니다.</p><div id="adminBatchRows"></div><div id="adminBatchIssues" role="status"></div><div class="admin-batch-actions"><button type="button" id="adminBatchClose">닫기</button><button type="button" id="adminBatchReview">선택 항목 검수</button><button class="primary" type="button" id="adminBatchSave" disabled>선택 항목 저장</button></div></dialog><nav id="adminFloatingNav" aria-label="관리 화면 빠른 이동 및 분류 제어" hidden>
+<div id="systemSummary"></div><div id="systemLargest"></div><div id="systemFigures"></div><div id="systemUnused"></div><section class="maintenance-section"><h3>방문자 통계</h3><p>Cloudflare Web Analytics에서 방문 수, 페이지 조회 및 성능을 확인할 수 있습니다. 실제 전송 용량과는 다른 지표이며, 사이트 등록 및 추적 코드 설치가 필요합니다.</p><p><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare 대시보드 ↗</a> · <a href="https://developers.cloudflare.com/web-analytics/get-started/" target="_blank" rel="noopener noreferrer">Web Analytics 설정 안내 ↗</a></p></section></fieldset><div id="adminSaveBar" hidden><div class="admin-save-copy"><strong id="adminSaveState">저장되지 않은 변경사항</strong><small id="adminSaveContext"></small><small id="adminSaveMessage" role="status"></small></div><button type="button" id="adminRenderPreview">PC 미리보기 ↗</button><button type="button" id="adminRenderPreviewMobile">모바일 미리보기 ↗</button><button type="button" id="adminReviewNow">저장 전 검수</button><button type="button" id="adminBatchOpen" hidden>여러 메뉴 변경사항 ↗</button><button type="button" id="adminDraftBackup">작성 백업</button><button type="button" id="adminSaveCancel">변경 취소</button><button class="primary" type="button" id="adminSaveNow">홈페이지에 반영</button></div><aside id="adminSaveErrors" hidden aria-labelledby="adminSaveErrorsTitle"><div class="admin-error-heading"><strong id="adminSaveErrorsTitle" role="status">저장할 수 없는 오류</strong><button type="button" id="adminSaveErrorsClose" aria-label="오류 목록 닫기">닫기</button></div><p class="hint">아래 오류를 수정한 뒤 다시 저장하세요. 목록을 누르면 해당 위치로 이동합니다.</p><ol id="adminSaveErrorsList"></ol></aside><dialog id="adminBatchDialog" aria-labelledby="adminBatchTitle"><h2 id="adminBatchTitle">여러 메뉴 변경사항</h2><p>저장할 메뉴를 선택하세요. 저장을 누르면 자동으로 검사하고 하나의 커밋으로 반영합니다.</p><div id="adminBatchRows"></div><div id="adminBatchIssues" role="status"></div><div class="admin-batch-actions"><button type="button" id="adminBatchClose">닫기</button><button class="primary" type="button" id="adminBatchSave">선택 항목 저장</button></div></dialog><nav id="adminFloatingNav" aria-label="관리 화면 빠른 이동 및 분류 제어" hidden>
  <button type="button" id="adminScrollTop" title="페이지 맨 위로 이동"><span class="admin-float-icon" aria-hidden="true">↑</span>맨 위로</button>
  <button type="button" id="adminScrollBottom" title="페이지 맨 아래로 이동"><span class="admin-float-icon" aria-hidden="true">↓</span>맨 아래로</button>
  <span class="admin-float-divider" aria-hidden="true"></span>
@@ -1059,7 +1059,7 @@ $('publishRecovery').addEventListener('click',()=>{const target=$('adminRecovery
 $('deployDismiss').addEventListener('click',()=>{clearTimeout(publishCollapseTimer);stopDeployWatch();deployWatch=null;deployRemember();publishJob=null;$('deployProgress').hidden=true});
 function resumeDeploymentCheck(){try{const item=JSON.parse(sessionStorage.getItem(deployStorageKey)||'null');if(item&&isCommitSHA(item.sha)&&Number.isFinite(Number(item.started))&&Date.now()-Number(item.started)<15*60*1000)trackDeploy(item.sha,Number(item.started),item);else sessionStorage.removeItem(deployStorageKey)}catch{}}
 
-function notify(message,type='',commit=''){if(type==='error'||commit)publishFinish(message,type,commit);if(type==='error'){ $('adminSaveMessage').textContent=message;const status=String(message).match(/GitHub (401|403|409):/)?.[1]||(/같은 데이터 또는 관련 데이터가 다른 관리자/.test(message)?'409':'');if(status)showAdminRecovery(status,!!commit); }else $('adminSaveMessage').textContent='';if(commit&&type==='success'){clearActiveAdminDraft();$('adminRecoveryActions').hidden=true;}scheduleAdminUX();const n=$('notice');n.hidden=!message;n.className='notice'+(type?' '+type:'');n.textContent=message;if(commit){const a=el('a','','변경 이력 확인 ↗');a.href='https://github.com/'+repo+'/commit/'+commit;a.target='_blank';a.rel='noopener noreferrer';n.append(a);trackDeploy(commit)}}
+function notify(message,type='',commit=''){if(type==='error'||commit)publishFinish(message,type,commit);if(type==='error'){ $('adminSaveMessage').textContent=message;const status=String(message).match(/GitHub (401|403|409):/)?.[1]||(/같은 데이터 또는 관련 데이터가 다른 관리자/.test(message)?'409':'');if(status)showAdminRecovery(status,!!commit); }else $('adminSaveMessage').textContent='';if(commit&&type==='success'){hideSaveErrors();clearActiveAdminDraft();$('adminRecoveryActions').hidden=true;}scheduleAdminUX();const n=$('notice');n.hidden=!message;n.className='notice'+(type?' '+type:'');n.textContent=message;if(commit){const a=el('a','','변경 이력 확인 ↗');a.href='https://github.com/'+repo+'/commit/'+commit;a.target='_blank';a.rel='noopener noreferrer';n.append(a);trackDeploy(commit)}}
 function setBusy(value,protect=true){busy=value;busyProtect=value&&protect;$('boardPhotoDrop').setAttribute('aria-disabled',String(value));if(value)$('boardPhotoDrop').classList.remove('drag-active');for(const id of ['adminDashboardButton','adminVisualOpen','reload','activateSplit','logout','add','query','filter','paperLeaderOnly','tabPaper','tabNews','tabMembers','tabAlumni','tabPI','tabArchive','tabGallery','tabSeminars','tabLectures','tabHome','tabLabels','tabIntro','tabResearch','tabFacilities','tabSystem','boardSearch','boardAdd','extraAdd','extraQuery','extraFilter'])$(id).disabled=value;$('editor').disabled=value;$('extraEditor').disabled=value;$('piLayout').disabled=value;$('archiveLayout').disabled=value;$('boardLayout').disabled=value;$('weeklyLayout').disabled=value;$('lectureLayout').disabled=value;$('sitePageLayout').disabled=value;$('homeLayout').disabled=value;$('labelsLayout').disabled=value;$('systemLayout').disabled=value;titleEditor.contentEditable=String(!value);document.querySelectorAll('.inline-rich-editor').forEach(e=>e.contentEditable=String(!value));if($('arc-title'))$('arc-title').contentEditable=String(!value);for(const id of ['list','extraList'])$(id).style.pointerEvents=value?'none':'';scheduleAdminUX();}
 async function gh(path,method='GET',body,signal){if(method!=='GET'&&adminRecoveryAuthBlocked)throw Error('GitHub 401: 기존 관리자 계정의 로그인 상태를 먼저 확인하세요.');const res=await fetch('/api'+path,{method,signal,headers:{Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',redirect:'error'});let data;try{data=await res.json()}catch{data={}}if(!res.ok){throw Error('GitHub '+res.status+': '+(data.message||res.statusText))}return data}
 function decode(b64){return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
@@ -2869,7 +2869,7 @@ function refreshAdminUX(){
  scheduleAdminDraft();
  $('adminSaveState').textContent=busy||batchRunning?'작업 진행 중…':count+'개 메뉴 · 저장되지 않은 변경사항';
  $('adminSaveContext').textContent=moduleNames[module]+(adminDraftStatus?' · '+adminDraftStatus:'');
- $('adminSaveNow').disabled=busy||batchRunning||!dirty||!save||save.disabled||adminRecoveryAuthBlocked;$('adminSaveCancel').disabled=busy||batchRunning||!dirty;$('adminReviewNow').disabled=busy||batchRunning||!dirty;$('adminRenderPreview').disabled=$('adminRenderPreviewMobile').disabled=busy||batchRunning||!dirty||workerVersion<13||adminRecoveryAuthBlocked;
+ $('adminSaveNow').disabled=busy||batchRunning||!dirty||!save||adminRecoveryAuthBlocked;$('adminSaveCancel').disabled=busy||batchRunning||!dirty;$('adminReviewNow').disabled=busy||batchRunning||!dirty;$('adminRenderPreview').disabled=$('adminRenderPreviewMobile').disabled=busy||batchRunning||!dirty||workerVersion<13||adminRecoveryAuthBlocked;
 }
 function markAdminField(node,message){
  if(!node)return false;
@@ -3061,10 +3061,41 @@ function renderAdminReview(issues){
  $('adminReviewContinue').hidden=!!errors.length;$('adminReviewContinue').disabled=busy||!!$(adminSaveIds[module])?.disabled||adminRecoveryAuthBlocked;
  if(!dialog.open)dialog.showModal();
 }
+// Keep blocking errors visible without a modal that prevents editing.
+// Resolve the location again after a menu change because its form is rebuilt.
+function describeSaveIssue(issue,owner=module){
+ return {module:owner,level:issue.level,message:issue.message,context:issue.context||'',fieldId:issue.node?.id||''};
+}
+function hideSaveErrors(){$('adminSaveErrors').hidden=true;$('adminSaveErrorsList').replaceChildren()}
+function jumpToSaveIssue(issue){
+ if(busy||batchRunning)return;
+ if(issue.module&&issue.module!==module){setModule(issue.module);if(module!==issue.module)return}
+ const same=collectAdminReview().find(x=>x.level==='error'&&x.message===issue.message&&(x.context||'')===issue.context);
+ const node=same?.node||(issue.fieldId?$(issue.fieldId):null);
+ if(node?.isConnected&&!((inlineEditors.get(node)?.editor||node).closest('[hidden]'))){goToReviewIssue({...issue,node});return}
+ if(issue.module){$('moduleHeading').scrollIntoView({block:'start'});return}
+}
+function showSaveErrors(issues){
+ const errors=issues.filter(x=>x.level==='error');
+ if(!errors.length)return;
+ if($('adminReviewDialog').open)$('adminReviewDialog').close();
+ if($('adminBatchDialog').open)$('adminBatchDialog').close();
+ const list=$('adminSaveErrorsList');list.replaceChildren();
+ $('adminSaveErrorsTitle').textContent='저장 불가 · '+errors.length+'건';
+ for(const issue of errors){
+  const li=el('li'),b=el('button','',(issue.module?moduleNames[issue.module]+' · ':'')+issue.message+(issue.context?' · '+issue.context:''));
+  b.type='button';b.addEventListener('click',()=>jumpToSaveIssue(issue));li.append(b);list.append(li);
+ }
+ $('adminSaveErrors').hidden=false;
+ const first=errors.find(x=>x.module);if(first)jumpToSaveIssue(first);
+}
+$('adminSaveErrorsClose').addEventListener('click',hideSaveErrors);
 function preflightAdmin(){
  clearAdminFieldError();
  const issues=collectAdminReview();
- if(issues.some(x=>x.level==='error')||(!reviewApproved&&issues.some(x=>x.level==='warning'))){renderAdminReview(issues);return false}
+ if(issues.some(x=>x.level==='error')){showSaveErrors(issues.map(x=>describeSaveIssue(x)));return false}
+ hideSaveErrors();
+ if(!reviewApproved&&issues.some(x=>x.level==='warning')){renderAdminReview(issues);return false}
  return true;
 }
 $('adminReviewNow').addEventListener('click',()=>{if(!busy)renderAdminReview(collectAdminReview())});
@@ -3072,13 +3103,13 @@ $('adminReviewClose').addEventListener('click',()=>$('adminReviewDialog').close(
 $('adminReviewRecheck').addEventListener('click',()=>renderAdminReview(collectAdminReview()));
 $('adminReviewContinue').addEventListener('click',()=>{
  if(busy)return;const save=$(adminSaveIds[module]);if(!save||save.disabled||adminRecoveryAuthBlocked){$('adminReviewDialog').close();return}
- const issues=collectAdminReview();if(issues.some(x=>x.level==='error')){renderAdminReview(issues);return}
+ const issues=collectAdminReview();if(issues.some(x=>x.level==='error')){showSaveErrors(issues.map(x=>describeSaveIssue(x)));return}
  $('adminReviewDialog').close();reviewApproved=true;try{save.click()}finally{reviewApproved=false}
 });
 $('adminDashboardButton').addEventListener('click',()=>setModule('dashboard'));
 $('archiveKind').addEventListener('change',updateAdminContext);
 $('extraFilter').addEventListener('change',updateAdminContext);
-$('adminSaveNow').addEventListener('click',()=>{const b=$(adminSaveIds[module]);if(b&&!busy&&!b.disabled&&!adminRecoveryAuthBlocked)b.click()});
+$('adminSaveNow').addEventListener('click',()=>{const b=$(adminSaveIds[module]);if(!b||busy||batchRunning||adminRecoveryAuthBlocked)return;if(parkedAdminDrafts.size){openBatchDialog(true);return}if(b.disabled){preflightAdmin();return}b.click()});
 $('adminSaveCancel').addEventListener('click',()=>{if(busy)return;const b=$(adminResetIds[module]);if(b)b.click();else if(module==='archive'&&discardOK())chooseArchive(archiveId);scheduleAdminUX()});
 for(const id of new Set(Object.values(adminSaveIds)))$(id).addEventListener('click',e=>{if(adminRecoveryAuthBlocked){showAdminRecovery(adminRecoveryKind==='403'?'403':'401');e.preventDefault();e.stopImmediatePropagation()}else if(parkedAdminDrafts.size){e.preventDefault();e.stopImmediatePropagation();openBatchDialog(true)}else if(!preflightAdmin()){e.preventDefault();e.stopImmediatePropagation()}},true);
 for(const event of ['input','change','click','toggle','focusin'])$('workspace').addEventListener(event,e=>{if((event==='input'||event==='change')&&e.target.classList?.contains('admin-invalid'))clearAdminFieldError();scheduleAdminUX()},true);
@@ -3261,12 +3292,12 @@ function batchDraftList(){
 function selectedBatchModules(){return [...$('adminBatchRows').querySelectorAll('input:checked')].map(x=>x.value)}
 function setBatchControls(running){
  batchRunning=running;
- $('adminBatchClose').disabled=running;$('adminBatchReview').disabled=running;
- $('adminBatchSave').disabled=running||!batchPlan;
+ $('adminBatchClose').disabled=running;
+ $('adminBatchSave').disabled=running||!selectedBatchModules().length;
  for(const n of $('adminBatchRows').querySelectorAll('button,input'))n.disabled=running;
  scheduleAdminUX();
 }
-function invalidateBatchPlan() {batchPlan=null;$('adminBatchSave').disabled=true;$('adminBatchIssues').textContent='';}
+function invalidateBatchPlan() {batchPlan=null;$('adminBatchSave').disabled=batchRunning||!selectedBatchModules().length;$('adminBatchIssues').textContent='';}
 function openBatchDialog(onlyCurrent=false){
  if(busy||batchRunning||pendingAdminDraft||adminDraftReadError)return;
  const drafts=batchDraftList();if(!drafts.length)return;
@@ -3285,6 +3316,7 @@ function openBatchDialog(onlyCurrent=false){
    scheduleAdminUX();
   });row.append(label,edit,remove);root.append(row);
  }
+ $('adminBatchSave').disabled=!selectedBatchModules().length;
  if(!$('adminBatchDialog').open)$('adminBatchDialog').showModal();
 }
 function batchReferenceIssues(data){
@@ -3307,12 +3339,12 @@ function validateBatchCandidate(base,next){
 async function prepareBatchDraft(d){
  if(!singleDraftMatches(d))throw Error('원본 또는 관련 데이터가 변경되었습니다.');
  applyAdminDraft(d);
- const issues=collectAdminReview().map(x=>({level:x.level,message:x.message,context:x.context}));
+ const issues=collectAdminReview().map(x=>describeSaveIssue(x,d.module));
  if(issues.some(x=>x.level==='error'))return {issues};
  const prep={batch:true,latest:{data:draftCopy(records),sha:sourceSha,legacy:false,canActivate:false}};
  const fn=({paper:save,news:saveExtra,members:saveExtra,alumni:saveExtra,archive:saveArchive,gallery:saveBoard,seminars:saveWeekly,lectures:saveLectures,professor:savePI,labels:saveLabels,home:saveHome,introduction:saveSitePage,research:saveSitePage,facilities:saveSitePage})[d.module];
  if(['paper','news','members','alumni','archive','gallery'].includes(d.module))await fn(false,prep);else await fn(prep);
- if(!prep.result){issues.push({level:'error',message:prep.error||'저장 조건을 충족하지 않습니다.'});return {issues}}
+ if(!prep.result){issues.push({module:d.module,level:'error',message:prep.error||'저장 조건을 충족하지 않습니다.',context:''});return {issues}}
  return {issues,data:prep.result.data,images:prep.result.images};
 }
 async function reviewBatch(){
@@ -3321,16 +3353,16 @@ async function reviewBatch(){
  persistAdminDraft();
  const selected=selectedBatchModules(),drafts=batchDraftList(),active=captureCurrentDraft(),start=module;
  if(!selected.length){$('adminBatchIssues').textContent='저장할 메뉴를 선택하세요.';return}
- invalidateBatchPlan();setBatchControls(true);const messages=[];let errors=0,merged=draftCopy(records),uploads=new Map();
+ invalidateBatchPlan();setBatchControls(true);const messages=[],blocking=[],warnings=[];let errors=0,merged=draftCopy(records),uploads=new Map();
  try{
   for(const d of drafts.filter(x=>selected.includes(x.module))){
    try{
     const p=await prepareBatchDraft(d);
-    for(const x of p.issues){messages.push((x.level==='error'?'수정 필수':'확인 권장')+' · '+moduleNames[d.module]+' · '+x.message+(x.context?' ('+x.context+')':''));if(x.level==='error')errors++}
+    for(const x of p.issues){messages.push((x.level==='error'?'수정 필수':'확인 권장')+' · '+moduleNames[d.module]+' · '+x.message+(x.context?' ('+x.context+')':''));if(x.level==='error'){errors++;blocking.push(x)}else warnings.push(moduleNames[d.module]+' · '+x.message)}
     if(!p.data)continue;
     merged=mergeAdminDraftValue(records,merged,p.data);
     for(const image of Array.isArray(p.images)?p.images:p.images?[p.images]:[]){if(uploads.has(image.path)&&uploads.get(image.path).data!==image.data)throw Error('이미지 경로 충돌');uploads.set(image.path,image)}
-   }catch(e){errors++;messages.push('수정 필수 · '+moduleNames[d.module]+' · '+e.message)}
+   }catch(e){errors++;messages.push('수정 필수 · '+moduleNames[d.module]+' · '+e.message);blocking.push({module:d.module,level:'error',message:e.message,context:''})}
   }
   if(!errors){
    validateBatchCandidate(records,merged);
@@ -3338,21 +3370,24 @@ async function reviewBatch(){
    for(const d of drafts.filter(x=>!selected.includes(x.module)))if(adminScope(d.module,d.content?.kind).some(k=>writes.includes(k)))throw Error(moduleNames[d.module]+'의 관련 파일도 함께 변경됩니다. 해당 메뉴까지 함께 저장하거나 먼저 변경을 취소하세요.');
    if(uploads.size>160)throw Error('한 번에 저장할 이미지는 최대 160개입니다. 메뉴를 나누어 저장하세요.');
    if(!writes.length&&!uploads.size)throw Error('저장할 실제 변경사항이 없습니다.');
-   batchPlan={selected,base:sourceSha,original:draftCopy(records),data:merged,images:[...uploads.values()],drafts:draftCopy(drafts),start,active};
+   batchPlan={selected,base:sourceSha,original:draftCopy(records),data:merged,images:[...uploads.values()],drafts:draftCopy(drafts),start,active,warnings};
    messages.unshift('검수 완료 · '+selected.length+'개 메뉴 · '+writes.length+'개 데이터 파일 · 이미지 '+uploads.size+'개');
   }
- }catch(e){errors++;messages.push('수정 필수 · '+e.message)}
+ }catch(e){errors++;messages.push('수정 필수 · '+e.message);blocking.push({level:'error',message:e.message,context:''})}
  finally{
   try{if(active)applyAdminDraft(active);else setModule(start,true)}
   catch(e){errors++;batchPlan=null;messages.push('작성 화면 복원 오류 · '+e.message);if(active)parkedAdminDrafts.set(active.module,active)}
   if(errors)batchPlan=null;
   $('adminBatchIssues').textContent=messages.join('\n');
   setBatchControls(false);persistAdminDraft();
+  if(blocking.length)showSaveErrors(blocking);
  }
+ return !!batchPlan;
 }
 async function saveBatch(){
  const plan=batchPlan;if(!plan||busy||batchRunning||adminRecoveryAuthBlocked)return;
- if(!confirm(plan.selected.length+'개 메뉴의 변경사항을 하나의 커밋으로 공개 홈페이지에 반영할까요?'))return;
+ if(!confirm(plan.selected.length+'개 메뉴의 변경사항을 하나의 커밋으로 공개 홈페이지에 반영할까요?'+(plan.warnings?.length?'\n\n확인 권장 사항:\n'+plan.warnings.join('\n'):'')))return;
+ hideSaveErrors();
  // Persist the original forms before the network transaction.
  persistAdminDraft();setBatchControls(true);setBusy(true);publishBegin();publishJob.subject='여러 메뉴 변경사항 저장';publishJob.writing=true;
  let committed='';
@@ -3387,8 +3422,7 @@ async function saveBatch(){
 $('adminBatchOpen').addEventListener('click',()=>openBatchDialog());
 $('adminBatchClose').addEventListener('click',()=>{if(!batchRunning){invalidateBatchPlan();$('adminBatchDialog').close()}});
 $('adminBatchDialog').addEventListener('cancel',e=>{if(batchRunning)e.preventDefault();else invalidateBatchPlan()});
-$('adminBatchReview').addEventListener('click',reviewBatch);
-$('adminBatchSave').addEventListener('click',saveBatch);
+$('adminBatchSave').addEventListener('click',async()=>{if(await reviewBatch())await saveBatch()});
 function captureCurrentDraft(){
  if(!adminDraftAccount||!adminSaveIds[module]||!changed())return null;
  let content;
