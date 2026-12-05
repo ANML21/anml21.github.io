@@ -172,6 +172,24 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await slot.locator('[data-pi-summary-id="career-28"]').count(),0);
   assert((await editor.locator('.pi-summary-preview').textContent()).includes('검수용 학력 및 경력'));
   assert.equal(await editor.locator('.pi-summary-preview').locator('..').getAttribute('data-admin-role'),'preview');
+  // Preview uses the actual public renderer with unsaved data, never a write.
+  const previewWrites=saveCalls;
+  const [preview]=await Promise.all([context.waitForEvent('page'),editor.locator('#adminRenderPreview').click()]);
+  await preview.waitForFunction(()=>window.ANMLDetailRendered===true&&document.querySelector('.professor-summary-grid')&&document.getElementById('anml-draft-preview-status')?.textContent.includes('공개되지 않음'));
+  await preview.setViewportSize({width:390,height:844});
+  assert.equal(await preview.locator('.professor-summary-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
+  await preview.setViewportSize({width:1440,height:900});
+  assert.equal(await preview.locator('.professor-summary-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),2);
+  assert((await preview.locator('.professor-summary-grid').textContent()).includes('검수용 학력 및 경력')||await preview.locator('.professor-summary-grid [data-ko]').evaluateAll(nodes=>nodes.some(n=>n.dataset.ko?.includes('검수용 학력 및 경력'))));
+  assert.equal(saveCalls,previewWrites);
+  const cleanPage=await context.newPage();await cleanPage.goto(adminOrigin+'/section.html?view=professor');
+  await cleanPage.waitForFunction(()=>window.ANMLDetailRendered===true&&document.querySelector('.professor-summary-grid'));
+  assert(!(await cleanPage.locator('.professor-summary-grid').textContent()).includes('검수용 학력 및 경력'));
+  assert.equal(await cleanPage.locator('#anml-draft-preview-status').count(),0);
+  await cleanPage.close();await preview.close();
+  const orphan=await context.newPage();await orphan.goto(adminOrigin+'/section.html?view=professor&anml-draft-preview=00000000-0000-4000-8000-000000000000');
+  await orphan.waitForFunction(()=>document.getElementById('anml-draft-preview-status')?.textContent.includes('관리자 화면에서만'));
+  assert.equal(await orphan.locator('#anml-draft-preview-cover').count(),1);await orphan.close();
   await editor.locator('#piReset').click();
   // Only the dark-blue direct-child accordion is the sticky heading.
   async function checkPrimaryContext(field,selector){
