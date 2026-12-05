@@ -114,6 +114,23 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://anml21.github.io/section-research.html');
   await page.goBack();
   await page.waitForFunction(()=>document.getElementById('research-tab-leader')?.getAttribute('aria-selected')==='true');
+  await page.goto(origin+'/section.html?view=news');
+  await page.locator('.news-category-tab').first().waitFor();
+  // Read the rendered colors, including hover and keyboard focus states.
+  async function newsContrast(){
+   const ratios=await page.locator('.news-category-count').evaluateAll(nodes=>{
+    const rgb=s=>s.match(/[0-9.]+/g).slice(0,3).map(Number);
+    const lum=c=>c.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+    return nodes.map(n=>{const style=getComputedStyle(n),tab=getComputedStyle(n.closest('button')),back=tab.backgroundColor;const a=lum(rgb(style.color)),b=lum(back==='rgba(0, 0, 0, 0)'?[255,255,255]:rgb(back));return {ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),opacity:style.opacity}});
+   });assert.equal(ratios.length,2);for(const r of ratios){assert(r.ratio>=4.5,JSON.stringify(r));assert.equal(r.opacity,'1')}
+  }
+  for(const width of [320,390,1440]){
+   await page.setViewportSize({width,height:844});
+   for(const tab of await page.locator('.news-category-tab').all()){
+    await tab.click();await newsContrast();await tab.hover();await newsContrast();await tab.focus();await newsContrast();
+   }
+  }
+  await page.setViewportSize({width:390,height:844});
   await page.goto(origin+'/section-gallery.html');
   await page.waitForFunction(()=>document.getElementById('detail-content')?.textContent.includes('November 2026'));
   // Gallery: open, switch from a tall album, and reach the final row with
@@ -366,6 +383,21 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert((await editor.locator('#adminSaveErrorsList li').count())>=2);
   await editor.waitForFunction(()=>document.activeElement.id==='boardDate');
   assert.equal(saveCalls,invalidSaveCalls);
+  for(const width of [320,390]){
+   await editor.setViewportSize({width,height:844});
+   await editor.waitForFunction(()=>{const p=document.getElementById('adminSaveErrors').getBoundingClientRect(),s=document.getElementById('adminSaveBar').getBoundingClientRect();return p.bottom<=s.top-7});
+   const photoError=editor.locator('#adminSaveErrorsList button').filter({hasText:'사진을 한 장 이상'});
+   await photoError.click();
+   await editor.waitForFunction(()=>{const input=document.getElementById('boardPhotos'),r=input.getBoundingClientRect(),p=document.getElementById('adminSaveErrors').getBoundingClientRect();return document.activeElement===input&&r.bottom<=p.top&&r.top>=0});
+   await editor.locator('#adminSaveErrorsList button').filter({hasText:'날짜'}).focus();
+   await editor.keyboard.press('Enter');
+   await editor.waitForFunction(()=>{const input=document.getElementById('boardDate'),r=input.getBoundingClientRect(),p=document.getElementById('adminSaveErrors').getBoundingClientRect();return document.activeElement===input&&r.bottom<=p.top&&r.top>=0});
+  }
+  await editor.locator('#boardDate').fill('2026-12-05');
+  await editor.waitForFunction(()=>!document.getElementById('adminSaveErrorsList').textContent.includes('날짜'));
+  assert.equal(await editor.locator('#adminSaveErrorsList button').filter({hasText:'사진을 한 장 이상'}).count(),1);
+  await editor.locator('#boardDate').fill('');
+  await editor.setViewportSize({width:1440,height:900});
   await editor.locator('#adminSaveErrorsClose').click();
   await editor.locator('#adminReviewNow').click();
   await editor.locator('#adminReviewDialog').waitFor({state:'visible'});
@@ -524,7 +556,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await multi.locator('#adminBatchDialog').isVisible(),false);
   assert.equal(saveCalls,batchWrites);
   await multi.locator('#boardDate').fill('2026-12-05');
-  await multi.locator('#adminSaveErrorsClose').click();
+  await multi.locator('#adminSaveErrors').waitFor({state:'hidden'});
   await multi.locator('#adminBatchOpen').click();
   saveStatus=409;
   await multi.locator('#adminBatchSave').click();
