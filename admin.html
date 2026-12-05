@@ -555,7 +555,7 @@ body.admin-saving-bar #deployProgress{max-height:calc(100dvh - 150px)}
 #workspace .admin-reorder-append{background:#e6f1fa!important;outline:2px dashed #1768aa!important}
 #workspace .admin-reorder-grip{font-size:19px;color:#53758e;line-height:1;user-select:none;cursor:grab}
 body.admin-reordering,body.admin-reordering *{cursor:grabbing!important}
-</style><style>.admin-has-draft::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#c98220;vertical-align:middle}#adminBatchDialog{width:min(640px,calc(100vw - 32px));max-height:85vh;border:1px solid #9eb2c2;border-radius:8px;padding:22px;overflow:auto;color:#17334b}#adminBatchDialog::backdrop{background:#112b4355}#adminBatchRows{display:grid;gap:8px;margin:16px 0}.admin-batch-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #c9d7e1;border-radius:4px}.admin-batch-row label{flex:1}.admin-batch-row input{width:auto}.admin-batch-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}#adminBatchIssues{white-space:pre-wrap;line-height:1.5;font-size:14px}</style><style>#adminSaveErrors{position:fixed;right:16px;bottom:calc(var(--admin-savebar-height,100px) + 24px);width:min(420px,calc(100vw - 32px));max-height:36vh;overflow:auto;z-index:1001;background:#fff;border:1px solid #b94b4b;border-radius:6px;padding:12px;box-shadow:0 5px 18px #18334b22}#adminSaveErrors[hidden]{display:none!important}.admin-error-heading{display:flex;justify-content:space-between;align-items:center;color:#a32d2d}#adminSaveErrorsList{margin:6px 0;padding-left:20px}#adminSaveErrorsList li{margin:5px 0}#adminSaveErrorsList button{white-space:normal;text-align:left;width:100%;font-size:14px;padding:7px;color:#9a2b2b}#adminSaveErrors .hint{margin:6px 0}@media(max-width:999px){#adminSaveErrors{right:8px;width:calc(100vw - 16px);max-height:28vh;bottom:150px}}</style></head><body>
+</style><style>.admin-has-draft::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#c98220;vertical-align:middle}#adminBatchDialog{width:min(640px,calc(100vw - 32px));max-height:85vh;border:1px solid #9eb2c2;border-radius:8px;padding:22px;overflow:auto;color:#17334b}#adminBatchDialog::backdrop{background:#112b4355}#adminBatchRows{display:grid;gap:8px;margin:16px 0}.admin-batch-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #c9d7e1;border-radius:4px}.admin-batch-group{font-weight:700;background:#edf3f7;padding:8px;border-radius:4px}.admin-batch-group input{width:auto}.admin-batch-row label{flex:1}.admin-batch-row input{width:auto}.admin-batch-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}#adminBatchIssues{white-space:pre-wrap;line-height:1.5;font-size:14px}</style><style>#adminSaveErrors{position:fixed;right:16px;bottom:calc(var(--admin-savebar-height,100px) + 24px);width:min(420px,calc(100vw - 32px));max-height:36vh;overflow:auto;z-index:1001;background:#fff;border:1px solid #b94b4b;border-radius:6px;padding:12px;box-shadow:0 5px 18px #18334b22}#adminSaveErrors[hidden]{display:none!important}.admin-error-heading{display:flex;justify-content:space-between;align-items:center;color:#a32d2d}#adminSaveErrorsList{margin:6px 0;padding-left:20px}#adminSaveErrorsList li{margin:5px 0}#adminSaveErrorsList button{white-space:normal;text-align:left;width:100%;font-size:14px;padding:7px;color:#9a2b2b}#adminSaveErrors .hint{margin:6px 0}@media(max-width:999px){#adminSaveErrors{right:8px;width:calc(100vw - 16px);max-height:28vh;bottom:150px}}</style></head><body>
 <header><div><h1>ANML21 · Admin</h1><small>Website content management</small></div><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">연구실 홈페이지 ↗</a></header>
 <main class="wrap"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section id="adminRecoveryActions" hidden aria-label="저장 오류 대응"><h3 id="adminRecoveryTitle"></h3><p id="adminRecoveryDetail" role="status"></p><div class="row"><a id="adminRelogin" href="/login" target="_blank" rel="noopener noreferrer" hidden>GitHub 다시 로그인 ↗</a><button type="button" id="adminRecheckSession" hidden>로그인 상태 확인</button><button type="button" id="adminCompareLatest" hidden>최신 데이터 비교</button><button type="button" id="adminRecoveryBackup">현재 작성 백업</button><a id="adminConflictDiff" target="_blank" rel="noopener noreferrer" hidden>GitHub 변경 내역 ↗</a><button type="button" id="adminRecoveryDismiss">안내 닫기</button></div></section><section id="deployProgress" class="site-save-progress publish-status" hidden aria-label="홈페이지 반영 진행 상황">
  <div class="publish-head"><span id="publishIcon" class="publish-icon" aria-hidden="true"></span><div class="publish-heading"><strong id="deployTitle" role="status" aria-live="polite">변경사항 확인 중</strong><small id="publishSubject"></small></div><button id="publishMinimize" type="button" aria-expanded="true" aria-controls="publishBody" aria-label="진행 상황 최소화">−</button><button id="deployDismiss" type="button" aria-label="알림 닫기" hidden>×</button></div>
@@ -2871,7 +2871,7 @@ function refreshAdminUX(){
  scheduleAdminDraft();
  $('adminSaveState').textContent=busy||batchRunning?'작업 진행 중…':menus.size+'개 메뉴 · '+count+'개 항목 · 저장되지 않은 변경사항';
  $('adminSaveContext').textContent=moduleNames[module]+(adminDraftStatus?' · '+adminDraftStatus:'');
- $('adminSaveNow').disabled=busy||batchRunning||!dirty||!save||adminRecoveryAuthBlocked;$('adminSaveCancel').disabled=busy||batchRunning||!dirty;$('adminReviewNow').disabled=busy||batchRunning||!dirty;$('adminRenderPreview').disabled=$('adminRenderPreviewMobile').disabled=busy||batchRunning||!dirty||workerVersion<13||adminRecoveryAuthBlocked;
+ $('adminSaveNow').disabled=busy||batchRunning||(!dirty&&!parkedAdminDrafts.size)||adminRecoveryAuthBlocked;$('adminSaveCancel').disabled=busy||batchRunning||!dirty;$('adminReviewNow').disabled=busy||batchRunning||!dirty;$('adminRenderPreview').disabled=$('adminRenderPreviewMobile').disabled=busy||batchRunning||!dirty||workerVersion<13||adminRecoveryAuthBlocked;
 }
 function markAdminField(node,message){
  if(!node)return false;
@@ -3085,7 +3085,7 @@ function showSaveErrors(issues){
  const list=$('adminSaveErrorsList');list.replaceChildren();
  $('adminSaveErrorsTitle').textContent='저장 불가 · '+errors.length+'건';
  for(const issue of errors){
-  const li=el('li'),b=el('button','',(issue.module?moduleNames[issue.module]+' · ':'')+issue.message+(issue.context?' · '+issue.context:''));
+  const li=el('li'),b=el('button','',(issue.module?moduleNames[issue.module]+' · ':'')+(issue.key&&parkedAdminDrafts.has(issue.key)?draftTitle(parkedAdminDrafts.get(issue.key))+' · ':'')+issue.message+(issue.context?' · '+issue.context:''));
   b.type='button';b.addEventListener('click',()=>jumpToSaveIssue(issue));li.append(b);list.append(li);
  }
  $('adminSaveErrors').hidden=false;
@@ -3111,7 +3111,7 @@ $('adminReviewContinue').addEventListener('click',()=>{
 $('adminDashboardButton').addEventListener('click',()=>setModule('dashboard'));
 $('archiveKind').addEventListener('change',updateAdminContext);
 $('extraFilter').addEventListener('change',updateAdminContext);
-$('adminSaveNow').addEventListener('click',()=>{const b=$(adminSaveIds[module]);if(!b||busy||batchRunning||adminRecoveryAuthBlocked)return;if(parkedAdminDrafts.size){openBatchDialog();return}if(b.disabled){preflightAdmin();return}b.click()});
+$('adminSaveNow').addEventListener('click',()=>{const b=$(adminSaveIds[module]);if(busy||batchRunning||adminRecoveryAuthBlocked)return;if(parkedAdminDrafts.size){openBatchDialog();return}if(!b)return;if(b.disabled){preflightAdmin();return}b.click()});
 $('adminSaveCancel').addEventListener('click',()=>{if(busy)return;const b=$(adminResetIds[module]);if(b)b.click();else if(module==='archive'&&discardOK())chooseArchive(archiveId);scheduleAdminUX()});
 for(const id of new Set(Object.values(adminSaveIds)))$(id).addEventListener('click',e=>{if(adminRecoveryAuthBlocked){showAdminRecovery(adminRecoveryKind==='403'?'403':'401');e.preventDefault();e.stopImmediatePropagation()}else if(parkedAdminDrafts.size){e.preventDefault();e.stopImmediatePropagation();openBatchDialog()}else if(!preflightAdmin()){e.preventDefault();e.stopImmediatePropagation()}},true);
 for(const event of ['input','change','click','toggle','focusin'])$('workspace').addEventListener(event,e=>{if((event==='input'||event==='change')&&e.target.classList?.contains('admin-invalid'))clearAdminFieldError();scheduleAdminUX()},true);
@@ -3244,10 +3244,10 @@ const recordDraftModules=new Set(['paper','archive','members','alumni','news','g
 function recordKey(m,id,kind=''){return m+':'+(kind?kind+':':'')+String(id)}
 function extraKey(m,item){return item?recordKey(m,item.index,item.category||'news'):''}
 function currentDraftKey(){return recordDraftModules.has(module)?activeRecordDraftKey:module}
-function draftKey(d){return d.key||d.module}
+function draftKey(d){if(d.key)return d.key;const c=d.content||{};if(d.module==='paper'&&c.selected!=='new')return recordKey('paper',c.selected);if(d.module==='gallery'&&c.selected!=='new')return recordKey('gallery',c.selected);if(d.module==='archive'&&c.id!==null)return recordKey('archive',c.id,c.kind);if(['members','alumni','news'].includes(d.module)&&c.selected?.index>=0)return extraKey(d.module,c.selected);return d.module}
 function firstParkedFor(m){return [...parkedAdminDrafts.values()].find(d=>d.module===m)}
 function draftTitle(d){const c=d.content,v=c.values||c.data||{};const name=String(v.titleKo||v.ko||v.title||v.en||v.titleEn||'').replace(/<[^>]*>/g,'').slice(0,90);const prefix=d.module==='paper'?(c.selected==='new'?'신규 논문':'#'+c.selected):d.module==='archive'?(archiveNames[c.kind]+' '+(c.id===null?'신규':'#'+v.num)):recordDraftModules.has(d.module)?'':moduleNames[d.module];return [prefix,name].filter(Boolean).join(' · ')||'신규 항목'}
-function selectParkedRecord(key){if(!parkCurrentAdminDraft())return false;return openParkedAdminDraft(key)}
+function selectParkedRecord(key){if(!parkCurrentAdminDraft())return false;const previous=currentDraftKey();const opened=openParkedAdminDraft(key);if(!opened&&currentDraftKey()===previous)parkedAdminDrafts.delete(previous);return opened}
 function beginRecordSelection(key){if(busy||batchRunning)return false;if(key&&key===currentDraftKey())return false;if(key&&parkedAdminDrafts.has(key)){selectParkedRecord(key);return false}return parkCurrentAdminDraft()}
 function appendNewDraftRows(frag,m,kind=''){for(const d of parkedAdminDrafts.values()){if(d.module!==m||!draftKey(d).includes(':new:')||draftKey(d)===currentDraftKey()||(kind&&d.content.kind!==kind))continue;const b=el('button','paper-row admin-has-draft');b.type='button';b.dataset.draftKey=draftKey(d);b.append(el('span','muted','미저장 신규 항목'),el('span','name',draftTitle(d)));b.addEventListener('click',()=>selectParkedRecord(draftKey(d)));frag.append(b)}}
 let batchRunning=false,batchPlan=null;
@@ -3347,11 +3347,12 @@ function makeRenderedPreview(key){
  return p;
 }
 function refreshRecordDraftList(){if(module==='paper')renderList();else if(module==='archive')renderArchiveList();else if(module==='gallery')renderBoardList();else if(['members','alumni','news'].includes(module))renderExtraList()}
+function recordDraftFile(d){return ({paper:'publications',news:'news',members:'members',alumni:'members',gallery:'gallery',archive:d.content.kind})[d.module]||''}
 function batchDraftList(){
  const d=captureCurrentDraft();
  return [...parkedAdminDrafts.values()].filter(x=>!d||draftKey(x)!==draftKey(d)).concat(d?[d]:[]);
 }
-function selectedBatchModules(){return [...$('adminBatchRows').querySelectorAll('input:checked')].map(x=>x.value)}
+function selectedBatchModules(){return [...$('adminBatchRows').querySelectorAll('.admin-batch-row input:checked')].map(x=>x.value)}
 function setBatchControls(running){
  batchRunning=running;
  $('adminBatchClose').disabled=running;
@@ -3364,11 +3365,13 @@ function openBatchDialog(onlyCurrent=false){
  if(busy||batchRunning||pendingAdminDraft||adminDraftReadError)return;
  const drafts=batchDraftList();if(!drafts.length)return;
  invalidateBatchPlan();const root=$('adminBatchRows');root.replaceChildren();
- for(const d of drafts){
+ const grouped=new Map();for(const d of drafts){if(!grouped.has(d.module))grouped.set(d.module,[]);grouped.get(d.module).push(d)}
+ for(const [m,items] of grouped){const heading=el('div','admin-batch-group'),toggle=el('input'),label=el('label');toggle.type='checkbox';toggle.dataset.batchGroup=m;toggle.checked=items.every(d=>!onlyCurrent||draftKey(d)===currentDraftKey());toggle.indeterminate=!toggle.checked&&items.some(d=>draftKey(d)===currentDraftKey());label.append(toggle,document.createTextNode(' '+moduleNames[m]+' · '+items.length+'건'));heading.append(label);root.append(heading);toggle.addEventListener('change',()=>{for(const n of root.querySelectorAll('.admin-batch-row input'))if(n.dataset.batchModule===m)n.checked=toggle.checked;invalidateBatchPlan()});
+ for(const d of items){
   const row=el('div','admin-batch-row'),label=el('label'),check=el('input');
-  check.type='checkbox';check.value=draftKey(d);check.checked=!onlyCurrent||draftKey(d)===currentDraftKey();
-  label.append(check,document.createTextNode(' '+moduleNames[d.module]+' · '+draftTitle(d)));
-  check.addEventListener('change',invalidateBatchPlan);
+  check.type='checkbox';check.value=draftKey(d);check.dataset.batchModule=m;check.checked=!onlyCurrent||draftKey(d)===currentDraftKey();
+  label.append(check,document.createTextNode(' '+draftTitle(d)));
+  check.addEventListener('change',()=>{const checks=[...root.querySelectorAll('.admin-batch-row input')].filter(n=>n.dataset.batchModule===m);toggle.checked=checks.every(n=>n.checked);toggle.indeterminate=!toggle.checked&&checks.some(n=>n.checked);invalidateBatchPlan()});
   const edit=el('button','','편집 ↗');edit.type='button';edit.addEventListener('click',()=>{$('adminBatchDialog').close();if(draftKey(d)!==currentDraftKey())selectParkedRecord(draftKey(d))});
   const remove=el('button','','취소');remove.type='button';remove.addEventListener('click',()=>{
    if(!confirm(draftTitle(d)+' 변경사항만 취소할까요?'))return;
@@ -3378,7 +3381,7 @@ function openBatchDialog(onlyCurrent=false){
    if(batchDraftList().length){persistAdminDraft();openBatchDialog()}else{clearActiveAdminDraft();$('adminBatchDialog').close()}
    scheduleAdminUX();
   });row.append(label,edit,remove);root.append(row);
- }
+ }}
  $('adminBatchSave').disabled=!selectedBatchModules().length;
  if(!$('adminBatchDialog').open)$('adminBatchDialog').showModal();
 }
@@ -3432,7 +3435,7 @@ async function reviewBatch(){
   if(!errors){
    validateBatchCandidate(records,merged);
    const writes=Object.keys(dataFiles).filter(k=>!draftEqual(records[k],merged[k]));
-   for(const d of drafts.filter(x=>!selected.includes(draftKey(x))))if(adminScope(d.module,d.content?.kind).some(k=>writes.includes(k)))throw Error(moduleNames[d.module]+'의 관련 파일도 함께 변경됩니다. 해당 메뉴까지 함께 저장하거나 먼저 변경을 취소하세요.');
+   for(const d of drafts.filter(x=>!selected.includes(draftKey(x)))){const overlap=adminScope(d.module,d.content?.kind).filter(k=>writes.includes(k));if(overlap.some(k=>k!==recordDraftFile(d)))throw Error(draftTitle(d)+'의 관련 파일도 함께 변경됩니다. 해당 항목까지 함께 저장하거나 먼저 변경을 취소하세요.');}
    if(uploads.size>160)throw Error('한 번에 저장할 이미지는 최대 160개입니다. 메뉴를 나누어 저장하세요.');
    if(!writes.length&&!uploads.size)throw Error('저장할 실제 변경사항이 없습니다.');
    batchPlan={selected,base:sourceSha,original:draftCopy(records),data:merged,images:[...uploads.values()],drafts:draftCopy(drafts),start,active,warnings};
@@ -3449,6 +3452,28 @@ async function reviewBatch(){
  }
  return !!batchPlan;
 }
+// A partial save may shift member/news indexes. Re-identify remaining records
+// against the confirmed saved data and rebuild their preview on the new base.
+function rebaseRemainingDraft(d,original,expected,fresh){
+ const scope=adminScope(d.module,d.content?.kind);
+ if(!scope.every(k=>draftEqual(expected[k],fresh.data[k])))return d;
+ const copy=draftCopy(d),c=copy.content,k=recordDraftFile(copy);
+ if(k&&['news','members','alumni'].includes(copy.module)&&c.selected.index>=0){
+  const oldRows=k==='news'?original.news:original.members[c.selected.category];
+  const newRows=k==='news'?fresh.data.news:fresh.data.members[c.selected.category];
+  const oldIndex=c.selected.index,old=oldRows[oldIndex];
+  const matches=newRows.map((r,i)=>draftEqual(r,old)?i:-1).filter(i=>i>=0);
+  if(matches.length!==1)return d;
+  const index=matches[0];
+  if(k==='members'&&c.values.category===c.selected.category&&Number(c.values.order)===oldIndex+1)c.values.order=String(index+1);
+  c.selected.index=index;copy.key=extraKey(copy.module,c.selected);
+ }
+ if(k&&['paper','archive','gallery'].includes(copy.module)){
+  const id=copy.module==='archive'?c.id:c.selected,field=copy.module==='paper'?'num':'id';
+  if(id!==null&&id!=='new'&&!draftEqual(original[k].find(r=>r[field]===id),fresh.data[k].find(r=>r[field]===id)))return d;
+ }
+ copy.base=fresh.sha;delete copy.preview;delete copy.previewError;return copy;
+}
 async function saveBatch(){
  const plan=batchPlan;if(!plan||busy||batchRunning||adminRecoveryAuthBlocked)return;
  if(!confirm(plan.selected.length+'개 항목의 변경사항을 하나의 커밋으로 공개 홈페이지에 반영할까요?'+(plan.warnings?.length?'\n\n확인 권장 사항:\n'+plan.warnings.join('\n'):'')))return;
@@ -3463,15 +3488,22 @@ async function saveBatch(){
   const next=mergeAdminDraftValue(plan.original,latest.data,plan.data);
   validateBatchCandidate(latest.data,next);
   committed=await commitData(next,latest,'Update '+[...new Set(plan.drafts.filter(d=>plan.selected.includes(draftKey(d))).map(d=>d.module))].join(', ')+' content in one batch',plan.images);
-  // The commit succeeded: remove only saved drafts even if the reread fails.
-  for(const m of plan.selected)parkedAdminDrafts.delete(m);
+  // Remove saved items immediately, even if the subsequent refresh fails.
   const remaining=plan.drafts.filter(d=>!plan.selected.includes(draftKey(d)));
-  if(plan.active&&plan.selected.includes(draftKey(plan.active)))setModule(plan.start,true);
-  if(plan.active&&!plan.selected.includes(draftKey(plan.active)))parkedAdminDrafts.set(draftKey(plan.active),plan.active);
-  const fresh=await readLatest();install(fresh);setBusy(false);
   parkedAdminDrafts.clear();for(const d of remaining)parkedAdminDrafts.set(draftKey(d),d);
+  setBusy(false);setModule(plan.start,true);
+  const fresh=await readLatest();install(fresh);
+  parkedAdminDrafts.clear();
+  for(const d of remaining){
+   const rebased=rebaseRemainingDraft(d,plan.original,next,fresh);
+   if(!rebased.preview&&singleDraftMatches(rebased)){
+    try{applyAdminDraft(rebased);rebased.preview=makeDraftPreviewData()}
+    catch(e){rebased.previewError=e.message}
+   }
+   parkedAdminDrafts.set(draftKey(rebased),rebased);
+  }
   setModule(plan.start,true);
-  const pending=firstParkedFor(plan.start);if(pending)openParkedAdminDraft(draftKey(pending));
+  const pending=firstParkedFor(plan.start);if(pending&&singleDraftMatches(pending))openParkedAdminDraft(draftKey(pending));
   batchPlan=null;$('adminBatchDialog').close();setBatchControls(false);
   notify('선택한 '+plan.selected.length+'개 항목 저장 완료.','success',committed);
   if(remaining.length)persistAdminDraft();
@@ -3634,7 +3666,7 @@ function applyAdminDraft(d){
   else if(module==='labels'){labelsDraft=c.data;renderLabels()}
   else if(module==='home'){homeDraft=c.data;homeDraft.sectionLabels=homeSectionLabels(homeDraft.sectionLabels||records.professor.siteLabels);homeImages.clear();for(const [key,value] of c.images||[])homeImages.set(key,value);renderHome()}
   else if(isSitePage(module)){sitePageDraft=c.data;if(module==='research')sitePageDraft._frameworkLabels=labFrameworkLabels({...records.professor.siteLabels,...sitePageDraft._frameworkLabels});sitePageImages.clear();for(const [key,value] of c.images||[])sitePageImages.set(key,value);renderSitePage()}
-  if(d.key&&recordDraftModules.has(module))activeRecordDraftKey=d.key;
+  if(recordDraftModules.has(module)&&draftKey(d)!==d.module)activeRecordDraftKey=draftKey(d);
   if(d.previewKey)lastPreviewEdit={module,key:d.previewKey,row:null,list:d.previewKey.endsWith(':list')};
   scheduleAdminUX();
 }
