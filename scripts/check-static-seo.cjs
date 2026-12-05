@@ -24,6 +24,6 @@ for(const url of urls.filter(u=>u!==root)){
  assert(html.includes('<meta property="og:url" content="'+url+'">'));
  assert(html.includes('data-anml-route="view='));
  assert(html.includes('<h1 id="detail-title">')&&html.includes('<noscript><p>'+desc+'</p>'));
- assert(html.includes('src="site-content.js?v=27"'));
+ assert(html.includes('src="site-content.js?v=28"'));
 }
 console.log('All 29 static entry pages have unique metadata, canonical URLs and fallback content.');
