@@ -1,0 +1,40 @@
+name: Compare list rendering performance
+on:
+  pull_request:
+    paths:
+      - 'scripts/benchmark-lists.cjs'
+      - '.github/workflows/performance-check.yml'
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: Baseline Git commit SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ANML_PERF_BASE: ${{ github.event.pull_request.base.sha || inputs.baseline }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch baseline source
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$ANML_PERF_BASE" =~ ^[a-f0-9]{40}$ ]]
+          git fetch --depth=1 origin "$ANML_PERF_BASE"
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/benchmark-lists.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: list-performance
+          path: list-performance.json
+          retention-days: 30

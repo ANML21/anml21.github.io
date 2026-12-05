@@ -21,8 +21,9 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
  try{
   const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'no-preference'});
   const policy=await adminScriptPolicy(admin);
-  let failPath='',saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false,applyMockSaves=false;
+  let failPath='',failAfterSave=false,saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false,applyMockSaves=false;
   const savedHead='d'.repeat(40);
+  let historicalPapers=null;
   await context.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
    if(u.origin!==origin&&u.origin!==adminOrigin)return route.abort();
@@ -34,14 +35,15 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(p==='/api/data-manifest')return json(manifest);
    if(p.startsWith('/api/contents/')){
     if(p==='/api/contents/data/professor.json'&&u.searchParams.get('ref')===old)return json(historyFixture);
+    if(p==='/api/contents/data/papers.json'&&u.searchParams.get('ref')===old&&historicalPapers)return json({encoding:'base64',content:Buffer.from(JSON.stringify(historicalPapers)).toString('base64')});
     const file=fileMap.get(p.slice('/api/contents/'.length));return file?json(file):json({},404)
    }
-   if(p==='/api/git/ref/heads/main')return json({object:{sha:head}});
+   if(p==='/api/git/ref/heads/main')return json({object:{sha:manifest.head}});
    if(p==='/api/maintenance/scan'&&req.method()==='POST')return json({head,proof:'fixture',treeSHA:'c'.repeat(40),scanComplete:true,scannedFiles:1,protectedCount:0,groups:{images:0,data:0,other:0,thumbnails:0},total:0,count:1,unused:[],legacy:[],largest:[]});
-   if(p==='/api/maintenance/history')return json([head,old].map(sha=>({sha,commit:{message:'Fixture '+sha.slice(0,7),author:{name:'fixture',date:'2026-12-05T00:00:00Z'}}})));
+   if(p==='/api/maintenance/history')return json([manifest.head,old].map(sha=>({sha,commit:{message:'Fixture '+sha.slice(0,7),author:{name:'fixture',date:'2026-12-05T00:00:00Z'}}})));
    if(p==='/api/maintenance/restore'&&req.method()==='POST'){restoreBody=req.postDataJSON();return json({message:'Fixture: no real restore'},409)}
    if(p==='/api/upload'&&req.method()==='POST'){if(uploadDelay)await new Promise(r=>setTimeout(r,120));return json({receipt:'fixture-only'})}
-   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;lastSaveBody=req.postDataJSON();if(saveStatus===200&&applyMockSaves){for(const f of lastSaveBody.files){const bytes=Buffer.from(f.content),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');fileMap.set(f.path,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[f.path]={sha,size:bytes.length}}manifest.head=savedHead}return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
+   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;lastSaveBody=req.postDataJSON();if(saveStatus===200&&applyMockSaves){for(const f of lastSaveBody.files){const bytes=Buffer.from(f.content),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');fileMap.set(f.path,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[f.path]={sha,size:bytes.length}}manifest.head=savedHead;if(failAfterSave)failPath='/api/data-manifest'}return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
    if(p==='/api/actions/runs'){deployCalls++;return json({workflow_runs:[{name:'pages build and deployment',head_sha:savedHead,status:deployStatus==='in_progress'?'in_progress':'completed',conclusion:deployStatus==='in_progress'?null:deployStatus,created_at:'2026-12-05T00:00:00Z',html_url:'https://github.com/ANML21/anml21.github.io/actions/runs/123'}]})}
    if(p==='/api/maintenance/history-tree')return json(u.searchParams.get('ref')===old?[[img1,'old1'],[img2,'old2']]:[[img2,'new2']]);
    if(p.startsWith('/api/'))return json({message:'Unexpected mock API'},404);
@@ -92,6 +94,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await page.waitForFunction(()=>document.getElementById('research-tab-general')?.getAttribute('aria-selected')==='true');
   await page.goto(origin+'/section-professor.html');
   await page.waitForFunction(()=>document.querySelector('.professor-name'));
+  assert.equal(await page.title(),'Prof. Seong-Ju Hwang | ANML21 · Yonsei University');
   assert.equal(new URL(page.url()).pathname,'/section-professor.html');
   assert.equal(await page.locator('.professor-summary-group').count(),4);
   assert.equal(await page.locator('.professor-section details[open]').count(),0);
@@ -112,6 +115,74 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://anml21.github.io/section-research.html');
   await page.goBack();
   await page.waitForFunction(()=>document.getElementById('research-tab-leader')?.getAttribute('aria-selected')==='true');
+  await page.goto(origin+'/section.html?view=news');
+  await page.locator('.news-category-tab').first().waitFor();
+  // Read the rendered colors, including hover and keyboard focus states.
+  async function newsContrast(){
+   const ratios=await page.locator('.news-category-count').evaluateAll(nodes=>{
+    const rgb=s=>s.match(/[0-9.]+/g).slice(0,3).map(Number);
+    const lum=c=>c.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+    return nodes.map(n=>{const style=getComputedStyle(n),tab=getComputedStyle(n.closest('button')),back=tab.backgroundColor;const a=lum(rgb(style.color)),b=lum(back==='rgba(0, 0, 0, 0)'?[255,255,255]:rgb(back));return {ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05),opacity:style.opacity}});
+   });assert.equal(ratios.length,2);for(const r of ratios){assert(r.ratio>=4.5,JSON.stringify(r));assert.equal(r.opacity,'1')}
+  }
+  for(const width of [320,390,1440]){
+   await page.setViewportSize({width,height:844});
+   for(const tab of await page.locator('.news-category-tab').all()){
+    await tab.click();await newsContrast();await tab.hover();await newsContrast();await tab.focus();await newsContrast();
+   }
+  }
+  await page.setViewportSize({width:390,height:844});
+  // Fixed SEO titles remain the same before and after delayed data rendering.
+  for(const [view,file,title] of [['professor','professor.json','황성주 교수'],['paper','papers.json','연구 논문']]){
+   await page.evaluate(()=>localStorage.setItem('anml21-language','ko'));
+   await page.route('**/data/'+file+'*',async route=>{await new Promise(r=>setTimeout(r,1000));await route.fallback()});
+   for(const target of ['/section-'+view+'.html','/section.html?view='+view]){
+    await page.goto(origin+target,{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(expected=>document.title===expected,title+' | ANML21 · 연세대학교');
+    await page.waitForFunction(()=>window.ANMLDetailRendered===true);
+    assert.equal(await page.title(),title+' | ANML21 · 연세대학교');
+   }
+   await page.unroute('**/data/'+file+'*');
+  }
+  await page.evaluate(()=>localStorage.setItem('anml21-language','en'));
+  // Capture the initial DOM at the renderer boundary, before idle construction.
+  await page.addInitScript(()=>document.addEventListener('anml-detail-rendered',()=>{window.fixtureInitialArchiveRows=document.querySelectorAll('.archive-entry').length},{once:true}));
+  for(const [view,file] of [['local-conference','local-conferences.json'],['international-conference','international-conferences.json']]){
+   const total=JSON.parse(read('data/'+file)).length;
+   await page.goto(origin+'/section.html?view='+view);
+   await page.waitForFunction(()=>window.ANMLDetailRendered===true);
+   const initial=await page.evaluate(()=>window.fixtureInitialArchiveRows);
+   assert(initial>0&&initial<total,view+' initial '+initial+' of '+total);
+   await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+   assert.equal(await page.locator('.archive-entry').count(),total);
+   const query=JSON.parse(read('data/'+file)).at(-1).title;
+   await page.locator('#archive-search').fill(query);
+   assert(await page.locator('.archive-entry:not([hidden])').count()>0);
+   await page.locator('#archive-search').fill('');
+  }
+  // Capture the initial list count before idle callbacks, and verify a
+  // direct link to an older paper still materializes its year immediately.
+  await page.addInitScript(()=>document.addEventListener('anml-detail-rendered',()=>{window.fixtureInitialPaperRows=document.querySelectorAll('.paper-item').length;window.fixtureInitialNewsRows=document.querySelectorAll('.news-record').length},{once:true}));
+  const allPapers=JSON.parse(read('data/papers.json'));
+  await page.goto(origin+'/section.html?view=paper');
+  await page.waitForFunction(()=>window.ANMLDetailRendered===true);
+  const initialPapers=await page.evaluate(()=>window.fixtureInitialPaperRows);
+  assert(initialPapers>0&&initialPapers<allPapers.length);
+  const older=allPapers.filter(r=>r.status==='published').at(-1);
+  await page.evaluate(n=>{location.hash='paper-'+n},older.num);
+  await page.locator('#paper-'+older.num).waitFor({state:'visible'});
+  await page.locator('#paper-search').fill(older.title);
+  assert(await page.locator('#paper-'+older.num).isVisible());
+  await page.locator('#paper-search').fill('');
+  await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+  assert.equal(await page.locator('.paper-item').count(),allPapers.length);
+  const allNews=JSON.parse(read('data/news.json'));
+  await page.goto(origin+'/section.html?view=news&category=lab');
+  await page.waitForFunction(()=>window.ANMLDetailRendered===true);
+  const initialNews=await page.evaluate(()=>window.fixtureInitialNewsRows);
+  assert(initialNews>0&&initialNews<allNews.length);
+  await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+  assert.equal(await page.locator('.news-record').count(),allNews.length);
   await page.goto(origin+'/section-gallery.html');
   await page.waitForFunction(()=>document.getElementById('detail-content')?.textContent.includes('November 2026'));
   // Gallery: open, switch from a tall album, and reach the final row with
@@ -364,6 +435,21 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert((await editor.locator('#adminSaveErrorsList li').count())>=2);
   await editor.waitForFunction(()=>document.activeElement.id==='boardDate');
   assert.equal(saveCalls,invalidSaveCalls);
+  for(const width of [320,390]){
+   await editor.setViewportSize({width,height:844});
+   await editor.waitForFunction(()=>{const p=document.getElementById('adminSaveErrors').getBoundingClientRect(),s=document.getElementById('adminSaveBar').getBoundingClientRect();return p.bottom<=s.top-7});
+   const photoError=editor.locator('#adminSaveErrorsList button').filter({hasText:'사진을 한 장 이상'});
+   await photoError.click();
+   await editor.waitForFunction(()=>{const input=document.getElementById('boardPhotos'),r=input.getBoundingClientRect(),p=document.getElementById('adminSaveErrors').getBoundingClientRect();return document.activeElement===input&&r.bottom<=p.top&&r.top>=0});
+   await editor.locator('#adminSaveErrorsList button').filter({hasText:'날짜'}).focus();
+   await editor.keyboard.press('Enter');
+   await editor.waitForFunction(()=>{const input=document.getElementById('boardDate'),r=input.getBoundingClientRect(),p=document.getElementById('adminSaveErrors').getBoundingClientRect();return document.activeElement===input&&r.bottom<=p.top&&r.top>=0});
+  }
+  await editor.locator('#boardDate').fill('2026-12-05');
+  await editor.waitForFunction(()=>!document.getElementById('adminSaveErrorsList').textContent.includes('날짜'));
+  assert.equal(await editor.locator('#adminSaveErrorsList button').filter({hasText:'사진을 한 장 이상'}).count(),1);
+  await editor.locator('#boardDate').fill('');
+  await editor.setViewportSize({width:1440,height:900});
   await editor.locator('#adminSaveErrorsClose').click();
   await editor.locator('#adminReviewNow').click();
   await editor.locator('#adminReviewDialog').waitFor({state:'visible'});
@@ -400,16 +486,21 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await other.locator('#boardTitleKo').inputValue(),'Fixture first tab');
   assert.equal(await other.locator('.board-photo img').count(),22);
   await other.locator('#boardTitleKo').fill('Fixture second tab');
-  await other.waitForFunction(async()=>{
-   if(!document.getElementById('adminSaveContext').textContent.includes('이미지 포함 임시 보관됨'))return false;
-   const pointer=JSON.parse(sessionStorage.getItem('anml21-admin-draft-v1:42')||'null');if(!pointer?.slot)return false;
-   const record=await new Promise((resolve,reject)=>{
-    const request=indexedDB.open('anml21-admin-draft-images-v1',1);
-    request.onerror=()=>reject(request.error);
-    request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts','readonly'),get=tx.objectStore('drafts').get(pointer.slot);get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close()}
-   });
-   return record?.json.includes('Fixture second tab');
-  });
+  async function durableDraft(page,predicate){
+   for(let i=0;i<70;i++){
+    const saved=await page.evaluate(async()=>{
+     const pointer=JSON.parse(sessionStorage.getItem('anml21-admin-draft-v1:42')||'null');if(!pointer?.slot)return pointer;
+     const record=await new Promise((resolve,reject)=>{const request=indexedDB.open('anml21-admin-draft-images-v1',1);request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts','readonly'),get=tx.objectStore('drafts').get(pointer.slot);get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close()}});
+     if(!record)return null;
+     const urls=await Promise.all(record.images.map(blob=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)})));
+     return JSON.parse(record.json,(_key,value)=>value&&typeof value==='object'&&Object.hasOwn(value,'__anmlDraftImage')?urls[value.__anmlDraftImage]:value);
+    });
+    if(predicate(saved))return saved;
+    await new Promise(resolve=>setTimeout(resolve,100));
+   }
+   throw Error('Expected draft snapshot was not durably stored');
+  }
+  await durableDraft(other,d=>d?.content?.values?.titleKo==='Fixture second tab'&&d.content.photos?.length===22);
   await other.reload();
   await other.locator('#adminDraftDiscard').click();
   await other.close();
@@ -517,7 +608,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await multi.locator('#adminBatchDialog').isVisible(),false);
   assert.equal(saveCalls,batchWrites);
   await multi.locator('#boardDate').fill('2026-12-05');
-  await multi.locator('#adminSaveErrorsClose').click();
+  await multi.locator('#adminSaveErrors').waitFor({state:'hidden'});
   await multi.locator('#adminBatchOpen').click();
   saveStatus=409;
   await multi.locator('#adminBatchSave').click();
@@ -543,6 +634,9 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await items.goto(adminOrigin+'/admin.html');await items.locator('#workspace').waitFor({state:'visible'});await items.locator('#tabPaper').click();
   const existingKeys=await items.locator('#list .paper-row[data-draft-key]').evaluateAll(nodes=>nodes.slice(0,2).map(n=>n.dataset.draftKey));
   assert.equal(existingKeys.length,2);
+  await items.evaluate(()=>{window.fixturePaperRow=document.querySelector('#list .paper-row[data-draft-key]')});
+  await items.locator('#list .paper-row[data-draft-key]').nth(1).click();
+  assert(await items.evaluate(()=>document.querySelector('#list .paper-row[data-draft-key]')===window.fixturePaperRow));
   const byKey=k=>items.locator('#list .paper-row[data-draft-key="'+k+'"]');
   await byKey(existingKeys[0]).click();await items.locator('#note').fill('Existing draft A');
   await byKey(existingKeys[1]).click();await items.locator('#note').fill('Existing draft B');
@@ -550,15 +644,17 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await items.waitForFunction(()=>document.querySelectorAll('#list .paper-row.admin-has-draft').length===2);
   await items.locator('#add').click();
   await items.locator('#titleEditor').fill('Fixture new paper A');await items.locator('#authors').fill('S.-J. Hwang');
+  await items.locator('#coverFile').setInputFiles([{name:'cover-a.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')}]);
+  await items.waitForFunction(()=>document.getElementById('coverPreview').src.startsWith('data:image/webp'));
+  const coverA=await items.locator('#coverPreview').getAttribute('src');
   await items.locator('#add').click();
   await items.locator('#titleEditor').fill('Fixture new paper B');await items.locator('#authors').fill('S.-J. Hwang');
-  await items.waitForFunction(async()=>{
-   if(!document.getElementById('adminSaveState').textContent.includes('4개 항목'))return false;
-   const pointer=JSON.parse(sessionStorage.getItem('anml21-admin-draft-v1:42')||'null');if(!pointer)return false;
-   if(!pointer.slot)return JSON.stringify(pointer).includes('Fixture new paper B');
-   const record=await new Promise((resolve,reject)=>{const request=indexedDB.open('anml21-admin-draft-images-v1',1);request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts','readonly'),get=tx.objectStore('drafts').get(pointer.slot);get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close()}});
-   return record?.json.includes('Fixture new paper B')&&record.json.includes('Fixture new paper A')&&record.json.includes('Existing draft A')&&record.json.includes('Existing draft B');
-  });
+  const pngB=await items.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=32;const ctx=c.getContext('2d');ctx.fillStyle='#b45222';ctx.fillRect(0,0,32,32);return c.toDataURL('image/png').split(',')[1]});
+  await items.locator('#coverFile').setInputFiles([{name:'cover-b.png',mimeType:'image/png',buffer:Buffer.from(pngB,'base64')}]);
+  await items.waitForFunction(()=>document.getElementById('coverPreview').src.startsWith('data:image/webp'));
+  const coverB=await items.locator('#coverPreview').getAttribute('src');
+  assert.notEqual(coverA,coverB);
+  await durableDraft(items,d=>d?.content.values.title==='Fixture new paper B'&&d.content.coverData===coverB&&d.parked?.length===3);
   await items.reload();await items.locator('#adminDraftRestore').click();
   assert.equal(await items.locator('#titleEditor').textContent(),'Fixture new paper B');
   await items.locator('#adminBatchOpen').click();
@@ -578,14 +674,129 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await items.locator('#adminBatchOpen').click();
   assert.equal(await items.locator('#adminBatchRows .admin-batch-row input:checked').count(),3);
   assert.equal(await items.locator('#adminBatchRows .admin-batch-row input').evaluateAll((nodes,k)=>nodes.some(n=>n.value===k),firstSelected),false);
+  // A partial save may reopen a different remaining draft. Explicitly edit B.
+  await items.locator('#adminBatchRows .admin-batch-row').filter({hasText:'Fixture new paper B'}).getByRole('button',{name:'편집 ↗'}).click();
+  assert.equal(await items.locator('#titleEditor').textContent(),'Fixture new paper B');
+  const [numberPreview]=await Promise.all([context.waitForEvent('page'),items.locator('#adminRenderPreview').click()]);
+  await numberPreview.waitForFunction(()=>window.ANMLDetailRendered===true);
+  const previewRows=await numberPreview.evaluate(async()=>{
+   const rows=(await window.ANMLDraftPreviewReady)['data/papers.json'].filter(x=>x.title.startsWith('Fixture new paper '));
+   return rows.map(x=>({title:x.title,num:x.num,cover:x.cover,asset:window.ANMLPreviewAsset(x.cover)}));
+  });
+  const previewA=previewRows.find(x=>x.title==='Fixture new paper A'),previewB=previewRows.find(x=>x.title==='Fixture new paper B');
+  assert.equal(previewA.asset,coverA);assert.equal(previewB.asset,coverB);
+  assert.equal(previewB.num,previewA.num+1);
+  assert.equal(new URL(numberPreview.url()).hash,'#paper-'+previewB.num);
+  assert.equal(await numberPreview.evaluate(()=>window.ANMLPreviewFocus),'paper:'+previewB.num);
+  assert.equal(saveCalls,recordWrites+1);
+  await numberPreview.close();
+  await items.locator('#adminBatchOpen').click();
   await items.locator('#adminBatchSave').click();await items.locator('#adminBatchDialog').waitFor({state:'hidden'});
   assert.equal(saveCalls,recordWrites+2);
   const recordsSaved=JSON.parse(lastSaveBody.files.find(x=>x.path==='data/papers.json').content);
   assert(recordsSaved.some(x=>x.note==='Existing draft A'));assert(recordsSaved.some(x=>x.note==='Existing draft B'));
   const created=recordsSaved.filter(x=>x.title.startsWith('Fixture new paper '));
   assert.equal(created.length,2);assert.equal(new Set(created.map(x=>x.num)).size,2);
+  for(const expected of previewRows){
+   const saved=created.find(x=>x.title===expected.title);
+   assert.equal(saved.num,expected.num);assert.equal(saved.cover,expected.cover);
+  }
+  assert.equal(lastSaveBody.images.length,2);
+  console.log('Combined publication preview and batch save: ordered numbers, cover paths and active anchor match.');
   await items.waitForFunction(()=>document.getElementById('adminSaveBar').hidden);
   await items.close();
+  const recovering=await context.newPage();recovering.on('dialog',d=>d.accept());
+  await recovering.goto(adminOrigin+'/admin.html');await recovering.locator('#workspace').waitFor();
+  await recovering.locator('#tabPaper').click();
+  const recoveryRows=recovering.locator('#list .paper-row[data-draft-key]');
+  await recoveryRows.nth(0).click();await recovering.locator('#note').fill('Already committed after refresh failure');
+  await recoveryRows.nth(1).click();await recovering.locator('#note').fill('Resume after refresh failure');
+  await recovering.locator('#adminBatchOpen').click();
+  await recovering.locator('#adminBatchRows .admin-batch-row input').last().uncheck();
+  const beforeRetry=saveCalls;failAfterSave=true;
+  await recovering.locator('#adminBatchSave').click();
+  await recovering.waitForFunction(()=>document.getElementById('notice').textContent.includes('최신 데이터를 다시 읽지 못했습니다'));
+  const remaining=await durableDraft(recovering,d=>d?.content.values.note==='Resume after refresh failure');
+  assert.equal(remaining.parked.length,0);
+  assert.equal(saveCalls,beforeRetry+1);
+  failAfterSave=false;failPath='';
+  await recovering.locator('#reload').click();
+  await recovering.waitForFunction(()=>document.getElementById('note').value==='Resume after refresh failure');
+  assert.equal(saveCalls,beforeRetry+1);
+  await recovering.locator('#tabPI').click();
+  await recovering.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true}).fill('Independent PI recovery');
+  const mixed=await durableDraft(recovering,d=>d?.content.data?.piSummary?.[0].titleKo==='Independent PI recovery'&&d.parked?.length===1);
+  const fixtureFile='data/papers.json',rows=JSON.parse(Buffer.from(fileMap.get(fixtureFile).content,'base64'));
+  rows.find(r=>r.num===mixed.parked[0].content.selected).note='Concurrent revision to the same paper';
+  const bytes=Buffer.from(JSON.stringify(rows)),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+  fileMap.set(fixtureFile,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[fixtureFile]={sha,size:bytes.length};
+  await recovering.reload();
+  await recovering.locator('#adminDraftRestore').click();
+  assert.equal(await recovering.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true}).inputValue(),'Independent PI recovery');
+  await recovering.locator('#adminBatchOpen').click();
+  assert.equal(await recovering.locator('#adminBatchRows input[data-draft-conflict]').isDisabled(),true);
+  assert.equal(await recovering.locator('#adminBatchRows .admin-batch-row input:checked').count(),1);
+  assert.equal(saveCalls,beforeRetry+1);
+  console.log('Read-only refresh retry and partial restoration with an independent conflict passed.');
+  const selection=await context.newPage();selection.on('dialog',d=>d.accept());
+  await selection.goto(adminOrigin+'/admin.html');await selection.locator('#workspace').waitFor();
+  await selection.locator('#tabPI').click();
+  await selection.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true}).fill('Fixture PI to retain');
+  await selection.locator('#tabIntro').click();
+  const selectedChapter=selection.locator('[data-visual-target="introduction:section:0"]');
+  await selectedChapter.evaluate(n=>{n.open=true});
+  await selectedChapter.locator('.inline-rich-editor').first().fill('Fixture intro to publish');
+  const beforeSelection=saveCalls;
+  await selection.locator('#adminBatchOpen').click();
+  await selection.locator('[data-batch-module="professor"]').uncheck();
+  await selection.locator('#adminBatchSave').click();
+  await selection.locator('#adminBatchDialog').waitFor({state:'hidden'});
+  assert.equal(saveCalls,beforeSelection+1);
+  let selectedProfessor=JSON.parse(lastSaveBody.files.find(f=>f.path==='data/professor.json').content);
+  assert.equal(selectedProfessor.sitePages.introduction.sections[0].ko,'Fixture intro to publish');
+  assert.notEqual(selectedProfessor.piSummary[0].titleKo,'Fixture PI to retain');
+  await selection.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true}).waitFor();
+  assert.equal(await selection.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true}).inputValue(),'Fixture PI to retain');
+  await selection.locator('#adminSaveNow').click();
+  await selection.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 완료'));
+  selectedProfessor=JSON.parse(lastSaveBody.files.find(f=>f.path==='data/professor.json').content);
+  assert.equal(selectedProfessor.sitePages.introduction.sections[0].ko,'Fixture intro to publish');
+  assert.equal(selectedProfessor.piSummary[0].titleKo,'Fixture PI to retain');
+
+  const featured=selectedProfessor.homepage.featured[0].num;
+  historicalPapers=JSON.parse(Buffer.from(fileMap.get('data/papers.json').content,'base64')).filter(row=>row.num!==featured);
+  const restoration=await context.newPage();
+  await restoration.goto(adminOrigin+'/admin.html');await restoration.locator('#workspace').waitFor();
+  await restoration.locator('#tabSystem').click();await restoration.locator('#historyFile').selectOption('publications');
+  await restoration.locator('#historyLoad').click();await restoration.getByRole('button',{name:'비교 및 복원',exact:true}).last().click();
+  const previousRestore=restoreBody;
+  await restoration.getByRole('button',{name:'파일 전체를 이 버전으로 복원',exact:true}).click();
+  await restoration.waitForFunction(()=>document.getElementById('historyStatus').textContent.includes('복원하면 연결이 끊깁니다'));
+  assert((await restoration.locator('#historyStatus').textContent()).includes('대표 연구 › 논문 #'+featured));
+  assert.equal(restoreBody,previousRestore);
+
+  const reference=await context.newPage();let allowDetach=false,referencePrompt='';
+  reference.on('dialog',d=>{
+   if(d.message().includes('아래 공개 연결이 끊깁니다')){referencePrompt=d.message();return allowDetach?d.accept():d.dismiss()}
+   return d.accept();
+  });
+  await reference.goto(adminOrigin+'/admin.html');await reference.locator('#workspace').waitFor();
+  await reference.locator('#tabPaper').click();
+  await reference.locator('#list [data-draft-key="paper:'+featured+'"]').click();
+  await reference.locator('#status').selectOption('submitted');
+  const beforeDetach=saveCalls;
+  await reference.locator('#adminSaveNow').click();
+  await reference.waitForFunction(()=>document.getElementById('notice').textContent.includes('연결 해제와 저장을 취소'));
+  assert(referencePrompt.includes('메인 페이지 › 대표 연구 › 논문 #'+featured));
+  assert.equal(saveCalls,beforeDetach);
+  assert.equal(await reference.locator('#status').inputValue(),'submitted');
+  allowDetach=true;
+  await reference.locator('#adminSaveNow').click();
+  await reference.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 완료'));
+  assert.equal(saveCalls,beforeDetach+1);
+  assert.equal(JSON.parse(lastSaveBody.files.find(f=>f.path==='data/papers.json').content).find(row=>row.num===featured).status,'submitted');
+  assert(!JSON.parse(lastSaveBody.files.find(f=>f.path==='data/professor.json').content).homepage.featured.some(row=>row.num===featured));
+  console.log('Independent same-file partial save and confirmed reference detachment in one commit passed.');
   console.log('Individual record drafts: existing/new drafts, recovery, partial commit and unique record numbers passed.');
   await context.close();
   console.log('Chromium: keyboard focus, home and PI failure isolation, mobile lectures/research history, admin CSP, 22-image draft tab isolation, mock 409/401 and overview restore passed.');
