@@ -21,4 +21,23 @@ for(const name of ['site-content.js','seo.js'])assert(source(home,name)&&source(
 for(const s of [home,section]){assert(s.includes('class="skip-link"'));assert(s.includes('id="nav-links"'));assert(s.includes('data-language="ko"'));assert(!s.includes('raw.githubusercontent.com/ANML21/anml21.github.io/main/'))}
 assert(shared.includes('ANMLReadPublishedJSON'));assert(shared.includes('focusables()'));assert(section.includes('history.pushState'));
 assert(admin.includes("gh('/data-manifest'"));assert(worker.includes("endpoint==='/data-manifest'"));assert(worker.includes('scan.scanComplete'));assert(worker.includes('managedDeletionPath'));
-console.log('Public and admin syntax, static IDs, asset references, shared script versions and safety invariants passed.');
+const {webcrypto,createHash}=require('node:crypto');
+const block=worker.match(/\/\* BEGIN ADMIN SCRIPT POLICY \*\/([\s\S]*?)\/\* END ADMIN SCRIPT POLICY \*\//)?.[1];
+assert(block,'Missing admin CSP policy');
+const {adminScriptBodies,adminScriptPolicy}=new Function('crypto','TextEncoder','btoa',block+'\nreturn {adminScriptBodies,adminScriptPolicy}')(webcrypto,TextEncoder,btoa);
+(async()=>{
+ const scripts=adminScriptBodies(admin);
+ assert.equal(scripts.length,2);
+ const policy=await adminScriptPolicy(admin);
+ const hashes=scripts.map(s=>"'sha256-"+createHash('sha256').update(s,'utf8').digest('base64')+"'");
+ const directive=policy.split(';').find(s=>s.trim().startsWith('script-src ')).trim();
+ assert.equal(directive,'script-src '+hashes.join(' '));
+ assert(policy.includes("script-src-attr 'none'"));
+ assert(policy.includes("frame-ancestors 'none'"));
+ assert(!directive.includes('unsafe-inline')&&!directive.includes('unsafe-eval'));
+ assert.equal(await adminScriptPolicy(admin.replace(/\n/g,'\r\n')),policy);
+ assert.throws(()=>adminScriptBodies(admin+'<script>alert(1)</script>'));
+ assert.throws(()=>adminScriptBodies(admin.replace('<script>','<script src="unknown.js">')));
+ assert.throws(()=>adminScriptBodies(admin.replace('</body>','<img src=x onerror="alert(1)"></body>')));
+ console.log('Public/admin syntax, assets, shared versions, safety invariants and CSP hash tests passed.');
+})().catch(e=>{console.error(e);process.exitCode=1});

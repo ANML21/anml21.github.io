@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v15-unified-maintenance';
+const BUILD = 'anml-auth-v16-admin-csp';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const REPO = 'ANML21/anml21.github.io';
@@ -12,11 +12,30 @@ const unb64 = s => Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').pa
 const random = n => b64(crypto.getRandomValues(new Uint8Array(n)));
 const cookie = (name,value,age) => name+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+age;
 const getCookie = (request,name) => (request.headers.get('Cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='))?.slice(name.length+1)||'';
+/* BEGIN ADMIN SCRIPT POLICY */
+function adminScriptBodies(html){
+ // This is a trusted, commit-pinned document with exactly two plain inline scripts.
+ // Match the HTML parser's newline normalization before hashing.
+ const normalized=html.replace(/\r\n?/g,'\n');
+ const matches=[...normalized.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
+ if(matches.length!==2||matches.some(m=>m[1].trim()||!m[2].trim()||m[2].includes('\0')))throw Error('Unexpected admin script structure');
+ const markup=normalized.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi,'');
+ if(/<[\w-]+\b[^>]*\son[a-z]+\s*=/i.test(markup))throw Error('Unexpected inline event handler');
+ return matches.map(m=>m[2]);
+}
+async function adminScriptPolicy(html){
+ const hashes=await Promise.all(adminScriptBodies(html).map(async script=>{
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(script)));
+  return "'sha256-"+btoa(String.fromCharCode(...digest))+"'";
+ }));
+ return "default-src 'none'; script-src "+hashes.join(' ')+"; script-src-attr 'none'; style-src 'unsafe-inline'; connect-src 'self' https://api.crossref.org https://api.github.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; worker-src 'none'";
+}
+/* END ADMIN SCRIPT POLICY */
 function response(body,status=200,type='text/plain; charset=utf-8',extra={}){
- return new Response(body,{status,headers:{'Content-Type':type,'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','X-ANML-Auth-Version':BUILD,...extra}});
+ return new Response(body,{status,headers:{'Content-Type':type,'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','X-Robots-Tag':'noindex, nofollow','Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=(), usb=()','X-ANML-Auth-Version':BUILD,...extra}});
 }
 function redirect(to,cookies=[]){
- const h=new Headers({'Location':to,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'});
+ const h=new Headers({'Location':to,'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow','X-Frame-Options':'DENY'});
  for(const c of cookies)h.append('Set-Cookie',c);
  return new Response(null,{status:303,headers:h});
 }
@@ -25,6 +44,7 @@ function loginPage(){
  return response('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANML21 관리자 로그인</title><style>body{font:16px/1.6 system-ui;color:#102946;background:#f3f6f9;margin:0}main{max-width:540px;margin:70px auto;padding:30px;background:white;border:1px solid #dce4eb;border-radius:8px}a{display:inline-block;background:#102946;color:white;text-decoration:none;border-radius:5px;padding:12px 20px}small{color:#647789}</style><main><h1>ANML21 관리자 로그인</h1><p>등록된 홈페이지 관리자 또는 저장소 관리 권한이 있는 GitHub 계정으로 로그인하세요.</p><p><a href="/login">GitHub 계정으로 로그인</a></p><small>ANML21 · Publication management</small></main></html>',200,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",'X-Robots-Tag':'noindex, nofollow'});
 }
 function errorPage(message,status=400){
+ message=String(message).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  return response('<!doctype html><meta charset="utf-8"><title>ANML21 Admin</title><main style="font:16px system-ui;max-width:600px;margin:80px auto;padding:20px"><h2>ANML21 관리자 로그인</h2><p>'+message+'</p><p><a href="/login">다시 로그인</a></p></main>',status,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"});
 }
 async function key(env){return crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',enc.encode(env.SESSION_SECRET)),{name:'AES-GCM'},false,['encrypt','decrypt'])}
@@ -506,7 +526,10 @@ export default {async fetch(request,env){
    if(!/^[a-f0-9]{40}$/.test(sha||''))return errorPage('관리자 화면의 버전 정보가 올바르지 않습니다.',502);
    const r=await fetch('https://raw.githubusercontent.com/'+REPO+'/'+sha+'/admin.html',{redirect:'manual',cf:{cacheTtl:0}});
    if(!r.ok)return errorPage('관리자 화면을 불러오지 못했습니다.',502);
-   return response(await r.text(),200,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://api.crossref.org https://api.github.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",'X-Robots-Tag':'noindex, nofollow'});
+   const html=await r.text();
+    let policy;try{policy=await adminScriptPolicy(html)}catch{return errorPage('관리자 화면 보안 검사에 실패했습니다. 최신 코드와 Worker 버전을 확인하세요.',502)}
+    // The strict HTTP header and existing meta policy are enforced together.
+    return response(html,200,'text/html; charset=utf-8',{'Content-Security-Policy':policy,'X-Robots-Tag':'noindex, nofollow'});
   }
   if(method==='GET'&&path==='/session'){
    const user=session?await identity(session.token,env):null;

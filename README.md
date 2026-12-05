@@ -21,3 +21,7 @@ Backup website to Google Drive 워크플로는 일요일 03:15(KST)에 실행되
 4. 복구본에서 `node scripts/validate-data.cjs`, `node scripts/sync-doi.cjs --test`, `node scripts/check-site.cjs`를 실행합니다.
 5. 실제 복구 시 현재 main의 백업을 먼저 확보하고, 필요한 파일을 검토용 브랜치에 복원한 뒤 차이를 검토해 적용합니다. 강제 push로 main 이력을 덮어쓰지 마세요.
 6. Cloudflare 바인딩, 비밀키, GitHub App 및 Google Drive 인증 정보는 이 공개 저장소 백업에 포함되지 않습니다. 인수인계 문서와 별도 안전한 저장소에서 관리하세요.
+
+### 관리자 콘텐츠 보안 정책 (Worker v16)
+
+관리자 HTML은 최신 main의 정확한 커밋에서 읽으며, 두 기존 인라인 스크립트의 SHA-256 해시만 HTTP CSP에서 허용합니다. 스타일은 기존 동적 UI를 위해 인라인을 허용합니다. 스크립트 수 또는 구조를 바꾸는 경우 Worker 정책 및 `scripts/check-site.cjs`를 함께 검토해야 합니다. 로그인·편집·저장·미리보기·작성 백업의 브라우저 검증은 Worker 배포 후 수행하세요. 공개 페이지 프록시는 기존 편집 연동을 유지합니다.
