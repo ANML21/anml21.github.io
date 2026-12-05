@@ -238,7 +238,7 @@ window.ANMLShowScholarSource=(container,d)=>{
  window.ANMLBrandReady.then(logos=>document.querySelectorAll('img[data-brand-logo]').forEach(img=>window.ANMLApplyBrandLogo(img,logos)));
 })();
 (()=>{const files={"publications":"data/papers.json","patent":"data/patents.json","international":"data/international-conferences.json","local":"data/local-conferences.json","book":"data/books.json","members":"data/members.json","professor":"data/professor.json","news":"data/news.json","gallery":"data/gallery.json","seminars":"data/seminars.json"};
-const isHome=document.currentScript?.dataset.page==='home';const view=new URLSearchParams(location.search).get('view')||'introduction';const pageKeys={'leader-paper':['publications'],'leader-patent':['patent'],'paper':['publications'],'patent':['patent'],'international-conference':['international'],'local-conference':['local'],'book':['book'],'professor':['professor','publications','patent','international','local'],'news':['news'],'gallery':['gallery'],'seminar':['seminars'],'lecture':['professor'],'introduction':['professor'],'research':['professor'],'facilities':['professor'],'research-professor':['members'],'postdoc':['members'],'student':['members'],'researcher':['members'],'alumni':['members']};const keys=isHome?['publications','news']:(pageKeys[view]||[]);const records={};
+const isHome=document.currentScript?.dataset.page==='home';const view=(window.ANMLRouteParams?window.ANMLRouteParams():new URLSearchParams(location.search)).get('view')||'introduction';const pageKeys={'leader-paper':['publications'],'leader-patent':['patent'],'paper':['publications'],'patent':['patent'],'international-conference':['international'],'local-conference':['local'],'book':['book'],'professor':['professor','publications','patent','international','local'],'news':['news'],'gallery':['gallery'],'seminar':['seminars'],'lecture':['professor'],'introduction':['professor'],'research':['professor'],'facilities':['professor'],'research-professor':['members'],'postdoc':['members'],'student':['members'],'researcher':['members'],'alumni':['members']};const keys=isHome?['publications','news']:(pageKeys[view]||[]);const records={};
 /* Automation requests a Pages build after updating publication or Scholar data. */
 function formatPaperCitation(value){return String(value??'').replace(/^(\d+)\s+\(/,'$1(').replace(/(^|,\s*)pp?(?:\.\s*|\s+)(?=\d)/gi,'$1')}
 async function readPublicData(k){
@@ -306,13 +306,13 @@ return window.ANMLContent});})();
   if(children.length)nav.replaceChildren(...children);
  }
  function syncResearchCurrent(){
-  const q=new URLSearchParams(location.search);if(q.get('view')!=='research')return;
+  const q=(window.ANMLRouteParams?window.ANMLRouteParams():new URLSearchParams(location.search));if(q.get('view')!=='research')return;
   const tab=q.get('tab')||(location.hash.startsWith('#leader-field-')?'leader':'general'),topic=q.get('topic')||'';
   document.querySelectorAll('#submenu-research a,.research-topic-sidebar a').forEach(a=>{const p=new URL(a.href,location.href).searchParams;if(p.get('tab')===tab&&(p.get('topic')||'')===topic)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  }
  function apply(){
   if(!ready)return;
-  const q=new URLSearchParams(location.search),ctx=window.ANMLPageContext,view=ctx?.key||q.get('view')||'introduction';
+  const q=(window.ANMLRouteParams?window.ANMLRouteParams():new URLSearchParams(location.search)),ctx=window.ANMLPageContext,view=ctx?.key||q.get('view')||'introduction';
   for(const [id,key] of Object.entries(navGroups))set('#nav-links [aria-controls="'+id+'"] > span',key);
   document.querySelectorAll('#nav-links a,.detail-side a').forEach(a=>{const p=new URL(a.href,location.href).searchParams,k=p.get('view');if(k==='research'&&p.has('topic'))return;if(k==='research'&&p.has('tab'))applyPair(a,pair('research.'+p.get('tab')));else applyPair(a,pair(k))});
   set('.publication-outcomes-label','outcomes');

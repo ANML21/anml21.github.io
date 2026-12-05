@@ -1,0 +1,12 @@
+{%- capture tag -%}<html lang="en" data-anml-route="{{ page.route_query | escape }}">{%- endcapture -%}
+{%- capture title -%}<title>{{ page.route_title | escape }} | ANML21 · Yonsei University</title>{%- endcapture -%}
+{%- capture description -%}<meta name="description" content="{{ page.route_desc | escape }}">
+<link rel="canonical" href="https://anml21.github.io{{ page.url }}">
+<meta property="og:title" content="{{ page.route_title | escape }} | ANML21 · Yonsei University">
+<meta property="og:description" content="{{ page.route_desc | escape }}">
+<meta property="og:url" content="https://anml21.github.io{{ page.url }}">
+<meta property="og:site_name" content="ANML21">
+<meta property="og:type" content="website">{%- endcapture -%}
+{%- capture heading -%}<h1 id="detail-title">{{ page.route_title | escape }}</h1>{%- endcapture -%}
+{%- capture fallback -%}<noscript><p>{{ page.route_desc | escape }}</p><p lang="ko">{{ page.route_title_ko | escape }} — {{ page.route_desc_ko | escape }}</p>{%- endcapture -%}
+{{- include.template | replace: '<html lang="en">', tag | replace: '<title>Advanced Nano-energy Materials Laboratory | ANML21 · Yonsei University</title>', title | replace: '<meta name="description" content="Explore the research fields, academic profile, members, publications and research facilities of ANML21 at Yonsei University.">', description | replace: '<h1 id="detail-title">Advanced Nano-energy Materials Laboratory</h1>', heading | replace_first: '<noscript>', fallback -}}
