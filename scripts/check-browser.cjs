@@ -241,7 +241,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await nav.evaluate(n=>getComputedStyle(n).position),'fixed');
   await editor.locator('#adminExpandAll').click();
   await editor.waitForFunction(()=>Array.from(document.querySelectorAll('#homeLayout details')).filter(n=>!n.closest('[hidden]')).every(n=>n.open));
-  assert.equal(await editor.locator('#adminExpandAll').isDisabled(),true);
+  await editor.waitForFunction(()=>document.getElementById('adminExpandAll').disabled);
   assert.equal(await editor.locator('#adminSaveBar').isVisible(),false);
   await editor.locator('#adminScrollBottom').click();
   await editor.waitForFunction(()=>Math.abs(document.scrollingElement.scrollHeight-innerHeight-scrollY)<5);
@@ -249,7 +249,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await editor.waitForFunction(()=>scrollY<5);
   await editor.locator('#adminCollapseAll').click();
   await editor.waitForFunction(()=>Array.from(document.querySelectorAll('#homeLayout details')).filter(n=>!n.closest('[hidden]')).every(n=>!n.open));
-  assert.equal(await editor.locator('#adminCollapseAll').isDisabled(),true);
+  await editor.waitForFunction(()=>document.getElementById('adminCollapseAll').disabled);
   await editor.setViewportSize({width:390,height:844});
   assert(await nav.evaluate(n=>{const r=n.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<100}));
   await editor.setViewportSize({width:1440,height:900});
