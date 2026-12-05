@@ -21,8 +21,8 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
  try{
   const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'no-preference'});
   const policy=await adminScriptPolicy(admin);
-  let failPath='',failAfterSave=false,saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false,applyMockSaves=false;
-  const savedHead='d'.repeat(40);
+  let failPath='',failAfterSave=false,dropSaveResponse=false,saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false,applyMockSaves=false;
+  let savedHead='d'.repeat(40);const fixtureCommits=new Map();
   let historicalPapers=null;
   await context.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
@@ -39,11 +39,12 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
     const file=fileMap.get(p.slice('/api/contents/'.length));return file?json(file):json({},404)
    }
    if(p==='/api/git/ref/heads/main')return json({object:{sha:manifest.head}});
+   if(p.startsWith('/api/git/commits/')&&fixtureCommits.has(p.split('/').at(-1)))return json(fixtureCommits.get(p.split('/').at(-1)));
    if(p==='/api/maintenance/scan'&&req.method()==='POST')return json({head,proof:'fixture',treeSHA:'c'.repeat(40),scanComplete:true,scannedFiles:1,protectedCount:0,groups:{images:0,data:0,other:0,thumbnails:0},total:0,count:1,unused:[],legacy:[],largest:[]});
    if(p==='/api/maintenance/history')return json([manifest.head,old].map(sha=>({sha,commit:{message:'Fixture '+sha.slice(0,7),author:{name:'fixture',date:'2026-12-05T00:00:00Z'}}})));
    if(p==='/api/maintenance/restore'&&req.method()==='POST'){restoreBody=req.postDataJSON();return json({message:'Fixture: no real restore'},409)}
    if(p==='/api/upload'&&req.method()==='POST'){if(uploadDelay)await new Promise(r=>setTimeout(r,120));return json({receipt:'fixture-only'})}
-   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;lastSaveBody=req.postDataJSON();if(saveStatus===200&&applyMockSaves){for(const f of lastSaveBody.files){const bytes=Buffer.from(f.content),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');fileMap.set(f.path,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[f.path]={sha,size:bytes.length}}manifest.head=savedHead;if(failAfterSave)failPath='/api/data-manifest'}return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
+   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;lastSaveBody=req.postDataJSON();if(saveStatus===200&&applyMockSaves){for(const f of lastSaveBody.files){const bytes=Buffer.from(f.content),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');fileMap.set(f.path,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[f.path]={sha,size:bytes.length}}fixtureCommits.set(savedHead,{sha:savedHead,message:lastSaveBody.message,parents:[{sha:lastSaveBody.head}]});manifest.head=savedHead;if(failAfterSave)failPath='/api/data-manifest';if(dropSaveResponse){failPath='/api/git/ref/heads/main';return route.abort('failed')}}return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
    if(p==='/api/actions/runs'){deployCalls++;return json({workflow_runs:[{name:'pages build and deployment',head_sha:savedHead,status:deployStatus==='in_progress'?'in_progress':'completed',conclusion:deployStatus==='in_progress'?null:deployStatus,created_at:'2026-12-05T00:00:00Z',html_url:'https://github.com/ANML21/anml21.github.io/actions/runs/123'}]})}
    if(p==='/api/maintenance/history-tree')return json(u.searchParams.get('ref')===old?[[img1,'old1'],[img2,'old2']]:[[img2,'new2']]);
    if(p.startsWith('/api/'))return json({message:'Unexpected mock API'},404);
@@ -752,6 +753,60 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await recovering.locator('#adminBatchRows .admin-batch-row input:checked').count(),1);
   assert.equal(saveCalls,beforeRetry+1);
   console.log('Read-only refresh retry and partial restoration with an independent conflict passed.');
+  // A commit reaches main, but the HTTP response itself is lost. Keep the
+  // request identity and verify the exact commit without another POST.
+  const uncertain=await context.newPage();uncertain.on('dialog',d=>d.accept());
+  await uncertain.goto(adminOrigin+'/admin.html');await uncertain.locator('#workspace').waitFor();
+  await uncertain.locator('#tabPaper').click();
+  const uncertainRows=uncertain.locator('#list .paper-row[data-draft-key]');
+  await uncertainRows.nth(0).click();await uncertain.locator('#note').fill('Fixture committed despite lost response');
+  await uncertainRows.nth(1).click();await uncertain.locator('#note').fill('Fixture remaining after lost response');
+  await uncertain.locator('#adminBatchOpen').click();
+  await uncertain.locator('#adminBatchRows .admin-batch-row input').last().uncheck();
+  const uncertainWrites=saveCalls;savedHead='e'.repeat(40);dropSaveResponse=true;
+  await uncertain.locator('#adminBatchSave').click();
+  await uncertain.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중')&&!document.getElementById('reload').disabled);
+  assert.equal(saveCalls,uncertainWrites+1);
+  assert.equal(await uncertain.locator('#adminSaveNow').isDisabled(),true);
+  dropSaveResponse=false;failPath='';
+  await uncertain.locator('#reload').click();
+  await uncertain.waitForFunction(()=>document.getElementById('note').value==='Fixture remaining after lost response');
+  assert.equal(saveCalls,uncertainWrites+1);
+  const remainingUncertain=await durableDraft(uncertain,d=>d?.content.values.note==='Fixture remaining after lost response'&&d.parked?.length===0);
+  assert.equal(remainingUncertain.parked.length,0);
+  await uncertain.locator('#adminSaveNow').click();
+  await uncertain.waitForFunction(()=>document.getElementById('adminSaveBar').hidden);
+  assert.equal(saveCalls,uncertainWrites+2);
+  await uncertain.close();
+  console.log('Lost write response, failed first lookup, read-only retry and remaining draft recovery passed.');
+  // A browser refresh must retain the unresolved transaction, not silently
+  // offer the already published record as a new editable draft.
+  const interrupted=await context.newPage();interrupted.on('dialog',d=>d.accept());
+  await interrupted.goto(adminOrigin+'/admin.html');await interrupted.locator('#workspace').waitFor();
+  await interrupted.locator('#tabPaper').click();
+  const interruptedRows=interrupted.locator('#list .paper-row[data-draft-key]');
+  await interruptedRows.nth(0).click();await interrupted.locator('#note').fill('Fixture committed before browser reload');
+  await interruptedRows.nth(1).click();await interrupted.locator('#note').fill('Fixture pending after browser reload');
+  await interrupted.locator('#adminBatchOpen').click();
+  await interrupted.locator('#adminBatchRows .admin-batch-row input').last().uncheck();
+  const interruptedWrites=saveCalls;savedHead='f'.repeat(40);dropSaveResponse=true;
+  await interrupted.locator('#adminBatchSave').click();
+  await interrupted.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중')&&!document.getElementById('reload').disabled);
+  await interrupted.reload();await interrupted.locator('#workspace').waitFor();
+  await interrupted.waitForFunction(()=>document.getElementById('adminDraftInfo').textContent.includes('저장 결과 확인 중'));
+  assert.equal(await interrupted.locator('#adminDraftRestore').isDisabled(),true);
+  assert.equal(await interrupted.locator('#adminDraftDiscard').isDisabled(),true);
+  assert.equal(saveCalls,interruptedWrites+1);
+  dropSaveResponse=false;failPath='';
+  await interrupted.locator('#reload').click();
+  await interrupted.locator('#adminDraftRestore').click();
+  assert.equal(await interrupted.locator('#note').inputValue(),'Fixture pending after browser reload');
+  assert.equal(saveCalls,interruptedWrites+1);
+  await interrupted.locator('#adminSaveNow').click();
+  await interrupted.waitForFunction(()=>document.getElementById('adminSaveBar').hidden);
+  assert.equal(saveCalls,interruptedWrites+2);
+  await interrupted.close();
+  console.log('Unresolved write journal survives browser refresh and restores only the remaining draft.');
   const selection=await context.newPage();selection.on('dialog',d=>d.accept());
   await selection.goto(adminOrigin+'/admin.html');await selection.locator('#workspace').waitFor();
   await selection.locator('#tabPI').click();
