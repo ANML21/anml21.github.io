@@ -21,7 +21,8 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
  try{
   const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'no-preference'});
   const policy=await adminScriptPolicy(admin);
-  let failPath='',saveStatus=409,saveCalls=0,restoreBody=null;
+  let failPath='',saveStatus=409,saveCalls=0,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false;
+  const savedHead='d'.repeat(40);
   await context.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
    if(u.origin!==origin&&u.origin!==adminOrigin)return route.abort();
@@ -39,8 +40,9 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(p==='/api/maintenance/scan'&&req.method()==='POST')return json({head,proof:'fixture',treeSHA:'c'.repeat(40),scanComplete:true,scannedFiles:1,protectedCount:0,groups:{images:0,data:0,other:0,thumbnails:0},total:0,count:1,unused:[],legacy:[],largest:[]});
    if(p==='/api/maintenance/history')return json([head,old].map(sha=>({sha,commit:{message:'Fixture '+sha.slice(0,7),author:{name:'fixture',date:'2026-12-05T00:00:00Z'}}})));
    if(p==='/api/maintenance/restore'&&req.method()==='POST'){restoreBody=req.postDataJSON();return json({message:'Fixture: no real restore'},409)}
-   if(p==='/api/upload'&&req.method()==='POST')return json({receipt:'fixture-only'});
-   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;return json({message:'Fixture save rejection'},saveStatus)}
+   if(p==='/api/upload'&&req.method()==='POST'){if(uploadDelay)await new Promise(r=>setTimeout(r,120));return json({receipt:'fixture-only'})}
+   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
+   if(p==='/api/actions/runs'){deployCalls++;return json({workflow_runs:[{name:'pages build and deployment',head_sha:savedHead,status:deployStatus==='in_progress'?'in_progress':'completed',conclusion:deployStatus==='in_progress'?null:deployStatus,created_at:'2026-12-05T00:00:00Z',html_url:'https://github.com/ANML21/anml21.github.io/actions/runs/123'}]})}
    if(p==='/api/maintenance/history-tree')return json(u.searchParams.get('ref')===old?[[img1,'old1'],[img2,'old2']]:[[img2,'new2']]);
    if(p.startsWith('/api/'))return json({message:'Unexpected mock API'},404);
    if(req.method()!=='GET')return json({message:'No actual writes permitted'},403);
@@ -210,8 +212,47 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await editor.waitForFunction(()=>document.getElementById('adminRecoveryTitle').textContent==='로그인 만료');
   assert.equal(await editor.locator('#boardTitleKo').inputValue(),'Fixture first tab');
   assert.equal(saveCalls,2);
+  await editor.locator('#deployProgress[data-phase="save-error"]').waitFor({state:'visible'});
+  assert.equal(await editor.locator('#deployProgress .publish-steps li').nth(1).getAttribute('data-step-state'),'error');
+  assert.equal(await editor.locator('#deployProgress .publish-steps li').nth(2).getAttribute('data-step-state'),'pending');
+  assert.equal(await editor.locator('#publishOpen').isVisible(),false);
+  assert.equal(deployCalls,0);
   await editor.locator('#adminRecheckSession').click();
   await editor.locator('#adminRecoveryActions').waitFor({state:'hidden'});
+  // Real save handler with isolated mocked upload, commit and Pages API responses.
+  saveStatus=200;uploadDelay=true;
+  await editor.locator('#adminSaveNow').click();
+  await editor.locator('#deployProgress[data-phase="saving"]').waitFor({state:'visible'});
+  await editor.waitForFunction(()=>/^이미지 [0-9]+ \/ [0-9]+개 전송 완료$/.test(document.getElementById('publishImages').textContent));
+  await editor.locator('#publishMinimize').click();
+  assert.equal(await editor.locator('#publishBody').isVisible(),false);
+  await editor.locator('#deployProgress[data-phase="deploy"]').waitFor({state:'visible'});
+  await editor.locator('#publishMinimize').click();
+  assert.equal(await editor.locator('#publishBody').isVisible(),true);
+  assert.equal(await editor.locator('#deployProgress .publish-steps li').nth(1).getAttribute('data-step-state'),'done');
+  assert.equal(await editor.locator('#publishOpen').isVisible(),false);
+  assert((await editor.locator('#deployMessage').textContent()).includes('다른 항목'));
+  await editor.locator('#tabPI').click();
+  assert((await editor.locator('#publishSubject').textContent()).includes('갤러리'));
+  await editor.waitForFunction(()=>!document.getElementById('deployRefresh').disabled);
+  deployStatus='failure';
+  await editor.locator('#deployRefresh').click();
+  await editor.locator('#deployProgress[data-phase="deploy-warning"]').waitFor({state:'visible'});
+  assert((await editor.locator('#deployMessage').textContent()).includes('다시 저장할 필요는 없습니다'));
+  assert.equal(await editor.locator('#deployProgress .publish-steps li').nth(1).getAttribute('data-step-state'),'done');
+  await editor.setViewportSize({width:390,height:844});
+  assert(await editor.locator('#deployProgress').evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth}));
+  deployStatus='success';
+  // Respect the actual UI's existing ten-second manual-query throttle.
+  await editor.waitForTimeout(10100);
+  await editor.locator('#deployRefresh').click();
+  await editor.locator('#deployProgress[data-phase="done"]').waitFor({state:'visible'});
+  assert.equal(await editor.locator('#publishOpen').getAttribute('href'),'https://anml21.github.io/section.html?view=gallery');
+  assert.equal(await editor.locator('#publishBar').evaluate(e=>e.value),3);
+  await editor.locator('#deployDismiss').click();
+  assert.equal(await editor.locator('#deployProgress').isVisible(),false);
+  await editor.setViewportSize({width:1440,height:900});
+  console.log('Unified save UI: upload counts, save error, independent deploy warning, successful deployment, minimize and mobile layout passed.');
   await editor.locator('#tabSystem').click();
   await editor.locator('#historyFile').selectOption('professor');
   await editor.locator('#historyLoad').click();
