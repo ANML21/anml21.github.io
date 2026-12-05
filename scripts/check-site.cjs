@@ -87,7 +87,7 @@ const {adminScriptBodies,adminScriptPolicy}=new Function('crypto','TextEncoder',
  assert.equal(restored.images[1].to,restored.value.overviewImg);
  // R01: clone session metadata, fork binary snapshot, then edit and discard separately.
  const slotSource=admin.slice(admin.indexOf('function adminDraftSlotKey('),admin.indexOf('function openAdminDraftDB('));
- const removeSource=admin.slice(admin.indexOf('function removeAdminDraftImages('),admin.indexOf('function captureAdminDraft('));
+ const removeSource=admin.slice(admin.indexOf('function removeAdminDraftImages('),admin.indexOf('const parkedAdminDrafts='));
  const records=new Map();
  function tab(storage){
   const sessionStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
