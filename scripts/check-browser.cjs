@@ -293,7 +293,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await sixth.locator('input,textarea').first().scrollIntoViewIfNeeded();
   await sixth.locator('input,textarea').first().focus();
   await editor.waitForFunction(()=>document.getElementById('researchLocationCurrent').textContent==='주요 경력');
-  assert.equal(await editor.locator('#researchLocationJump').textContent(),'분류 처음으로 ↑');
+  assert.equal(await editor.locator('#researchLocationJump').getAttribute('aria-label'),'분류 처음으로 ↑');
   assert.equal(await editor.locator('#researchLocationJump').evaluate(n=>parseFloat(getComputedStyle(n).fontSize)),15);
   await editor.locator('#researchLocationJump').click();
   await editor.waitForFunction(()=>{
