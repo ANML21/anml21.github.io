@@ -1,0 +1,155 @@
+// Isolated Chromium smoke tests. Every request is fulfilled locally or aborted.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {createHash,webcrypto}=require('node:crypto');
+const {chromium}=require('playwright');
+const root=process.cwd(),origin='http://localhost:4173',adminOrigin='https://anml21-auth.mseanml21.workers.dev';
+const read=p=>fs.readFileSync(p);
+const admin=read('admin.html').toString(),worker=read('auth-worker.js').toString();
+const block=worker.match(/\/\* BEGIN ADMIN SCRIPT POLICY \*\/([\s\S]*?)\/\* END ADMIN SCRIPT POLICY \*\//)[1];
+const {adminScriptPolicy}=new Function('crypto','TextEncoder','btoa',block+'\nreturn {adminScriptPolicy}')(webcrypto,TextEncoder,btoa);
+const head='a'.repeat(40),old='b'.repeat(40);
+const files=['content.js',...fs.readdirSync('data').filter(f=>f.endsWith('.json')).map(f=>'data/'+f)];
+const fileMap=new Map(files.map(p=>{const bytes=read(p),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');return [p,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'}]}));
+const manifest={head,files:Object.fromEntries([...fileMap].map(([p,{sha,size}])=>[p,{sha,size}]))};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2'};
+const img1='covers/detail.webp',img2='covers/overview.webp';
+const historical=JSON.parse(read('data/professor.json').toString());
+Object.assign(historical.sitePages.research.fields[0],{img:img1,overviewImg:img2});
+const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(historical)).toString('base64')};
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'no-preference'});
+  const policy=await adminScriptPolicy(admin);
+  let failPath='',saveStatus=409,saveCalls=0,restoreBody=null;
+  await context.route('**/*',async route=>{
+   const req=route.request(),u=new URL(req.url());
+   if(u.origin!==origin&&u.origin!==adminOrigin)return route.abort();
+   const p=decodeURIComponent(u.pathname);
+   const json=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
+   if(p===failPath)return json({message:'Fixture outage'},503);
+   if(p==='/session')return json({id:42,login:'fixture',role:'owner'});
+   if(p==='/version')return json({version:'anml-auth-v19-resumable-scan'});
+   if(p==='/api/data-manifest')return json(manifest);
+   if(p.startsWith('/api/contents/')){
+    if(p==='/api/contents/data/professor.json'&&u.searchParams.get('ref')===old)return json(historyFixture);
+    const file=fileMap.get(p.slice('/api/contents/'.length));return file?json(file):json({},404)
+   }
+   if(p==='/api/git/ref/heads/main')return json({object:{sha:head}});
+   if(p==='/api/maintenance/scan'&&req.method()==='POST')return json({head,proof:'fixture',treeSHA:'c'.repeat(40),scanComplete:true,scannedFiles:1,protectedCount:0,groups:{images:0,data:0,other:0,thumbnails:0},total:0,count:1,unused:[],legacy:[],largest:[]});
+   if(p==='/api/maintenance/history')return json([head,old].map(sha=>({sha,commit:{message:'Fixture '+sha.slice(0,7),author:{name:'fixture',date:'2026-12-05T00:00:00Z'}}})));
+   if(p==='/api/maintenance/restore'&&req.method()==='POST'){restoreBody=req.postDataJSON();return json({message:'Fixture: no real restore'},409)}
+   if(p==='/api/upload'&&req.method()==='POST')return json({receipt:'fixture-only'});
+   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;return json({message:'Fixture save rejection'},saveStatus)}
+   if(p==='/api/maintenance/history-tree')return json(u.searchParams.get('ref')===old?[[img1,'old1'],[img2,'old2']]:[[img2,'new2']]);
+   if(p.startsWith('/api/'))return json({message:'Unexpected mock API'},404);
+   if(req.method()!=='GET')return json({message:'No actual writes permitted'},403);
+   const rel=p==='/'?'index.html':p.replace(/^\/admin-assets\//,'/').slice(1);
+   const target=path.resolve(root,rel);
+   if(!target.startsWith(root+path.sep)||!fs.existsSync(target)||!fs.statSync(target).isFile())return route.fulfill({status:404,body:'Not found'});
+   const headers=rel==='admin.html'?{'Content-Security-Policy':policy}:{};
+   return route.fulfill({path:target,contentType:mime[path.extname(target)]||'application/octet-stream',headers});
+  });
+  const page=await context.newPage();
+  page.setDefaultTimeout(20000);
+  await page.goto(origin+'/');
+  await page.waitForFunction(()=>document.querySelector('#recent-news article')&&document.querySelector('#recent-publications article'));
+  const menu=page.locator('header.top .menu');
+  await menu.click();
+  await page.keyboard.press('Tab');
+  await page.waitForFunction(()=>{
+   const nav=document.getElementById('nav-links'),active=document.activeElement;
+   if(!nav.contains(active))return false;
+   const top=[...nav.children].find(n=>n.contains(active)),rect=active.getBoundingClientRect();
+   return !!top&&getComputedStyle(top).opacity==='1'&&rect.left>=0&&rect.right<=innerWidth;
+  });
+  await page.keyboard.press('Shift+Tab');
+  assert(await menu.evaluate(e=>e===document.activeElement));
+  await page.keyboard.press('Shift+Tab');
+  assert(await page.evaluate(()=>document.getElementById('nav-links').contains(document.activeElement)));
+  await page.keyboard.press('Escape');
+  assert.equal(await menu.getAttribute('aria-expanded'),'false');
+  assert(await menu.evaluate(e=>e===document.activeElement));
+  failPath='/data/papers.json';await page.reload();
+  await page.waitForFunction(()=>document.querySelector('#recent-news article')&&document.querySelector('#home-featured-papers [role=status]')&&document.querySelector('#recent-publications [role=status]'));
+  assert.equal(await page.locator('#home-paper-count').textContent(),'—');
+  failPath='/data/news.json';await page.reload();
+  await page.waitForFunction(()=>document.querySelector('#recent-publications article')&&document.querySelector('#recent-news [role=status]'));
+  failPath='/data/local-conferences.json';
+  await page.goto(origin+'/section.html?view=professor');
+  await page.waitForFunction(()=>document.querySelector('.professor-name')&&document.querySelector('.professor-stat-link[href*="local-conference"]')?.textContent==='—');
+  failPath='';
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(origin+'/section.html?view=lecture');
+  await page.waitForFunction(()=>document.querySelectorAll('.lecture-card').length===4);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.goto(origin+'/section.html?view=research&tab=general');
+  await page.locator('#research-tab-leader').click();
+  assert.equal(await page.locator('#research-tab-leader').getAttribute('aria-selected'),'true');
+  await page.goBack();
+  await page.waitForFunction(()=>document.getElementById('research-tab-general')?.getAttribute('aria-selected')==='true');
+  await page.close();
+  console.log('Public Chromium checks passed.');
+
+  const editor=await context.newPage();editor.setDefaultTimeout(30000);
+  editor.on('dialog',d=>d.accept());
+  await editor.goto(adminOrigin+'/admin.html');
+  try{await editor.locator('#workspace').waitFor({state:'visible'})}catch(e){console.error('Admin bootstrap:',await editor.locator('#authDetails').textContent().catch(()=>''));throw e}
+  await editor.locator('#tabGallery').click();
+  await editor.locator('#boardAdd').click();
+  await editor.locator('#boardTitleKo').fill('Fixture first tab');
+  const png=await editor.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=32;const ctx=c.getContext('2d');ctx.fillStyle='#123e60';ctx.fillRect(0,0,32,32);return c.toDataURL('image/png').split(',')[1]});
+  await editor.locator('#boardPhotos').setInputFiles(Array.from({length:22},(_,i)=>({name:'fixture-'+i+'.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')})));
+  await editor.waitForFunction(()=>document.querySelectorAll('.board-photo img').length===22);
+  await editor.waitForFunction(()=>document.getElementById('adminSaveContext').textContent.includes('이미지 포함 임시 보관됨'));
+  const [other]=await Promise.all([context.waitForEvent('page'),editor.evaluate(()=>{window.open('/admin.html','_blank')})]);
+  other.on('dialog',d=>d.accept());other.setDefaultTimeout(30000);
+  await other.locator('#adminDraftRestore').waitFor({state:'visible'});
+  await other.locator('#adminDraftRestore').click();
+  assert.equal(await other.locator('#boardTitleKo').inputValue(),'Fixture first tab');
+  assert.equal(await other.locator('.board-photo img').count(),22);
+  await other.locator('#boardTitleKo').fill('Fixture second tab');
+  await other.waitForFunction(async()=>{
+   if(!document.getElementById('adminSaveContext').textContent.includes('이미지 포함 임시 보관됨'))return false;
+   const pointer=JSON.parse(sessionStorage.getItem('anml21-admin-draft-v1:42')||'null');if(!pointer?.slot)return false;
+   const record=await new Promise((resolve,reject)=>{
+    const request=indexedDB.open('anml21-admin-draft-images-v1',1);
+    request.onerror=()=>reject(request.error);
+    request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts','readonly'),get=tx.objectStore('drafts').get(pointer.slot);get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close()}
+   });
+   return record?.json.includes('Fixture second tab');
+  });
+  await other.reload();
+  await other.locator('#adminDraftDiscard').click();
+  await other.close();
+  await editor.reload();
+  await editor.locator('#adminDraftRestore').click();
+  assert.equal(await editor.locator('#boardTitleKo').inputValue(),'Fixture first tab');
+  assert.equal(await editor.locator('.board-photo img').count(),22);
+  await editor.waitForFunction(()=>document.getElementById('adminSaveNow').disabled===false&&!document.getElementById('adminSaveBar').hidden);
+  await editor.locator('#adminSaveNow').click();
+  await editor.waitForFunction(()=>document.getElementById('adminRecoveryTitle').textContent.includes('저장 충돌'));
+  assert.equal(await editor.locator('#boardTitleKo').inputValue(),'Fixture first tab');
+  saveStatus=401;
+  await editor.locator('#adminSaveNow').click();
+  await editor.waitForFunction(()=>document.getElementById('adminRecoveryTitle').textContent==='로그인 만료');
+  assert.equal(await editor.locator('#boardTitleKo').inputValue(),'Fixture first tab');
+  assert.equal(saveCalls,2);
+  await editor.locator('#adminRecheckSession').click();
+  await editor.locator('#adminRecoveryActions').waitFor({state:'hidden'});
+  await editor.locator('#tabSystem').click();
+  await editor.locator('#historyFile').selectOption('professor');
+  await editor.locator('#historyLoad').click();
+  await editor.getByRole('button',{name:'비교 및 복원',exact:true}).click();
+  await editor.locator('#historyPreview .history-change summary').first().click();
+  await editor.locator('#historyPreview .history-change').first().getByRole('button',{name:'이전 내용 적용',exact:true}).click();
+  await editor.waitForFunction(()=>document.getElementById('historyStatus').textContent.includes('Fixture: no real restore'));
+  assert(restoreBody,'Restore request was not captured');
+  assert.equal(restoreBody.images.length,2);
+  const restored=JSON.parse(restoreBody.content).sitePages.research.fields[0];
+  assert.equal(restored.img,img1);
+  assert.match(restored.overviewImg,/^covers\/restored-[a-f0-9-]+\.webp$/);
+  await context.close();
+  console.log('Chromium: keyboard focus, home and PI failure isolation, mobile lectures/research history, admin CSP, 22-image draft tab isolation, mock 409/401 and overview restore passed.');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
