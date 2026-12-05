@@ -1782,7 +1782,7 @@
         "education-1"
       ],
       "showDate": true,
-      "showThesis": false
+      "showThesis": true
     },
     {
       "titleKo": "주요 대학 경력",
