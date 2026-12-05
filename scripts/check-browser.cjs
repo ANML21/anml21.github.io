@@ -439,7 +439,9 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
     const saved=await page.evaluate(async()=>{
      const pointer=JSON.parse(sessionStorage.getItem('anml21-admin-draft-v1:42')||'null');if(!pointer?.slot)return pointer;
      const record=await new Promise((resolve,reject)=>{const request=indexedDB.open('anml21-admin-draft-images-v1',1);request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts','readonly'),get=tx.objectStore('drafts').get(pointer.slot);get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close()}});
-     return record?JSON.parse(record.json):null;
+     if(!record)return null;
+     const urls=await Promise.all(record.images.map(blob=>new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)})));
+     return JSON.parse(record.json,(_key,value)=>value&&typeof value==='object'&&Object.hasOwn(value,'__anmlDraftImage')?urls[value.__anmlDraftImage]:value);
     });
     if(predicate(saved))return saved;
     await new Promise(resolve=>setTimeout(resolve,100));
