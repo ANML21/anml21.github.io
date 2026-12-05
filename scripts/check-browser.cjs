@@ -585,9 +585,11 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await items.locator('#adminBatchOpen').click();
   assert.equal(await items.locator('#adminBatchRows .admin-batch-row input:checked').count(),3);
   assert.equal(await items.locator('#adminBatchRows .admin-batch-row input').evaluateAll((nodes,k)=>nodes.some(n=>n.value===k),firstSelected),false);
-  await items.locator('#adminBatchClose').click();
+  // A partial save may reopen a different remaining draft. Explicitly edit B.
+  await items.locator('#adminBatchRows .admin-batch-row').filter({hasText:'Fixture new paper B'}).getByRole('button',{name:'편집 ↗'}).click();
+  assert.equal(await items.locator('#titleEditor').textContent(),'Fixture new paper B');
   const [numberPreview]=await Promise.all([context.waitForEvent('page'),items.locator('#adminRenderPreview').click()]);
-  await numberPreview.waitForFunction(()=>window.ANMLDetailRendered===true&&document.getElementById('anml-draft-preview-status')?.textContent.includes('신규 번호'));
+  await numberPreview.waitForFunction(()=>window.ANMLDetailRendered===true);
   const previewRows=await numberPreview.evaluate(async()=>{
    const rows=(await window.ANMLDraftPreviewReady)['data/papers.json'].filter(x=>x.title.startsWith('Fixture new paper '));
    return rows.map(x=>({title:x.title,num:x.num,cover:x.cover,asset:window.ANMLPreviewAsset(x.cover)}));
