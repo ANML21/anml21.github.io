@@ -33,6 +33,14 @@ const {adminScriptBodies,adminScriptPolicy}=new Function('crypto','TextEncoder',
  const directive=policy.split(';').find(s=>s.trim().startsWith('script-src ')).trim();
  assert.equal(directive,'script-src '+hashes.join(' '));
  assert(policy.includes("script-src-attr 'none'"));
+ assert(policy.includes("img-src 'self' data: blob: https://yssmc.yonsei.ac.kr;"));
+ assert(admin.includes("img-src 'self' data: blob: https://yssmc.yonsei.ac.kr;"));
+ assert(!policy.includes("img-src 'self' data: blob: https:;"));
+ assert(admin.includes("new URL(path).origin==='https://yssmc.yonsei.ac.kr'"));
+ for(const page of [home,section])assert(page.includes('open.keyboard-navigation>*{transition:none;transform:none;opacity:1}'));
+ assert(shared.includes("if(nodes[next]!==menu)nav.classList.add('keyboard-navigation')"));
+ assert(shared.includes("if(!isHome&&(view!=='professor'||keys[i]==='professor'))throw error"));
+ assert(home.includes("(!newsFailed&&!notices.length)")&&home.includes("(!papersFailed&&!recent.length)"));
  assert(policy.includes("frame-ancestors 'none'"));
  assert(!directive.includes('unsafe-inline')&&!directive.includes('unsafe-eval'));
  assert.equal(await adminScriptPolicy(admin.replace(/\n/g,'\r\n')),policy);
