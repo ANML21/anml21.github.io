@@ -211,6 +211,7 @@ window.ANMLShowScholarSource=(container,d)=>{
     const files=Object.create(null),received=e.data.files;
     for(const path of expected)files[path]=validateANMLData(path,JSON.stringify(received[path]));
     for(const [path,value] of Object.entries(e.data.assets||{}))if(/^covers\/[A-Za-z0-9_.-]+\.(?:png|webp|jpe?g)$/i.test(path)&&typeof value==='string'&&/^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(value))assets[path]=value;
+    window.ANMLPreviewFocus=typeof e.data.focus==='string'&&e.data.focus.length<=250?e.data.focus:'';
     settled=true;clearTimeout(timer);window.removeEventListener('message',receive);cover.remove();
     label.textContent='저장 전 미리보기 · 공개되지 않음 · 다시 보려면 관리자에서 미리보기를 여세요.';resolve(files);
    }catch{fail('미리보기 데이터 검증 실패 · 관리자 입력 내용을 확인하세요.')}
@@ -222,6 +223,53 @@ window.ANMLShowScholarSource=(container,d)=>{
  // Data loader consumers handle rejection; suppress an unhandled rejection if
  // a page does not request data before the connection timeout.
  window.ANMLDraftPreviewReady.catch(()=>{});
+ // Resolve only renderer-owned elements; never interpret a draft as a selector.
+ window.ANMLFocusDraftPreview=()=>{
+  const key=window.ANMLPreviewFocus;if(!key)return;
+  const q=(selector,root=document)=>root?.querySelector(selector)||null;
+  const all=(selector,root=document)=>Array.from(root?.querySelectorAll(selector)||[]);
+  const p=key.split(':');let target=all('[data-preview-focus],[data-visual-target]').find(n=>n.dataset.previewFocus===key||n.dataset.visualTarget===key);
+  if(!target){
+   const fixed={
+    'home:logos':'.brand-dual','home:hero':'#home .hero-copy','home:research':'#research','home:featured':'#featured-research','home:news':'#news','home:recent':'#publications','home:gallery':'#people','home:impact':'.home-impact','home:font':'#home','home:order':'#home',
+    'introduction:lead':'.intro-editorial-lead','introduction:banner':'.intro-campus-figure','introduction:program':'.leader-program-bilingual',
+    'professor:profile':'.professor-profile','professor:summary':'.professor-summary-grid',
+    'research:general:overview':'.research-general-heading','research:leader:overview':'.research-leader-heading','research:general:framework':'.lab-framework','research:leader:framework':'#research-panel-leader > section:not(.research-leader-heading):not(.research-field-list)',
+    'research:general:overview-list':'#research-panel-general .research-topic-heading','research:leader:overview-list':'#research-panel-leader .research-topic-heading',
+    'lecture.undergraduate':'.lecture-level[data-level="undergraduate"]','lecture.graduate':'.lecture-level[data-level="graduate"]','lecture.spring':'#lecture-undergraduate-1','lecture.fall':'#lecture-undergraduate-2',
+    'seminar.next':'.weekly-next','seminar.research':'.weekly-research-group','seminar.journal':'.weekly-journal-group','seminar.upcoming':'.weekly-upcoming','seminar.past':'.weekly-history',
+    'news.highlight':'.news-category-tabs .news-category-tab:first-child','news.lab':'.news-category-tabs .news-category-tab:nth-child(2)',
+    'research.general':'#research-tab-general','research.leader':'#research-tab-leader','research.overview':'.research-topic-description','research.related':'.research-topic-subsection .research-topic-publications','research.selected':'.research-topic-detail > .research-topic-publications','research.other':'.research-topic-navigation',
+    'under-review':'.paper-review-group','footer.contact':'footer','footer.related':'footer','navigation':'header.top','page-title':'#detail-title','page-group':'#detail-group'
+   };
+   if(Object.hasOwn(fixed,key))target=q(fixed[key]);
+   else if(p[0]==='paper'&&/^\d+$/.test(p[1]))target=document.getElementById('paper-'+p[1]);
+   else if(p[0]==='professor'){
+    const index={education:1,career:2,awards:3,interests:4,stats:5,personal:6}[p[1]];
+    if(index)target=document.getElementById('professor-section-'+index);
+   }else if(p[0]==='facilities'&&p[1]==='category'&&/^\d+$/.test(p[2]))target=document.getElementById('facility-category-'+(Number(p[2])+1));
+   else if(p[0]==='introduction'&&p[1]==='section'&&/^\d+$/.test(p[2])){
+    target=all('.intro-editorial-chapter')[Number(p[2])];if(p[3]==='card'&&/^\d+$/.test(p[4]))target=all('.intro-application',target)[Number(p[4])];
+   }else if(p[0]==='research'&&p[2]==='topic'&&p[4]!=='list'){
+    target=p[4]==='sub'?all('.research-topic-subsection').find(n=>n.dataset.visualSub===p[5]):q('.research-topic-detail');
+   }
+  }
+  if(!target||target.closest('[hidden]')){label.textContent='저장 전 미리보기 · 공개되지 않음 · 해당 항목은 현재 공개 표시 조건에 포함되지 않습니다.';return}
+  // Gallery uses its native open handler so lazy photos and alignment both work.
+  if(target.matches('details.album-card')){
+   if(!target.open)q('summary',target)?.click();
+   target.dataset.previewLocated='true';return;
+  }
+  for(let n=target;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;
+  const disclosure=q(':scope > details.section-accordion',target);if(disclosure)disclosure.open=true;
+  target.dataset.previewLocated='true';
+  // Wait for the current frame's layout, then account for the fixed site header.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   const header=q('header.top'),offset=header&&['fixed','sticky'].includes(getComputedStyle(header).position)?header.getBoundingClientRect().height:0;
+   window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset-18),behavior:'instant'});
+  }));
+ };
+
 })();
 /* ANML21 public data loader: read only the published site's own files.
    Never combine unpublished main-branch data with deployed assets. */
