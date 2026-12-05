@@ -178,11 +178,13 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await editor.waitForFunction(()=>document.getElementById('researchLocationCurrent').textContent.includes('좌측 상단'));
   assert((await editor.locator('#researchLocationPublic').getAttribute('href')).endsWith('#professor-summary-1'));
   await editor.locator('#tabLectures').click();
-  const lectureGroup=editor.locator('#lectureGroups details').first();
+  const lectureGroup=editor.locator('#lectureGroups details:has(input)').first();
+  const lectureKey=await lectureGroup.getAttribute('data-visual-target');
+  assert(lectureKey?.startsWith('lectures:group:'));
   if(!(await lectureGroup.evaluate(e=>e.open)))await lectureGroup.locator('summary').click();
   await lectureGroup.locator('input').first().scrollIntoViewIfNeeded();
   await lectureGroup.locator('input').first().focus();
-  await editor.waitForFunction(()=>document.getElementById('researchLocationPublic').href.includes('#lecture-undergraduate-1'));
+  await editor.waitForFunction(key=>document.getElementById('researchLocationPublic').href.endsWith('#lecture-'+key.split(':').slice(2).join('-')),lectureKey);
   await editor.locator('#tabGallery').click();
   await editor.locator('#boardAdd').click();
   await editor.locator('#boardTitleKo').fill('Fixture first tab');
