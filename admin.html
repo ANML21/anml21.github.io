@@ -555,7 +555,7 @@ body.admin-saving-bar #deployProgress{max-height:calc(100dvh - 150px)}
 #workspace .admin-reorder-append{background:#e6f1fa!important;outline:2px dashed #1768aa!important}
 #workspace .admin-reorder-grip{font-size:19px;color:#53758e;line-height:1;user-select:none;cursor:grab}
 body.admin-reordering,body.admin-reordering *{cursor:grabbing!important}
-</style><style>.admin-has-draft::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#c98220;vertical-align:middle}#adminBatchDialog{width:min(640px,calc(100vw - 32px));max-height:85vh;border:1px solid #9eb2c2;border-radius:8px;padding:22px;overflow:auto;color:#17334b}#adminBatchDialog::backdrop{background:#112b4355}#adminBatchRows{display:grid;gap:8px;margin:16px 0}.admin-batch-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #c9d7e1;border-radius:4px}.admin-batch-group{font-weight:700;background:#edf3f7;padding:8px;border-radius:4px}.admin-batch-group input{width:auto}.admin-batch-row label{flex:1}.admin-batch-row input{width:auto}.admin-batch-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}#adminBatchIssues{white-space:pre-wrap;line-height:1.5;font-size:14px}</style><style>#adminSaveErrors{position:fixed;right:16px;bottom:calc(var(--admin-savebar-height,100px) + 24px);width:min(420px,calc(100vw - 32px));max-height:36vh;overflow:auto;z-index:1001;background:#fff;border:1px solid #b94b4b;border-radius:6px;padding:12px;box-shadow:0 5px 18px #18334b22}#adminSaveErrors[hidden]{display:none!important}.admin-error-heading{display:flex;justify-content:space-between;align-items:center;color:#a32d2d}#adminSaveErrorsList{margin:6px 0;padding-left:20px}#adminSaveErrorsList li{margin:5px 0}#adminSaveErrorsList button{white-space:normal;text-align:left;width:100%;font-size:14px;padding:7px;color:#9a2b2b}#adminSaveErrors .hint{margin:6px 0}@media(max-width:999px){#adminSaveErrors{right:8px;width:calc(100vw - 16px);max-height:28vh;bottom:150px}}</style></head><body>
+</style><style>.admin-has-draft::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#c98220;vertical-align:middle}#adminBatchDialog{width:min(640px,calc(100vw - 32px));max-height:85vh;border:1px solid #9eb2c2;border-radius:8px;padding:22px;overflow:auto;color:#17334b}#adminBatchDialog::backdrop{background:#112b4355}#adminBatchRows{display:grid;gap:8px;margin:16px 0}.admin-batch-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #c9d7e1;border-radius:4px}.admin-batch-group{font-weight:700;background:#edf3f7;padding:8px;border-radius:4px}.admin-batch-group input{width:auto}.admin-batch-row label{flex:1}.admin-batch-row input{width:auto}.admin-batch-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}#adminBatchIssues{white-space:pre-wrap;line-height:1.5;font-size:14px}</style><style>#adminSaveErrors{position:fixed;right:16px;bottom:calc(var(--admin-float-save-height,0px) + 12px);width:min(420px,calc(100vw - 32px));max-height:min(36dvh,max(100px,calc(100dvh - var(--admin-float-save-height,0px) - 80px)));overflow:auto;overscroll-behavior:contain;z-index:1101;background:#fff;border:1px solid #b94b4b;border-radius:6px;padding:12px;box-shadow:0 5px 18px #18334b22}#adminSaveErrors[hidden]{display:none!important}.admin-error-heading{display:flex;justify-content:space-between;align-items:center;color:#a32d2d}#adminSaveErrorsList{margin:6px 0;padding-left:20px}#adminSaveErrorsList li{margin:5px 0}#adminSaveErrorsList button{white-space:normal;text-align:left;width:100%;font-size:14px;padding:7px;color:#9a2b2b}#adminSaveErrors .hint{margin:6px 0}@media(max-width:999px){body.admin-saving-bar{padding-bottom:calc(var(--admin-float-save-height,155px) + var(--admin-error-panel-height,0px) + 24px)}#adminSaveErrors{right:8px;width:calc(100vw - 16px);max-height:min(30dvh,max(100px,calc(100dvh - var(--admin-float-save-height,0px) - 100px)));bottom:calc(var(--admin-float-save-height,0px) + 8px)}#adminSaveErrorsList button{min-height:44px}}</style></head><body>
 <header><div><h1>ANML21 · Admin</h1><small>Website content management</small></div><a href="https://anml21.github.io/" target="_blank" rel="noopener noreferrer">연구실 홈페이지 ↗</a></header>
 <main class="wrap"><div id="notice" class="notice" role="status" aria-live="polite" hidden></div><section id="adminRecoveryActions" hidden aria-label="저장 오류 대응"><h3 id="adminRecoveryTitle"></h3><p id="adminRecoveryDetail" role="status"></p><div class="row"><a id="adminRelogin" href="/login" target="_blank" rel="noopener noreferrer" hidden>GitHub 다시 로그인 ↗</a><button type="button" id="adminRecheckSession" hidden>로그인 상태 확인</button><button type="button" id="adminCompareLatest" hidden>최신 데이터 비교</button><button type="button" id="adminRecoveryBackup">현재 작성 백업</button><a id="adminConflictDiff" target="_blank" rel="noopener noreferrer" hidden>GitHub 변경 내역 ↗</a><button type="button" id="adminRecoveryDismiss">안내 닫기</button></div></section><section id="deployProgress" class="site-save-progress publish-status" hidden aria-label="홈페이지 반영 진행 상황">
  <div class="publish-head"><span id="publishIcon" class="publish-icon" aria-hidden="true"></span><div class="publish-heading"><strong id="deployTitle" role="status" aria-live="polite">변경사항 확인 중</strong><small id="publishSubject"></small></div><button id="publishMinimize" type="button" aria-expanded="true" aria-controls="publishBody" aria-label="진행 상황 최소화">−</button><button id="deployDismiss" type="button" aria-label="알림 닫기" hidden>×</button></div>
@@ -2829,6 +2829,7 @@ function refreshFloatingNavigation(){
  $('adminCollapseAll').disabled=busy||!details.some(n=>n.open);
  const save=$('adminSaveBar');
  document.body.style.setProperty('--admin-float-save-height',(save.hidden?0:Math.ceil(save.getBoundingClientRect().height))+'px');
+ const panel=$('adminSaveErrors');document.body.style.setProperty('--admin-error-panel-height',(panel.hidden?0:Math.ceil(panel.getBoundingClientRect().height))+'px');
 }
 function scheduleFloatingNavigation(){
  if(floatingNavFrame)return;
@@ -2856,7 +2857,7 @@ $('adminCollapseAll').addEventListener('click',()=>setFloatingAccordions(false))
 $('workspace').addEventListener('toggle',scheduleFloatingNavigation,true);
 window.addEventListener('resize',scheduleFloatingNavigation,{passive:true});
 new MutationObserver(scheduleFloatingNavigation).observe($('workspace'),{attributes:true,attributeFilter:['hidden','open'],subtree:true,childList:true});
-if(typeof ResizeObserver==='function')new ResizeObserver(scheduleFloatingNavigation).observe($('adminSaveBar'));
+if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(scheduleFloatingNavigation);observer.observe($('adminSaveBar'));observer.observe($('adminSaveErrors'))}
 function refreshAdminUX(){
  syncEditorLocation();refreshPublicLink();
  const bar=$('adminSaveBar'),save=$(adminSaveIds[module]);
@@ -2882,8 +2883,9 @@ function markAdminField(node,message){
  for(let p=visible.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
  visible.classList.add('admin-invalid');visible.setAttribute('aria-invalid','true');
  const error=el('p','admin-field-error',message);error.id='adminFieldError';visible.after(error);visible.setAttribute('aria-describedby',error.id);
- visible.scrollIntoView({block:'center',behavior:'smooth'});try{visible.focus({preventScroll:true})}catch{visible.focus()}
- notify(message,'error');return true;
+ try{visible.focus({preventScroll:true})}catch{visible.focus()}
+ notify(message,'error');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>scrollToReviewField(visible)));return true;
 }
 function clearAdminFieldError(){
  $('adminFieldError')?.remove();document.querySelectorAll('.admin-invalid').forEach(n=>{n.classList.remove('admin-invalid');n.removeAttribute('aria-invalid');if(n.getAttribute('aria-describedby')==='adminFieldError')n.removeAttribute('aria-describedby')});
@@ -3043,6 +3045,17 @@ function collectAdminReview(){
  return issues;
 }
 let reviewApproved=false;
+// Position the input in the unobstructed space rather than at viewport center.
+function scrollToReviewField(target){
+ if(!target?.isConnected)return;
+ refreshFloatingNavigation();
+ const rect=target.getBoundingClientRect();
+ let top=18,bottom=innerHeight-12;
+ for(const id of ['adminFloatingNav','researchEditorLocation']){const n=$(id);if(!n.hidden){const r=n.getBoundingClientRect();if(r.height&&r.right>rect.left&&r.left<rect.right){const y=parseFloat(getComputedStyle(n).top);if(Number.isFinite(y)&&getComputedStyle(n).position==='sticky')top=Math.max(top,y+r.height+12);else if(r.top<=top)top=Math.max(top,r.bottom+12)}}}
+ for(const id of ['adminSaveBar','adminSaveErrors']){const n=$(id);if(!n.hidden){const r=n.getBoundingClientRect();if(r.height&&r.right>rect.left&&r.left<rect.right)bottom=Math.min(bottom,r.top-12)}}
+ const available=Math.max(0,bottom-top);const wanted=top+Math.max(0,(available-rect.height)/2);
+ window.scrollTo({top:Math.max(0,scrollY+rect.top-wanted),behavior:'instant'});
+}
 function goToReviewIssue(issue){
  const dialog=$('adminReviewDialog');if(dialog.open)dialog.close();
  const node=issue.node;if(!node?.isConnected)return;
@@ -3050,7 +3063,7 @@ function goToReviewIssue(issue){
  for(let p=visible;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
  clearAdminFieldError();
  if(issue.level==='error'&&visible.matches('input,textarea,select,[contenteditable=true]')){markAdminField(node,issue.message);return}
- requestAnimationFrame(()=>{scrollToAdminItem(visible);if(visible.matches('input,textarea,select,button,[contenteditable=true]'))try{visible.focus({preventScroll:true})}catch{}});
+ requestAnimationFrame(()=>{if(visible.matches('input,textarea,select,button,[contenteditable=true]'))try{visible.focus({preventScroll:true})}catch{};scrollToReviewField(visible)});
 }
 function renderAdminReview(issues){
  const dialog=$('adminReviewDialog'),errors=issues.filter(x=>x.level==='error'),warnings=issues.filter(x=>x.level==='warning');
@@ -3071,7 +3084,7 @@ function renderAdminReview(issues){
 function describeSaveIssue(issue,owner=module){
  return {module:owner,key:currentDraftKey(),level:issue.level,message:issue.message,context:issue.context||'',fieldId:issue.node?.id||''};
 }
-function hideSaveErrors(){$('adminSaveErrors').hidden=true;$('adminSaveErrorsList').replaceChildren()}
+function hideSaveErrors(){$('adminSaveErrors').hidden=true;$('adminSaveErrorsList').replaceChildren();scheduleFloatingNavigation()}
 function jumpToSaveIssue(issue){
  if(busy||batchRunning)return;
  if(issue.key&&issue.key!==currentDraftKey()&&parkedAdminDrafts.has(issue.key)){if(!selectParkedRecord(issue.key))return}else if(issue.module&&issue.module!==module){setModule(issue.module);if(module!==issue.module)return}
@@ -3089,12 +3102,28 @@ function showSaveErrors(issues){
  $('adminSaveErrorsTitle').textContent='저장 불가 · '+errors.length+'건';
  for(const issue of errors){
   const li=el('li'),b=el('button','',(issue.module?moduleNames[issue.module]+' · ':'')+(issue.key&&parkedAdminDrafts.has(issue.key)?draftTitle(parkedAdminDrafts.get(issue.key))+' · ':'')+issue.message+(issue.context?' · '+issue.context:''));
-  b.type='button';b.addEventListener('click',()=>jumpToSaveIssue(issue));li.append(b);list.append(li);
+  b.type='button';b.addEventListener('click',()=>jumpToSaveIssue(issue));
+  // Only recheck a known field in the current draft; leave other drafts and
+  // batch-level errors untouched until the next full validation.
+  li.adminSaveIssue=issue;li.append(b);list.append(li);
  }
- $('adminSaveErrors').hidden=false;
+ $('adminSaveErrors').hidden=false;refreshFloatingNavigation();
  const first=errors.find(x=>x.module);if(first)jumpToSaveIssue(first);
 }
 $('adminSaveErrorsClose').addEventListener('click',hideSaveErrors);
+let saveErrorCheckFrame=0;
+function recheckVisibleSaveErrors(){
+ if($('adminSaveErrors').hidden||saveErrorCheckFrame)return;
+ saveErrorCheckFrame=requestAnimationFrame(()=>{
+  saveErrorCheckFrame=0;if($('adminSaveErrors').hidden||busy||batchRunning)return;
+  const list=$('adminSaveErrorsList'),rows=[...list.children],key=currentDraftKey();
+  if(!rows.some(li=>li.adminSaveIssue?.key===key&&li.adminSaveIssue?.fieldId))return;
+  const issues=collectAdminReview().filter(x=>x.level==='error');
+  for(const li of rows){const e=li.adminSaveIssue;if(e?.key===key&&e.module===module&&e.fieldId&&$(e.fieldId)&&!issues.some(x=>x.message===e.message&&(x.context||'')===e.context&&x.node?.id===e.fieldId))li.remove()}
+  if(!list.children.length)hideSaveErrors();else $('adminSaveErrorsTitle').textContent='저장 불가 · '+list.children.length+'건';
+ });
+}
+for(const event of ['input','change'])$('workspace').addEventListener(event,recheckVisibleSaveErrors,true);
 function preflightAdmin(){
  clearAdminFieldError();
  const issues=collectAdminReview();
