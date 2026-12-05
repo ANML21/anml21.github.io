@@ -52,7 +52,7 @@ function validateANMLData(path,content){
   for(const [k,x] of Object.entries(v)){
    requireOK(!['__proto__','constructor','prototype'].includes(k),'허용되지 않은 필드');
    if(['url','scholar'].includes(k))requireOK(safeUrl(x),'허용되지 않은 링크 주소');
-   if(['img','cover','thumbnail','photo'].includes(k))requireOK(safeImage(x,k==='photo'),'허용되지 않은 이미지 주소');
+   if(['img','overviewImg','cover','thumbnail','photo'].includes(k))requireOK(safeImage(x,k==='photo'),'허용되지 않은 이미지 주소');
    walk(x,depth+1)
   }
  }
@@ -74,9 +74,18 @@ if(require.main===module){
  reject("data/international-conferences.json",d=>d[0].type='invalid');
  reject("data/papers.json",d=>d[0].url='javascript:alert(1)');
  reject("data/professor.json",d=>d.sitePages.facilities.categories[0].ids.push(d.sitePages.facilities.categories[0].ids[0]));
+ reject("data/professor.json",d=>d.sitePages.research.fields[0].overviewImg='../unsafe.png');
+ const checkOverviewFiles=v=>{
+  if(!v||typeof v!=='object')return;
+  for(const [k,x] of Object.entries(v)){
+   if(k==='overviewImg'&&x)assert.ok(fs.existsSync(x),'Missing research overview image: '+x);
+   else checkOverviewFiles(x);
+  }
+ };
+ checkOverviewFiles(records.get("data/professor.json"));
  const missing=new Set();
  function walk(v){if(typeof v==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)$/i.test(v)&&!fs.existsSync(v))missing.add(v);else if(v&&typeof v==='object')Object.values(v).forEach(walk)}
  for(const d of records.values())walk(d);
  if(missing.size)console.warn('Missing local image references (review): '+[...missing].slice(0,30).join(', '));
- console.log('Validated '+records.size+' data files; 7 rejection tests; all embedded contracts match.');
+ console.log('Validated '+records.size+' data files; 8 rejection tests; all embedded contracts match.');
 }
