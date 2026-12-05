@@ -52,7 +52,7 @@ function validateANMLData(path,content){
   for(const [k,x] of Object.entries(v)){
    requireOK(!['__proto__','constructor','prototype'].includes(k),'허용되지 않은 필드');
    if(['url','scholar'].includes(k))requireOK(safeUrl(x),'허용되지 않은 링크 주소');
-   if(['img','cover','thumbnail','photo'].includes(k))requireOK(safeImage(x,k==='photo'),'허용되지 않은 이미지 주소');
+   if(['img','overviewImg','cover','thumbnail','photo'].includes(k))requireOK(safeImage(x,k==='photo'),'허용되지 않은 이미지 주소');
    walk(x,depth+1)
   }
  }
