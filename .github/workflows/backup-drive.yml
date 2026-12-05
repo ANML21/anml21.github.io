@@ -66,8 +66,12 @@ jobs:
             (cd "$check" && sha256sum --strict -c SHA256SUMS)
             grep -Fx "Commit: $sha" "$check/manifest.txt"
             unzip -tq "$check/website.zip"
+            python3 scripts/verify-backup.py "$check/website.zip" --commit "$sha"
             git bundle verify "$check/main-history.bundle"
             [[ "$(git bundle list-heads "$check/main-history.bundle" refs/heads/main)" == "$sha refs/heads/main" ]]
+            git clone --quiet --branch main "$check/main-history.bundle" "$check/recovered"
+            [[ "$(git -C "$check/recovered" rev-parse HEAD)" == "$sha" ]]
+            git -C "$check/recovered" fsck --full
             rm -rf "$check"
           }
           if [[ -n "$completed" ]]; then
