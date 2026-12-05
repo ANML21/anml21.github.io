@@ -9,11 +9,21 @@
 
 ### Google Drive 백업
 
-Backup website to Google Drive 워크플로는 일요일 03:15(KST)에 실행되며 변경된 main에 대해 ZIP, Git bundle, manifest, SHA256SUMS를 저장합니다. 완료 마커가 있는 기존 백업도 원격 파일을 다시 내려받아 검증합니다. 구성 누락 및 검증 실패는 실패 상태로 표시됩니다.
+**현재 운영 방식:** Google Apps Script의 주간 시간 기반 트리거가 변경된 main의 ZIP을 공용 Google Drive의 `ANML21-Backups` 폴더에 저장합니다. 기존 정책은 변경된 백업 최근 12개를 보존하는 것입니다(반드시 12주치라는 뜻은 아님). 해당 스크립트의 실행 기록과 Drive의 최근 ZIP 생성 여부를 확인하세요. GitHub Actions의 성공 상태만으로 Apps Script 백업의 성공을 판단하지 마세요.
 
-`RCLONE_CONFIG` 및 인증 비밀은 저장소에 넣지 마세요. 보존 기간 및 삭제 정책은 외부 Google Drive 백업 정책과 충돌하지 않도록 이 워크플로에서 자동 삭제하지 않습니다. 기존 12주 보존 정책의 실제 실행은 별도로 확인하세요.
+**별도 GitHub Actions 방식:** Backup website to Google Drive 워크플로는 일요일 03:15(KST)에 실행되도록 설정되어 있으며 `RCLONE_CONFIG`가 실제로 구성된 경우에만 ZIP, Git bundle, manifest, SHA256SUMS를 저장합니다. 완료 마커가 있는 기존 백업도 원격 파일을 다시 내려받아 검증합니다. 구성 누락 및 검증 실패는 실패 상태로 표시됩니다. 현재 Apps Script 운영 백업과 별개이며 이 워크플로의 실제 원격 백업 성공 여부는 별도 확인해야 합니다.
 
-### 복원 연습 (운영 main에는 바로 적용하지 않음)
+`RCLONE_CONFIG` 및 인증 비밀은 저장소에 넣지 마세요. 보존 기간 및 삭제 정책은 기존 Google Apps Script와 충돌하지 않도록 이 워크플로에서 자동 삭제하지 않습니다.
+
+### Google Apps Script ZIP 검증 및 복구 연습
+
+1. 공용 Google Drive에서 최신 ZIP을 내려받고 파일명에 기록된 커밋 식별자를 확인합니다. 기존 백업의 개수와 Apps Script 주간 실행 완료 기록도 확인합니다.
+2. 이 저장소의 로컬 사본에서 `python scripts/verify-backup.py "백업파일.zip"`을 실행하면 압축 CRC, 필수 홈페이지 파일, JSON 구조를 검사합니다. Linux/macOS에서는 `python3`를 사용할 수 있습니다.
+3. Git 이력이 있는 로컬 저장소에서 `python scripts/verify-backup.py "백업파일.zip" --commit 커밋SHA`를 실행하면 모든 파일의 Git blob SHA와 목록이 해당 커밋과 일치하는지 추가 검사합니다. 커밋은 먼저 로컬 저장소에 가져와야 합니다. 이 검사는 파일을 추출하거나 덮어쓰지 않습니다.
+4. 별도 폴더에 ZIP을 풀어 공개 페이지를 확인합니다. 실제 복구가 필요한 경우 현재 main을 먼저 백업하고 정상 커밋/ZIP에서 필요한 파일만 복원 브랜치에 적용하세요.
+5. Apps Script ZIP에는 전체 Git 이력, GitHub/Cloudflare/Drive 인증 비밀 및 배포 설정이 포함되지 않습니다. 별도로 보존하세요.
+
+### Git bundle 백업 복원 연습 (운영 main에는 바로 적용하지 않음)
 
 1. Drive의 완료 마커가 있는 백업 폴더에서 website.zip, main-history.bundle, manifest.txt, SHA256SUMS를 함께 내려받습니다.
 2. 백업 폴더에서 `sha256sum -c SHA256SUMS`, `unzip -t website.zip`, `git bundle list-heads main-history.bundle`을 실행해 무결성과 manifest 커밋을 확인합니다.
@@ -22,6 +32,10 @@ Backup website to Google Drive 워크플로는 일요일 03:15(KST)에 실행되
 5. 실제 복구 시 현재 main의 백업을 먼저 확보하고, 필요한 파일을 검토용 브랜치에 복원한 뒤 차이를 검토해 적용합니다. 강제 push로 main 이력을 덮어쓰지 마세요.
 6. Cloudflare 바인딩, 비밀키, GitHub App 및 Google Drive 인증 정보는 이 공개 저장소 백업에 포함되지 않습니다. 인수인계 문서와 별도 안전한 저장소에서 관리하세요.
 
-### 관리자 콘텐츠 보안 정책 (Worker v16)
+### 논문 링크 검증
+
+`scripts/audit-links.mjs`는 기본적으로 보고서만 생성합니다. `--apply`는 검증된 주소에만 적용하되 변경 내용을 검토한 후 커밋하세요. 출판사 차단(403), 요청 제한(429), 일시 오류는 삭제 또는 추정 링크 변경의 근거로 삼지 않습니다. [2026-12-05 검증 기록](docs/link-audit-2026-12-05.md)은 이번 수동 확인으로 교체한 DOI와 출처를 기록합니다.
+
+### 관리자 콘텐츠 보안 정책 (Worker v16 이상)
 
 관리자 HTML은 최신 main의 정확한 커밋에서 읽으며, 두 기존 인라인 스크립트의 SHA-256 해시만 HTTP CSP에서 허용합니다. 스타일은 기존 동적 UI를 위해 인라인을 허용합니다. 스크립트 수 또는 구조를 바꾸는 경우 Worker 정책 및 `scripts/check-site.cjs`를 함께 검토해야 합니다. 로그인·편집·저장·미리보기·작성 백업의 브라우저 검증은 Worker 배포 후 수행하세요. 공개 페이지 프록시는 기존 편집 연동을 유지합니다.
