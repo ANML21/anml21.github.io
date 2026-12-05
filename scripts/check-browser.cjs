@@ -160,6 +160,29 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    assert(await page.locator('.archive-entry:not([hidden])').count()>0);
    await page.locator('#archive-search').fill('');
   }
+  // Capture the initial list count before idle callbacks, and verify a
+  // direct link to an older paper still materializes its year immediately.
+  await page.addInitScript(()=>document.addEventListener('anml-detail-rendered',()=>{window.fixtureInitialPaperRows=document.querySelectorAll('.paper-item').length;window.fixtureInitialNewsRows=document.querySelectorAll('.news-record').length},{once:true}));
+  const allPapers=JSON.parse(read('data/papers.json'));
+  await page.goto(origin+'/section.html?view=paper');
+  await page.waitForFunction(()=>window.ANMLDetailRendered===true);
+  const initialPapers=await page.evaluate(()=>window.fixtureInitialPaperRows);
+  assert(initialPapers>0&&initialPapers<allPapers.length);
+  const older=allPapers.filter(r=>r.status==='published').at(-1);
+  await page.evaluate(n=>{location.hash='paper-'+n},older.num);
+  await page.locator('#paper-'+older.num).waitFor({state:'visible'});
+  await page.locator('#paper-search').fill(older.title);
+  assert(await page.locator('#paper-'+older.num).isVisible());
+  await page.locator('#paper-search').fill('');
+  await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+  assert.equal(await page.locator('.paper-item').count(),allPapers.length);
+  const allNews=JSON.parse(read('data/news.json'));
+  await page.goto(origin+'/section.html?view=news&category=lab');
+  await page.waitForFunction(()=>window.ANMLDetailRendered===true);
+  const initialNews=await page.evaluate(()=>window.fixtureInitialNewsRows);
+  assert(initialNews>0&&initialNews<allNews.length);
+  await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+  assert.equal(await page.locator('.news-record').count(),allNews.length);
   await page.goto(origin+'/section-gallery.html');
   await page.waitForFunction(()=>document.getElementById('detail-content')?.textContent.includes('November 2026'));
   // Gallery: open, switch from a tall album, and reach the final row with
@@ -611,6 +634,9 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await items.goto(adminOrigin+'/admin.html');await items.locator('#workspace').waitFor({state:'visible'});await items.locator('#tabPaper').click();
   const existingKeys=await items.locator('#list .paper-row[data-draft-key]').evaluateAll(nodes=>nodes.slice(0,2).map(n=>n.dataset.draftKey));
   assert.equal(existingKeys.length,2);
+  await items.evaluate(()=>{window.fixturePaperRow=document.querySelector('#list .paper-row[data-draft-key]')});
+  await items.locator('#list .paper-row[data-draft-key]').nth(1).click();
+  assert(await items.evaluate(()=>document.querySelector('#list .paper-row[data-draft-key]')===window.fixturePaperRow));
   const byKey=k=>items.locator('#list .paper-row[data-draft-key="'+k+'"]');
   await byKey(existingKeys[0]).click();await items.locator('#note').fill('Existing draft A');
   await byKey(existingKeys[1]).click();await items.locator('#note').fill('Existing draft B');
