@@ -172,9 +172,23 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await slot.locator('[data-pi-summary-id="career-28"]').count(),0);
   assert((await editor.locator('.pi-summary-preview').textContent()).includes('검수용 학력 및 경력'));
   await editor.locator('#piReset').click();
+  // Current edit context follows focused PI slots and links to the published page.
+  const contextField=editor.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true});
+  await contextField.scrollIntoViewIfNeeded();await contextField.focus();
+  await editor.waitForFunction(()=>document.getElementById('researchLocationCurrent').textContent.includes('좌측 상단'));
+  assert((await editor.locator('#researchLocationPublic').getAttribute('href')).endsWith('#professor-summary-1'));
+  await editor.locator('#tabLectures').click();
+  const lectureGroup=editor.locator('#lectureGroups details').first();
+  if(!(await lectureGroup.evaluate(e=>e.open)))await lectureGroup.locator('summary').click();
+  await lectureGroup.locator('input').first().scrollIntoViewIfNeeded();
+  await lectureGroup.locator('input').first().focus();
+  await editor.waitForFunction(()=>document.getElementById('researchLocationPublic').href.includes('#lecture-undergraduate-1'));
   await editor.locator('#tabGallery').click();
   await editor.locator('#boardAdd').click();
   await editor.locator('#boardTitleKo').fill('Fixture first tab');
+  await editor.waitForFunction(()=>document.getElementById('researchLocationCurrent').textContent.includes('Fixture first tab'));
+  assert((await editor.locator('#researchLocationPublic').getAttribute('href')).includes('view=gallery'));
+  assert.equal(await editor.locator('#researchLocationVisual').isVisible(),false);
   const png=await editor.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=32;const ctx=c.getContext('2d');ctx.fillStyle='#123e60';ctx.fillRect(0,0,32,32);return c.toDataURL('image/png').split(',')[1]});
   await editor.locator('#boardPhotos').setInputFiles(Array.from({length:22},(_,i)=>({name:'fixture-'+i+'.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')})));
   await editor.waitForFunction(()=>document.querySelectorAll('.board-photo img').length===22);
