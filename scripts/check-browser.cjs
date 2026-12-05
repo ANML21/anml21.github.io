@@ -243,7 +243,9 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await editor.setViewportSize({width:390,height:844});
   assert(await editor.locator('#deployProgress').evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth}));
   deployStatus='success';
-  await editor.evaluate(()=>checkDeploy());
+  // Respect the actual UI's existing ten-second manual-query throttle.
+  await editor.waitForTimeout(10100);
+  await editor.locator('#deployRefresh').click();
   await editor.locator('#deployProgress[data-phase="done"]').waitFor({state:'visible'});
   assert.equal(await editor.locator('#publishOpen').getAttribute('href'),'https://anml21.github.io/section.html?view=gallery');
   assert.equal(await editor.locator('#publishBar').evaluate(e=>e.value),3);
