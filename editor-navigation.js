@@ -2,6 +2,7 @@
 (async function(){
  'use strict';
  const params=(window.ANMLRouteParams?window.ANMLRouteParams():new URLSearchParams(location.search));
+ if(params.has('anml-draft-preview'))return;
  const admin='https://anml21-auth.mseanml21.workers.dev';
  const unified=location.origin===admin;
  const requestedEntry=unified&&params.get('anml-admin-entry')==='1';
