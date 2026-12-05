@@ -21,7 +21,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
  try{
   const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'no-preference'});
   const policy=await adminScriptPolicy(admin);
-  let failPath='',saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false,applyMockSaves=false;
+  let failPath='',failAfterSave=false,saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false,applyMockSaves=false;
   const savedHead='d'.repeat(40);
   await context.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
@@ -41,7 +41,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(p==='/api/maintenance/history')return json([head,old].map(sha=>({sha,commit:{message:'Fixture '+sha.slice(0,7),author:{name:'fixture',date:'2026-12-05T00:00:00Z'}}})));
    if(p==='/api/maintenance/restore'&&req.method()==='POST'){restoreBody=req.postDataJSON();return json({message:'Fixture: no real restore'},409)}
    if(p==='/api/upload'&&req.method()==='POST'){if(uploadDelay)await new Promise(r=>setTimeout(r,120));return json({receipt:'fixture-only'})}
-   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;lastSaveBody=req.postDataJSON();if(saveStatus===200&&applyMockSaves){for(const f of lastSaveBody.files){const bytes=Buffer.from(f.content),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');fileMap.set(f.path,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[f.path]={sha,size:bytes.length}}manifest.head=savedHead}return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
+   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;lastSaveBody=req.postDataJSON();if(saveStatus===200&&applyMockSaves){for(const f of lastSaveBody.files){const bytes=Buffer.from(f.content),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');fileMap.set(f.path,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[f.path]={sha,size:bytes.length}}manifest.head=savedHead;if(failAfterSave)failPath='/api/data-manifest'}return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
    if(p==='/api/actions/runs'){deployCalls++;return json({workflow_runs:[{name:'pages build and deployment',head_sha:savedHead,status:deployStatus==='in_progress'?'in_progress':'completed',conclusion:deployStatus==='in_progress'?null:deployStatus,created_at:'2026-12-05T00:00:00Z',html_url:'https://github.com/ANML21/anml21.github.io/actions/runs/123'}]})}
    if(p==='/api/maintenance/history-tree')return json(u.searchParams.get('ref')===old?[[img1,'old1'],[img2,'old2']]:[[img2,'new2']]);
    if(p.startsWith('/api/'))return json({message:'Unexpected mock API'},404);
@@ -552,13 +552,19 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await items.locator('#titleEditor').fill('Fixture new paper A');await items.locator('#authors').fill('S.-J. Hwang');
   await items.locator('#add').click();
   await items.locator('#titleEditor').fill('Fixture new paper B');await items.locator('#authors').fill('S.-J. Hwang');
-  await items.waitForFunction(async()=>{
-   if(!document.getElementById('adminSaveState').textContent.includes('4개 항목'))return false;
-   const pointer=JSON.parse(sessionStorage.getItem('anml21-admin-draft-v1:42')||'null');if(!pointer)return false;
-   if(!pointer.slot)return JSON.stringify(pointer).includes('Fixture new paper B');
-   const record=await new Promise((resolve,reject)=>{const request=indexedDB.open('anml21-admin-draft-images-v1',1);request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts','readonly'),get=tx.objectStore('drafts').get(pointer.slot);get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close()}});
-   return record?.json.includes('Fixture new paper B')&&record.json.includes('Fixture new paper A')&&record.json.includes('Existing draft A')&&record.json.includes('Existing draft B');
-  });
+  async function durableDraft(page,predicate){
+   for(let i=0;i<70;i++){
+    const saved=await page.evaluate(async()=>{
+     const pointer=JSON.parse(sessionStorage.getItem('anml21-admin-draft-v1:42')||'null');if(!pointer?.slot)return pointer;
+     const record=await new Promise((resolve,reject)=>{const request=indexedDB.open('anml21-admin-draft-images-v1',1);request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts','readonly'),get=tx.objectStore('drafts').get(pointer.slot);get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close()}});
+     return record?JSON.parse(record.json):null;
+    });
+    if(predicate(saved))return saved;
+    await new Promise(resolve=>setTimeout(resolve,100));
+   }
+   throw Error('Expected draft snapshot was not durably stored');
+  }
+  await durableDraft(items,d=>d?.content.values.title==='Fixture new paper B'&&d.parked?.length===3);
   await items.reload();await items.locator('#adminDraftRestore').click();
   assert.equal(await items.locator('#titleEditor').textContent(),'Fixture new paper B');
   await items.locator('#adminBatchOpen').click();
@@ -586,6 +592,39 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(created.length,2);assert.equal(new Set(created.map(x=>x.num)).size,2);
   await items.waitForFunction(()=>document.getElementById('adminSaveBar').hidden);
   await items.close();
+  const recovering=await context.newPage();recovering.on('dialog',d=>d.accept());
+  await recovering.goto(adminOrigin+'/admin.html');await recovering.locator('#workspace').waitFor();
+  await recovering.locator('#tabPaper').click();
+  const recoveryRows=recovering.locator('#list .paper-row[data-draft-key]');
+  await recoveryRows.nth(0).click();await recovering.locator('#note').fill('Already committed after refresh failure');
+  await recoveryRows.nth(1).click();await recovering.locator('#note').fill('Resume after refresh failure');
+  await recovering.locator('#adminBatchOpen').click();
+  await recovering.locator('#adminBatchRows .admin-batch-row input').last().uncheck();
+  const beforeRetry=saveCalls;failAfterSave=true;
+  await recovering.locator('#adminBatchSave').click();
+  await recovering.waitForFunction(()=>document.getElementById('notice').textContent.includes('최신 데이터를 다시 읽지 못했습니다'));
+  const remaining=await durableDraft(recovering,d=>d?.content.values.note==='Resume after refresh failure');
+  assert.equal(remaining.parked.length,0);
+  assert.equal(saveCalls,beforeRetry+1);
+  failAfterSave=false;failPath='';
+  await recovering.locator('#reload').click();
+  await recovering.waitForFunction(()=>document.getElementById('note').value==='Resume after refresh failure');
+  assert.equal(saveCalls,beforeRetry+1);
+  await recovering.locator('#tabPI').click();
+  await recovering.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true}).fill('Independent PI recovery');
+  const mixed=await durableDraft(recovering,d=>d?.content.data?.piSummary?.[0].titleKo==='Independent PI recovery'&&d.parked?.length===1);
+  const fixtureFile='data/papers.json',rows=JSON.parse(Buffer.from(fileMap.get(fixtureFile).content,'base64'));
+  rows.find(r=>r.num===mixed.parked[0].content.selected).note='Concurrent revision to the same paper';
+  const bytes=Buffer.from(JSON.stringify(rows)),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+  fileMap.set(fixtureFile,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[fixtureFile]={sha,size:bytes.length};
+  await recovering.reload();
+  await recovering.locator('#adminDraftRestore').click();
+  assert.equal(await recovering.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true}).inputValue(),'Independent PI recovery');
+  await recovering.locator('#adminBatchOpen').click();
+  assert.equal(await recovering.locator('#adminBatchRows input[data-draft-conflict]').isDisabled(),true);
+  assert.equal(await recovering.locator('#adminBatchRows .admin-batch-row input:checked').count(),1);
+  assert.equal(saveCalls,beforeRetry+1);
+  console.log('Read-only refresh retry and partial restoration with an independent conflict passed.');
   console.log('Individual record drafts: existing/new drafts, recovery, partial commit and unique record numbers passed.');
   await context.close();
   console.log('Chromium: keyboard focus, home and PI failure isolation, mobile lectures/research history, admin CSP, 22-image draft tab isolation, mock 409/401 and overview restore passed.');
