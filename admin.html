@@ -3336,16 +3336,26 @@ function openParkedAdminDraft(key){
 }
 function makeRenderedPreview(key){
  const p=makeSingleRenderedPreview(key),active=captureCurrentDraft();
- let merged=Object.fromEntries(Object.entries(dataFiles).map(([k,path])=>[k,p.files[path]]));
+ const current=Object.fromEntries(Object.entries(dataFiles).map(([k,path])=>[k,p.files[path]]));
+ // A combined preview must use the same ordered draft list and record-number
+ // allocator as reviewBatch. In particular, the active draft comes last.
+ let merged=active?draftCopy(records):current;
+ const activeAssets=p.assets;if(active)p.assets=Object.create(null);
  let memberTarget=null,memberGroupKey='';
- if(active&&['members','alumni'].includes(active.module)){memberGroupKey=active.content.values.category;memberTarget=merged.members[memberGroupKey][Number(p.focus.split(':')[1])]}
- for(const d of parkedAdminDrafts.values()){
-  if(active&&draftKey(d)===draftKey(active))continue;
+ if(active&&['members','alumni'].includes(active.module)){memberGroupKey=active.content.values.category;memberTarget=current.members[memberGroupKey][Number(p.focus.split(':')[1])]}
+ for(const d of batchDraftList()){
+  const isActive=active&&draftKey(d)===draftKey(active);
   if(!singleDraftMatches(d))continue;
-  if(!d.preview)throw Error(draftTitle(d)+'의 미리보기 입력을 확인하세요. '+(d.previewError||''));
-  const incoming={...records,...d.preview.files},images=Object.entries(d.preview.assets||{}).map(([path,data])=>({path,data}));
+  if(!isActive&&!d.preview)throw Error(draftTitle(d)+'의 미리보기 입력을 확인하세요. '+(d.previewError||''));
+  const incoming=isActive?current:{...records,...d.preview.files};
+  const images=Object.entries(isActive?activeAssets:(d.preview.assets||{})).map(([path,data])=>({path,data}));
   merged=mergeDraftRecord(records,merged,incoming,d,images);
   for(const img of images){if(p.assets[img.path]&&p.assets[img.path]!==img.data)throw Error('미리보기 이미지 경로가 충돌합니다.');p.assets[img.path]=img.data}
+  if(isActive&&d.module==='paper'&&d.content.selected==='new'){
+   const num=merged.publications[0].num;p.route.hash='paper-'+num;p.focus='paper:'+num;
+  }else if(isActive&&d.module==='archive'&&d.content.id===null){
+   p.focus='archive:'+merged[d.content.kind][0].num;
+  }
  }
  if(memberTarget){const i=merged.members[memberGroupKey].findIndex(r=>draftEqual(r,memberTarget));if(i>=0)p.focus='member:'+i}
  p.files=Object.fromEntries(Object.entries(dataFiles).map(([k,path])=>[path,merged[k]]));

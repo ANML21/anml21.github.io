@@ -21,7 +21,7 @@ on:
       - 'back-to-top.js'
       - '.github/workflows/validate-data.yml'
   pull_request:
-    branches: [main]
+    # Also validate stacked fixes targeting a feature branch.
   workflow_dispatch:
 permissions:
   contents: read

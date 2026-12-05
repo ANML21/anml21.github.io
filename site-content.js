@@ -213,7 +213,7 @@ window.ANMLShowScholarSource=(container,d)=>{
     for(const [path,value] of Object.entries(e.data.assets||{}))if(/^covers\/[A-Za-z0-9_.-]+\.(?:png|webp|jpe?g)$/i.test(path)&&typeof value==='string'&&/^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(value))assets[path]=value;
     window.ANMLPreviewFocus=typeof e.data.focus==='string'&&e.data.focus.length<=250?e.data.focus:'';
     settled=true;clearTimeout(timer);window.removeEventListener('message',receive);cover.remove();
-    label.textContent='저장 전 미리보기 · 공개되지 않음 · 다시 보려면 관리자에서 미리보기를 여세요.';resolve(files);
+    label.textContent='저장 전 미리보기 · 공개되지 않음 · 신규 번호는 현재 초안 전체 기준이며 선택 저장 또는 최신 데이터 변경 시 달라질 수 있습니다.';resolve(files);
    }catch{fail('미리보기 데이터 검증 실패 · 관리자 입력 내용을 확인하세요.')}
   }
   if(location.origin!==trusted||!opener||!/^[a-f0-9-]{36}$/i.test(nonce)){fail('미리보기는 로그인된 관리자 화면에서만 열 수 있습니다.');return}

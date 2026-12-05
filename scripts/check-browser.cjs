@@ -402,16 +402,19 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await other.locator('#boardTitleKo').inputValue(),'Fixture first tab');
   assert.equal(await other.locator('.board-photo img').count(),22);
   await other.locator('#boardTitleKo').fill('Fixture second tab');
-  await other.waitForFunction(async()=>{
-   if(!document.getElementById('adminSaveContext').textContent.includes('이미지 포함 임시 보관됨'))return false;
-   const pointer=JSON.parse(sessionStorage.getItem('anml21-admin-draft-v1:42')||'null');if(!pointer?.slot)return false;
-   const record=await new Promise((resolve,reject)=>{
-    const request=indexedDB.open('anml21-admin-draft-images-v1',1);
-    request.onerror=()=>reject(request.error);
-    request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts','readonly'),get=tx.objectStore('drafts').get(pointer.slot);get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close()}
-   });
-   return record?.json.includes('Fixture second tab');
-  });
+  async function durableDraft(page,predicate){
+   for(let i=0;i<70;i++){
+    const saved=await page.evaluate(async()=>{
+     const pointer=JSON.parse(sessionStorage.getItem('anml21-admin-draft-v1:42')||'null');if(!pointer?.slot)return pointer;
+     const record=await new Promise((resolve,reject)=>{const request=indexedDB.open('anml21-admin-draft-images-v1',1);request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts','readonly'),get=tx.objectStore('drafts').get(pointer.slot);get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close()}});
+     return record?JSON.parse(record.json):null;
+    });
+    if(predicate(saved))return saved;
+    await new Promise(resolve=>setTimeout(resolve,100));
+   }
+   throw Error('Expected draft snapshot was not durably stored');
+  }
+  await durableDraft(other,d=>d?.content?.values?.titleKo==='Fixture second tab'&&d.content.photos?.length===22);
   await other.reload();
   await other.locator('#adminDraftDiscard').click();
   await other.close();
@@ -552,21 +555,17 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await items.waitForFunction(()=>document.querySelectorAll('#list .paper-row.admin-has-draft').length===2);
   await items.locator('#add').click();
   await items.locator('#titleEditor').fill('Fixture new paper A');await items.locator('#authors').fill('S.-J. Hwang');
+  await items.locator('#coverFile').setInputFiles([{name:'cover-a.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')}]);
+  await items.waitForFunction(()=>document.getElementById('coverPreview').src.startsWith('data:image/webp'));
+  const coverA=await items.locator('#coverPreview').getAttribute('src');
   await items.locator('#add').click();
   await items.locator('#titleEditor').fill('Fixture new paper B');await items.locator('#authors').fill('S.-J. Hwang');
-  async function durableDraft(page,predicate){
-   for(let i=0;i<70;i++){
-    const saved=await page.evaluate(async()=>{
-     const pointer=JSON.parse(sessionStorage.getItem('anml21-admin-draft-v1:42')||'null');if(!pointer?.slot)return pointer;
-     const record=await new Promise((resolve,reject)=>{const request=indexedDB.open('anml21-admin-draft-images-v1',1);request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts','readonly'),get=tx.objectStore('drafts').get(pointer.slot);get.onsuccess=()=>resolve(get.result);get.onerror=()=>reject(get.error);tx.oncomplete=()=>db.close()}});
-     return record?JSON.parse(record.json):null;
-    });
-    if(predicate(saved))return saved;
-    await new Promise(resolve=>setTimeout(resolve,100));
-   }
-   throw Error('Expected draft snapshot was not durably stored');
-  }
-  await durableDraft(items,d=>d?.content.values.title==='Fixture new paper B'&&d.parked?.length===3);
+  const pngB=await items.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=32;const ctx=c.getContext('2d');ctx.fillStyle='#b45222';ctx.fillRect(0,0,32,32);return c.toDataURL('image/png').split(',')[1]});
+  await items.locator('#coverFile').setInputFiles([{name:'cover-b.png',mimeType:'image/png',buffer:Buffer.from(pngB,'base64')}]);
+  await items.waitForFunction(()=>document.getElementById('coverPreview').src.startsWith('data:image/webp'));
+  const coverB=await items.locator('#coverPreview').getAttribute('src');
+  assert.notEqual(coverA,coverB);
+  await durableDraft(items,d=>d?.content.values.title==='Fixture new paper B'&&d.content.coverData===coverB&&d.parked?.length===3);
   await items.reload();await items.locator('#adminDraftRestore').click();
   assert.equal(await items.locator('#titleEditor').textContent(),'Fixture new paper B');
   await items.locator('#adminBatchOpen').click();
@@ -586,12 +585,33 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await items.locator('#adminBatchOpen').click();
   assert.equal(await items.locator('#adminBatchRows .admin-batch-row input:checked').count(),3);
   assert.equal(await items.locator('#adminBatchRows .admin-batch-row input').evaluateAll((nodes,k)=>nodes.some(n=>n.value===k),firstSelected),false);
+  await items.locator('#adminBatchClose').click();
+  const [numberPreview]=await Promise.all([context.waitForEvent('page'),items.locator('#adminRenderPreview').click()]);
+  await numberPreview.waitForFunction(()=>window.ANMLDetailRendered===true&&document.getElementById('anml-draft-preview-status')?.textContent.includes('신규 번호'));
+  const previewRows=await numberPreview.evaluate(async()=>{
+   const rows=(await window.ANMLDraftPreviewReady)['data/papers.json'].filter(x=>x.title.startsWith('Fixture new paper '));
+   return rows.map(x=>({title:x.title,num:x.num,cover:x.cover,asset:window.ANMLPreviewAsset(x.cover)}));
+  });
+  const previewA=previewRows.find(x=>x.title==='Fixture new paper A'),previewB=previewRows.find(x=>x.title==='Fixture new paper B');
+  assert.equal(previewA.asset,coverA);assert.equal(previewB.asset,coverB);
+  assert.equal(previewB.num,previewA.num+1);
+  assert.equal(new URL(numberPreview.url()).hash,'#paper-'+previewB.num);
+  assert.equal(await numberPreview.evaluate(()=>window.ANMLPreviewFocus),'paper:'+previewB.num);
+  assert.equal(saveCalls,recordWrites+1);
+  await numberPreview.close();
+  await items.locator('#adminBatchOpen').click();
   await items.locator('#adminBatchSave').click();await items.locator('#adminBatchDialog').waitFor({state:'hidden'});
   assert.equal(saveCalls,recordWrites+2);
   const recordsSaved=JSON.parse(lastSaveBody.files.find(x=>x.path==='data/papers.json').content);
   assert(recordsSaved.some(x=>x.note==='Existing draft A'));assert(recordsSaved.some(x=>x.note==='Existing draft B'));
   const created=recordsSaved.filter(x=>x.title.startsWith('Fixture new paper '));
   assert.equal(created.length,2);assert.equal(new Set(created.map(x=>x.num)).size,2);
+  for(const expected of previewRows){
+   const saved=created.find(x=>x.title===expected.title);
+   assert.equal(saved.num,expected.num);assert.equal(saved.cover,expected.cover);
+  }
+  assert.equal(lastSaveBody.images.length,2);
+  console.log('Combined publication preview and batch save: ordered numbers, cover paths and active anchor match.');
   await items.waitForFunction(()=>document.getElementById('adminSaveBar').hidden);
   await items.close();
   const recovering=await context.newPage();recovering.on('dialog',d=>d.accept());
