@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v17-overview-validation';
+const BUILD = 'anml-auth-v18-pi-preview';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const REPO = 'ANML21/anml21.github.io';
@@ -28,7 +28,7 @@ async function adminScriptPolicy(html){
   const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(script)));
   return "'sha256-"+btoa(String.fromCharCode(...digest))+"'";
  }));
- return "default-src 'none'; script-src "+hashes.join(' ')+"; script-src-attr 'none'; style-src 'unsafe-inline'; connect-src 'self' https://api.crossref.org https://api.github.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; worker-src 'none'";
+ return "default-src 'none'; script-src "+hashes.join(' ')+"; script-src-attr 'none'; style-src 'unsafe-inline'; connect-src 'self' https://api.crossref.org https://api.github.com; img-src 'self' data: blob: https://yssmc.yonsei.ac.kr; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; worker-src 'none'";
 }
 /* END ADMIN SCRIPT POLICY */
 function response(body,status=200,type='text/plain; charset=utf-8',extra={}){
