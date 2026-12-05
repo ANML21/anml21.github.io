@@ -39,5 +39,42 @@ const {adminScriptBodies,adminScriptPolicy}=new Function('crypto','TextEncoder',
  assert.throws(()=>adminScriptBodies(admin+'<script>alert(1)</script>'));
  assert.throws(()=>adminScriptBodies(admin.replace('<script>','<script src="unknown.js">')));
  assert.throws(()=>adminScriptBodies(admin.replace('</body>','<img src=x onerror="alert(1)"></body>')));
- console.log('Public/admin syntax, assets, shared versions, safety invariants and CSP hash tests passed.');
+ // R03: both overview and detail files must survive restore, including conflicting names.
+ const historySource=admin.slice(admin.indexOf('function historyImages('),admin.indexOf('function validateHistoryRestore('));
+ const replaceSource=admin.slice(admin.indexOf('function replaceLegacyPaths('),admin.indexOf('function replaceLegacyPaths(')+admin.slice(admin.indexOf('function replaceLegacyPaths(')).indexOf('\n}'))+2);
+ const oldTree=[['covers/detail.webp','old1'],['covers/overview.webp','old2']];
+ const liveTree=[['covers/overview.webp','new2']];
+ const {historyImages,restoreHistoryImages}=new Function('gh','crypto',replaceSource+'\n'+historySource+'\nreturn {historyImages,restoreHistoryImages}')(async path=>path.endsWith('=old')?oldTree:liveTree,webcrypto);
+ const research={img:'covers/detail.webp',overviewImg:'covers/overview.webp'};
+ assert.equal(historyImages(research).size,2);
+ const restored=await restoreHistoryImages({head:'now',sha:'old'},{},structuredClone(research));
+ assert.equal(restored.images.length,2);
+ assert.equal(restored.images[0].to,'covers/detail.webp');
+ assert.match(restored.value.overviewImg,/^covers\/restored-[a-f0-9-]+\.webp$/);
+ assert.equal(restored.images[1].to,restored.value.overviewImg);
+ // R01: clone session metadata, fork binary snapshot, then edit and discard separately.
+ const slotSource=admin.slice(admin.indexOf('function adminDraftSlotKey('),admin.indexOf('function openAdminDraftDB('));
+ const removeSource=admin.slice(admin.indexOf('function removeAdminDraftImages('),admin.indexOf('function captureAdminDraft('));
+ const records=new Map();
+ function tab(storage){
+  const sessionStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
+  const action=async(_mode,operation)=>operation({put:(v,k)=>records.set(k,structuredClone(v))});
+  return new Function('crypto','sessionStorage','adminDraftDBAction',"const adminDraftAccount='test';\n"+slotSource+'\n'+removeSource+'\nreturn {adminDraftSlot,validAdminDraftSlot,forkAdminDraftRecord,removeAdminDraftImages,adminDraftKey}')(webcrypto,sessionStorage,action);
+ }
+ const storageA=new Map(),tabA=tab(storageA),slotA=tabA.adminDraftSlot(true);
+ const pointer={version:2,account:'test',slot:slotA,time:Date.now()};
+ const record={json:'first',images:Array.from({length:22},()=>new Blob(['image'],{type:'image/webp'})),time:pointer.time};
+ records.set(slotA,record);storageA.set(tabA.adminDraftKey(),JSON.stringify(pointer));
+ const storageB=new Map(storageA),tabB=tab(storageB);
+ assert(tabB.validAdminDraftSlot(slotA,'test'));assert(!tabB.validAdminDraftSlot(slotA,'other'));
+ await tabB.forkAdminDraftRecord(pointer,record);
+ const slotB=JSON.parse(storageB.get(tabB.adminDraftKey())).slot;
+ assert.notEqual(slotA,slotB);assert.equal(records.get(slotB).images.length,22);
+ records.set(tabB.adminDraftSlot(true),{...record,json:'second'});
+ assert.equal(records.get(slotA).json,'first');
+ tabB.removeAdminDraftImages('test');
+ assert.equal(records.get(slotA).json,'first');
+ const reload=tab(new Map(storageA));await reload.forkAdminDraftRecord(pointer,records.get(slotA));
+ assert.equal(records.get(reload.adminDraftSlot()).images.length,22);
+ console.log('Public/admin syntax, assets, shared versions, CSP hash, draft isolation and overview restore tests passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
