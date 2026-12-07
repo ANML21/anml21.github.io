@@ -555,7 +555,10 @@ footer .foot{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px;align-it
 .detail-content .section-accordion>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:16px 0;min-width:0}
 .section-accordion>summary::-webkit-details-marker{display:none}
 .section-accordion>summary::after{content:"";width:10px;height:10px;border-right:2px solid #26717d;border-bottom:2px solid #26717d;transform:rotate(45deg);flex:none;margin:0 5px 4px 0}
-.section-accordion[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.section-accordion[open]:not([data-accordion-motion="closing"])>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+@media(prefers-reduced-motion:no-preference){.section-accordion>summary::after{transition:transform 250ms ease,margin 250ms ease}}
+details[data-accordion-motion]{overflow:hidden}
+html.scroll-reveal-enabled details[data-accordion-motion] [data-scroll-reveal].is-visible{transition:none}
 .detail-content .section-accordion>summary>h2{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0;padding:0;border:0}
 .detail-content .section-accordion>summary:hover>h2{color:#26717d}
 .detail-content .section-accordion>summary:focus-visible{outline:2px solid #26717d;outline-offset:3px}
@@ -970,23 +973,11 @@ html.scroll-reveal-enabled .research-topic-detail > [data-scroll-reveal]{transit
 .news-page .news-archive .news-source-link::after{content:"↗";display:inline-block;margin-left:.35em;transition:transform 180ms ease}
 .news-page .news-archive .news-source-link:focus-visible::after{transform:translateX(4px)}
 .news-page .news-archive .news-record:focus-within>h3{color:#167c7a}
-.news-page .news-year .section-accordion>summary::after{transition:transform 250ms ease,margin 250ms ease}
 @media(hover:hover) and (pointer:fine){
  .news-page .news-archive .news-record>h3:hover{color:#167c7a}
  .news-page .news-archive .news-thumb:hover img{transform:scale(1.03)}
  .news-page .news-archive .news-source-link:hover::after{transform:translateX(4px)}
 }
-@media(prefers-reduced-motion:no-preference){
- @supports (interpolate-size:allow-keywords) and selector(details::details-content){
-  .news-page .news-year .section-accordion{interpolate-size:allow-keywords}
-  .news-page .news-year .section-accordion::details-content{block-size:0;opacity:0;overflow:clip;transition:block-size 250ms cubic-bezier(.22,.61,.36,1),opacity 250ms ease,content-visibility 250ms allow-discrete}
-  .news-page .news-year .section-accordion[open]::details-content{block-size:auto;opacity:1}
- }
- @supports not ((interpolate-size:allow-keywords) and selector(details::details-content)){
-  .news-page .news-year .section-accordion[open]>.section-accordion-body{animation:news-accordion-open 250ms ease both}
- }
-}
-@keyframes news-accordion-open{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){
  .news-page .news-archive .news-record>h3,.news-page .news-archive .news-thumb img,.news-page .news-archive .news-source-link::after,.news-page .news-year .section-accordion>summary::after{transition:none}
  .news-page .news-archive .news-thumb:hover img,.news-page .news-archive .news-source-link:hover::after,.news-page .news-archive .news-source-link:focus-visible::after{transform:none}
@@ -1256,6 +1247,52 @@ function pager(anchor,size,onChange,param='page'){let page=pageFromURL(param),to
 function syncRowLanguage(node){for(const el of node.querySelectorAll('[data-ko]'))if(Object.hasOwn(el.dataset,'en'))renderInline(el,document.documentElement.lang==='ko'?el.dataset.ko:el.dataset.en);return node}
 function revealImage(node){for(const img of node.querySelectorAll('img[data-deferred-src]')){if(!img.hasAttribute('src'))img.src=window.ANMLPreviewAsset(img.dataset.deferredSrc)}}
 
+// Shared height-only disclosure motion. Native details retains its semantics.
+// Automatic filtering/deep links settle immediately; user activation and bulk controls animate.
+const accordionSetters=new WeakMap();
+const accordionReduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const activeAccordionSettlers=new Set();
+accordionReduced.addEventListener?.('change',()=>{if(accordionReduced.matches)for(const finish of [...activeAccordionSettlers])finish()});
+function installAccordionMotion(details,summary,load=()=>{}){
+ let animation=null,destination=details.open;
+ const notify=()=>details.dispatchEvent(new Event('anml-accordion-opening',{bubbles:true}));
+ function settle(open){
+  const previous=animation;animation=null;activeAccordionSettlers.delete(finish);
+  if(previous){previous.onfinish=null;previous.cancel()}
+  details.open=open;destination=open;
+  if(open)load();
+  delete details.dataset.accordionMotion;
+ }
+ function finish(){if(animation&&destination)notify();settle(destination)}
+ function setOpen(open,animate=false){
+  open=Boolean(open);
+  if(!animate||accordionReduced.matches||typeof details.animate!=='function'||!details.getClientRects().length){
+   settle(open);return;
+  }
+  if(animation?destination===open:details.open===open)return;
+  const from=details.getBoundingClientRect().height;
+  if(animation){const previous=animation;animation=null;previous.onfinish=null;previous.cancel();activeAccordionSettlers.delete(finish)}
+  destination=open;
+  if(!open&&details.contains(document.activeElement)&&!summary.contains(document.activeElement))summary.focus({preventScroll:true});
+  details.dataset.accordionMotion=open?'opening':'closing';
+  details.open=true;
+  if(open){load();notify()}
+  const style=getComputedStyle(details);
+  const closedHeight=summary.getBoundingClientRect().height+
+   ['borderTopWidth','borderBottomWidth','paddingTop','paddingBottom'].reduce((n,k)=>n+(parseFloat(style[k])||0),0);
+  const to=open?details.getBoundingClientRect().height:closedHeight;
+  if(Math.abs(from-to)<1){settle(open);return}
+  animation=details.animate([{height:from+'px'},{height:to+'px'}],{duration:250,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'});
+  activeAccordionSettlers.add(finish);
+  animation.onfinish=finish;
+ }
+ summary.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||(e.target instanceof Element&&e.target.closest('a,button,input,select,textarea')))return;
+  e.preventDefault();setOpen(!(animation?destination:details.open),true);
+ });
+ accordionSetters.set(details,setOpen);
+ return setOpen;
+}
 // Native details keep keyboard navigation and screen-reader disclosure behavior.
 function makeAccordion(sec,open=false){
  let heading=sec.firstElementChild;
@@ -1271,14 +1308,16 @@ function makeAccordion(sec,open=false){
  details.append(summary,body);sec.append(details);sec.classList.add('accordion-section');
  const load=()=>{if(details.open)body.querySelectorAll('.paper-item:not([hidden])').forEach(revealImage)};
  details.addEventListener('toggle',load);load();
- return {sec,details,heading,body,load};
+ const entry={sec,details,heading,body,load};
+ entry.setOpen=installAccordionMotion(details,summary,()=>entry.load());
+ return entry;
 }
 function accordionControls(before,entries){
  if(!entries.length)return;
  const bar=document.createElement('div');bar.className='accordion-controls';
  const expand=translated('button','Expand all','전체 펼치기'),collapse=translated('button','Collapse all','전체 접기');
  expand.type=collapse.type='button';
- for(const [btn,open] of [[expand,true],[collapse,false]])btn.addEventListener('click',()=>{entries.filter(x=>!x.sec.hidden).forEach(x=>{x.details.open=open;if(open)x.load()})});
+ for(const [btn,open] of [[expand,true],[collapse,false]])btn.addEventListener('click',()=>{entries.filter(x=>!x.sec.hidden).forEach(x=>{x.setOpen(open,true)})});
  bar.append(expand,collapse);before.before(bar);
 }
 function prepareYearAccordions(list,groups){
@@ -1339,9 +1378,8 @@ function syncYearAccordions(groups,filtered,includeReview=false){
  let firstYear=true;
  for(const [key,g] of groups){const x=g.accordion;if(!x)continue;
   const review=includeReview&&key==='under-review';
-  x.details.open=!g.sec.hidden&&(filtered||review||firstYear);
+  x.setOpen(!g.sec.hidden&&(filtered||review||firstYear));
   if(!g.sec.hidden&&!review)firstYear=false;
-  x.load();
  }
 }
 function setupSectionAccordions(selector,openIndexes=[0]){
@@ -1353,7 +1391,7 @@ function revealAccordionHash(){
  if(!id)return;materializeHashTarget(id);const target=document.getElementById(id);
  if(!target||!main.contains(target))return;
  const details=target.closest('details.section-accordion')||target.querySelector(':scope > details.section-accordion');
- if(details){details.open=true;details.querySelectorAll('.paper-item:not([hidden])').forEach(revealImage);requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))}
+ if(details){const setOpen=accordionSetters.get(details);if(setOpen)setOpen(true);else details.open=true;details.querySelectorAll('.paper-item:not([hidden])').forEach(revealImage);requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))}
  else if(/^(?:professor-summary(?:-\d+)?|facility-item-\d+|lecture-(?:undergraduate|graduate)-[12])$/.test(id))requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
 }
 
@@ -1417,7 +1455,7 @@ item.append(num,details);if(p.cover){const cover=make('a','paper-cover');cover.h
 const empty=translated('p',leaderOnly&&!papers.length?'No project publications have been registered yet.':'No matching publications.',leaderOnly&&!papers.length?'아직 등록된 리더과제 논문이 없습니다.':'검색 조건에 맞는 논문이 없습니다.');empty.className='paper-empty';empty.setAttribute('role','status');main.append(empty);
 const summary=make('p','paper-results');summary.setAttribute('role','status');summary.setAttribute('aria-atomic','true');const resultNum=make('strong');const resultLabel=translated('span',' records','건');summary.append(resultNum,resultLabel);main.insertBefore(summary,list);
 prepareYearAccordions(list,sections);const paperRows=progressiveYearRows(sections,entry=>makePaperCard(entry.p));paperRows.attach();updateListURL({page:null});
-materializeHashTarget=id=>{const entry=rendered.find(row=>'paper-'+row.p.num===id);if(entry){const g=sections.get(entry.key);paperRows.materializeGroup(g,true);g.accordion.details.open=true;g.accordion.load()}};
+materializeHashTarget=id=>{const entry=rendered.find(row=>'paper-'+row.p.num===id);if(entry){const g=sections.get(entry.key);paperRows.materializeGroup(g,true);g.accordion.setOpen(true)}};
 function update(){const query=input.value.trim().normalize('NFKC').toLowerCase().replace(/\s+/g,' ').replace(/\.\s*-/g,'.-');const matched=rendered.filter(({p,search})=>(!yearSelect.value||String(p.year)===yearSelect.value)&&(!statusSelect.value||p.status===statusSelect.value)&&search.includes(query));const shown=new Set(matched);sections.forEach(x=>x.count=0);rendered.forEach(row=>{const visible=shown.has(row);row.visible=visible;if(row.card)row.card.hidden=!visible;if(visible){sections.get(row.key).count++}});sections.forEach(x=>{x.sec.hidden=!x.count;x.total.textContent=x.count});resultNum.textContent=matched.length;empty.hidden=matched.length!==0;syncYearAccordions(sections,Boolean(query||yearSelect.value||statusSelect.value),true)}
 bindListFilters({q:input,year:yearSelect,status:statusSelect});input.addEventListener('input',update);yearSelect.addEventListener('change',update);statusSelect.addEventListener('change',update);
 if(location.hash.startsWith('#paper-')){input.value='';yearSelect.value='';statusSelect.value='';updateListURL({q:null,year:null,status:null});update(false);revealAccordionHash()}else update(false);
@@ -1554,7 +1592,7 @@ if(foldYears)archiveRows.start();
    function draw(){tbody.replaceChildren();for(const r of schedulePager.slice(filtered)){const tr=make('tr',r.status==='off'?'weekly-cancelled':r===next?'weekly-current':r.date<now?'weekly-past':'');if(window.ANMLDraftPreview)tr.dataset.previewFocus='seminars:'+r.date;const date=make('th','weekly-date',window.ANMLContent.formatArchiveDate(r.date));date.scope='row';date.title=window.ANMLContent.formatArchiveDate(r.date);tr.append(date);if(r.status==='off'){const td=make('td','weekly-off-cell');td.colSpan=3;td.append(bi('span','No seminar','휴회'));tr.append(td)}else for(const [slot] of slots){const td=make('td',slot==='journal'?'weekly-journal-cell':'weekly-research-cell');td.append(person(r[slot]));tr.append(td)}tbody.append(tr)}}draw()
   }
   const upcomingSection=make('section','weekly-upcoming');upcomingSection.append(bi('h2','Upcoming Schedule','예정된 일정'));renderSchedule(upcomingSection,upcoming,'No upcoming schedule registered.','등록된 예정 일정이 없습니다.');main.append(upcomingSection);
-  const past=make('details','weekly-history'),summary=bi('summary','Past Seminars · Last 4 Months','지난 일정 · 최근 4개월');past.append(summary);const pastBody=make('div','weekly-history-body');past.append(pastBody);renderSchedule(pastBody,recent,'No recent seminar records.','최근 세미나 기록이 없습니다.','pastPage');if(pageFromURL('pastPage')>1)past.open=true;main.append(past);
+  const past=make('details','weekly-history'),summary=bi('summary','Past Seminars · Last 4 Months','지난 일정 · 최근 4개월');past.append(summary);const pastBody=make('div','weekly-history-body');past.append(pastBody);renderSchedule(pastBody,recent,'No recent seminar records.','최근 세미나 기록이 없습니다.','pastPage');if(pageFromURL('pastPage')>1)past.open=true;main.append(past);installAccordionMotion(past,summary);
 
 
  }
@@ -1900,7 +1938,11 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
  const groupSelector=groups.join(',');
  function revealEntries(entries,source){
   entries.forEach(entry=>{
-   if(entry.isIntersecting){entry.target.classList.add('is-visible');source.unobserve(entry.target)}
+   if(entry.isIntersecting){
+    const target=entry.target;
+    if(target.closest('details[data-accordion-motion]'))immediate.add(target);
+    target.classList.add('is-visible');source.unobserve(target)
+   }
   });
  }
  const observer=new IntersectionObserver(revealEntries,{threshold:.08,rootMargin:'0px 0px -6% 0px'});
@@ -1945,6 +1987,19 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
  }
  document.documentElement.classList.add('scroll-reveal-enabled');
  scan(document);
+ // Release only records in the opening viewport, not the entire expanded group.
+ document.addEventListener('anml-accordion-opening',e=>{
+  const details=e.target;
+  if(!(details instanceof Element))return;
+  for(const el of details.querySelectorAll('[data-scroll-reveal]:not(.is-visible)')){
+   if(el.closest('[hidden],[aria-hidden="true"]')||!el.getClientRects().length)continue;
+   const rect=el.getBoundingClientRect();
+   if(rect.bottom>0&&rect.top<window.innerHeight){
+    immediate.add(el);observer.unobserve(el);topicObserver.unobserve(el);
+    el.classList.add('is-visible');
+   }
+  }
+ });
  // Keyboard navigation must not focus a still-hidden research block.
  document.addEventListener('focusin',e=>{
   const el=e.target instanceof Element?e.target.closest(topicTargets):null;
@@ -2022,6 +2077,7 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
      if(!available(el))continue;
      const r=el.getBoundingClientRect();
      if(r.bottom<=0)show(el,false);
+     else if(el.closest('details[data-accordion-motion]')&&r.top<window.innerHeight)show(el,false);
      else if(r.top<edge)show(el,true,index++);
     }
    }
@@ -2045,6 +2101,16 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
    // Scroll and disclosure events also check geometry, including late-loading cover images.
    window.addEventListener('scroll',schedule,{passive:true});
    window.addEventListener('resize',schedule,{passive:true});
+   main.addEventListener('anml-accordion-opening',e=>{
+    const details=e.target;
+    if(!(details instanceof Element))return;
+    for(const el of pending){
+     if(!details.contains(el)||!available(el))continue;
+     const r=el.getBoundingClientRect();
+     if(r.bottom>0&&r.top<window.innerHeight)show(el,false);
+    }
+    schedule();
+   });
    main.addEventListener('toggle',schedule,true);
    main.addEventListener('load',schedule,true);
    main.addEventListener('input',schedule);
