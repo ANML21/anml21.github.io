@@ -16,6 +16,15 @@ for(const p of ['index.html','section.html','admin.html']){
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'anml-check-'));
 try{const file=path.join(dir,'worker.mjs');fs.writeFileSync(file,read('auth-worker.js'));cp.execFileSync(process.execPath,['--check',file],{stdio:'inherit'})}finally{fs.rmSync(dir,{recursive:true,force:true})}
 const home=read('index.html'),section=read('section.html'),admin=read('admin.html'),worker=read('auth-worker.js'),shared=read('site-content.js');
+// The admin filters by semester. Public schedule sections use date ranges.
+const termSource=admin.match(/^function termOf\(date\)\{.*\}$/m)?.[0];
+assert.ok(termSource,'Missing admin seminar semester classifier');
+const termOf=new vm.Script(termSource+'\ntermOf').runInNewContext();
+for(const [date,term] of [
+ ['2025-12-31','2025-fall'],['2026-01-01','2025-fall'],
+ ['2024-02-29','2023-fall'],['2026-02-28','2025-fall'],['2026-03-01','2026-spring'],
+ ['2026-08-31','2026-spring'],['2026-09-01','2026-fall'],
+])assert.equal(termOf(date),term,'Incorrect seminar semester for '+date);
 const source=(s,name)=>s.match(new RegExp('src="'+name.replace('.','\\.')+'\\?v=(\\d+)"'))?.[1];
 for(const name of ['site-content.js','seo.js'])assert(source(home,name)&&source(home,name)===source(section,name),'Public script version mismatch: '+name);
 for(const s of [home,section]){assert(s.includes('class="skip-link"'));assert(s.includes('id="nav-links"'));assert(s.includes('data-language="ko"'));assert(!s.includes('raw.githubusercontent.com/ANML21/anml21.github.io/main/'))}

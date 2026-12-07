@@ -1581,8 +1581,6 @@ if(foldYears)archiveRows.start();
  }else{
   main.classList.add('seminar-content');const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const rows=records.slice().sort((a,b)=>a.date.localeCompare(b.date));const slots=[['research1','Research I','연구발표 1'],['research2','Research II','연구발표 2'],['journal','Journal Review','논문소개']];
-  function termOf(date){const y=Number(date.slice(0,4)),m=Number(date.slice(5,7));return m<3?(y-1)+'-fall':y+(m<9?'-spring':'-fall')}
-  function termNames(term){const [y,t]=term.split('-');return [y+' '+(t==='spring'?'Spring':'Fall'),y+'년 '+(t==='spring'?'봄학기':'가을학기')]}
   function person(p){return typeof p==='string'?make('span','',p):bi('span',p?.en||p?.ko||'TBD',p?.ko||p?.en||'미정')}
   const intro=bi('p','Weekly seminar · Every Monday','주간 세미나 · 매주 월요일');intro.className='weekly-intro';main.append(intro);
   const next=rows.find(r=>r.date>=now&&r.status!=='off');const hero=make('section','weekly-next');hero.append(bi('small','NEXT SEMINAR','다음 세미나'));
