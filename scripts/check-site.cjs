@@ -1,6 +1,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm'),cp=require('node:child_process'),os=require('node:os'),path=require('node:path');
 const read=p=>fs.readFileSync(p,'utf8');
-// The Worker serves the admin as a standalone, hash-authorized document.
+// The Worker serves the admin with immutable release assets.
+const {build}=require('./build-admin.cjs');
 const featuredBlock=/\/\* BEGIN FEATURED PUBLICATION METADATA \*\/[\s\S]*?\/\* END FEATURED PUBLICATION METADATA \*\//g;
 function featuredMetadataSource(html){
  const blocks=[...html.matchAll(featuredBlock)];
@@ -8,12 +9,14 @@ function featuredMetadataSource(html){
  return blocks[0][0];
 }
 const canonicalFeatured=featuredMetadataSource(read('index.html'));
-const adminHTML=read('admin.html');
+const adminHTML=read('admin.html'),featuredFile='admin-src/js/12-homepage.js';
 if(process.argv.includes('--sync-featured-metadata')){
- featuredMetadataSource(adminHTML);
- fs.writeFileSync('admin.html',adminHTML.replace(featuredBlock,()=>canonicalFeatured));
+ const source=read(featuredFile);featuredMetadataSource(source);
+ fs.writeFileSync(featuredFile,source.replace(featuredBlock,()=>canonicalFeatured));
+ build(true);
 }
-assert.equal(featuredMetadataSource(read('admin.html')),canonicalFeatured,
+build();
+assert.equal(featuredMetadataSource(read('admin-code/admin-app.js')),canonicalFeatured,
  'Run node scripts/check-site.cjs --sync-featured-metadata after editing the formatter in index.html');
 const featuredMetadata=new vm.Script(canonicalFeatured+'\nfeaturedPublicationMetadata').runInNewContext();
 const samplePublication={journal:' Journal ',impact:12.3,date:'2021/04/06',year:2020};
@@ -44,7 +47,7 @@ for(const p of ['index.html','section.html','admin.html']){
 }
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'anml-check-'));
 try{const file=path.join(dir,'worker.mjs');fs.writeFileSync(file,read('auth-worker.js'));cp.execFileSync(process.execPath,['--check',file],{stdio:'inherit'})}finally{fs.rmSync(dir,{recursive:true,force:true})}
-const home=read('index.html'),section=read('section.html'),admin=read('admin.html'),worker=read('auth-worker.js'),shared=read('site-content.js');
+const home=read('index.html'),section=read('section.html'),admin=adminHTML+'\n'+read('admin-code/admin-app.js'),worker=read('auth-worker.js'),shared=read('site-content.js');
 // The admin filters by semester. Public schedule sections use date ranges.
 const termSource=admin.match(/^function termOf\(date\)\{.*\}$/m)?.[0];
 assert.ok(termSource,'Missing admin seminar semester classifier');
@@ -64,12 +67,17 @@ const block=worker.match(/\/\* BEGIN ADMIN SCRIPT POLICY \*\/([\s\S]*?)\/\* END 
 assert(block,'Missing admin CSP policy');
 const {adminScriptBodies,adminScriptPolicy,prepareAdminDocument}=new Function('crypto','TextEncoder','btoa',block+'\nreturn {adminScriptBodies,adminScriptPolicy,prepareAdminDocument}')(webcrypto,TextEncoder,btoa);
 (async()=>{
- const scripts=adminScriptBodies(admin);
- assert(scripts.length>0,'Existing admin application must contain executable code');
- const policy=await adminScriptPolicy(admin);
- const hashes=scripts.map(s=>"'sha256-"+createHash('sha256').update(s,'utf8').digest('base64')+"'");
+ const approvedSHA='a'.repeat(40),prefix='https://anml21-auth.mseanml21.workers.dev/admin-code/'+approvedSHA+'/';
+ const scripts=adminScriptBodies(adminHTML,approvedSHA);
+ assert.equal(scripts.length,0,'Admin runtime must be external');
+ assert.equal([...adminHTML.matchAll(/<script src="\/admin-code\/(bootstrap|admin-app)\.js"><\/script>/g)].map(m=>m[1]).join(','),'bootstrap,admin-app');
+ assert(adminHTML.includes('<link rel="stylesheet" href="/admin-code/admin.css">'));
+ const policy=await adminScriptPolicy(adminHTML,approvedSHA);
  const directive=policy.split(';').find(s=>s.trim().startsWith('script-src ')).trim();
- assert.equal(directive,'script-src '+[...new Set(hashes)].join(' '));
+ assert.equal(directive,'script-src '+prefix);
+ await assert.rejects(prepareAdminDocument(adminHTML));
+ const delivered=await prepareAdminDocument(adminHTML,approvedSHA);
+ for(const asset of ['bootstrap.js','admin-app.js','admin.css'])assert(delivered.body.includes('/admin-code/'+approvedSHA+'/'+asset));
  assert(policy.includes("script-src-attr 'none'"));
  assert(policy.includes("img-src 'self' data: blob: https://yssmc.yonsei.ac.kr;"));
  assert(admin.includes("img-src 'self' data: blob: https://yssmc.yonsei.ac.kr;"));
@@ -105,17 +113,16 @@ const {adminScriptBodies,adminScriptPolicy,prepareAdminDocument}=new Function('c
 
  assert(policy.includes("frame-ancestors 'none'"));
  assert(!directive.includes('unsafe-inline')&&!directive.includes('unsafe-eval'));
- assert.equal(await adminScriptPolicy(admin.replace(/\n/g,'\r\n')),policy);
+ assert.equal(await adminScriptPolicy(adminHTML.replace(/\n/g,'\r\n'),approvedSHA),policy);
  // Script count is deliberately not a security requirement.
  const added='<script>window.fixtureExtra=true;</script>';
- const withExtra=admin.replace('</body>',added+'</body>');
- assert.equal(adminScriptBodies(withExtra).length,scripts.length+1);
- assert((await adminScriptPolicy(withExtra)).includes("'sha256-"+createHash('sha256').update('window.fixtureExtra=true;').digest('base64')+"'"));
+ const withExtra=adminHTML.replace('</body>',added+'</body>');
+ assert.equal(adminScriptBodies(withExtra,approvedSHA).length,scripts.length+1);
+ assert((await adminScriptPolicy(withExtra,approvedSHA)).includes("'sha256-"+createHash('sha256').update('window.fixtureExtra=true;').digest('base64')+"'"));
  assert.equal(adminScriptBodies('<script>window.fixture=1;</script>').length,1);
  assert((await adminScriptPolicy('<html></html>')).includes("script-src 'none';"));
- const approvedSHA='a'.repeat(40);
  const moduleHTML='<html><head><meta http-equiv="Content-Security-Policy" content="script-src \'unsafe-inline\'"><link rel="stylesheet" href="/admin-code/ui.css"></head><body><script type="module" src="/admin-code/core/main.mjs"></script></body></html>';
- const prepared=await prepareAdminDocument(moduleHTML,approvedSHA),prefix='https://anml21-auth.mseanml21.workers.dev/admin-code/'+approvedSHA+'/';
+ const prepared=await prepareAdminDocument(moduleHTML,approvedSHA);
  assert(prepared.body.includes('/admin-code/'+approvedSHA+'/core/main.mjs'));
  assert(prepared.body.includes('/admin-code/'+approvedSHA+'/ui.css'));
  assert(!prepared.body.includes('http-equiv="Content-Security-Policy"'));
@@ -127,8 +134,8 @@ const {adminScriptBodies,adminScriptPolicy,prepareAdminDocument}=new Function('c
   await assert.rejects(prepareAdminDocument('<script src="'+path+'"></script>',approvedSHA));
  }
  await assert.rejects(prepareAdminDocument('<script src="/admin-code/main.js" onload="alert(1)"></script>',approvedSHA));
- assert.throws(()=>adminScriptBodies(admin.replace('<script>','<script src="unknown.js">')));
- assert.throws(()=>adminScriptBodies(admin.replace('</body>','<img src=x onerror="alert(1)"></body>')));
+ assert.throws(()=>adminScriptBodies(adminHTML.replace('/admin-code/bootstrap.js','unknown.js'),approvedSHA));
+ assert.throws(()=>adminScriptBodies(adminHTML.replace('</body>','<img src=x onerror="alert(1)"></body>'),approvedSHA));
  // R03: both overview and detail files must survive restore, including conflicting names.
  const historySource=admin.slice(admin.indexOf('function historyImages('),admin.indexOf('function validateHistoryRestore('));
  const replaceStart=admin.indexOf('function replaceLegacyPaths(');
