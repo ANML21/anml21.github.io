@@ -18,7 +18,7 @@ function adminScopeMatches(before,after,keys){
  return keys.every(k=>order.includes(k)&&a[order.indexOf(k)+1]===b[order.indexOf(k)+1]);
 }
 function assertAdminWriteScope(latest){
- if(!latest.legacy&&!latest.canActivate&&adminScopeMatches(sourceSha,latest.sha,adminScope()))return;
+ if(adminScopeMatches(sourceSha,latest.sha,adminScope()))return;
  if(latest.sha===sourceSha)return;
  persistAdminDraft();
  throw Error('같은 데이터 또는 관련 데이터가 다른 관리자에 의해 변경되었습니다. 현재 입력은 유지됩니다. 작성 백업 후 최신 데이터를 확인하고 다시 편집하세요.');
