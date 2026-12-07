@@ -1,0 +1,55 @@
+// Exercise the full Worker against isolated, deterministic release fixtures.
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const worker=fs.readFileSync('auth-worker.js','utf8');
+const source=worker+'\nlet fetch;\nexport function bindReleaseFixture(mock){fetch=mock}\nexport {seal};';
+const admin='https://anml21-auth.mseanml21.workers.dev',preview='https://anml21-preview.mseanml21.workers.dev',site='https://anml21.github.io';
+const approved='a'.repeat(40),main='b'.repeat(40);
+const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'test-client',GITHUB_CLIENT_SECRET:'test-only-client-secret',SESSION_SECRET:'test-only-session-secret-at-least-32-characters'};
+(async()=>{
+ const instance=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+ const calls=[];let badLiveType=false;
+ const json=data=>new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}});
+ instance.bindReleaseFixture(async(url,options={})=>{
+  const u=new URL(url);calls.push(u.href);
+  if(u.origin==='https://api.github.com'){
+   if(u.pathname==='/user')return json({id:123,login:'fixture-owner'});
+   if(u.pathname==='/repositories/1474254861')return json({id:1474254861,full_name:'ANML21/anml21.github.io',permissions:{admin:true}});
+   if(u.pathname.endsWith('/git/ref/heads/main'))return json({object:{sha:main}});
+   throw Error('Unexpected API route');
+  }
+  if(u.origin==='https://raw.githubusercontent.com'){
+   const m=u.pathname.match(/^\/ANML21\/anml21\.github\.io\/([a-f0-9]{40})\/(.+)$/);assert(m);
+   const [,sha,path]=m;assert([approved,main].includes(sha));assert.equal(new Headers(options.headers).has('Authorization'),false);assert.equal(options.redirect,'manual');
+   if(['admin.html','index.html','section.html','editor-navigation.js','site-footer.css'].includes(path))return new Response(fs.readFileSync(path),{headers:{'Content-Type':'text/plain'}});
+   return new Response('missing',{status:404});
+  }
+  if(u.origin===site){
+   if(u.pathname==='/data/papers.json')return new Response(badLiveType?'<script>untrusted</script>':'[{"fixture":"live"}]',{headers:{'Content-Type':badLiveType?'text/html':'application/json'}});
+   if(u.pathname==='/covers/fixture.webp')return new Response('image-fixture',{headers:{'Content-Type':'image/webp'}});
+   throw Error('Mutable source used for release code');
+  }
+  throw Error('Unexpected external request');
+ });
+ const session=await instance.seal({token:'fixture-token',login:'fixture-owner',exp:Date.now()+60000},env);
+ const get=(url,settings=env,authenticated=false)=>instance.default.fetch(new Request(url,authenticated?{headers:{Cookie:'__Host-anml_session='+session}}:{}),settings);
+ let r=await get(admin+'/version');assert.equal((await r.json()).codeRelease,approved);
+ r=await get(preview+'/version');assert.equal((await r.json()).codeMode,'pinned');
+ r=await get(admin+'/admin.html',env,true);assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),approved);assert.equal(await r.text(),fs.readFileSync('admin.html','utf8'));
+ assert(!calls.some(x=>x.endsWith('/git/ref/heads/main')),'Pinned admin must not resolve mutable main');
+ r=await get(preview+'/');assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),approved);assert.match(r.headers.get('Content-Security-Policy'),/sha256-/);
+ r=await get(preview+'/section.html?view=professor');assert.equal(r.status,200);assert.equal(await r.text(),fs.readFileSync('section.html','utf8'));
+ r=await get(preview+'/editor-navigation.js?v=13');assert.equal(r.status,200);assert.match(r.headers.get('Content-Type'),/^text\/javascript/);
+ r=await get(preview+'/site-footer.css');assert.equal(r.status,200);assert.match(r.headers.get('Content-Type'),/^text\/css/);
+ r=await get(admin+'/admin-navigation-source',env,true);assert.equal(r.status,200);assert.equal(await r.text(),fs.readFileSync('index.html','utf8'));assert.match(r.headers.get('Content-Type'),/^text\/plain/);
+ r=await get(preview+'/data/papers.json');assert.equal(r.status,200);assert.deepEqual(await r.json(),[{fixture:'live'}]);assert.equal(r.headers.get('X-ANML-Code-Release'),null);
+ r=await get(preview+'/covers/fixture.webp');assert.equal(r.status,200);assert.match(r.headers.get('Content-Type'),/^image\/webp/);
+ badLiveType=true;r=await get(preview+'/data/papers.json');assert.notEqual(r.status,200);badLiveType=false;
+ assert.equal((await get(preview+'/unknown.js')).status,502);
+ for(const path of ['/admin.html','/session','/api/data-manifest','/admin-navigation-source'])assert.equal((await get(preview+path)).status,404);
+ assert.equal((await get(admin+'/editor-navigation.js')).status,404);
+ assert.equal((await get(preview+'/version',{...env,CODE_RELEASE_SHA:'main'})).status,503);
+ assert.equal((await get(preview+'/',{...env,CODE_RELEASE_SHA:'main'})).status,503);
+ r=await get(admin+'/admin.html',{...env,CODE_RELEASE_SHA:''},true);assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),main);
+ assert(calls.some(x=>x.endsWith('/git/ref/heads/main')));
+ console.log('Release: pinned admin/preview code, live data/images, MIME restrictions, isolation, invalid configuration and explicit rollback passed.');
+})().catch(e=>{console.error(e);process.exitCode=1});
