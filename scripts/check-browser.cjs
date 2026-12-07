@@ -1095,6 +1095,62 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await selectPage.locator('.anml-visual-toolbar button').filter({hasText:/^(선택 영역 편집|이 페이지 편집)$/}).click();
   await selectPage.waitForFunction(()=>/기존 관리자 탭에 편집 위치를 전달했습니다\.|관리자 탭의 편집 위치를 열었습니다\./.test(document.querySelector('.anml-visual-mode')?.textContent||''));
   assert.equal(await splitTitle.inputValue(),'Isolated preview draft fixture');assert.equal(saveCalls,splitWrites);
+  await selectPage.close();
+  // Reuse the already connected administrator. The dashboard intentionally
+  // hides its contextual public link, and another tab may have a pending draft.
+  const recordAdmin=splitAdmin;
+  await recordAdmin.locator('#piReset').click();
+  const [recordPage]=await Promise.all([context.waitForEvent('page'),recordAdmin.locator('#adminPublicLink').click()]);
+  let checkedRecords=0;
+  for(const [query,selector,prefix,editor] of [
+   ['view=patent','.archive-entry','archive:patent:','#archiveEditor'],
+   ['view=international-conference','.archive-entry','archive:international:','#archiveEditor'],
+   ['view=local-conference','.archive-entry','archive:local:','#archiveEditor'],
+   ['view=book','.archive-entry','archive:book:','#archiveEditor'],
+   ['view=news&category=lab','.news-record','news:','#extraEditor'],
+   ['view=gallery','.album-card','gallery:','#boardEditor'],
+   ['view=student','.member-card','members:student:person:','#extraEditor'],
+   ['view=postdoc','.member-card','members:postdoc:person:','#extraEditor'],
+   ['view=alumni','.alumni-table tbody tr','alumni:person:','#extraEditor'],
+   ['view=seminar','.weekly-next[data-visual-target],.weekly-schedule tbody tr','seminars:','#weeklyRows']
+  ]){
+   await recordPage.goto(previewOrigin+'/section.html?'+query+'&anml-admin-entry=1');
+   await recordPage.locator('.anml-visual-toolbar').waitFor({state:'visible'});
+   await recordPage.waitForFunction(()=>window.ANMLDetailRendered===true);
+   const item=recordPage.locator(selector).filter({visible:true}).first();
+   assert(await item.count(),query+' expected a visible fixture record');
+   const key=await item.getAttribute('data-visual-target');assert(key?.startsWith(prefix),query+' missing edit target');
+   await recordPage.getByRole('button',{name:'영역 선택',exact:true}).click();
+   await item.click();
+   assert.equal(await recordPage.locator('.anml-visual-selected').getAttribute('data-visual-target'),key);
+   await recordPage.getByRole('button',{name:'선택 영역 편집',exact:true}).click();
+   await recordPage.waitForFunction(()=>/기존 관리자 탭에 편집 위치를 전달했습니다\.|관리자 탭의 편집 위치를 열었습니다\./.test(document.querySelector('.anml-visual-mode')?.textContent||''));
+   await recordAdmin.locator(editor).waitFor({state:'visible'});
+   const parts=key.split(':');
+   if(parts[0]==='archive'||parts[0]==='gallery'){
+    const list=parts[0]==='archive'?'#archiveList':'#boardList';
+    assert.equal(await recordAdmin.locator(list+' .paper-row.selected').getAttribute('data-draft-key'),key);
+   }else if(parts[0]==='seminars'){
+    await recordAdmin.locator('#weeklyRows tr[data-preview-edit-target="'+key+'"].admin-visual-highlight').waitFor();
+   }else{
+    const active=await recordAdmin.locator('#extraList .paper-row.selected').getAttribute('data-draft-key');
+    const fields=active.split(':');
+    if(parts[0]==='news'){
+     const expected=JSON.parse(fileMap.get('data/news.json').content?Buffer.from(fileMap.get('data/news.json').content,'base64').toString():'[]').findIndex(r=>(r.id||r.legacyId)===parts[1]);
+     assert(expected>=0);assert.equal(active,'news:news:'+expected);
+    }else{
+     const category=parts[0]==='alumni'?'alumni':parts[1],token=parts.at(-1);
+     assert.equal(fields[0],parts[0]);assert.equal(fields[1],category);
+     const data=JSON.parse(Buffer.from(fileMap.get('data/members.json').content,'base64').toString())[category][Number(fields[2])];
+     let h=2166136261;for(const ch of JSON.stringify([String(data.en||'').trim(),String(data.ko||'').trim()])){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}
+     assert.equal((h>>>0).toString(16).padStart(8,'0'),token);
+    }
+   }
+   checkedRecords++;
+   assert.equal(saveCalls,splitWrites);
+  }
+  assert.equal(checkedRecords,10);
+  console.log('Visual editor: all ten populated record routes select and open the exact record without saving.');
   await context.close();
   console.log('Isolated origin: Worker route denial, draft preview, mobile layout and existing-tab bridge passed.');
   console.log('Chromium: keyboard focus, home and PI failure isolation, mobile lectures/research history, admin CSP, 22-image draft tab isolation, mock 409/401 and overview restore passed.');
