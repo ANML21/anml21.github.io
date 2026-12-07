@@ -62,10 +62,55 @@ function validateANMLData(path,content){
 module.exports=validateANMLData;
 if(require.main===module){
  const fs=require('node:fs'),assert=require('node:assert/strict');
- const paths=["data/papers.json","data/patents.json","data/international-conferences.json","data/local-conferences.json","data/books.json","data/members.json","data/professor.json","data/news.json","data/gallery.json","data/seminars.json"];
- const records=new Map(paths.map(path=>[path,validateANMLData(path,fs.readFileSync(path,'utf8'))]));
- const source=fs.readFileSync(__filename,'utf8').match(/\/\* BEGIN GENERATED ANML DATA CONTRACT \*\/[\s\S]*?\/\* END GENERATED ANML DATA CONTRACT \*\//)[0];
- for(const file of ['admin.html','auth-worker.js','site-content.js'])assert.ok(fs.readFileSync(file,'utf8').includes(source),'Validation contract mismatch: '+file);
+ const read=file=>fs.readFileSync(file,'utf8');
+ const source=read(__filename).match(/\/\* BEGIN GENERATED ANML DATA CONTRACT \*\/[\s\S]*?\/\* END GENERATED ANML DATA CONTRACT \*\//)[0];
+ const admin=read('admin.html'),worker=read('auth-worker.js'),publicSite=read('site-content.js');
+ for(const [name,html] of [['admin.html',admin],['auth-worker.js',worker],['site-content.js',publicSite]]){
+  assert.ok(html.includes(source),'Validation contract mismatch: '+name);
+ }
+ // Read static declarations without executing browser, Worker or backup code.
+ function declaration(text,pattern,label){
+  const match=text.match(pattern);
+  assert.ok(match,'Missing editable data list: '+label);
+  return match[1];
+ }
+ const setLiteral=/const DATA_PATHS\s*=\s*new Set\s*\(\s*\[([^\]]*)\]\s*\)/;
+ function strings(items,label){
+  const values=items.split(',').map(item=>item.trim());
+  if(values.at(-1)==='')values.pop();
+  return values.map(item=>{
+   assert.match(item,/^(['"])[\w./-]+\1$/u,'Invalid path literal in '+label);
+   return item.slice(1,-1);
+  });
+ }
+ const paths=strings(declaration(source,setLiteral,'validation contract'),'validation contract');
+ function samePaths(label,actual){
+  const allowed=new Set(paths),found=new Set(actual);
+  const missing=[...allowed].filter(path=>!found.has(path));
+  const unexpected=[...found].filter(path=>!allowed.has(path));
+  const duplicates=[...new Set(actual.filter((path,i)=>actual.indexOf(path)!==i))];
+  assert.ok(!(missing.length||unexpected.length||duplicates.length),
+   label+' editable data list mismatch · missing: '+missing.join(', ')+' · unexpected: '+unexpected.join(', ')+' · duplicate: '+duplicates.join(', '));
+ }
+ function fileMap(text,pattern,label){
+  const json=declaration(text,pattern,label);
+  const map=JSON.parse(json);
+  assert.equal(Object.keys(map).length,[...json.matchAll(/"[^"]+"\s*:/g)].length,label+' duplicate logical data key');
+  samePaths(label,Object.values(map));
+  return map;
+ }
+ samePaths('validation contract',paths);
+ samePaths('data/ JSON files',fs.readdirSync('data',{withFileTypes:true})
+  .filter(entry=>entry.isFile()&&entry.name.endsWith('.json')).map(entry=>'data/'+entry.name));
+ const adminFiles=fileMap(admin,/^const dataFiles\s*=\s*(\{[^{}]*\})/m,'admin loader');
+ const publicFiles=fileMap(publicSite,/\(\(\)\s*=>\s*\{\s*const files\s*=\s*(\{[^{}]*\})/,'public loader');
+ assert.deepEqual(publicFiles,adminFiles,'Public and admin logical data keys map to different files');
+ samePaths('public draft preview',strings(declaration(publicSite,/const expected\s*=\s*\[([^\]]*)\]/,'public draft preview'),'public draft preview'));
+ samePaths('Worker allowlist',strings(declaration(worker,new RegExp('^'+setLiteral.source,'m'),'Worker allowlist'),'Worker allowlist'));
+ const backup=read('scripts/verify-backup.py');
+ samePaths('backup verifier',strings(declaration(backup,/^DATA_FILES\s*=\s*\(([^)]*)\)/m,'backup verifier'),'backup verifier')
+  .map(name=>'data/'+name+'.json'));
+ const records=new Map(paths.map(path=>[path,validateANMLData(path,read(path))]));
  const reject=(path,mutate)=>{const data=structuredClone(records.get(path));mutate(data);assert.throws(()=>validateANMLData(path,JSON.stringify(data)))};
  reject("data/papers.json",d=>d.push({...d[0]}));
  reject("data/news.json",d=>d[0].date='2026-02-30');
@@ -75,8 +120,8 @@ if(require.main===module){
  reject("data/papers.json",d=>d[0].url='javascript:alert(1)');
  reject("data/professor.json",d=>d.sitePages.facilities.categories[0].ids.push(d.sitePages.facilities.categories[0].ids[0]));
  reject("data/professor.json",d=>d.sitePages.research.fields[0].overviewImg='../unsafe.png');
- const piSource=fs.readFileSync('admin.html','utf8').match(/\/\* BEGIN PI SUMMARY MODEL \*\/[\s\S]*?\/\* END PI SUMMARY MODEL \*\//)[0];
- assert.ok(fs.readFileSync('section.html','utf8').includes(piSource),'PI summary model mismatch');
+ const piSource=admin.match(/\/\* BEGIN PI SUMMARY MODEL \*\/[\s\S]*?\/\* END PI SUMMARY MODEL \*\//)[0];
+ assert.ok(read('section.html').includes(piSource),'PI summary model mismatch');
  const {validatePISummary}=new Function(piSource+'\nreturn {validatePISummary}')();
  const pi=records.get('data/professor.json');validatePISummary(pi);
  for(const mutate of [d=>d.piSummary.pop(),d=>d.piSummary[0].titleKo='',d=>d.piSummary[0].items.push('nonexistent'),d=>d.cv.career[0].piId=d.cv.education[0].piId]){const d=structuredClone(pi);mutate(d);assert.throws(()=>validatePISummary(d))}
@@ -93,5 +138,5 @@ if(require.main===module){
  function walk(v){if(typeof v==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)$/i.test(v)&&!fs.existsSync(v))missing.add(v);else if(v&&typeof v==='object')Object.values(v).forEach(walk)}
  for(const d of records.values())walk(d);
  if(missing.size)console.warn('Missing local image references (review): '+[...missing].slice(0,30).join(', '));
- console.log('Validated '+records.size+' data files; 8 rejection tests; all embedded contracts match.');
+ console.log('Validated '+records.size+' data files; 8 rejection tests; editable data lists and embedded contracts match.');
 }

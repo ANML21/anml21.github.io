@@ -1,5 +1,34 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm'),cp=require('node:child_process'),os=require('node:os'),path=require('node:path');
 const read=p=>fs.readFileSync(p,'utf8');
+// The Worker serves the admin as a standalone, hash-authorized document.
+const featuredBlock=/\/\* BEGIN FEATURED PUBLICATION METADATA \*\/[\s\S]*?\/\* END FEATURED PUBLICATION METADATA \*\//g;
+function featuredMetadataSource(html){
+ const blocks=[...html.matchAll(featuredBlock)];
+ assert.equal(blocks.length,1,'Expected one featured publication metadata block');
+ return blocks[0][0];
+}
+const canonicalFeatured=featuredMetadataSource(read('index.html'));
+const adminHTML=read('admin.html');
+if(process.argv.includes('--sync-featured-metadata')){
+ featuredMetadataSource(adminHTML);
+ fs.writeFileSync('admin.html',adminHTML.replace(featuredBlock,()=>canonicalFeatured));
+}
+assert.equal(featuredMetadataSource(read('admin.html')),canonicalFeatured,
+ 'Run node scripts/check-site.cjs --sync-featured-metadata after editing the formatter in index.html');
+const featuredMetadata=new vm.Script(canonicalFeatured+'\nfeaturedPublicationMetadata').runInNewContext();
+const samplePublication={journal:' Journal ',impact:12.3,date:'2021/04/06',year:2020};
+const checkFeatured=(paper,options,journalLine,date)=>{
+ const result=featuredMetadata(paper,options);
+ assert.equal(result.journalLine,journalLine);
+ assert.equal(result.date,date);
+};
+checkFeatured(samplePublication,undefined,'Journal (IF=12.3)','2021.04.06');
+checkFeatured(samplePublication,{journal:false,dateYearOnly:true},'IF=12.3','2021');
+checkFeatured(samplePublication,{impact:false,date:false,dateYearOnly:true},'Journal','');
+checkFeatured({dateLabel:'Online Apr 2022',year:2020},{dateYearOnly:true},'','2022');
+checkFeatured({dateLabel:'In press',year:2020},{dateYearOnly:true},'','2020');
+checkFeatured({year:2020},undefined,'','2020');
+checkFeatured({},undefined,'','');
 for(const p of ['site-content.js','seo.js','editor-navigation.js','back-to-top.js'])new vm.Script(read(p),{filename:p});
 for(const p of ['index.html','section.html','admin.html']){
  const html=read(p),ids=new Set();
@@ -16,6 +45,15 @@ for(const p of ['index.html','section.html','admin.html']){
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'anml-check-'));
 try{const file=path.join(dir,'worker.mjs');fs.writeFileSync(file,read('auth-worker.js'));cp.execFileSync(process.execPath,['--check',file],{stdio:'inherit'})}finally{fs.rmSync(dir,{recursive:true,force:true})}
 const home=read('index.html'),section=read('section.html'),admin=read('admin.html'),worker=read('auth-worker.js'),shared=read('site-content.js');
+// The admin filters by semester. Public schedule sections use date ranges.
+const termSource=admin.match(/^function termOf\(date\)\{.*\}$/m)?.[0];
+assert.ok(termSource,'Missing admin seminar semester classifier');
+const termOf=new vm.Script(termSource+'\ntermOf').runInNewContext();
+for(const [date,term] of [
+ ['2025-12-31','2025-fall'],['2026-01-01','2025-fall'],
+ ['2024-02-29','2023-fall'],['2026-02-28','2025-fall'],['2026-03-01','2026-spring'],
+ ['2026-08-31','2026-spring'],['2026-09-01','2026-fall'],
+])assert.equal(termOf(date),term,'Incorrect seminar semester for '+date);
 const source=(s,name)=>s.match(new RegExp('src="'+name.replace('.','\\.')+'\\?v=(\\d+)"'))?.[1];
 for(const name of ['site-content.js','seo.js'])assert(source(home,name)&&source(home,name)===source(section,name),'Public script version mismatch: '+name);
 for(const s of [home,section]){assert(s.includes('class="skip-link"'));assert(s.includes('id="nav-links"'));assert(s.includes('data-language="ko"'));assert(!s.includes('raw.githubusercontent.com/ANML21/anml21.github.io/main/'))}
