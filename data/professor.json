@@ -1690,7 +1690,19 @@
         "titleEn": "",
         "titleKo": "",
         "noteEn": "",
-        "noteKo": ""
+        "noteKo": "",
+        "show": {
+          "title": true,
+          "authors": true,
+          "journal": true,
+          "impact": true,
+          "date": true,
+          "publisher": false,
+          "citation": false,
+          "note": true,
+          "link": true,
+          "dateYearOnly": true
+        }
       },
       {
         "num": 327,
@@ -1698,7 +1710,19 @@
         "titleEn": "",
         "titleKo": "",
         "noteEn": "",
-        "noteKo": ""
+        "noteKo": "",
+        "show": {
+          "title": true,
+          "authors": true,
+          "journal": true,
+          "impact": true,
+          "date": true,
+          "publisher": false,
+          "citation": false,
+          "note": true,
+          "link": true,
+          "dateYearOnly": true
+        }
       },
       {
         "num": 317,
@@ -1706,7 +1730,19 @@
         "titleEn": "",
         "titleKo": "",
         "noteEn": "",
-        "noteKo": ""
+        "noteKo": "",
+        "show": {
+          "title": true,
+          "authors": true,
+          "journal": true,
+          "impact": true,
+          "date": true,
+          "publisher": false,
+          "citation": false,
+          "note": true,
+          "link": true,
+          "dateYearOnly": true
+        }
       }
     ],
     "news": {
