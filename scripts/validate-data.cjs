@@ -195,7 +195,7 @@ if(require.main===module){
  const fs=require('node:fs'),assert=require('node:assert/strict');
  const read=file=>fs.readFileSync(file,'utf8');
  const source=read(__filename).match(/\/\* BEGIN GENERATED ANML DATA CONTRACT \*\/[\s\S]*?\/\* END GENERATED ANML DATA CONTRACT \*\//)[0];
- const admin=read('admin.html'),worker=read('auth-worker.js'),publicSite=read('site-content.js');
+ const admin=read('admin-code/admin-app.js'),worker=read('auth-worker.js'),publicSite=read('site-content.js');
  for(const [name,html] of [['admin.html',admin],['auth-worker.js',worker],['site-content.js',publicSite]]){
   assert.ok(html.includes(source),'Validation contract mismatch: '+name);
  }
