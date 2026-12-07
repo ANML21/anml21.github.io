@@ -840,6 +840,7 @@ html.scroll-reveal-enabled [data-scroll-reveal]{
  transition-delay:var(--scroll-reveal-delay,0ms);
 }
 html.scroll-reveal-enabled [data-scroll-reveal].is-visible{opacity:1;translate:0 0}
+html.scroll-reveal-enabled .research-topic-detail > [data-scroll-reveal]{transition-duration:420ms;transition-delay:0ms}
 @media(max-width:690px){html.scroll-reveal-enabled [data-scroll-reveal]{translate:0 12px}}
 @media(prefers-reduced-motion:reduce){html.scroll-reveal-enabled [data-scroll-reveal]{opacity:1!important;translate:none!important;transition:none!important}}
 </style>
@@ -1899,7 +1900,9 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
  'use strict';
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
  if(!('IntersectionObserver' in window)||(reduce&&reduce.matches))return;
+ const topicTargets='.research-topic-detail > .research-field-image,.research-topic-detail > .research-topic-subsection,.research-topic-detail > .research-topic-publications';
  const targets=[
+  topicTargets,
   '.hero-copy > .eyebrow','.hero-copy > .hero-main-title','.hero-copy > .hero-accent','.hero-copy > .hero-tagline','.hero-copy > .hero-links',
   '.home-research-integrated .research-mission','.home-research-integrated .research-integrated-areas > .section-head','.research-editorial-list > *',
   '.home-featured .section-head','.featured-grid > *',
@@ -1916,11 +1919,14 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
   '.people-editorial','.intro-editorial-chapters','.research-field-list','.lecture-grid','.gallery-grid','.album-grid'];
  const selector=targets.join(',');
  const groupSelector=groups.join(',');
- const observer=new IntersectionObserver(entries=>{
+ function revealEntries(entries,source){
   entries.forEach(entry=>{
-   if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
+   if(entry.isIntersecting){entry.target.classList.add('is-visible');source.unobserve(entry.target)}
   });
- },{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+ }
+ const observer=new IntersectionObserver(revealEntries,{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+ // Long research subsections need no minimum visible-area ratio on small screens.
+ const topicObserver=new IntersectionObserver(revealEntries,{threshold:0,rootMargin:'0px 0px -6% 0px'});
  // Elements already visible at initialization must never be hidden for a reveal.
  const immediate=new WeakSet();
  function mark(el,delay){
@@ -1928,8 +1934,9 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
   // Long record groups may never satisfy the intersection threshold on small screens.
   if(el.closest('.archive-records,.paper-year-group,.paper-item,.archive-entry,.news-year,.record-pagination'))return;
   if(delay!==undefined)el.style.setProperty('--scroll-reveal-delay',Math.min(delay,400)+'ms');
+  const revealObserver=el.matches(topicTargets)?topicObserver:observer;
   if(el.hasAttribute('data-scroll-reveal')){
-   if(!el.classList.contains('is-visible'))observer.observe(el);
+   if(!el.classList.contains('is-visible'))revealObserver.observe(el);
    return;
   }
   const rect=el.getBoundingClientRect();
@@ -1938,7 +1945,7 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
    immediate.add(el);return;
   }
   el.setAttribute('data-scroll-reveal','fade-up');
-  observer.observe(el);
+  revealObserver.observe(el);
  }
  function scanGroup(group){
   if(!group||!group.isConnected)return;
@@ -1959,6 +1966,11 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
  }
  document.documentElement.classList.add('scroll-reveal-enabled');
  scan(document);
+ // Keyboard navigation must not focus a still-hidden research block.
+ document.addEventListener('focusin',e=>{
+  const el=e.target instanceof Element?e.target.closest(topicTargets):null;
+  if(el&&el.hasAttribute('data-scroll-reveal')){el.classList.add('is-visible');topicObserver.unobserve(el)}
+ });
  // One initial viewport entrance, independent of subsequent scroll reveals.
  // The top bar, title, side navigation and below-fold archive policy stay unchanged.
  let entranceDone=false;
@@ -1966,7 +1978,7 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
   if(entranceDone)return;
   entranceDone=true;
   const main=document.getElementById('detail-content');
-  if(!main||reduce?.matches||typeof Element.prototype.animate!=='function'||location.hash||window.scrollY>8||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
+  if(!main||main.querySelector('.research-topic-detail')||reduce?.matches||typeof Element.prototype.animate!=='function'||location.hash||window.scrollY>8||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
   const viewport=window.innerHeight, candidates=[];
   const skip='.accordion-controls,.paper-controls,.news-controls,.news-category-tabs,.record-pagination,nav,.gallery-scroll-room,script,style,[aria-hidden="true"],[hidden]';
   const split='.archive-records,.paper-list,.paper-year-group,.news-year,.section-accordion,.section-accordion-body,.album-grid,.gallery-grid,.member-grid,.facility-grid,.facility-model-grid,.intro-editorial-chapters,.research-field-list,.lecture-grid,[role="tabpanel"]';
@@ -2087,7 +2099,7 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
  function release(root){
   if(!(root instanceof Element))return;
   const nodes=[root,...root.querySelectorAll('[data-scroll-reveal]')];
-  nodes.forEach(el=>{if(!el.isConnected)observer.unobserve(el)});
+  nodes.forEach(el=>{if(!el.isConnected){observer.unobserve(el);topicObserver.unobserve(el)}});
  }
  const mutations=new MutationObserver(records=>{
   records.forEach(record=>{
