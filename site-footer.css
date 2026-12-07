@@ -1,0 +1,9 @@
+/* Shared footer: laboratory identity, contact and related links in one row. */
+footer .foot{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px;align-items:start}
+.footer-identity{min-width:0}
+.footer-related{min-width:0}
+.footer-related h3{margin:0;font-size:var(--site-size-item)}
+.footer-related-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:12px}
+.footer-related-links a{color:#bacbdc;font-size:var(--site-size-meta);line-height:1.65;transition:color .18s}
+.footer-related-links a:hover,.footer-related-links a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:690px){footer .foot{grid-template-columns:1fr;row-gap:22px}}
