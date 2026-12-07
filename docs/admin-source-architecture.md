@@ -1,5 +1,7 @@
 # 관리자 소스 구조 — 5단계
 
+> **Historical design record:** this document describes its original phase, not the current deployment procedure. For v26 and later, follow the [current README release checklist](../README.md#v26-이후-운영-승인-체크리스트). A pinned CODE_RELEASE_SHA and isolated preview origin are mandatory; do not unset the SHA or disable isolation as a rollback. Roll back only to a compatible known-good Worker and approved release.
+
 ## 설계 원칙
 
 기능, 이벤트 등록 순서, 공유 상태, 인증 및 저장 규약을 변경하지 않고 소스 파일의 책임을 분리한다. 기존 약 405,000자 JavaScript 본문은 번호 순서대로 결합하면 이전 실행 스크립트와 동일하다. 기존 23개 style 블록은 원래 cascade 순서대로 CSS 원본 네 개에 분리한다. admin.html은 약 516,000자에서 약 36,000자로 감소한다.

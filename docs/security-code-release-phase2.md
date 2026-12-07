@@ -1,5 +1,7 @@
 # Phase 2 — Code release approval and content editing
 
+> **Historical design record:** this document describes its original phase, not the current deployment procedure. For v26 and later, follow the [current README release checklist](../README.md#v26-이후-운영-승인-체크리스트). A pinned CODE_RELEASE_SHA and isolated preview origin are mandatory; do not unset the SHA or disable isolation as a rollback. Roll back only to a compatible known-good Worker and approved release.
+
 ## Trust boundaries
 
 - The GitHub App currently needs repository-level contents:write to create content commits. GitHub does not grant this token per-file permissions. Worker server-side save/restore/delete allowlists remain mandatory; they are not GitHub-level restrictions on the token itself.

@@ -1,5 +1,7 @@
 # Phase 3 — Administrator CSP redesign (v23)
 
+> **Historical design record:** this document describes its original phase, not the current deployment procedure. For v26 and later, follow the [current README release checklist](../README.md#v26-이후-운영-승인-체크리스트). A pinned CODE_RELEASE_SHA and isolated preview origin are mandatory; do not unset the SHA or disable isolation as a rollback. Roll back only to a compatible known-good Worker and approved release.
+
 ## Security policy
 
 The exact-two-script rule is removed. Every trusted inline script body is independently hashed after HTML newline normalization. Zero inline scripts, or any practical number, are valid. Unapproved inline code at runtime, inline event attributes, eval, arbitrary external script sources, and generic same-origin JS remain prohibited. Inline CSS stays allowed for the existing dynamic UI.
