@@ -143,7 +143,7 @@ async function checkAdminSession(){
   const latest=await withAuthTimeout(45000,signal=>readLatest(signal));
   install(latest);
   enableUnifiedAdmin();
-  $('systemGroup').hidden=sessionRole!=='owner'||workerVersion<9;
+  $('systemGroup').hidden=sessionRole!=='owner';
   $('repoAccessLink').hidden=sessionRole!=='owner';
   $('orgMembersLink').hidden=sessionRole!=='owner';
   setModule('dashboard',true);
