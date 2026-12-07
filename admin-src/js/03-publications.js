@@ -51,28 +51,16 @@ async function commitData(next,latest,message,img,onProgress=null,batchAttempt=n
  validateData(next);const previous=JSON.parse(latest.snapshot),tree=[];
  authorizeReferenceChanges(previous,next);
  for(const [k,path] of Object.entries(dataFiles)){if(JSON.stringify(next[k])!==JSON.stringify(previous[k])){const content=encodeData(next[k]);validateANMLData(path,content);if(new TextEncoder().encode(content).length>=990000)throw Error(path+' 파일이 읽기 한도에 근접했습니다. 연도별 분리가 필요합니다.');tree.push({path,mode:'100644',type:'blob',content})}}
- if(workerVersion>=7){
-  if(latest.legacy||latest.canActivate)throw Error('데이터 분리 전환이 필요합니다.');
-  const images=[],uploads=Array.isArray(img)?img:img?[img]:[];
-  for(const image of uploads){onProgress?.('upload',images.length,uploads.length);const upload=await gh('/upload','POST',{path:image.path,data:image.data});images.push(upload.receipt);onProgress?.('uploaded',images.length,uploads.length)}
-  if(!tree.length&&!images.length)throw Error('저장할 변경사항이 없습니다.');
-  onProgress?.('commit',images.length,uploads.length);
-  const body={head:latest.head,message,files:tree.map(({path,content})=>({path,content})),images};
-  const saved=batchAttempt
-   ?await sendTrackedWrite('/save',body,batchAttempt.journal,draftReceiptKey())
-   :await trackedDirectWrite('/save',body,{draft:! /^(Generate|Convert|Finalize) /.test(message)});
-  publishSaved(saved.sha);return saved.sha;
- }
- if(latest.legacy)tree.push({path:'content.js',mode:'100644',type:'blob',content:serialize(latest.src,next)});
- else if(latest.canActivate)tree.push({path:'content.js',mode:'100644',type:'blob',content:'/* ANML_SPLIT_ACTIVE_V2 — Editable records are stored in data/*.json. Public renderer: site-content.js. */\n'});
- const uploads=Array.isArray(img)?img:img?[img]:[];let uploaded=0;
- for(const image of uploads){onProgress?.('upload',uploaded,uploads.length);const blob=await gh('/git/blobs','POST',{content:image.data.split(',')[1],encoding:'base64'});tree.push({path:image.path,mode:'100644',type:'blob',sha:blob.sha});onProgress?.('uploaded',++uploaded,uploads.length)}
- if(!tree.length)throw Error('저장할 변경사항이 없습니다.');
- onProgress?.('commit',uploaded,uploads.length);
- const currentCommit=await gh('/git/commits/'+latest.head);
- const tr=await gh('/git/trees','POST',{base_tree:currentCommit.tree.sha,tree});const commit=await gh('/git/commits','POST',{message,tree:tr.sha,parents:[latest.head]});await gh('/git/refs/heads/'+branch,'PATCH',{sha:commit.sha,force:false});publishSaved(commit.sha);return commit.sha
+ const images=[],uploads=Array.isArray(img)?img:img?[img]:[];
+ for(const image of uploads){onProgress?.('upload',images.length,uploads.length);const upload=await gh('/upload','POST',{path:image.path,data:image.data});images.push(upload.receipt);onProgress?.('uploaded',images.length,uploads.length)}
+ if(!tree.length&&!images.length)throw Error('저장할 변경사항이 없습니다.');
+ onProgress?.('commit',images.length,uploads.length);
+ const body={head:latest.head,message,files:tree.map(({path,content})=>({path,content})),images};
+ const saved=batchAttempt
+  ?await sendTrackedWrite('/save',body,batchAttempt.journal,draftReceiptKey())
+  :await trackedDirectWrite('/save',body,{draft:! /^(Generate|Convert) /.test(message)});
+ publishSaved(saved.sha);return saved.sha;
 }
-$('activateSplit').addEventListener('click',async()=>{if(busy||!splitCanActivate||!discardOK())return;if(!confirm('분리된 데이터 파일을 사용하도록 전환할까요? 기존 데이터는 그대로 유지됩니다.'))return;setBusy(true);notify('데이터 구조 전환 중…');let commit='';try{const latest=await readLatest();if(!latest.canActivate||latest.sha!==sourceSha)throw Error('최신 데이터를 다시 불러오세요.');commit=await commitData(latest.data,latest,'Finalize split data storage',null);install(await readLatest());setBusy(false);setModule(module,true);notify('데이터 분리 전환 완료.','success',commit)}catch(e){notify(e.message,'error',commit)}finally{setBusy(false)}});
 // Batch review uses the same draft validation and records the result before any write.
 function savePreparationContext(preparation){
  if(preparation?.batch!==true)return {prep:null,report:notify};
@@ -102,7 +90,7 @@ async function logout(){
  }finally{
   setBusy(false);
  }
- parkedAdminDrafts.clear();records=null;source='';sourceSha='';installedHead='';adminReadCache.clear();baseline=null;selected=null;
+ parkedAdminDrafts.clear();records=null;sourceSha='';installedHead='';adminReadCache.clear();baseline=null;selected=null;
  resetCover();setTitle({title:''});$('list').replaceChildren();clearExtra();setModule('paper',true);
  $('workspace').hidden=true;$('login').hidden=false;$('editor').hidden=true;$('empty').hidden=false;sessionRole='';showAuthState('login');
  clearTimeout(publishCollapseTimer);stopDeployWatch();deployWatch=null;publishJob=null;deployRemember();$('deployProgress').hidden=true;pendingAdminDraft=null;adminDraftReadError='';clearActiveAdminDraft();adminDraftAccount='';$('adminDraftRecovery').hidden=true;if(visualWindow&&!visualWindow.closed){visualWindow.postMessage({type:'ANML_VISUAL_END'},visualSite)}if(adminChannel){adminChannel.postMessage({type:'logout',id:adminTabId});adminChannel.close();adminChannel=null}visualWindow=null;visualPreview=false;clearTimeout(visualReadyTimer);notify('로그아웃 완료.','success');
