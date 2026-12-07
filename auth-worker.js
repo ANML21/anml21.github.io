@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v19-resumable-scan';
+const BUILD = 'anml-auth-v20-public-csp';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const REPO = 'ANML21/anml21.github.io';
@@ -442,6 +442,30 @@ async function maintenanceDelete(request,env,user){
  return json({sha:commit.sha,deleted:b.paths.length});
 }
 
+/* BEGIN PUBLIC PROXY SCRIPT POLICY */
+const PUBLIC_SCRIPT_PATHS=new Set(['/seo.js','/site-content.js','/back-to-top.js','/scroll-reveal.js','/editor-navigation.js']);
+async function publicProxyPolicy(html,origin){
+ const normalized=html.replace(/\r\n?/g,'\n');
+ const hashes=new Set(),sources=new Set();
+ for(const [,attrs,body] of normalized.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)){
+  const src=attrs.match(/\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)')/i);
+  if(src){
+   const url=new URL(src[1]??src[2],origin+'/');
+   if(url.origin!==origin||url.username||url.password||url.hash||!PUBLIC_SCRIPT_PATHS.has(url.pathname)||body.trim())throw Error('Unexpected public script source');
+   sources.add(origin+url.pathname);
+  }else{
+   if(/\bsrc\s*=/i.test(attrs)||body.includes('\0'))throw Error('Unexpected public script structure');
+   if(body.trim()){
+    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body)));
+    hashes.add("'sha256-"+btoa(String.fromCharCode(...digest))+"'");
+   }
+  }
+ }
+ if(!hashes.size||!sources.size)throw Error('Missing public script policy inputs');
+ return "default-src 'none'; script-src "+[...hashes,...sources].join(' ')+"; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'";
+}
+/* END PUBLIC PROXY SCRIPT POLICY */
+
 // Public website proxy: never forward the browser session, authorization, or body.
 // Only known public documents and static assets may be served on this origin.
 function publicPath(path){
@@ -456,9 +480,11 @@ async function publicSite(request,url){
  if(!['GET','HEAD'].includes(request.method))return response('Method not allowed',405,'text/plain; charset=utf-8',{'Allow':'GET, HEAD'});
  if(!publicPath(url.pathname))return response('Not found',404);
  const upstream=new URL(SITE);upstream.pathname=url.pathname;upstream.search=url.search;
+ const isDoc=['/','/index.html','/section.html'].includes(url.pathname);
  // New, minimal headers (not a copy of the inbound request).
  const headers=new Headers();
  for(const name of ['Accept','Accept-Language','If-None-Match','If-Modified-Since','Range']){
+  if(isDoc&&['If-None-Match','If-Modified-Since','Range'].includes(name))continue;
   const value=request.headers.get(name);if(value!==null)headers.set(name,value);
  }
  const r=await fetch(upstream.toString(),{method:request.method,headers,redirect:'manual'});
@@ -478,10 +504,18 @@ async function publicSite(request,url){
   return new Response(null,{status:r.status,headers:{'Location':target.pathname+target.search+target.hash,'Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
  }
  // Treat HTML from missing assets as an error, not as executable public content.
- const isDoc=['/','/index.html','/section.html'].includes(url.pathname);
  const type=h.get('Content-Type')||'';
  if(!isDoc&&/^text\/html(?:;|$)/i.test(type))return response('Not found',404);
- if(isDoc)h.set('Cache-Control','no-cache');
+ if(isDoc){
+  h.set('Cache-Control','no-store');h.delete('ETag');h.delete('Last-Modified');h.delete('Content-Range');h.delete('Accept-Ranges');
+  if(request.method==='GET'){
+   if(r.status!==200||!/^text\/html(?:;|$)/i.test(type))return response('Public website temporarily unavailable',r.status>=400?r.status:502);
+   const html=await r.text();
+   let policy;try{policy=await publicProxyPolicy(html,url.origin)}catch{return response('Public website security policy validation failed',502)}
+   h.set('Content-Security-Policy',policy);
+   return new Response(html,{status:200,headers:h});
+  }
+ }
  if(/\.svg$/i.test(url.pathname))h.set('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; sandbox");
  return new Response(request.method==='HEAD'||[204,205,304].includes(r.status)?null:r.body,{status:r.status,headers:h});
 }
