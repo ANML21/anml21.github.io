@@ -1,0 +1,35 @@
+// Local guardrails for the repository's checked-in CI workflows.
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const dir='.github/workflows';
+const files=fs.readdirSync(dir).filter(f=>/\.ya?ml$/i.test(f));
+assert(files.includes('validate-data.yml')&&files.includes('backup-drive.yml'));
+for(const file of files){
+ const source=fs.readFileSync(dir+'/'+file,'utf8');
+ assert(!/^\s*pull_request_target\s*:/m.test(source),file+' must not run untrusted PR code with target privileges');
+ for(const line of source.split(/\r?\n/)){
+  const m=line.match(/^\s*(?:-\s*)?uses:\s*(['"]?)([^'"\s#]+)\1(?:\s+#.*)?\s*$/);
+  if(!/^\s*(?:-\s*)?uses\s*:/.test(line))continue;
+  assert(m,file+' unrecognized action reference: '+line);
+  assert(/^[\w.-]+\/[\w.-]+(?:\/[\w./-]+)?@[0-9a-f]{40}$/.test(m[2]),file+' action must use a full commit SHA: '+m[2]);
+ }
+ assert(/^\s*permissions:\s*\n\s+contents:\s*read\s*$/m.test(source),file+' must declare read-only contents permissions');
+ assert(!/^\s*[\w-]+:\s*write\s*(?:#.*)?$/m.test(source),file+' unexpected write permission');
+ assert(/^\s+persist-credentials:\s*false\s*$/m.test(source),file+' must not persist checkout credentials');
+}
+const pkg=JSON.parse(fs.readFileSync('scripts/package.json','utf8')),lock=JSON.parse(fs.readFileSync('scripts/package-lock.json','utf8'));
+assert.equal(pkg.private,true);assert.equal(lock.lockfileVersion,3);
+assert.deepEqual(lock.packages[''].devDependencies,pkg.devDependencies);
+assert.deepEqual(Object.keys(pkg.devDependencies),['playwright']);
+for(const [path,p] of Object.entries(lock.packages)){
+ if(!path)continue;
+ assert(/^\d+\.\d+\.\d+$/.test(p.version),path+' must be pinned');
+ assert(/^https:\/\/registry\.npmjs\.org\//.test(p.resolved),path+' unexpected registry');
+ assert(/^sha512-[A-Za-z0-9+/]{86}==$/.test(p.integrity),path+' missing integrity');
+}
+assert.equal(lock.packages['node_modules/playwright'].version,pkg.devDependencies.playwright);
+assert.equal(lock.packages['node_modules/playwright-core'].version,pkg.devDependencies.playwright);
+const validation=fs.readFileSync(dir+'/validate-data.yml','utf8');
+assert(/npm ci --prefix scripts --ignore-scripts/.test(validation),'Install only locked dependencies, without lifecycle scripts');
+assert(!/\bnpx\b/.test(validation),'Do not resolve a browser CLI dynamically');
+assert(!/^\s+paths(?:-ignore)?:/m.test(validation),'Run CI on every main push');
+console.log('CI policy: '+files.length+' workflow(s), pinned actions, read-only permissions and locked browser dependencies.');
