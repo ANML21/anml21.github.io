@@ -8,7 +8,14 @@ const base=process.env.ANML_PERF_BASE;
 assert(/^[a-f0-9]{40}$/.test(base||''),'ANML_PERF_BASE must be a verified Git commit');
 const root=process.cwd(),origin='http://localhost:4173',adminOrigin='https://anml21-auth.mseanml21.workers.dev';
 const read=p=>fs.readFileSync(p);
-const beforeFiles=new Map(['section.html','admin.html','site-content.js','seo.js','auth-worker.js'].map(p=>[p,execFileSync('git',['show',base+':'+p],{maxBuffer:16*1024*1024})]));
+// Resolve each variant's assets from its own tree, not a mixture of revisions.
+// Keep live content fixtures identical to isolate code performance.
+const beforePaths=new Set(execFileSync('git',['ls-tree','-r','--name-only','-z',base],{maxBuffer:16*1024*1024}).toString().split('\0').filter(Boolean));
+const beforeFiles=new Map();
+function beforeRead(p){
+ if(!beforeFiles.has(p))beforeFiles.set(p,execFileSync('git',['show',base+':'+p],{maxBuffer:32*1024*1024}));
+ return beforeFiles.get(p);
+}
 const head='a'.repeat(40);
 const files=['content.js',...fs.readdirSync('data').filter(f=>f.endsWith('.json')).map(f=>'data/'+f)];
 const fileMap=new Map(files.map(p=>{const bytes=read(p),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');return [p,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'}]}));
@@ -22,25 +29,29 @@ const out={base,head:execFileSync('git',['rev-parse','HEAD']).toString().trim(),
  const browser=await chromium.launch({headless:true});
  try{
   for(const setup of setups)for(let trial=0;trial<3;trial++)for(const variant of (trial%2?['after','before']:['before','after'])){
-   const source=p=>variant==='before'&&beforeFiles.has(p)?beforeFiles.get(p):read(p);
+   const before=variant==='before';
+   const exists=p=>before&&!fileMap.has(p)?beforePaths.has(p):fs.existsSync(p)&&fs.statSync(p).isFile();
+   const source=p=>before&&!fileMap.has(p)?beforeRead(p):read(p);
    const worker=source('auth-worker.js').toString(),admin=source('admin.html').toString();
    const policyBlock=worker.match(/\/\* BEGIN ADMIN SCRIPT POLICY \*\/([\s\S]*?)\/\* END ADMIN SCRIPT POLICY \*\//)[1];
-   const {adminScriptPolicy}=new Function('crypto','TextEncoder','btoa',policyBlock+'\nreturn {adminScriptPolicy}')(webcrypto,TextEncoder,btoa);
-   const policy=await adminScriptPolicy(admin);
+   const {adminScriptPolicy,prepareAdminDocument}=new Function('crypto','TextEncoder','btoa',policyBlock+'\nreturn {adminScriptPolicy,prepareAdminDocument:typeof prepareAdminDocument==="function"?prepareAdminDocument:null}')(webcrypto,TextEncoder,btoa);
+   const release='c'.repeat(40),prefix='/admin-code/'+release+'/';
+   const adminDoc=prepareAdminDocument?await prepareAdminDocument(admin,release):{body:admin,policy:await adminScriptPolicy(admin)};
    const context=await browser.newContext({viewport:{width:setup.width,height:setup.height},serviceWorkers:'block',reducedMotion:'reduce'});
    await context.route('**/*',async route=>{
     const req=route.request(),u=new URL(req.url());if(![origin,adminOrigin].includes(u.origin))return route.abort();
     const p=decodeURIComponent(u.pathname),json=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
     if(req.method()!=='GET')return json({message:'All writes disabled'},403);
     if(p==='/session')return json({id:42,login:'fixture',role:'owner'});
-    if(p==='/version')return json({version:'anml-auth-v19-resumable-scan'});
+    if(p==='/version')return json({version:'anml-auth-v26-retire-legacy'});
     if(p==='/api/data-manifest')return json(manifest);
     if(p==='/api/git/ref/heads/main')return json({object:{sha:head}});
     if(p.startsWith('/api/contents/')){const entry=fileMap.get(p.slice('/api/contents/'.length));return entry?json(entry):json({},404)}
     if(p.startsWith('/api/'))return json({},404);
-    const rel=p==='/'?'index.html':p.replace(/^\/admin-assets\//,'/').slice(1),target=path.resolve(root,rel);
-    if(!target.startsWith(root+path.sep)||!fs.existsSync(target)||!fs.statSync(target).isFile())return route.fulfill({status:404,body:'Not found'});
-    return route.fulfill({body:source(rel),contentType:mime[path.extname(target)]||'application/octet-stream',headers:rel==='admin.html'?{'Content-Security-Policy':policy}:{}});
+    const rel=p==='/'?'index.html':p.startsWith(prefix)?'admin-code/'+p.slice(prefix.length):p.replace(/^\/admin-assets\//,'/').slice(1),target=path.resolve(root,rel);
+    if(!target.startsWith(root+path.sep)||rel!==path.relative(root,target).split(path.sep).join('/')||!exists(rel))return route.fulfill({status:404,body:'Not found'});
+    if(rel==='admin.html')return route.fulfill({body:adminDoc.body,contentType:'text/html; charset=utf-8',headers:{'Content-Security-Policy':adminDoc.policy}});
+    return route.fulfill({body:source(rel),contentType:mime[path.extname(target)]||'application/octet-stream'});
    });
    const page=await context.newPage();page.setDefaultTimeout(30000);
    const cdp=await context.newCDPSession(page);await cdp.send('Emulation.setCPUThrottlingRate',{rate:setup.cpu});

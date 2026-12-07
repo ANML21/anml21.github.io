@@ -64,3 +64,11 @@
 - v26 Worker에서는 CODE_RELEASE_SHA가 필수이고 관리자/미리보기 origin 분리는 항상 적용됩니다. 기존 PREVIEW_ISOLATION=1 설정은 유지해도 되지만 v26에서는 분리를 끌 수 없습니다. 일반 콘텐츠 저장, 충돌 검사, 이력 복원 및 참조 검사 증명은 그대로 유지됩니다.
 - 배포는 두 Worker에 v26 코드를 먼저 적용하고 동일한 검증 완료 커밋 SHA를 지정합니다. 롤백 시 이전 정상 승인 SHA와 필요한 경우 이전 Worker 코드를 복원합니다. SHA를 비워서 롤백하지 마세요. 과거 단계별 문서의 미설정/격리 해제 방식은 v26 이후 적용하지 않습니다.
 - 구형 논문·프로필 데이터, 기존 이미지 변환, 이전 공개 URL 및 작성 백업과의 호환 처리는 유지합니다. 데이터 파일 크기, 업로드, 권한 및 참조 검증 한도는 안전장치이므로 제거하지 않았습니다.
+
+### 자동 검사 및 공급망 보안 (8단계)
+
+- main의 모든 push와 pull request에 Validate website data를 실행합니다. 경로 필터로 새 파일의 검사가 누락되지 않게 합니다.
+- 검증 및 백업 워크플로의 외부 Actions는 검증된 전체 커밋 SHA로 고정하고 checkout 자격 증명을 보존하지 않습니다. 권한은 contents: read를 유지합니다. scripts/check-ci-policy.cjs는 워크플로 및 테스트 의존성의 기본 정책 위반을 검사합니다. 이는 정적 규칙 검사이며 GitHub 조직의 강제 정책을 대신하지 않습니다.
+- 브라우저 테스트는 scripts/package.json 및 scripts/package-lock.json으로 Playwright 1.56.1과 하위 의존성을 고정합니다. 로컬에서는 npm ci --prefix scripts --ignore-scripts --no-audit --no-fund, node scripts/node_modules/playwright/cli.js install chromium, node scripts/check-browser.cjs 순서로 실행하세요. 테스트 전에 정적 경로 페이지를 빌드해야 합니다.
+- Action 또는 의존성 업데이트는 별도의 검토 브랜치에서 공식 배포 정보와 변경 내용을 확인하고 전체 자동 검사를 통과한 후 적용합니다. 전체 SHA 고정은 자동 보안 패치 적용을 의미하지 않습니다.
+- GitHub Pages의 관리형 빌드, Actions가 내부적으로 사용하는 이미지·도구, 러너 OS 패키지(rclone 포함), Chromium 다운로드와 Cloudflare 자체 런타임은 이 작업에서 완전히 고정하지 않았습니다. 저장소 보호 규칙과 Actions 허용 정책, 비밀키 및 백업 실제 성공은 운영자가 별도 확인해야 합니다.
