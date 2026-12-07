@@ -21,7 +21,10 @@ for(const file of files){
  const deploy=file==='promote-worker.yml';
  assert.deepEqual(pairs,writer?{contents:'write',pages:'write'}:deploy?{contents:'read',actions:'read'}:{contents:'read'},file+' unexpected permissions');
  if(deploy){
-  assert(/^  workflow_dispatch:/m.test(source)&&!/^\s*(?:pull_request|push|workflow_run|schedule):/m.test(source),'Deployment must be manually dispatched during initial rollout');
+  assert(/^  workflow_dispatch:/m.test(source)&&/^  workflow_run:/m.test(source)&&!/^  (?:pull_request|push|schedule):/m.test(source),'Only manual or completed validation may initiate deployment');
+  assert(source.includes("workflows: ['Validate website data']")&&source.includes('types: [completed]')&&source.includes("github.event.workflow_run.conclusion == 'success'")&&source.includes('github.event.workflow_run.head_repository.full_name == github.repository')&&source.includes("github.event.workflow_run.head_branch == 'main'")&&source.includes("github.event.workflow_run.event == 'push'"),'Automatic release must originate from trusted main validation');
+  assert(source.includes('ref: ${{ needs.gate.outputs.sha }}')&&source.includes("needs.gate.outputs.needed == 'true'")&&source.includes('node scripts/worker-release-diff.cjs'),'Only exact eligible SHA may enter approval');
+  assert(!source.split('  release:')[0].includes('secrets.CLOUDFLARE_'),'Gate must not access deployment secrets');
   assert(source.includes('environment: worker-production')&&source.includes("github.ref == 'refs/heads/main'"),'Deployment must use protected main environment');
   assert(source.includes('needs: gate')&&source.includes('validate-data.yml/runs?head_sha='),'Deployment must require validation of exact commit');
   assert(source.includes('cancel-in-progress: false'),'Never cancel a deployment in progress');

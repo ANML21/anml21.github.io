@@ -58,7 +58,7 @@ function selfTest(){
  console.log('Worker release: preserve bindings, inherit secrets, refuse changed code and unsupported bindings; candidate checks passed.');
 }
 async function main(){
- const mode=process.env.RELEASE_MODE,sha=process.env.GITHUB_SHA,token=process.env.CLOUDFLARE_API_TOKEN,account=process.env.CLOUDFLARE_ACCOUNT_ID;
+ const mode=process.env.RELEASE_MODE,sha=process.env.RELEASE_SHA||process.env.GITHUB_SHA,token=process.env.CLOUDFLARE_API_TOKEN,account=process.env.CLOUDFLARE_ACCOUNT_ID;
  check(['inspect','promote'].includes(mode)&&shaPattern.test(sha||''),'Invalid mode or commit');
  check(token&&/^[a-f0-9]{32}$/i.test(account||''),'Cloudflare credentials missing or account ID invalid');
  check(process.env.GITHUB_REF==='refs/heads/main','Release must run on main');
