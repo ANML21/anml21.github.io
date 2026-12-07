@@ -1,0 +1,378 @@
+
+
+function storageSize(n){return n>=1000000?(n/1000000).toFixed(2)+' MB':Math.ceil(n/1000)+' KB'}
+function maintenanceSection(root,title){const s=el('section','maintenance-section');s.append(el('h3','',title));root.append(s);return s}
+function maintenanceButton(parent,title,fn,cls=''){const b=el('button',cls,title);b.type='button';b.addEventListener('click',()=>{if(!busy)fn()});parent.append(b);return b}
+function renderMaintenance(){
+ for(const id of ['systemSummary','systemLargest','systemFigures','systemUnused'])$(id).replaceChildren();
+ if(!maintenanceResult){$('stats').textContent='';return}
+ const r=maintenanceResult;$('stats').textContent=r.count+'개 파일 · '+storageSize(r.total);
+ const summary=$('systemSummary'),metrics=el('div','maintenance-summary');
+ for(const [label,n] of [['전체 파일',r.total],['이미지',r.groups.images],['썸네일',r.groups.thumbnails],['JSON 데이터',r.groups.data],['기타',r.groups.other]]){const b=el('div','maintenance-metric');b.append(el('small','',label),el('strong','',storageSize(n)));metrics.append(b)}
+ summary.append(metrics);const bar=el('div','maintenance-bar'),fill=el('div');fill.style.width=Math.min(100,r.total/1000000000*100)+'%';bar.append(fill);summary.append(bar,el('p','hint','GitHub Pages 배포 한도 1GB 대비 '+(r.total/10000000).toFixed(1)+'% · 현재 main 파일 기준. Git 이력 및 실제 트래픽은 포함하지 않습니다.'));
+ const largest=maintenanceSection($('systemLargest'),'큰 이미지 파일'),table=el('table','maintenance-table');
+ for(const x of r.largest){const row=el('tr');row.append(el('td','',x.path),el('td','',storageSize(x.size)));table.append(row)}largest.append(table);
+ const legacy=r.legacy||[];
+ if(legacy.length){
+  const conversion=maintenanceSection($('systemFigures'),'기존 이미지 일괄 WebP 변환');
+  conversion.append(el('p','hint','홈페이지 데이터에 실제 참조된 기존 JPG·PNG를 용도에 맞는 해상도·압축률로 WebP 변환합니다. 30장씩 저장하고 참조 경로를 자동 변경합니다. 원본은 유지하므로 아래 미사용 목록에서 확인 후 삭제하세요.'));
+  conversion.append(el('p','','변환 대상 '+legacy.length+'개 · '+storageSize(legacy.reduce((n,x)=>n+x.size,0))));
+  maintenanceButton(conversion,'기존 이미지 전체 WebP 변환',convertLegacyImages,'primary')
+ }
+ const unused=maintenanceSection($('systemUnused'),'미사용 이미지 후보');
+ unused.append(el('p','hint',workerVersion>=15?'관리자 생성 이미지 중 전체 참조 검사에서 연결이 확인되지 않은 후보입니다. 원본·외부 직접 링크·수동 생성 이미지는 보호하거나 별도 확인해야 합니다. Git 이력은 유지됩니다.':'안전한 삭제를 위해 Worker v15 배포가 필요합니다.'));
+ if(workerVersion>=15)unused.append(el('p','hint','검사 파일 '+(r.scannedFiles??0)+'개 · 보호 이미지 '+(r.protectedCount??0)+'개'));
+ if(workerVersion<15||!r.scanComplete){unused.append(el('p','hint','참조 검사가 완료된 v15 이상에서만 삭제할 수 있습니다.'));return}
+ if(!r.unused.length){unused.append(el('p','hint','삭제 후보가 없습니다.'));return}
+ unused.append(el('p','','후보 '+r.unused.length+'개 · '+storageSize(r.unused.reduce((n,x)=>n+x.size,0))));
+ const list=el('div','maintenance-image-grid'),selected=new Set(),actions=el('div','maintenance-action');
+ const del=maintenanceButton(actions,'선택한 이미지 삭제 (0)',()=>deleteMaintenance([...selected]),'danger');del.disabled=true;
+ function sync(){del.disabled=!selected.size;del.textContent='선택한 이미지 삭제 ('+selected.size+')'}
+ for(const x of r.unused){
+  const card=el('div','maintenance-image-card'),link=el('a','maintenance-image-preview'),img=el('img'),row=el('label','maintenance-select'),check=el('input');
+  link.href=adminAsset(x.path);link.target='_blank';link.rel='noopener noreferrer';link.title='원본 이미지 열기';img.src=adminAsset(x.path);img.alt=x.path;img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>{link.replaceChildren(el('span','hint','미리보기 실패 · 클릭하여 원본 열기'))});link.append(img);
+  check.type='checkbox';check.addEventListener('change',()=>{if(check.checked)selected.add(x.path);else selected.delete(x.path);sync()});
+  const label=el('span');label.append(el('strong','',storageSize(x.size)),el('small','maintenance-file-name',x.path));row.append(check,label);card.append(link,row);list.append(card)
+ }
+ maintenanceButton(actions,'전체 선택',()=>{selected.clear();const checks=[...list.querySelectorAll('input')];checks.forEach((c,i)=>{c.checked=true;selected.add(r.unused[i].path)});sync()});maintenanceButton(actions,'전체 선택 해제',()=>{selected.clear();list.querySelectorAll('input').forEach(c=>c.checked=false);sync()});unused.append(actions,list);
+}
+async function runMaintenanceScan(progress){
+ if(workerVersion<19)return gh('/maintenance/scan');
+ let proof,head,previous=-1;
+ for(let step=0;step<1000;step++){
+  const r=await gh('/maintenance/scan','POST',proof?{proof}:{});
+  if(!isCommitSHA(r.head)||typeof r.proof!=='string'||!r.proof||(head&&head!==r.head))throw Error('검사 응답의 버전이 일치하지 않습니다. 다시 검사하세요.');
+  head=r.head;
+  if(r.scanComplete===true)return r;
+  if(r.scanComplete!==false||!Number.isSafeInteger(r.scannedFiles)||!Number.isSafeInteger(r.totalScanFiles)||r.scannedFiles<=previous||r.scannedFiles>=r.totalScanFiles)throw Error('검사 진행 정보를 확인할 수 없습니다. 다시 검사하세요.');
+  proof=r.proof;previous=r.scannedFiles;
+  progress?.(r.scannedFiles,r.totalScanFiles);
+ }
+ throw Error('검사 횟수 한도에 도달했습니다. 다시 검사하세요.');
+}
+async function scanMaintenance(){
+ if(busy||batchRefresh||module!=='system'||sessionRole!=='owner'||workerVersion<9)return;
+ if(figureDraft.length&&!discardOK())return;
+ figureDraft=[];setBusy(true,false);$('systemStatus').textContent='저장소와 이미지 참조 검사 중…';
+ try{maintenanceResult=await runMaintenanceScan((done,total)=>{$('systemStatus').textContent='이미지 참조 검사 중… '+done+' / '+total+'개 파일'});renderMaintenance();$('systemStatus').textContent='검사 완료 · '+new Date().toLocaleString('ko-KR')}catch(e){maintenanceResult=null;renderMaintenance();$('systemStatus').textContent=e.message;notify(e.message,'error')}finally{setBusy(false)}
+}
+function replaceLegacyPaths(value,mapping){
+ if(typeof value==='string')return mapping.get(value)||value;
+ if(Array.isArray(value))return value.map(v=>replaceLegacyPaths(v,mapping));
+ if(value&&typeof value==='object'){for(const key of Object.keys(value))value[key]=replaceLegacyPaths(value[key],mapping)}
+ return value
+}
+let maintenanceTimer=null,maintenanceStart=0;
+function maintenanceElapsed(){const seconds=Math.max(0,Math.floor((Date.now()-maintenanceStart)/1000));$('maintenanceProgressElapsed').textContent='경과 시간 '+Math.floor(seconds/60)+'분 '+seconds%60+'초'}
+function maintenanceBegin(title,total){clearInterval(maintenanceTimer);maintenanceStart=Date.now();const p=$('maintenanceProgress');p.hidden=false;p.dataset.state='running';$('maintenanceProgressDismiss').hidden=true;$('maintenanceProgressTitle').textContent=title;maintenanceUpdate(0,total,'작업 시작');maintenanceElapsed();maintenanceTimer=setInterval(maintenanceElapsed,1000)}
+function maintenanceUpdate(done,total,step){const percent=total?Math.min(100,Math.floor(done/total*100)):0;$('maintenanceProgressCount').textContent=done+' / '+total+'개 · '+percent+'%';$('maintenanceProgressBar').value=percent;$('maintenanceProgressStep').textContent=step}
+function maintenanceEnd(done,total,error,step){clearInterval(maintenanceTimer);maintenanceTimer=null;maintenanceElapsed();const uncertain=!!batchRefresh?.direct;$('maintenanceProgress').dataset.state=uncertain?'running':error?'error':'done';maintenanceUpdate(done,total,uncertain?'저장 결과 확인 중 · 최신 데이터 불러오기로 확인하세요.':error?'중단: '+error+' · 최신 목록에서 재시도하세요.':step);$('maintenanceProgressDismiss').hidden=false}
+$('maintenanceProgressDismiss').addEventListener('click',()=>{$('maintenanceProgress').hidden=true});
+async function convertLegacyImages(){
+ const queue=maintenanceResult?.legacy||[];
+ if(busy||sessionRole!=='owner'||workerVersion<9||!queue.length)return;
+ if(!confirm('기존 이미지 '+queue.length+'개를 WebP로 변환하고 홈페이지 참조를 갱신할까요? 30장씩 저장하며, 원본은 삭제하지 않습니다. 작업 중 탭을 닫지 마세요.'))return;
+ setBusy(true);maintenanceBegin('WebP 이미지 변환 및 저장',queue.length);let expected=maintenanceResult.head,done=0,oldBytes=0,newBytes=0,lastCommit='',error='';
+ try{
+  for(let i=0;i<queue.length;i+=30){
+   maintenanceUpdate(done,queue.length,'배치 '+(Math.floor(i/30)+1)+' / '+Math.ceil(queue.length/30)+' · 최신 데이터 확인 중');const latest=await readLatest();if(latest.head!==expected)throw Error('다른 관리자가 데이터를 변경했습니다. 다시 검사하세요.');
+   const next=latest.data,mapping=new Map(),images=[];let prev=0,after=0;
+   for(const f of queue.slice(i,i+30)){
+    $('systemStatus').textContent='WebP 변환 중 '+(done+images.length+1)+' / '+queue.length+' · '+f.path;maintenanceUpdate(done,queue.length,'변환 중 '+(done+images.length+1)+' / '+queue.length+' · '+f.path);
+    const response=await fetch(adminAsset(f.path),{cache:'no-store'});if(!response.ok)throw Error('원본 이미지 불러오기 실패: '+f.path);
+    const blob=await response.blob(),data=await optimizeUpload(new File([blob],f.path,{type:blob.type}),f.kind);
+    const prefix={gallery:'gallery-',cover:'paper-admin-',portrait:'member-admin-',facility:'facility-admin-',research:'research-admin-'}[f.kind];if(!prefix)throw Error('이미지 분류 오류');
+    const path='covers/'+prefix+crypto.randomUUID()+'.webp';mapping.set(f.path,path);images.push({path,data});prev+=f.size;after+=imageByteLength(data);
+   }
+   replaceLegacyPaths(next,mapping);
+   $('systemStatus').textContent='GitHub 저장 중 '+(done+images.length)+' / '+queue.length;
+   lastCommit=await commitData(next,latest,'Convert '+images.length+' existing images to WebP',images,(stage,n,total)=>maintenanceUpdate(done,queue.length,stage==='commit'?'배치 '+(Math.floor(i/30)+1)+' · 홈페이지 참조 저장 중':('배치 '+(Math.floor(i/30)+1)+' · GitHub 업로드 '+n+' / '+total+'장'+(stage==='upload'?' · 다음 이미지 전송 중':''))));expected=lastCommit;done+=images.length;oldBytes+=prev;newBytes+=after;maintenanceUpdate(done,queue.length,'저장 완료 '+done+'장 · 최신 데이터 확인 중');
+   install(await readLatest());
+  }
+  notify('WebP 변환 '+done+'개 완료 · '+storageSize(oldBytes)+' → '+storageSize(newBytes)+'. 원본은 미사용 이미지 목록에서 확인하세요.','success',lastCommit)
+ }catch(e){error=e.message;notify('완료 '+done+'개 · 작업 중단: '+error,'error',lastCommit)}
+ finally{maintenanceEnd(done,queue.length,error,'WebP 변환 및 저장 완료 · 원본은 미사용 목록에서 확인하세요.');setBusy(false);await scanMaintenance();if(batchRefresh?.direct)$('systemStatus').textContent='저장 결과 확인 중 · 최신 데이터 불러오기로 확인하세요.';else if(error)$('systemStatus').textContent='변환 완료 '+done+'개 · 중단: '+error;}
+}
+async function deleteMaintenance(paths){
+ if(busy||sessionRole!=='owner'||!maintenanceResult||!paths.length)return;
+ if(workerVersion<15||!maintenanceResult.scanComplete){notify('Worker v15 이상에서 참조 검사를 완료한 후 삭제하세요.','error');return}
+ if(figureDraft.length){notify('도식 변환을 저장 또는 취소한 후 삭제하세요.','error');return}
+ if(!confirm('선택한 미사용 이미지 '+paths.length+'개를 현재 저장소에서 삭제할까요? 외부 직접 링크도 끊길 수 있습니다. Git 이력은 유지됩니다.'))return;
+ setBusy(true);maintenanceBegin('미사용 이미지 삭제',paths.length);let commit='',deleted=0,error='';
+ try{
+  let head=maintenanceResult.head,proof=maintenanceResult.proof;
+  for(let i=0;i<paths.length;i+=100){
+   const batch=paths.slice(i,i+100);
+   $('systemStatus').textContent='미사용 이미지 삭제 중 '+deleted+' / '+paths.length;maintenanceUpdate(deleted,paths.length,'배치 '+(Math.floor(i/100)+1)+' / '+Math.ceil(paths.length/100)+' · 참조 재검증 및 삭제 중');
+   if(workerVersion>=19&&i>0){
+    const rescanned=await runMaintenanceScan((done,total)=>{$('systemStatus').textContent='다음 삭제 배치 검사 중… '+done+' / '+total+'개 파일'});
+    if(rescanned.head!==head)throw Error('저장소가 변경되었습니다. 다시 검사하세요.');
+    if(!batch.every(path=>rescanned.unused.some(x=>x.path===path)))throw Error('일부 파일이 더 이상 삭제 후보가 아닙니다. 다시 검사하세요.');
+    proof=rescanned.proof;
+   }
+   const result=await trackedDirectWrite('/maintenance/delete',{head,paths:batch,...(workerVersion>=19?{proof}:{})});
+   if(!/^[a-f0-9]{40}$/.test(result.sha)||result.deleted!==batch.length)throw Error('삭제 결과를 확인할 수 없습니다. 다시 검사하세요.');
+   commit=result.sha;head=commit;deleted+=result.deleted;maintenanceUpdate(deleted,paths.length,'삭제 저장 완료 '+deleted+'개');
+  }
+  install(await readLatest());notify(deleted+'개 이미지 삭제 완료.','success',commit)
+ }catch(e){error=e.message;notify('삭제 확인 '+deleted+'개 · '+error,'error',commit)}
+ finally{maintenanceEnd(deleted,paths.length,error,'미사용 이미지 삭제 완료');setBusy(false);await scanMaintenance();if(batchRefresh?.direct)$('systemStatus').textContent='저장 결과 확인 중 · 최신 데이터 불러오기로 확인하세요.';else if(error)$('systemStatus').textContent='삭제 확인 '+deleted+'개 · 중단: '+error+' · 최신 검사 결과를 확인하세요.';}
+}
+const historyFileLabels={
+ publications:'논문',patent:'특허',international:'국제 학회',local:'국내 학회',book:'저서',
+ members:'구성원·졸업생',professor:'PI·메인·메뉴·연구실 정보·강의',news:'공지·소식',gallery:'갤러리',seminars:'세미나 일정'
+};
+const historyDate=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+const historySha=/^[a-f0-9]{40}$/;
+const historyPageSize=15;
+let fileHistory=null;
+
+async function readHistoryFile(path,sha){
+ if(!historySha.test(sha)||!Object.values(dataFiles).includes(path))throw Error('데이터 버전이 올바르지 않습니다.');
+ const file=await gh('/contents/'+path+'?ref='+sha);
+ if(file.encoding!=='base64'||typeof file.content!=='string')throw Error('이 버전의 데이터 파일을 읽을 수 없습니다.');
+ return JSON.parse(decode(file.content));
+}
+function historyLink(sha,label){
+ const link=el('a','',label);link.href='https://github.com/'+repo+'/commit/'+sha;link.target='_blank';link.rel='noopener noreferrer';return link;
+}
+function resetFileHistory(){
+ fileHistory=null;
+ $('historyStatus').textContent='';
+ $('historyVersions').replaceChildren();
+ $('historyMore').hidden=true;
+ $('historyPreview').hidden=true;
+ $('historyPreview').replaceChildren();
+}
+function renderFileHistory(){
+ const state=fileHistory,list=$('historyVersions');list.replaceChildren();
+ state.rows.forEach((entry,index)=>{
+  const row=el('div','history-version'),meta=el('div'),actions=el('div','row');
+  const commit=entry.commit,message=String(commit?.message||'');
+  const editor=message.match(/^Editor: ([A-Za-z0-9-]+) \(GitHub ID \d+\)$/m)?.[1]||entry.author?.login||commit?.author?.name||'';
+  const date=new Date(commit?.committer?.date||commit?.author?.date);
+  meta.append(el('strong','',message.split('\n')[0]||entry.sha.slice(0,7)),
+   el('small','',[(Number.isNaN(+date)?'':historyDate.format(date)),editor,entry.sha.slice(0,7)].filter(Boolean).join(' · ')));
+  if(index===0)actions.append(el('span','hint','현재 파일 버전'));
+  else maintenanceButton(actions,'비교 및 복원',()=>previewFileHistory(entry),'primary');
+  actions.append(historyLink(entry.sha,'커밋 보기 ↗'));
+  row.append(meta,actions);list.append(row);
+ });
+ $('historyMore').hidden=!state.more;
+}
+async function loadFileHistory(append=false){
+ if(busy||module!=='system'||sessionRole!=='owner')return;
+ if(!append)resetFileHistory();
+ if(workerVersion<10){$('historyStatus').textContent='데이터 이력에는 인증 서버 v10이 필요합니다.';return}
+ setBusy(true,false);$('historyStatus').textContent='GitHub 변경 이력 확인 중…';
+ try{
+  if(!append){
+   const key=$('historyFile').value,head=(await gh('/git/ref/heads/main')).object?.sha;
+   if(!Object.hasOwn(dataFiles,key)||!historySha.test(head))throw Error('최신 저장소 버전을 확인할 수 없습니다.');
+   fileHistory={key,head,page:0,rows:[],more:false};
+  }
+  const state=fileHistory;
+  const params=new URLSearchParams({head:state.head,path:dataFiles[state.key],page:String(state.page+1)});
+  const rows=await gh('/maintenance/history?'+params);
+  if(!Array.isArray(rows)||rows.some(row=>!historySha.test(row.sha)))throw Error('GitHub에서 올바른 이력을 받지 못했습니다.');
+  const known=new Set(state.rows.map(row=>row.sha));
+  state.rows.push(...rows.filter(row=>!known.has(row.sha)));state.page++;state.more=rows.length===historyPageSize;
+  renderFileHistory();
+  $('historyStatus').textContent=state.rows.length?state.rows.length+'개 버전 · 한국 시간 기준':'저장된 파일 이력이 없습니다.';
+ }catch(error){$('historyStatus').textContent=error.message;notify(error.message,'error')}
+ finally{setBusy(false)}
+}
+function historyRecordName(row){
+ return String(row?.titleKo||row?.titleEn||row?.title||row?.ko||row?.en||row?.date||row?.code||'이름 없는 항목');
+}
+const historyPIFields=['name','position','affiliation','photo','tel','fax','email','scholar','cv','interests','stats','personal','piSummary'];
+function historyPIProfile(value){
+ return Object.fromEntries(historyPIFields.filter(key=>Object.hasOwn(value,key)).map(key=>[key,value[key]]));
+}
+function historyRecords(key,value){
+ const list=[];
+ function rows(items,path,identify,labelOf=historyRecordName){
+  if(!Array.isArray(items))throw Error('선택 버전의 데이터 구조가 현재 형식과 다릅니다.');
+  items.forEach((item,index)=>list.push({id:JSON.stringify(identify(item)),path,index,value:item,label:labelOf(item)}));
+ }
+ function section(id,path,value,label){if(value!==undefined)list.push({id,path,index:null,value,label});}
+ if(key==='professor'){
+  const {lectures,sitePages,homepage,siteLabels}=value;
+  section('profile',[],historyPIProfile(value),'PI 프로필');
+  section('homepage',['homepage'],homepage,'메인 페이지 설정');
+  section('siteLabels',['siteLabels'],siteLabels,'메뉴·제목 설정');
+  if(lectures!==undefined)rows(lectures,['lectures'],r=>[r.level,r.semester,r.code||historyRecordName(r)]);
+  for(const page of ['introduction','research','facilities'])section(page,['sitePages',page],sitePages?.[page],moduleNames[page].replace(/ 관리$/,''));
+ }else if(key==='members'){
+  for(const [group,label] of Object.entries(memberLabels)){
+   rows(value[group],[group],r=>r.legacyId||[r.ko||r.en],r=>historyRecordName(r)+' · '+label);
+  }
+ }else{
+  const identify={
+   publications:r=>r.num,
+   news:r=>r.legacyId||r.id||[r.date,r.ko||r.title],
+   seminars:r=>r.date,
+  }[key]||(r=>r.id??r.num);
+  rows(value,[],identify,r=>r.num===undefined?historyRecordName(r):'#'+r.num+' '+historyRecordName(r));
+ }
+ return list;
+}
+function sameHistoryValue(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function historyDifferences(key,current,historical){
+ const index=list=>{
+  const map=new Map();
+  for(const item of list)map.set(item.id,map.has(item.id)?null:item);
+  return map;
+ };
+ const now=index(historyRecords(key,current)),then=index(historyRecords(key,historical)),changes=[];
+ let ambiguous=0;
+ for(const id of new Set([...now.keys(),...then.keys()])){
+  const before=now.get(id),after=then.get(id);
+  if(before===null||after===null){ambiguous++;continue}
+  if(sameHistoryValue(before?.value,after?.value)&&sameHistoryValue(before?.path,after?.path))continue;
+  changes.push({before,after,label:after?.label||before.label,action:!after?'현재 항목 삭제':!before?'항목 복구':'이전 내용 적용'});
+ }
+ return {changes,ambiguous};
+}
+function drawHistoryPreview(preview){
+ const root=$('historyPreview');root.replaceChildren();root.hidden=false;
+ const actions=el('div','maintenance-action');
+ root.append(el('h4','',historyFileLabels[preview.key]+' · '+preview.sha.slice(0,7)+' 버전'),
+  el('p','hint','현재 버전 '+preview.head.slice(0,7)+'과 비교 · 항목 차이 '+preview.changes.length+'건'),
+  actions);
+ if(sameHistoryValue(preview.current,preview.historical)){
+  root.append(el('p','hint','현재 파일과 내용이 같습니다.'));return;
+ }
+ maintenanceButton(actions,'파일 전체를 이 버전으로 복원',()=>restoreFileHistory(preview),'danger');
+ if(preview.ambiguous)root.append(el('p','hint','식별자가 중복된 항목 '+preview.ambiguous+'건은 파일 단위로만 복원할 수 있습니다.'));
+ if(!preview.changes.length)root.append(el('p','hint','항목 순서 또는 파일 구조에 차이가 있습니다.'));
+ const list=el('div','history-changes');
+ for(const change of preview.changes){
+  const detail=el('details','history-change'),comparison=el('div','history-compare');
+  detail.append(adminAccordionSummary(change.action+' · '+change.label),comparison);
+  for(const [label,entry] of [['현재',change.before],['선택 버전',change.after]]){
+   const box=el('div');box.append(el('strong','',label),el('pre','',entry?JSON.stringify(entry.value,null,2):'이 버전에 항목 없음'));comparison.append(box);
+  }
+  maintenanceButton(detail,change.action,()=>restoreFileHistory(preview,change),change.after?'primary':'danger');
+  list.append(detail);
+ }
+ root.append(list);
+}
+async function previewFileHistory(entry){
+ const state=fileHistory;
+ if(busy||module!=='system'||sessionRole!=='owner'||!state?.rows.includes(entry))return;
+ const {key,head}=state,path=dataFiles[key];
+ setBusy(true,false);$('historyStatus').textContent='데이터 버전 비교 중…';$('historyPreview').hidden=true;
+ try{
+  const [current,historical]=await Promise.all([readHistoryFile(path,head),readHistoryFile(path,entry.sha)]);
+  drawHistoryPreview({key,head,sha:entry.sha,current,historical,...historyDifferences(key,current,historical)});
+  $('historyStatus').textContent='복원할 항목 또는 파일 전체를 선택하세요.';
+ }catch(error){$('historyStatus').textContent=error.message;notify(error.message,'error')}
+ finally{setBusy(false)}
+}
+function applyHistoryItem(current,change,value){
+ const {before,after}=change,result=structuredClone(current);
+ if((after||before).index===null){
+  const path=(after||before).path;
+  if(!path.length){for(const key of historyPIFields)if(!Object.hasOwn(value,key))delete result[key];return Object.assign(result,historyPIProfile(value))}
+  const target=path.slice(0,-1).reduce((obj,key)=>obj[key],result),key=path.at(-1);
+  if(after)target[key]=value;else delete target[key];
+  return result;
+ }
+ const getRows=item=>item.path.reduce((obj,key)=>obj[key],result);
+ if(before&&after&&sameHistoryValue(before.path,after.path))getRows(before)[before.index]=value;
+ else{
+  if(before)getRows(before).splice(before.index,1);
+  if(after)getRows(after).splice(after.index,0,value);
+ }
+ return result;
+}
+function historyImages(value){
+ const refs=new Set();
+ const add=path=>{if(typeof path==='string'&&/^(?:covers\/)?[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp)$/i.test(path))refs.add(path)};
+ function scan(item){
+  if(Array.isArray(item)){item.forEach(scan);return}
+  if(!item||typeof item!=='object')return;
+  for(const [field,child] of Object.entries(item)){
+   if(['img','overviewImg','image','photo','cover','thumbnail'].includes(field))add(child);
+   else if(field==='images'&&Array.isArray(child))child.forEach(add);
+   else scan(child);
+  }
+ }
+ scan(value);return refs;
+}
+async function restoreHistoryImages(preview,current,value){
+ const refs=historyImages(value);
+ if(!refs.size)return {value,images:[]};
+ const [now,then]=await Promise.all([preview.head,preview.sha].map(async sha=>new Map(await gh('/maintenance/history-tree?ref='+sha))));
+ const previous=historyImages(current),images=[],mapping=new Map();
+ for(const path of refs){
+  const old=then.get(path),live=now.get(path);
+  if(!old){
+   if(!live&&!previous.has(path))throw Error('선택 버전에서 이미지 파일을 찾을 수 없습니다. '+path);
+   continue;
+  }
+  if(live===old)continue;
+  const to=live?'covers/restored-'+crypto.randomUUID()+'.'+path.split('.').at(-1).toLowerCase():path;
+  if(to!==path)mapping.set(path,to);
+  images.push({from:path,to});
+ }
+ return {value:mapping.size?replaceLegacyPaths(value,mapping):value,images};
+}
+function validateHistoryRestore(key,value){
+ function unique(values,label){if(new Set(values).size!==values.length)throw Error(label+'이 중복됩니다. 파일 단위 복원을 검토해 주세요.')}
+ if(key==='professor'&&(!value.sitePages||!Array.isArray(value.lectures)))throw Error('이 버전은 현재 파일 형식보다 오래되었습니다. 비교 화면에서 PI 프로필 등 개별 항목을 복원해 주세요.');
+ if(key==='publications')unique(value.map(p=>normalizeDoi(p.doi)).filter(Boolean),'논문 DOI');
+ if(['patent','international','local','book'].includes(key)){
+  unique(value.map(r=>r.id),'실적 식별자');unique(value.map(r=>r.num),'실적 번호');
+ }
+ if(key==='seminars')unique(value.map(r=>r.date),'세미나 날짜');
+ if(key==='gallery')unique(value.map(r=>r.id),'갤러리 식별자');
+}
+async function restoreFileHistory(preview,change=null){
+ if(busy||module!=='system'||sessionRole!=='owner'||fileHistory?.head!==preview.head||!discardOK())return;
+ const path=dataFiles[preview.key],label=change?change.label:historyFileLabels[preview.key]+' 파일 전체';
+ setBusy(true);$('historyStatus').textContent='최신 버전 및 연결 이미지 확인 중…';
+ let saved='';
+ try{
+  const latest=await readLatest();
+  if(latest.head!==preview.head){
+   resetFileHistory();
+   throw Error('비교 후 GitHub에 새 변경이 저장되었습니다. 이력을 다시 불러오고 다시 비교해 주세요.');
+  }
+  const current=latest.data[preview.key],target=change?change.after?.value:preview.historical;
+  const next={...latest.data,[preview.key]:change?applyHistoryItem(current,change,target):target};
+  validateReferenceChanges(latest.data,next);
+  const {value,images}=await restoreHistoryImages(preview,change?change.before?.value:current,target);
+  next[preview.key]=change?applyHistoryItem(current,change,value):value;
+  validateReferenceChanges(latest.data,next);
+  validateData(next);validateHistoryRestore(preview.key,next[preview.key]);validateANMLData(path,encodeData(next[preview.key]));
+  const action=change?.action||'파일 전체 복원';
+  const message=action+' · '+label+'\n\n현재 '+preview.head.slice(0,7)+' → 선택 버전 '+preview.sha.slice(0,7)
+   +(images.length?'\n이전 이미지 '+images.length+'개를 함께 복구합니다.':'')
+   +'\n복원 직전 버전은 GitHub 변경 이력에 남습니다. 공개 홈페이지에 반영할까요?';
+  if(!confirm(message)){$('historyStatus').textContent='복원을 취소했습니다.';return}
+  $('historyStatus').textContent='GitHub에 복원 커밋 저장 중…';
+  const result=await trackedDirectWrite('/maintenance/restore',{
+   head:preview.head,source:preview.sha,path,content:encodeData(next[preview.key]),images,label:change?.label
+  });
+  saved=result.sha;
+  if(!historySha.test(saved)||result.previous!==preview.head)throw Error('복원 결과를 확인할 수 없습니다. 최신 데이터를 다시 불러오세요.');
+  resetFileHistory();maintenanceResult=null;renderMaintenance();
+  $('systemStatus').textContent='복원 후 저장소 검사 결과를 다시 불러올 수 있습니다.';
+  const status=$('historyStatus');
+  status.append(document.createTextNode('복원 완료 · '),historyLink(preview.head,'복원 직전 버전 ↗'),document.createTextNode(' · '),historyLink(saved,'복원 커밋 ↗'));
+  install(await readLatest());
+  notify('복원 완료. GitHub Pages 배포 후 공개 홈페이지에 반영됩니다.','success',saved);
+ }catch(error){
+  notify(error.message,'error',saved);
+  $('historyStatus').textContent=batchRefresh?.direct?'저장 결과 확인 중 · 최신 데이터 불러오기로 확인하세요.':saved?'복원은 저장되었습니다. 최신 데이터를 다시 불러오세요.':error.message;
+ }finally{setBusy(false)}
+}
+for(const [key,label] of Object.entries(historyFileLabels)){
+ const option=el('option','',label+' · '+dataFiles[key].split('/').at(-1));option.value=key;$('historyFile').append(option);
+}
+$('historyFile').addEventListener('change',resetFileHistory);
+$('historyLoad').addEventListener('click',()=>loadFileHistory());
+$('historyMore').addEventListener('click',()=>loadFileHistory(true));
+$('systemScan').addEventListener('click',scanMaintenance);

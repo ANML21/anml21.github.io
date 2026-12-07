@@ -45,6 +45,20 @@ def inspect_archive(archive):
     missing = REQUIRED - entries.keys()
     if missing:
         raise ValueError("Missing website files: " + ", ".join(sorted(missing)))
+    # Old snapshots used inline admin code. Modular snapshots must also include
+    # their release assets and editable sources, even without --commit.
+    admin = archive.read(entries["admin.html"]).decode("utf-8")
+    assets = set(re.findall(r'(?:src|href)="(/admin-code/[^"]+)"', admin))
+    if assets:
+        needed = {asset.lstrip("/") for asset in assets}
+        needed.add("scripts/build-admin.cjs")
+        missing_assets = needed - entries.keys()
+        if missing_assets:
+            raise ValueError("Missing admin release files: " + ", ".join(sorted(missing_assets)))
+        for kind, ext in (("js", ".js"), ("css", ".css")):
+            if not any(name.startswith("admin-src/" + kind + "/") and name.endswith(ext)
+                       for name in entries):
+                raise ValueError("Missing admin source units: " + kind)
     if not any(name.startswith("covers/") for name in entries):
         raise ValueError("Missing covers/ images")
     for name in DATA_FILES:

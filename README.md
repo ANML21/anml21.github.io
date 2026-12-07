@@ -40,6 +40,18 @@
 
 관리자 Worker와 Preview Worker의 `CODE_RELEASE_SHA`를 동일한 검증 완료 커밋의 전체 SHA로 설정하면 실행 코드 배포가 일반 콘텐츠 저장과 분리됩니다. 논문·뉴스·사진 등 콘텐츠 변경은 기존대로 저장하며, 실행 코드 변경 시에만 승인된 SHA를 갱신합니다. 상세 설정, 검증, 롤백 및 GitHub 권한의 한계는 [2단계 보안 운영 문서](docs/security-code-release-phase2.md)를 참고하세요.
 
+### 관리자 소스 구조 (5단계)
+
+- `admin.html`: 화면 마크업과 승인된 CSS/JavaScript 연결만 관리합니다.
+- `admin-src/js/`: 기능별 JavaScript 원본 17개. 번호 순서대로 하나의 비공개 실행 스코프에 조립합니다.
+- `admin-src/css/`: CSS 원본 4개. 번호 순서대로 결합해 기존 cascade를 보존합니다.
+- `admin-code/bootstrap.js`: 독립 초기화/연결 오류 대응 스크립트.
+- `admin-code/admin-app.js`, `admin-code/admin.css`: 자동 생성 배포 파일. 직접 수정하지 않습니다.
+
+소스 수정 후 `node scripts/build-admin.cjs --write`로 배포 파일을 갱신하고 `node scripts/build-admin.cjs`, `node scripts/check-site.cjs`, `node scripts/validate-data.cjs`를 실행합니다. 원본과 배포 파일은 함께 커밋해야 합니다. GitHub 자동 검사는 불일치 시 실패합니다. 이 단계 이후 관리자 실행 코드에는 승인된 `CODE_RELEASE_SHA` 설정이 필수입니다.
+
+상세 파일별 역할 및 배포/복구 절차: [관리자 소스 분리 가이드](docs/admin-source-architecture.md).
+
 ### 관리자 콘텐츠 보안 정책 (Worker v23 이상)
 
 관리자 HTML은 승인된 커밋(미설정 시 최신 main의 정확한 커밋)에서 읽습니다. 인라인 스크립트의 SHA-256 해시를 각각 허용하며 개수는 제한하지 않습니다. 승인된 커밋을 지정한 경우에만 `admin-code/` 아래 JavaScript 모듈 및 CSS를 허용합니다. Worker가 동일 커밋을 포함한 전용 URL로 변환하고 실제 HTTP CSP를 생성합니다. 임의 외부 스크립트, 일반 same-origin 스크립트, 인라인 이벤트 핸들러 및 eval은 허용하지 않습니다. 원본 HTML의 기존 meta 정책은 정적 원본에만 남겨두며 Worker 응답에서는 제거합니다.
