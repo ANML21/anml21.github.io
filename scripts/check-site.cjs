@@ -134,7 +134,11 @@ const {adminScriptBodies,adminScriptPolicy,prepareAdminDocument}=new Function('c
   await assert.rejects(prepareAdminDocument('<script src="'+path+'"></script>',approvedSHA));
  }
  await assert.rejects(prepareAdminDocument('<script src="/admin-code/main.js" onload="alert(1)"></script>',approvedSHA));
- assert.throws(()=>adminScriptBodies(adminHTML.replace('/admin-code/bootstrap.js','unknown.js'),approvedSHA));
+ // Mutate the actual script tag, not the static fallback CSP's URL.
+ const bootstrapTag='<script src="/admin-code/bootstrap.js"></script>';
+ assert(adminHTML.includes(bootstrapTag),'Missing bootstrap script tag');
+ const invalidAdmin=adminHTML.replace(bootstrapTag,'<script src="unknown.js"></script>');
+ assert.throws(()=>adminScriptBodies(invalidAdmin,approvedSHA),/Unexpected external admin script/);
  assert.throws(()=>adminScriptBodies(adminHTML.replace('</body>','<img src=x onerror="alert(1)"></body>'),approvedSHA));
  // R03: both overview and detail files must survive restore, including conflicting names.
  const historySource=admin.slice(admin.indexOf('function historyImages('),admin.indexOf('function validateHistoryRestore('));
