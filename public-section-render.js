@@ -271,6 +271,44 @@ if(foldYears)archiveRows.start();
  if(key==='gallery'){
   const tools=make('div','news-controls'),sw=make('div'),yw=make('div'),search=make('input'),year=make('select');search.type='search';search.id='gallery-search';year.id='gallery-year';const sl=bi('label','Search albums','앨범 검색'),yl=bi('label','Year','연도');sl.htmlFor=search.id;yl.htmlFor=year.id;const all=bi('option','All years','전체 연도');all.value='';year.append(all);for(const y of [...new Set(records.map(r=>r.date.slice(0,4)))].sort().reverse()){const op=make('option','',y);op.value=y;year.append(op)}sw.append(sl,search);yw.append(yl,year);tools.append(sw,yw);main.append(tools);
   const grid=make('div','album-grid'),message=empty('No matching albums.','검색 결과가 없습니다.');main.append(grid,message);const galleryPager=pager(grid,12,()=>render(false));const scrollRoom=make('div','gallery-scroll-room');scrollRoom.setAttribute('aria-hidden','true');main.append(scrollRoom);const sorted=records.slice().sort((a,b)=>b.date.localeCompare(a.date));const valid=p=>typeof p==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(jpg|jpeg|png|webp)$/i.test(p);
+  // One native modal for every album: the original link remains a fallback.
+  const lightbox=make('dialog','gallery-lightbox'),stage=make('div','gallery-lightbox-stage'),image=make('img','gallery-lightbox-image'),toolbar=make('div','gallery-lightbox-toolbar'),caption=make('span','gallery-lightbox-caption'),count=make('span','gallery-lightbox-count');
+  const close=make('button','gallery-lightbox-close','×'),prev=make('button','gallery-lightbox-prev','‹'),next=make('button','gallery-lightbox-next','›');
+  const language=()=>document.documentElement.lang==='ko';
+  function labelButton(button,en,ko){button.type='button';button.setAttribute('aria-label',language()?ko:en);button.title=language()?ko:en}
+  lightbox.id='gallery-lightbox';lightbox.setAttribute('aria-label',language()?'사진 확대 보기':'Photo viewer');
+  caption.id='gallery-lightbox-caption';lightbox.setAttribute('aria-describedby',caption.id);
+  count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');
+  close.autofocus=true;image.decoding='async';
+  toolbar.append(caption,count);stage.append(image);lightbox.append(close,prev,stage,next,toolbar);document.body.append(lightbox);
+  let lightboxState=null;
+  function showPhoto(index){
+   const state=lightboxState;if(!state)return;
+   const n=state.paths.length;state.index=(index+n)%n;
+   const title=language()?(state.album.titleKo||state.album.titleEn):(state.album.titleEn||state.album.titleKo);
+   image.alt=title||'';image.src=window.ANMLPreviewAsset(state.paths[state.index]);
+   caption.textContent=title||'';count.textContent=(state.index+1)+' / '+n;
+   prev.hidden=next.hidden=n<2;
+  }
+  function openPhoto(event,album,paths,index,trigger){
+   if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||typeof lightbox.showModal!=='function')return;
+   event.preventDefault();cancelAlbumAlignment(true);
+   lightboxState={album,paths,index,trigger};
+   labelButton(close,'Close photo viewer','사진 확대 닫기');labelButton(prev,'Previous photo','이전 사진');labelButton(next,'Next photo','다음 사진');
+   lightbox.setAttribute('aria-label',language()?'사진 확대 보기':'Photo viewer');
+   showPhoto(index);lightbox.showModal();document.documentElement.classList.add('gallery-lightbox-open');close.focus({preventScroll:true});
+  }
+  close.addEventListener('click',()=>lightbox.close());
+  prev.addEventListener('click',()=>showPhoto(lightboxState.index-1));
+  next.addEventListener('click',()=>showPhoto(lightboxState.index+1));
+  lightbox.addEventListener('click',event=>{if(event.target===lightbox||event.target===stage)lightbox.close()});
+  lightbox.addEventListener('keydown',event=>{
+   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();showPhoto(lightboxState.index+(event.key==='ArrowLeft'?-1:1))}
+  });
+  lightbox.addEventListener('close',()=>{
+   const trigger=lightboxState?.trigger;lightboxState=null;document.documentElement.classList.remove('gallery-lightbox-open');image.removeAttribute('src');
+   if(trigger?.isConnected)trigger.focus({preventScroll:true});
+  });
   // Keep gallery navigation deterministic even when a previous album collapses,
   // late image layout shifts occur, or the native smooth scroll is interrupted.
   let activeAlbum=null,alignment=null;
@@ -349,7 +387,7 @@ if(foldYears)archiveRows.start();
     card.open=true;
     // A reveal translation must not change the position of the selected heading.
     card.classList.add('is-visible');
-    if(!photos.childElementCount)for(const p of paths){const a=make('a');a.href=p;a.target='_blank';a.rel='noopener noreferrer';const img=make('img');img.src=window.ANMLPreviewAsset(p);img.loading='lazy';img.decoding='async';img.alt=r.titleEn||r.titleKo||'';a.append(img);photos.append(a)}
+    if(!photos.childElementCount)paths.forEach((p,index)=>{const a=make('a');a.href=p;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-haspopup','dialog');const img=make('img');img.src=window.ANMLPreviewAsset(p);img.loading='lazy';img.decoding='async';img.alt=r.titleEn||r.titleKo||'';a.append(img);a.addEventListener('click',event=>openPhoto(event,r,paths,index,a));photos.append(a)});
     alignAlbum(card,summary);
    }
    // Native toggle events are asynchronous; select the latest clicked album
