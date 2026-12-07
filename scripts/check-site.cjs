@@ -1,5 +1,34 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm'),cp=require('node:child_process'),os=require('node:os'),path=require('node:path');
 const read=p=>fs.readFileSync(p,'utf8');
+// The Worker serves the admin as a standalone, hash-authorized document.
+const featuredBlock=/\/\* BEGIN FEATURED PUBLICATION METADATA \*\/[\s\S]*?\/\* END FEATURED PUBLICATION METADATA \*\//g;
+function featuredMetadataSource(html){
+ const blocks=[...html.matchAll(featuredBlock)];
+ assert.equal(blocks.length,1,'Expected one featured publication metadata block');
+ return blocks[0][0];
+}
+const canonicalFeatured=featuredMetadataSource(read('index.html'));
+const adminHTML=read('admin.html');
+if(process.argv.includes('--sync-featured-metadata')){
+ featuredMetadataSource(adminHTML);
+ fs.writeFileSync('admin.html',adminHTML.replace(featuredBlock,()=>canonicalFeatured));
+}
+assert.equal(featuredMetadataSource(read('admin.html')),canonicalFeatured,
+ 'Run node scripts/check-site.cjs --sync-featured-metadata after editing the formatter in index.html');
+const featuredMetadata=new vm.Script(canonicalFeatured+'\nfeaturedPublicationMetadata').runInNewContext();
+const samplePublication={journal:' Journal ',impact:12.3,date:'2021/04/06',year:2020};
+const checkFeatured=(paper,options,journalLine,date)=>{
+ const result=featuredMetadata(paper,options);
+ assert.equal(result.journalLine,journalLine);
+ assert.equal(result.date,date);
+};
+checkFeatured(samplePublication,undefined,'Journal (IF=12.3)','2021.04.06');
+checkFeatured(samplePublication,{journal:false,dateYearOnly:true},'IF=12.3','2021');
+checkFeatured(samplePublication,{impact:false,date:false,dateYearOnly:true},'Journal','');
+checkFeatured({dateLabel:'Online Apr 2022',year:2020},{dateYearOnly:true},'','2022');
+checkFeatured({dateLabel:'In press',year:2020},{dateYearOnly:true},'','2020');
+checkFeatured({year:2020},undefined,'','2020');
+checkFeatured({},undefined,'','');
 for(const p of ['site-content.js','seo.js','editor-navigation.js','back-to-top.js'])new vm.Script(read(p),{filename:p});
 for(const p of ['index.html','section.html','admin.html']){
  const html=read(p),ids=new Set();

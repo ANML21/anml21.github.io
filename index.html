@@ -844,15 +844,31 @@ else renderList(document.getElementById('recent-publications'),recent,'paper');
 if(newsFailed)showLoadError(document.getElementById('recent-news'),'Unable to load news.','소식을 불러오지 못했습니다.');
 else renderList(document.getElementById('recent-news'),notices,'news');
 document.getElementById('home-paper-count').textContent=papersFailed?'—':papers.filter(p=>p.status==='published').length.toLocaleString('en-US');
-// Each metadata group is built from available values; missing groups create no element.
-function featuredMetadata(p,show=()=>true,yearOnly=false){
- const value=k=>show(k)?String(p[k]??'').trim():'';
- const journal=value('journal'),impact=value('impact'),fullDate=String(p.date||p.dateLabel||p.year||'').replace(/[-/]/g,'.').trim(),date=show('date')?(yearOnly?(fullDate.match(/(?:^|\D)((?:19|20)\d{2})(?!\d)/)?.[1]||String(p.year??'').match(/^(?:19|20)\d{2}$/)?.[0]||''):fullDate):'';
- const line=make('div','featured-journal');
- const name=[journal,impact?(journal?'(IF='+impact+')':'IF='+impact):''].filter(Boolean).join(' ');
- if(name)line.append(make('span','featured-journal-name',name));
- if(date)line.append(make('span','featured-date',date));
- return line.childElementCount?line:null;
+/* BEGIN FEATURED PUBLICATION METADATA */
+function featuredPublicationMetadata(p, options) {
+ const enabled = key => typeof options?.[key] !== 'boolean' || options[key];
+ const value = key => enabled(key) ? String(p[key] ?? '').trim() : '';
+ const journal = value('journal');
+ const impact = value('impact');
+ let date = '';
+ if (enabled('date')) {
+  date = String(p.date || p.dateLabel || p.year || '').replace(/[-/]/g, '.').trim();
+  if (options?.dateYearOnly === true) {
+   date = date.match(/(?:^|\D)((?:19|20)\d{2})(?!\d)/)?.[1]
+    || String(p.year ?? '').match(/^(?:19|20)\d{2}$/)?.[0] || '';
+  }
+ }
+ const impactLabel = impact ? 'IF=' + impact : '';
+ const journalLine = journal && impactLabel ? journal + ' (' + impactLabel + ')' : journal || impactLabel;
+ return {journalLine, date};
+}
+/* END FEATURED PUBLICATION METADATA */
+function featuredMetadata(p, options) {
+ const {journalLine, date} = featuredPublicationMetadata(p, options);
+ const line = make('div', 'featured-journal');
+ if (journalLine) line.append(make('span', 'featured-journal-name', journalLine));
+ if (date) line.append(make('span', 'featured-date', date));
+ return line.childElementCount ? line : null;
 }
 const target=document.getElementById('home-featured-papers');
 const picks=Array.isArray(homeConfig.featured)?homeConfig.featured.slice(0,3).map(c=>({c,p:latestPapers.find(p=>p.num===c.num)})).filter(x=>x.p):latestPapers.filter(p=>safeImage(p.cover)).slice(0,3).map(p=>({p,c:{image:p.cover}}));
@@ -870,7 +886,7 @@ for(const {p,c} of picks){
   if(img.complete&&img.naturalWidth>0)classify();
  }else card.classList.add('no-featured-image');
  const show=k=>typeof c.show?.[k]==='boolean'?c.show[k]:!['publisher','citation'].includes(k);
- const copy=make('div','featured-copy'),journal=featuredMetadata(p,show,c.show?.dateYearOnly===true),title=make('h3'),titleLink=paperLink(p);
+ const copy=make('div','featured-copy'),journal=featuredMetadata(p,c.show),title=make('h3'),titleLink=paperLink(p);
  const titleEn=String(c.titleEn||'').trim(),titleKo=String(c.titleKo||'').trim();
  if(titleEn||titleKo){const original=make('span');ANMLContent.renderTitle(original,p);const source=original.innerHTML;titleLink.dataset.en=titleEn||source;titleLink.dataset.ko=titleKo||titleEn||source;renderInline(titleLink,document.documentElement.lang==='ko'?titleLink.dataset.ko:titleLink.dataset.en)}else ANMLContent.renderTitle(titleLink,p);
  title.append(titleLink);if(journal)copy.append(journal);if(show('title'))copy.append(title);if(show('authors')){const authors=homePaperAuthors(p,'featured-authors');if(authors)copy.append(authors)}
