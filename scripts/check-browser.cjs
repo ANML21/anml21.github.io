@@ -268,6 +268,24 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    await page.waitForFunction(()=>window.ANMLDetailRendered===true&&document.querySelectorAll('.album-card').length===12);
    const cards=page.locator('.album-grid .album-card');
    await cards.nth(0).locator('summary').click();await albumAligned(0);
+   const photoLinks=cards.nth(0).locator('.album-photos > a'),viewer=page.locator('#gallery-lightbox');
+   const firstPhoto=photoLinks.first(),photoCount=await photoLinks.count();assert(photoCount>0);
+   await firstPhoto.scrollIntoViewIfNeeded();
+   const scrollBefore=await page.evaluate(()=>window.scrollY),tabCount=context.pages().length;
+   await firstPhoto.click();await viewer.waitFor({state:'visible'});
+   assert.equal(context.pages().length,tabCount,'Normal photo click must not open a tab');
+   assert.equal(await viewer.locator('img').getAttribute('src'),await firstPhoto.locator('img').getAttribute('src'));
+   assert.equal(await viewer.locator('.gallery-lightbox-count').textContent(),'1 / '+photoCount);
+   assert.equal(await viewer.evaluate(el=>el.matches(':modal')),true);
+   assert.equal(await page.locator('html').evaluate(el=>el.classList.contains('gallery-lightbox-open')),true);
+   if(photoCount>1){await page.keyboard.press('ArrowRight');assert.equal(await viewer.locator('.gallery-lightbox-count').textContent(),'2 / '+photoCount);await viewer.locator('.gallery-lightbox-prev').click();assert.equal(await viewer.locator('.gallery-lightbox-count').textContent(),'1 / '+photoCount)}
+   await page.keyboard.press('Escape');await viewer.waitFor({state:'hidden'});
+   await page.waitForFunction(()=>!document.documentElement.classList.contains('gallery-lightbox-open'));
+   assert.equal(await firstPhoto.evaluate(el=>el===document.activeElement),true);
+   assert(Math.abs(await page.evaluate(()=>window.scrollY)-scrollBefore)<=3,'Closing photo viewer should preserve scroll');
+   await firstPhoto.click();await viewer.waitFor({state:'visible'});await viewer.locator('.gallery-lightbox-close').click();await viewer.waitFor({state:'hidden'});
+   await page.waitForFunction(()=>!document.documentElement.classList.contains('gallery-lightbox-open'));
+   assert.equal(await cards.nth(0).evaluate(el=>el.open),true);
    await cards.nth(11).locator('summary').click();await albumAligned(11);
    await cards.nth(3).locator('summary').click();await albumAligned(3);
    // Simulate a smooth scroll that never moves (browser cancellation).
