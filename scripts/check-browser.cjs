@@ -299,6 +299,18 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    });
    await albumAligned(10);
    await page.evaluate(()=>window.__restoreGalleryScroll());
+   // A later layout/focus change must not strand the viewport at the footer
+   // after it has already reached the chosen heading once.
+   await cards.nth(4).locator('summary').click();
+   await page.evaluate(()=>new Promise(resolve=>setTimeout(()=>{
+    const grid=document.querySelector('.album-grid');
+    grid.querySelector('.album-card').style.marginTop='180px';
+    window.scrollTo({top:document.scrollingElement.scrollHeight,behavior:'instant'});
+    resolve();
+   },850)));
+   await albumAligned(4);
+   await page.evaluate(()=>{document.querySelector('.album-card').style.removeProperty('margin-top')});
+   await cards.nth(10).locator('summary').click();await albumAligned(10);
    await cards.nth(10).locator('summary').click();
    await page.waitForFunction(()=>!document.querySelector('.album-card[open]')&&document.querySelector('.gallery-scroll-room').getBoundingClientRect().height===0);
    await page.locator('#gallery-search').fill('ENGE2026');
