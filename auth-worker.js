@@ -1,7 +1,9 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v20-public-csp';
+const BUILD = 'anml-auth-v21-origin-isolation';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
+const PREVIEW = 'https://anml21-preview.mseanml21.workers.dev';
+const isolated = env => env.PREVIEW_ISOLATION==='1';
 const REPO = 'ANML21/anml21.github.io';
 const API = 'https://api.github.com/repos/' + REPO;
 const RAW = 'https://raw.githubusercontent.com/' + REPO + '/main/';
@@ -520,14 +522,79 @@ async function publicSite(request,url){
  return new Response(request.method==='HEAD'||[204,205,304].includes(r.status)?null:r.body,{status:r.status,headers:h});
 }
 
+/* BEGIN ADMIN EDIT BRIDGE */
+const EDIT_BRIDGE_SCRIPT = `(()=>{
+ const origin='https://anml21-preview.mseanml21.workers.dev',peer=window.opener;
+ const nonce=new URLSearchParams(location.search).get('nonce')||'',status=document.getElementById('status'),open=document.getElementById('open');
+ if(!peer||!/^[a-f0-9-]{36}$/.test(nonce)){status.textContent='공개 편집 화면에서 다시 열어 주세요.';return}
+ let target='',started=false,channel=null;
+ const reply=(state)=>{try{peer.postMessage({type:'ANML_EDIT_BRIDGE_RESULT',nonce,state},origin)}catch{}};
+ function enter(loggedIn){
+  try{sessionStorage.setItem('anml21-bridge-edit',target)}catch{}
+  location.replace(loggedIn?'/admin.html?edit='+encodeURIComponent(target):'/login');
+ }
+ async function route(){
+  let loggedIn=false;
+  try{const r=await fetch('/session',{cache:'no-store',credentials:'same-origin',redirect:'error'});loggedIn=r.ok}catch{}
+  if(!loggedIn){reply('login');enter(false);return}
+  open.hidden=false;open.onclick=()=>{reply('opening');enter(true)};
+  if(typeof BroadcastChannel!=='function'){reply('opening');enter(true);return}
+  try{
+   channel=new BroadcastChannel('anml21-admin-navigation-v1');
+   const tabs=new Map();let selected='',finished=false;
+   const finish=ok=>{if(finished)return;finished=true;channel.close();status.textContent=ok?'기존 관리자 탭에 편집 위치를 전달했습니다.':'기존 관리자 탭의 작업 상태를 확인해 주세요.';reply(ok?'reused':'busy');if(ok)window.close()};
+   channel.onmessage=e=>{const d=e.data;if(!d||d.request!==nonce)return;
+    if(d.type==='present'&&typeof d.id==='string'&&!selected)tabs.set(d.id,{id:d.id,active:!!d.active});
+    if(d.type==='result'&&selected)finish(d.ok===true);
+   };
+   channel.postMessage({type:'discover',request:nonce});
+   setTimeout(()=>{if(finished)return;const list=[...tabs.values()].sort((a,b)=>Number(b.active)-Number(a.active));if(!list.length){finished=true;channel.close();reply('opening');enter(true);return}
+    selected=list[0].id;channel.postMessage({type:'edit',id:selected,request:nonce,target});setTimeout(()=>finish(false),2200);
+   },500);
+  }catch{reply('opening');enter(true)}
+ }
+ window.addEventListener('message',e=>{
+  if(started||e.origin!==origin||e.source!==peer||e.data?.type!=='ANML_EDIT_BRIDGE_REQUEST'||e.data.nonce!==nonce)return;
+  const value=e.data.target;if(typeof value!=='string'||value.length>199||!/^[A-Za-z0-9:_-]+$/.test(value))return;
+  started=true;target=value;status.textContent='관리자 탭 연결 중…';route();
+ });
+ peer.postMessage({type:'ANML_EDIT_BRIDGE_READY',nonce},origin);
+ setTimeout(()=>{if(!started)status.textContent='연결 시간이 초과되었습니다. 공개 화면에서 다시 시도하세요.'},10000);
+})()`;
+async function editBridge(){
+ const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(EDIT_BRIDGE_SCRIPT)));
+ const policy="default-src 'none'; script-src 'sha256-"+btoa(String.fromCharCode(...digest))+"'; script-src-attr 'none'; connect-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
+ return response('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>관리자 연결</title><style>body{font:16px system-ui;max-width:36rem;margin:3rem auto;padding:1rem;color:#102946}button{padding:.7rem}</style><h1>관리자 연결</h1><p id="status" role="status">공개 편집 화면 연결 중…</p><button id="open" hidden>새 관리자 탭으로 계속</button><script>'+EDIT_BRIDGE_SCRIPT+'</script></html>',200,'text/html; charset=utf-8',{'Content-Security-Policy':policy});
+}
+/* END ADMIN EDIT BRIDGE */
+
 export default {async fetch(request,env){
  const url=new URL(request.url), path=url.pathname, method=request.method;
+ if(url.origin===PREVIEW){
+  if(path==='/version'&&method==='GET')return json({version:BUILD,mode:'preview'});
+  if(/^\/(?:admin(?:[\/.-]|$)|api(?:\/|$)|session(?:\/|$)|login(?:\/|$)|callback(?:\/|$)|logout(?:\/|$)|signed-out(?:\/|$)|edit-bridge(?:\/|$))/i.test(path))return response('Not found',404);
+  try{return await publicSite(request,url)}catch{return response('Public website temporarily unavailable',502)}
+ }
  if(url.origin!==HOST)return response('Unknown host',404);
- if(method==='GET'&&path==='/version')return json({version:BUILD});
+ if(method==='GET'&&path==='/version')return json({version:BUILD,...(isolated(env)?{previewOrigin:PREVIEW}:{})});
+ if(isolated(env)&&method==='GET'&&path==='/edit-bridge')return editBridge();
  // Public requests must not depend on OAuth configuration or trigger GitHub identity calls.
- const reserved=['/login','/callback','/logout','/signed-out','/admin','/admin.html','/session','/version','/api','/admin-assets'];
+ const reserved=['/login','/callback','/logout','/signed-out','/admin','/admin.html','/session','/version','/api','/admin-assets','/admin-navigation-source','/edit-bridge'];
  const isAuth=reserved.includes(path)||path.startsWith('/api/')||path.startsWith('/admin-assets/');
- if(!isAuth){try{return await publicSite(request,url)}catch{return response('Public website temporarily unavailable',502)}}
+ if(!isAuth){
+  if(isolated(env)){
+   if(['GET','HEAD'].includes(method)&&['/','/index.html','/section.html'].includes(path))return redirect(PREVIEW+path+url.search);
+   // Keep image display on the admin origin, never executable public resources.
+   if(!/\.(?:jpe?g|png|webp|gif|svg|ico|avif)$/i.test(path))return response('Not found',404);
+   try{const asset=await publicSite(request,url);
+    if(![200,206,304].includes(asset.status))return response('Not found',404);
+    if(asset.status!==304&&!/^image\/(?:jpeg|png|webp|gif|svg\+xml|x-icon|vnd\.microsoft\.icon|avif)(?:;|$)/i.test(asset.headers.get('Content-Type')||''))return response('Invalid image',415);
+    const headers=new Headers(asset.headers);headers.set('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; sandbox");
+    return new Response(asset.body,{status:asset.status,headers});
+   }catch{return response('Public image unavailable',502)}
+  }
+  try{return await publicSite(request,url)}catch{return response('Public website temporarily unavailable',502)}
+ }
  if(!env.GITHUB_CLIENT_ID||!env.GITHUB_CLIENT_SECRET||!env.SESSION_SECRET||env.SESSION_SECRET.length<32)return errorPage('인증 서버 설정이 완료되지 않았습니다.',503);
  let stage='request';
  try{
@@ -587,6 +654,12 @@ export default {async fetch(request,env){
     let policy;try{policy=await adminScriptPolicy(html)}catch{return errorPage('관리자 화면 보안 검사에 실패했습니다. 최신 코드와 Worker 버전을 확인하세요.',502)}
     // The strict HTTP header and existing meta policy are enforced together.
     return response(html,200,'text/html; charset=utf-8',{'Content-Security-Policy':policy,'X-Robots-Tag':'noindex, nofollow'});
+  }
+  if(method==='GET'&&path==='/admin-navigation-source'&&isolated(env)){
+   if(!session||!await identity(session.token,env))return response('Unauthorized',401);
+   const raw=await fetch(SITE+'/index.html',{redirect:'manual'});
+   if(!raw.ok||!/^text\/html(?:;|$)/i.test(raw.headers.get('Content-Type')||''))return response('Public navigation unavailable',502);
+   return response(await raw.text(),200,'text/plain; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; sandbox"});
   }
   if(method==='GET'&&path==='/session'){
    const user=session?await identity(session.token,env):null;
