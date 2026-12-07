@@ -68,7 +68,10 @@ const source=(s,name)=>s.match(new RegExp('src="'+name.replace('.','\\.')+'\\?v=
 for(const name of ['site-content.js','seo.js'])assert(source(home,name)&&source(home,name)===source(section,name),'Public script version mismatch: '+name);
 for(const s of [home,section]){assert(s.includes('class="skip-link"'));assert(s.includes('id="nav-links"'));assert(s.includes('data-language="ko"'));assert(!s.includes('raw.githubusercontent.com/ANML21/anml21.github.io/main/'))}
 assert(shared.includes('ANMLReadPublishedJSON'));assert(shared.includes('focusables()'));assert(section.includes('history.pushState'));
-assert(admin.includes("gh('/data-manifest'"));assert(worker.includes("endpoint==='/data-manifest'"));assert(worker.includes('scan.scanComplete'));assert(worker.includes('managedDeletionPath'));
+assert(admin.includes("gh('/data-manifest'"));
+assert(!/splitCanActivate|activateSplit|latest\.legacy|latest\.canActivate|legacyRecords|gh\('\/git\/(?:blobs|trees|refs)/.test(admin),'Obsolete storage/write paths must not return');
+assert(admin.includes("workerVersion<25"),'Reject unsupported storage protocol');
+assert(admin.includes("trackedDirectWrite('/save'"),'Writes must go through tracked Worker API');assert(worker.includes("endpoint==='/data-manifest'"));assert(worker.includes('scan.scanComplete'));assert(worker.includes('managedDeletionPath'));
 const {webcrypto,createHash}=require('node:crypto');
 const block=worker.match(/\/\* BEGIN ADMIN SCRIPT POLICY \*\/([\s\S]*?)\/\* END ADMIN SCRIPT POLICY \*\//)?.[1];
 assert(block,'Missing admin CSP policy');
