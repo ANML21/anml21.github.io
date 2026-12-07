@@ -1114,9 +1114,9 @@ html.scroll-reveal-enabled .research-topic-detail > [data-scroll-reveal]{transit
 </style>
 <style id="paper-record-scroll-motion">
 @media(prefers-reduced-motion:no-preference){
- .paper-page .paper-list .paper-item.paper-scroll-pending{opacity:0;transform:translateY(14px)}
- .paper-page .paper-list .paper-item.paper-scroll-entered{opacity:1;transform:translateY(0);transition:opacity 550ms cubic-bezier(.22,.61,.36,1),transform 550ms cubic-bezier(.22,.61,.36,1);transition-delay:var(--paper-scroll-delay,0ms)}
- .paper-page .paper-list .paper-item:focus-within{opacity:1;transform:none;transition:none}
+ :is(.paper-page .paper-list .paper-item,.archive-records .archive-entry).paper-scroll-pending{opacity:0;transform:translateY(14px)}
+ :is(.paper-page .paper-list .paper-item,.archive-records .archive-entry).paper-scroll-entered{opacity:1;transform:translateY(0);transition:opacity 550ms cubic-bezier(.22,.61,.36,1),transform 550ms cubic-bezier(.22,.61,.36,1);transition-delay:var(--paper-scroll-delay,0ms)}
+ :is(.paper-page .paper-list .paper-item,.archive-records .archive-entry):focus-within{opacity:1;transform:none;transition:none}
 }
 </style>
 <style id="archive-immediate-visibility">
@@ -2014,14 +2014,14 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
  document.addEventListener('anml-detail-rendered',initialContentEntrance,{once:true});
  if(window.ANMLDetailRendered)initialContentEntrance();
  // Research outputs: animate individual complete records, not their potentially huge year groups.
- // Unlike the generic CSS reveal, records remain readable even before the observer runs.
+ // Use one pending/entered state for every publication type; never hide an already visible record.
  function setupOutputRecordReveal(){
   const key=window.ANMLPageContext?.key;
-  if(!['paper','leader-paper','patent','leader-patent','international-conference','local-conference','book'].includes(key)||typeof Element.prototype.animate!=='function')return;
+  if(!['paper','leader-paper','patent','leader-patent','international-conference','local-conference','book'].includes(key))return;
   const main=document.getElementById('detail-content');
   if(!main)return;
-  if(key==='paper'||key==='leader-paper'){
-   const records=[...main.querySelectorAll('.paper-list .paper-item')];
+  const recordSelector=key==='paper'||key==='leader-paper'?'.paper-list .paper-item':'.archive-records .archive-entry';
+   const records=[...main.querySelectorAll(recordSelector)];
    const pending=new Set();
    const available=el=>!el.closest('[hidden],details:not([open]),[aria-hidden="true"]')&&el.getClientRects().length>0;
    let frame=0;
@@ -2039,6 +2039,7 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
     frame=0;
     const edge=window.innerHeight*.96;let index=0;
     for(const el of pending){
+     if(!el.isConnected||!main.contains(el)){show(el,false);continue}
      if(!available(el))continue;
      const r=el.getBoundingClientRect();
      if(r.bottom<=0)show(el,false);
@@ -2047,14 +2048,21 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
    }
    function schedule(){if(!frame)frame=requestAnimationFrame(check)}
    const seen=new WeakSet();
-   function observePaperRecord(el){
+   function observeRecord(el){
     if(seen.has(el))return;seen.add(el);
     const r=el.getBoundingClientRect();
-    if(immediate.has(el)||(available(el)&&r.top<window.innerHeight))return;
+    if(reduce?.matches||immediate.has(el)||(available(el)&&r.top<window.innerHeight))return;
     pending.add(el);el.classList.add('paper-scroll-pending');observer.observe(el);
    }
-   for(const el of records)observePaperRecord(el);
-   new MutationObserver(changes=>{for(const change of changes)for(const node of change.addedNodes){if(node instanceof Element&&node.matches('.paper-item'))observePaperRecord(node)}schedule()}).observe(main,{childList:true,subtree:true});
+   for(const el of records)observeRecord(el);
+   new MutationObserver(changes=>{
+    for(const change of changes)for(const node of change.addedNodes){
+     if(!(node instanceof Element))continue;
+     if(node.matches(recordSelector))observeRecord(node);
+     node.querySelectorAll(recordSelector).forEach(observeRecord);
+    }
+    schedule();
+   }).observe(main,{childList:true,subtree:true});
    // Scroll and disclosure events also check geometry, including late-loading cover images.
    window.addEventListener('scroll',schedule,{passive:true});
    window.addEventListener('resize',schedule,{passive:true});
@@ -2062,35 +2070,9 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
    main.addEventListener('load',schedule,true);
    main.addEventListener('input',schedule);
    main.addEventListener('change',schedule);
-   main.addEventListener('focusin',e=>{const el=e.target.closest('.paper-item');if(el)show(el,false)});
+   main.addEventListener('focusin',e=>{const el=e.target.closest(recordSelector);if(el)show(el,false)});
    reduce?.addEventListener?.('change',()=>{if(reduce.matches)for(const el of pending)show(el,false)});
    schedule();
-   return;
-  }
-  const records=[...main.querySelectorAll('.paper-list .paper-item,.archive-records .archive-entry')];
-  const seen=new WeakSet(),active=new Map();
-  const visible=el=>!el.closest('[hidden],details:not([open]),[aria-hidden="true"]')&&el.getClientRects().length;
-  const recordObserver=new IntersectionObserver(entries=>{
-   let index=0;
-   entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top).forEach(({target})=>{
-    if(!visible(target)||seen.has(target))return;
-    seen.add(target);recordObserver.unobserve(target);
-    if(reduce?.matches||target.contains(document.activeElement))return;
-    const animation=target.animate([{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:550,delay:Math.min(index++*80,240),easing:'cubic-bezier(.22,.61,.36,1)',fill:'backwards'});
-    active.set(target,animation);
-    animation.onfinish=animation.oncancel=()=>{if(active.get(target)===animation)active.delete(target)};
-   });
-  },{threshold:0});
-  function observeArchiveRecord(el){
-   const r=el.getBoundingClientRect();
-   // Initial viewport entrance already handles these; direct links and restored positions stay instant.
-   if(immediate.has(el)||(visible(el)&&r.bottom>0&&r.top<window.innerHeight)){seen.add(el);return}
-   recordObserver.observe(el);
-  }
-  for(const el of records)observeArchiveRecord(el);
-  new MutationObserver(changes=>{for(const change of changes)for(const node of change.addedNodes){if(!(node instanceof Element))continue;if(node.matches('.archive-entry'))observeArchiveRecord(node);else for(const el of node.querySelectorAll('.archive-entry'))observeArchiveRecord(el)}}).observe(main,{childList:true,subtree:true});
-  main.addEventListener('focusin',e=>{const el=e.target.closest('.paper-item,.archive-entry');if(el){seen.add(el);recordObserver.unobserve(el);active.get(el)?.cancel()}});
-  reduce?.addEventListener?.('change',()=>{if(reduce.matches)for(const animation of active.values())animation.cancel()});
  }
  document.addEventListener('anml-detail-rendered',setupOutputRecordReveal,{once:true});
  if(window.ANMLDetailRendered)setupOutputRecordReveal();
