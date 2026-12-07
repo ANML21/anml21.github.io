@@ -1095,6 +1095,36 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await selectPage.locator('.anml-visual-toolbar button').filter({hasText:/^(선택 영역 편집|이 페이지 편집)$/}).click();
   await selectPage.waitForFunction(()=>/기존 관리자 탭에 편집 위치를 전달했습니다\.|관리자 탭의 편집 위치를 열었습니다\./.test(document.querySelector('.anml-visual-mode')?.textContent||''));
   assert.equal(await splitTitle.inputValue(),'Isolated preview draft fixture');assert.equal(saveCalls,splitWrites);
+  await selectPage.close();await splitAdmin.close();
+  // Record selection must be available on all list pages, not just papers/PI.
+  const recordAdmin=await context.newPage();recordAdmin.on('dialog',d=>d.accept());await recordAdmin.goto(adminOrigin+'/admin.html');await recordAdmin.locator('#workspace').waitFor();
+  const [recordPage]=await Promise.all([context.waitForEvent('page'),recordAdmin.locator('#adminPublicLink').click()]);
+  for(const [query,selector,prefix,editor] of [
+   ['view=patent','.archive-entry','archive:patent:','#archiveEditor'],
+   ['view=international-conference','.archive-entry','archive:international:','#archiveEditor'],
+   ['view=local-conference','.archive-entry','archive:local:','#archiveEditor'],
+   ['view=book','.archive-entry','archive:book:','#archiveEditor'],
+   ['view=news&category=lab','.news-record','news:','#extraEditor'],
+   ['view=gallery','.album-card','gallery:','#boardEditor'],
+   ['view=student','.member-card','members:student:person:','#extraEditor'],
+   ['view=postdoc','.member-card','members:postdoc:person:','#extraEditor'],
+   ['view=alumni','.alumni-table tbody tr','alumni:person:','#extraEditor'],
+   ['view=seminar','.weekly-next[data-visual-target],.weekly-schedule tbody tr','seminars:','#weeklyRows']
+  ]){
+   await recordPage.goto(previewOrigin+'/section.html?'+query+'&anml-admin-entry=1');
+   await recordPage.locator('.anml-visual-toolbar').waitFor({state:'visible'});
+   await recordPage.waitForFunction(()=>window.ANMLDetailRendered===true);
+   const item=recordPage.locator(selector).filter({visible:true}).first();
+   if(!await item.count())continue; // An empty category has no individual record to edit.
+   const key=await item.getAttribute('data-visual-target');assert(key?.startsWith(prefix),query+' missing edit target');
+   await recordPage.getByRole('button',{name:'영역 선택',exact:true}).click();
+   await item.click();
+   assert.equal(await recordPage.locator('.anml-visual-selected').getAttribute('data-visual-target'),key);
+   await recordPage.getByRole('button',{name:'선택 영역 편집',exact:true}).click();
+   await recordPage.waitForFunction(()=>/기존 관리자 탭에 편집 위치를 전달했습니다\.|관리자 탭의 편집 위치를 열었습니다\./.test(document.querySelector('.anml-visual-mode')?.textContent||''));
+   await recordAdmin.locator(editor).waitFor({state:'visible'});
+   assert.equal(saveCalls,splitWrites);
+  }
   await context.close();
   console.log('Isolated origin: Worker route denial, draft preview, mobile layout and existing-tab bridge passed.');
   console.log('Chromium: keyboard focus, home and PI failure isolation, mobile lectures/research history, admin CSP, 22-image draft tab isolation, mock 409/401 and overview restore passed.');

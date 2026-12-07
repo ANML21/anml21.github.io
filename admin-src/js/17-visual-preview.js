@@ -230,11 +230,49 @@ function handleVisualAdminEntry(){
  if(target&&target.length<200){try{navigateVisualAdmin(target)}catch(e){notify('편집 위치를 열지 못했습니다. '+e.message,'error')}params.delete('edit');history.replaceState(history.state,'',location.pathname+(params.toString()?'?'+params.toString():'')+location.hash)}
  if(window.opener&&!window.opener.closed)try{window.opener.postMessage({type:'ANML_ADMIN_READY'},visualSite)}catch{}
 }
+function visualMemberToken(r){let h=2166136261;for(const c of JSON.stringify([String(r.en||'').trim(),String(r.ko||'').trim()])){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')}
+function navigateVisualRecord(m,parts){
+ const [,,third,fourth]=parts;
+ let destination=null;
+ if(m==='archive'&&third&&Object.hasOwn(archiveNames,parts[1])){
+  const kind=parts[1],id=third;
+  if(!records?.[kind]?.some(r=>r.id===id))return false;
+  if(archiveKind!==kind){if(!parkCurrentAdminDraft())return false;archiveKind=kind;loadArchive(false)}
+  if(archiveId!==id&&beginRecordSelection(recordKey('archive',id,kind)))chooseArchive(id);
+  if(archiveId!==id)return false;
+  destination=$('archiveEditor');
+ }else if(m==='gallery'&&parts[1]){
+  const id=parts[1];if(!records?.gallery?.some(r=>r.id===id))return false;
+  if(boardSelected!==id)boardChoose(id);
+  if(boardSelected!==id)return false;
+  destination=$('boardEditor');
+ }else if(m==='news'&&parts[1]||m==='members'&&third==='person'&&fourth||m==='alumni'&&parts[1]==='person'&&third){
+  const category=m==='news'?'':m==='alumni'?'alumni':parts[1];
+  if(m==='members'&&!['research-professor','postdoc','student','researcher'].includes(category))return false;
+  const rows=m==='news'?records?.news||[]:memberGroup(category);
+  const token=m==='news'?parts[1]:m==='alumni'?third:fourth;
+  const matches=rows.map((r,index)=>({r,index})).filter(({r})=>m==='news'?(r.id||r.legacyId)===token:visualMemberToken(r)===token);
+  if(matches.length!==1)return false;
+  const index=matches[0].index;
+  if(extraSelected?.index!==index||extraSelected?.category!==category)extraChoose({index,category});
+  if(extraSelected?.index!==index||extraSelected?.category!==category)return false;
+  destination=$('extraEditor');
+ }else if(m==='seminars'&&parts[1]){
+  const date=parts[1];if(!weeklyDraft.some(r=>r.date===date))return false;
+  destination=Array.from($('weeklyRows').children).find(r=>r.dataset.previewEditTarget==='seminars:'+date);
+  if(!destination){if($('weeklyRows').querySelector('[aria-invalid="true"]'))return false;$('weeklyTerm').value=termOf(date);renderWeekly();destination=Array.from($('weeklyRows').children).find(r=>r.dataset.previewEditTarget==='seminars:'+date)}
+  if(!destination)return false;
+ }else return null;
+ if(!destination||destination.hidden)return false;
+ openVisualAdminNode(destination);return true;
+}
 function navigateVisualAdmin(key){
  const m=String(key).split(':')[0],targetKey=m==='research'?key.replace(/:overview-list-body$/,':overview-list'):key.replace(/:list$/,'');
  if(!['home','introduction','research','facilities','professor','paper','archive','members','alumni','news','gallery','seminars','lectures','labels'].includes(m))return false;
  if(busy||batchRunning||$('adminBatchDialog').open){notify('현재 작업이 진행 중입니다. 완료 후 다시 선택하세요.','error');return false}
  if(m!==module){setModule(m);if(module!==m)return false}
+ const recordResult=navigateVisualRecord(m,String(key).split(':'));
+ if(recordResult!==null){if(!recordResult)notify('선택한 항목을 찾거나 열 수 없습니다. 최신 데이터와 미저장 작업을 확인하세요.','error');return recordResult}
  if(m==='paper'&&/^\d+$/.test(key.split(':')[1]||'')){const num=Number(key.split(':')[1]);if(selected!==num)choose(num);if(selected!==num)return false;try{window.focus()}catch{}return true}
  if(changed()){
   const same=Array.from($('workspace').querySelectorAll('[data-visual-target]')).find(n=>n.dataset.visualTarget===targetKey&&!n.closest('[hidden]'));

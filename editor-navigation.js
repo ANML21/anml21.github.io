@@ -91,6 +91,8 @@
    mark(q('.professor-profile'),'professor:profile');mark(q('.professor-summary-grid'),'professor:summary');all('.professor-summary-group').forEach((n,i)=>mark(n,'professor:summary:'+i));['education','career','awards','interests','stats','personal'].forEach((key,i)=>mark(q('#professor-section-'+(i+1)),'professor:'+key));
   }else if(view==='facilities'){all('.facility-section').forEach((n,i)=>mark(n,'facilities:category:'+i))}
   else if(view==='paper'||view==='leader-paper'){all('.paper-item[id^="paper-"]').forEach(n=>mark(n,'paper:'+n.id.slice(6)))}
+  if(view!=='home'&&!all('#detail-content [data-visual-target]').length)mark(q('#detail-title'),pageTarget());
+  else if(q('#detail-title')?.dataset.visualTarget===pageTarget())delete q('#detail-title').dataset.visualTarget;
  }
  function pageTarget(){
   if(view==='home')return 'home';
@@ -116,13 +118,13 @@
  if(standalone){launch=document.createElement('button');launch.type='button';launch.className='anml-visual-edit-float';launch.style.cssText='bottom:20px;left:18px;z-index:2147483000';launch.textContent='관리자 편집 시작';launch.hidden=requestedEntry;document.body.append(launch);launch.addEventListener('click',async()=>{if(!await verify()){beginLogin();return}activateStandalone()});}
  const float=document.createElement('button');float.type='button';float.className='anml-visual-edit-float';float.hidden=true;float.textContent='이 영역 편집';document.body.append(float);
  let picking=false;
- const find=key=>all('[data-visual-target]').find(n=>n.dataset.visualTarget===key);
+ const find=key=>{const matches=all('[data-visual-target]').filter(n=>n.dataset.visualTarget===key);return matches.find(visible)||matches[0]};
  function visible(n){return !!n&&n.getBoundingClientRect().height>0&&!n.closest('[hidden]')}
  function reveal(n){
   for(let p=n;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;
   const detail=n.querySelector(':scope > details');if(detail)detail.open=true;
  }
- function name(n){const h=n?.querySelector('h1,h2,h3,h4');return (h?.textContent||n?.dataset.visualTarget||'현재 페이지').trim().slice(0,80)}
+ function name(n){const h=n?.matches('h1,h2,h3,h4')?n:n?.querySelector('h1,h2,h3,h4,th,td');return (h?.textContent||n?.dataset.visualTarget||'현재 페이지').trim().slice(0,80)}
  function placeFloat(){const n=find(current);if(!visible(n)||!enabled){float.hidden=true;return}const r=n.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-100){float.hidden=true;return}float.hidden=false;float.style.top=Math.max(65,Math.min(innerHeight-165,r.top+5))+'px';float.style.right=Math.max(8,innerWidth-r.right+5)+'px'}
  function choose(key,scroll=false){
   current=key||pageTarget();all('.anml-visual-selected').forEach(n=>n.classList.remove('anml-visual-selected'));
@@ -142,7 +144,7 @@
  }
  function refresh(){
   frame=0;if(!enabled)return;markPage();
-  if(!focused){const wanted=params.get('anml-focus')||pageTarget();const n=find(wanted);if(n){focused=choose(wanted,true)}else if(!current)choose(wanted)}
+  if(!focused){const wanted=params.get('anml-focus')||pageTarget();const n=find(wanted);if(n){focused=choose(wanted,params.has('anml-focus'))}else if(!current)choose(wanted)}
   else if(current&&!find(current))choose(pageTarget());
   applyPreview();placeFloat();
  }
