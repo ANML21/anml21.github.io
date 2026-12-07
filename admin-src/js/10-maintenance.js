@@ -20,9 +20,9 @@ function renderMaintenance(){
   maintenanceButton(conversion,'기존 이미지 전체 WebP 변환',convertLegacyImages,'primary')
  }
  const unused=maintenanceSection($('systemUnused'),'미사용 이미지 후보');
- unused.append(el('p','hint',workerVersion>=15?'관리자 생성 이미지 중 전체 참조 검사에서 연결이 확인되지 않은 후보입니다. 원본·외부 직접 링크·수동 생성 이미지는 보호하거나 별도 확인해야 합니다. Git 이력은 유지됩니다.':'안전한 삭제를 위해 Worker v15 배포가 필요합니다.'));
- if(workerVersion>=15)unused.append(el('p','hint','검사 파일 '+(r.scannedFiles??0)+'개 · 보호 이미지 '+(r.protectedCount??0)+'개'));
- if(workerVersion<15||!r.scanComplete){unused.append(el('p','hint','참조 검사가 완료된 v15 이상에서만 삭제할 수 있습니다.'));return}
+ unused.append(el('p','hint','관리자 생성 이미지 중 전체 참조 검사에서 연결이 확인되지 않은 후보입니다. 원본·외부 직접 링크·수동 생성 이미지는 보호하거나 별도 확인해야 합니다. Git 이력은 유지됩니다.'));
+ unused.append(el('p','hint','검사 파일 '+(r.scannedFiles??0)+'개 · 보호 이미지 '+(r.protectedCount??0)+'개'));
+ if(!r.scanComplete){unused.append(el('p','hint','참조 검사가 완료된 후에만 삭제할 수 있습니다.'));return}
  if(!r.unused.length){unused.append(el('p','hint','삭제 후보가 없습니다.'));return}
  unused.append(el('p','','후보 '+r.unused.length+'개 · '+storageSize(r.unused.reduce((n,x)=>n+x.size,0))));
  const list=el('div','maintenance-image-grid'),selected=new Set(),actions=el('div','maintenance-action');
@@ -37,7 +37,6 @@ function renderMaintenance(){
  maintenanceButton(actions,'전체 선택',()=>{selected.clear();const checks=[...list.querySelectorAll('input')];checks.forEach((c,i)=>{c.checked=true;selected.add(r.unused[i].path)});sync()});maintenanceButton(actions,'전체 선택 해제',()=>{selected.clear();list.querySelectorAll('input').forEach(c=>c.checked=false);sync()});unused.append(actions,list);
 }
 async function runMaintenanceScan(progress){
- if(workerVersion<19)return gh('/maintenance/scan');
  let proof,head,previous=-1;
  for(let step=0;step<1000;step++){
   const r=await gh('/maintenance/scan','POST',proof?{proof}:{});
@@ -51,7 +50,7 @@ async function runMaintenanceScan(progress){
  throw Error('검사 횟수 한도에 도달했습니다. 다시 검사하세요.');
 }
 async function scanMaintenance(){
- if(busy||batchRefresh||module!=='system'||sessionRole!=='owner'||workerVersion<9)return;
+ if(busy||batchRefresh||module!=='system'||sessionRole!=='owner')return;
  if(figureDraft.length&&!discardOK())return;
  figureDraft=[];setBusy(true,false);$('systemStatus').textContent='저장소와 이미지 참조 검사 중…';
  try{maintenanceResult=await runMaintenanceScan((done,total)=>{$('systemStatus').textContent='이미지 참조 검사 중… '+done+' / '+total+'개 파일'});renderMaintenance();$('systemStatus').textContent='검사 완료 · '+new Date().toLocaleString('ko-KR')}catch(e){maintenanceResult=null;renderMaintenance();$('systemStatus').textContent=e.message;notify(e.message,'error')}finally{setBusy(false)}
@@ -70,7 +69,7 @@ function maintenanceEnd(done,total,error,step){clearInterval(maintenanceTimer);m
 $('maintenanceProgressDismiss').addEventListener('click',()=>{$('maintenanceProgress').hidden=true});
 async function convertLegacyImages(){
  const queue=maintenanceResult?.legacy||[];
- if(busy||sessionRole!=='owner'||workerVersion<9||!queue.length)return;
+ if(busy||sessionRole!=='owner'||!queue.length)return;
  if(!confirm('기존 이미지 '+queue.length+'개를 WebP로 변환하고 홈페이지 참조를 갱신할까요? 30장씩 저장하며, 원본은 삭제하지 않습니다. 작업 중 탭을 닫지 마세요.'))return;
  setBusy(true);maintenanceBegin('WebP 이미지 변환 및 저장',queue.length);let expected=maintenanceResult.head,done=0,oldBytes=0,newBytes=0,lastCommit='',error='';
  try{
@@ -95,7 +94,7 @@ async function convertLegacyImages(){
 }
 async function deleteMaintenance(paths){
  if(busy||sessionRole!=='owner'||!maintenanceResult||!paths.length)return;
- if(workerVersion<15||!maintenanceResult.scanComplete){notify('Worker v15 이상에서 참조 검사를 완료한 후 삭제하세요.','error');return}
+ if(!maintenanceResult.scanComplete){notify('참조 검사를 완료한 후 삭제하세요.','error');return}
  if(figureDraft.length){notify('도식 변환을 저장 또는 취소한 후 삭제하세요.','error');return}
  if(!confirm('선택한 미사용 이미지 '+paths.length+'개를 현재 저장소에서 삭제할까요? 외부 직접 링크도 끊길 수 있습니다. Git 이력은 유지됩니다.'))return;
  setBusy(true);maintenanceBegin('미사용 이미지 삭제',paths.length);let commit='',deleted=0,error='';
@@ -104,13 +103,13 @@ async function deleteMaintenance(paths){
   for(let i=0;i<paths.length;i+=100){
    const batch=paths.slice(i,i+100);
    $('systemStatus').textContent='미사용 이미지 삭제 중 '+deleted+' / '+paths.length;maintenanceUpdate(deleted,paths.length,'배치 '+(Math.floor(i/100)+1)+' / '+Math.ceil(paths.length/100)+' · 참조 재검증 및 삭제 중');
-   if(workerVersion>=19&&i>0){
+   if(i>0){
     const rescanned=await runMaintenanceScan((done,total)=>{$('systemStatus').textContent='다음 삭제 배치 검사 중… '+done+' / '+total+'개 파일'});
     if(rescanned.head!==head)throw Error('저장소가 변경되었습니다. 다시 검사하세요.');
     if(!batch.every(path=>rescanned.unused.some(x=>x.path===path)))throw Error('일부 파일이 더 이상 삭제 후보가 아닙니다. 다시 검사하세요.');
     proof=rescanned.proof;
    }
-   const result=await trackedDirectWrite('/maintenance/delete',{head,paths:batch,...(workerVersion>=19?{proof}:{})});
+   const result=await trackedDirectWrite('/maintenance/delete',{head,paths:batch,proof});
    if(!/^[a-f0-9]{40}$/.test(result.sha)||result.deleted!==batch.length)throw Error('삭제 결과를 확인할 수 없습니다. 다시 검사하세요.');
    commit=result.sha;head=commit;deleted+=result.deleted;maintenanceUpdate(deleted,paths.length,'삭제 저장 완료 '+deleted+'개');
   }
@@ -163,7 +162,6 @@ function renderFileHistory(){
 async function loadFileHistory(append=false){
  if(busy||module!=='system'||sessionRole!=='owner')return;
  if(!append)resetFileHistory();
- if(workerVersion<10){$('historyStatus').textContent='데이터 이력에는 인증 서버 v10이 필요합니다.';return}
  setBusy(true,false);$('historyStatus').textContent='GitHub 변경 이력 확인 중…';
  try{
   if(!append){

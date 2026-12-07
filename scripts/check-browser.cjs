@@ -65,7 +65,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(p==='/edit-bridge'&&isolatedMode){const res=await workerHandler.fetch(new Request(u.href),isolatedEnv);return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()})}
    if(p==='/admin-navigation-source'&&isolatedMode)return route.fulfill({contentType:'text/plain',body:read('index.html')});
    if(p==='/session')return json({id:42,login:'fixture',role:'owner'});
-   if(p==='/version')return json(isolatedMode?{version:'anml-auth-v21-origin-isolation',previewOrigin}:{version:'anml-auth-v20-public-csp'});
+   if(p==='/version')return json(isolatedMode?{version:'anml-auth-v26-retire-legacy',previewOrigin}:{version:'anml-auth-v25-public-rendering'});
    if(p==='/api/data-manifest')return json(manifest);
    if(p.startsWith('/api/contents/')){
     if(p==='/api/contents/data/professor.json'&&u.searchParams.get('ref')===old)return json(historyFixture);

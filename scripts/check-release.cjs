@@ -58,8 +58,17 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  assert.equal((await get(admin+'/editor-navigation.js')).status,404);
  assert.equal((await get(preview+'/version',{...env,CODE_RELEASE_SHA:'main'})).status,503);
  assert.equal((await get(preview+'/',{...env,CODE_RELEASE_SHA:'main'})).status,503);
- r=await get(admin+'/admin.html',{...env,CODE_RELEASE_SHA:''},true);assert.equal(r.status,502); // External admin code requires explicit approval.
- assert(calls.some(x=>x.endsWith('/git/ref/heads/main')));
+ const missing={...env,CODE_RELEASE_SHA:''};
+ for(const origin of [admin,preview])assert.equal((await get(origin+'/version',missing)).status,503);
+ for(const path of ['/','/section.html?view=professor','/public-home-render.js'])assert.equal((await get(preview+path,missing)).status,503);
+ assert.equal((await get(admin+'/admin.html',missing,true)).status,503);
+ assert.equal((await get(admin+'/admin-navigation-source',missing,true)).status,503);
+ assert(!calls.some(x=>x.endsWith('/git/ref/heads/main')),'Missing release must never fall back to main');
+ const noIsolationFlag={...env,PREVIEW_ISOLATION:''};
+ assert.equal((await get(admin+'/site-content.js',noIsolationFlag)).status,404);
+ const redirected=await get(admin+'/section.html?view=professor',noIsolationFlag);
+ assert.equal(redirected.status,303);assert.equal(redirected.headers.get('Location'),preview+'/section.html?view=professor');
+ assert.equal((await (await get(admin+'/version',noIsolationFlag)).json()).previewOrigin,preview);
  moduleFixture=true;
  r=await get(admin+'/admin.html',env,true);assert.equal(r.status,200);
  const modulePrefix='/admin-code/'+approved+'/';
@@ -69,7 +78,7 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  r=await get(admin+modulePrefix+'ui.css');assert.equal(r.status,200);assert.match(r.headers.get('Content-Type'),/^text\/css/);
  for(const path of ['/admin-code/'+main+'/core/main.mjs',modulePrefix+'core/main.mjs?ref=main',modulePrefix+'data.json',modulePrefix+'%2fmain.js'])assert.equal((await get(admin+path)).status,404);
  assert.equal((await get(preview+modulePrefix+'core/main.mjs')).status,404);
- assert.equal((await get(admin+modulePrefix+'core/main.mjs',{...env,CODE_RELEASE_SHA:''})).status,404);
- assert.equal((await get(admin+'/admin.html',{...env,CODE_RELEASE_SHA:''},true)).status,502);
+ assert.equal((await get(admin+modulePrefix+'core/main.mjs',{...env,CODE_RELEASE_SHA:''})).status,503);
+ assert.equal((await get(admin+'/admin.html',{...env,CODE_RELEASE_SHA:''},true)).status,503);
  console.log('Release: pinned admin/preview code, live data/images, MIME restrictions, isolation, invalid configuration and explicit rollback passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});

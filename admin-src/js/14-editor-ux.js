@@ -4,7 +4,7 @@ const adminPublicViews={paper:'paper',news:'news',members:'student',alumni:'alum
 function renderAdminDashboard(){
  const root=$('adminTaskGrid');root.replaceChildren();
  const tasks=[['paper','새 논문 등록','DOI로 논문 정보 입력','add'],['seminars','세미나 일정 관리','발표자 지정 및 휴회 설정'],['gallery','새 앨범 등록','사진 업로드 및 대표 이미지 선택','boardAdd'],['news','새 소식 등록','주요 뉴스 및 연구실 소식','extraAdd'],['members','구성원 관리','신규 등록 및 졸업 처리'],['archive','특허·학회·저서 관리','연구 실적 등록 및 수정']];
- if(sessionRole==='owner'&&workerVersion>=9)tasks.push(['system','변경 이력 및 복원','이전 데이터 확인 및 복원']);
+ if(sessionRole==='owner')tasks.push(['system','변경 이력 및 복원','이전 데이터 확인 및 복원']);
  for(const [key,title,desc,action] of tasks){const b=el('button','admin-task');b.type='button';b.append(el('strong','',title),el('small','',desc));b.addEventListener('click',()=>{if(busy)return;setModule(key);if(module===key&&action)$(action).click()});root.append(b)}
  $('stats').textContent='관리할 작업을 선택하세요.';
 }
@@ -38,7 +38,7 @@ function updateAdminContext(){
  link.hidden=module==='system'||module==='dashboard';link.href=actualPublicRoute();
 
  help.hidden=!adminHelpText[module];help.textContent=adminHelpText[module]||'';
- $('storageStatus').hidden=module!=='system'&&!splitCanActivate;
+ $('storageStatus').hidden=module!=='system';
  $('adminSaveMessage').textContent='';
 }
 let adminUXFrame=0;
@@ -109,7 +109,7 @@ function refreshAdminUX(){
  scheduleAdminDraft();
  $('adminSaveState').textContent=batchRefresh?.uncertain?'저장 결과 확인 중':busy||batchRunning?'작업 진행 중…':menus.size+'개 메뉴 · '+count+'개 항목 · 저장되지 않은 변경사항';
  $('adminSaveContext').textContent=moduleNames[module]+(adminDraftStatus?' · '+adminDraftStatus:'');
- $('adminSaveNow').disabled=busy||batchRunning||!!batchRefresh||(!dirty&&!parkedAdminDrafts.size)||adminRecoveryAuthBlocked;$('adminSaveCancel').disabled=busy||batchRunning||!!batchRefresh||!dirty;$('adminReviewNow').disabled=busy||batchRunning||!!batchRefresh||!dirty;$('adminRenderPreview').disabled=$('adminRenderPreviewMobile').disabled=busy||batchRunning||!!batchRefresh||(!dirty&&!parkedAdminDrafts.size)||['dashboard','system'].includes(module)||workerVersion<13||adminRecoveryAuthBlocked;
+ $('adminSaveNow').disabled=busy||batchRunning||!!batchRefresh||(!dirty&&!parkedAdminDrafts.size)||adminRecoveryAuthBlocked;$('adminSaveCancel').disabled=busy||batchRunning||!!batchRefresh||!dirty;$('adminReviewNow').disabled=busy||batchRunning||!!batchRefresh||!dirty;$('adminRenderPreview').disabled=$('adminRenderPreviewMobile').disabled=busy||batchRunning||!!batchRefresh||(!dirty&&!parkedAdminDrafts.size)||['dashboard','system'].includes(module)||adminRecoveryAuthBlocked;
 }
 function markAdminField(node,message){
  if(!node)return false;

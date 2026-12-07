@@ -363,7 +363,6 @@ async function saveBatch(){
   await backup;
   if(!lastDraftJSON||JSON.parse(lastDraftJSON).transaction!==transaction)throw Error('저장 요청 전 작성 내용을 임시 보관하지 못했습니다. 작성 백업을 내려받은 뒤 다시 시도하세요.');
   const latest=await readLatest();
-  if(latest.legacy||latest.canActivate)throw Error('분리 데이터 모드에서만 일괄 저장할 수 있습니다.');
   for(const d of plan.drafts.filter(x=>plan.selected.includes(draftKey(x))))if(!adminScopeMatches(d.base,latest.sha,adminScope(d.module,d.content?.kind)))throw Error('같은 데이터 또는 관련 데이터가 다른 관리자에 의해 변경되었습니다. 초안은 유지됩니다.');
   const next=mergeAdminDraftValue(plan.original,latest.data,plan.data);
   authorizeReferenceChanges(latest.data,next);

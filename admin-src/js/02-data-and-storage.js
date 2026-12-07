@@ -137,7 +137,6 @@ function validateANMLData(path,content){
 /* END GENERATED ANML DATA CONTRACT */
 function validateData(d){if(d.professor)validatePISummary(d.professor);if(d.professor?.sitePages!==undefined)validateSitePages(d.professor.sitePages);if(d.professor?.lectures!==undefined)validateLectures(d.professor.lectures);if(!Array.isArray(d.gallery)||!Array.isArray(d.seminars))throw Error('갤러리·세미나 데이터 구조를 확인해 주세요.');if(!['patent','international','local','book'].every(k=>Array.isArray(d[k]))||!Array.isArray(d.publications)||!Array.isArray(d.news)||!d.professor||!d.professor.cv||!['education','career','awards'].every(k=>Array.isArray(d.professor.cv[k]))||!d.members||!['research-professor','postdoc','student','researcher','alumni'].every(k=>Array.isArray(d.members[k]))||d.publications.some(p=>!Number.isInteger(p.num))||new Set(d.publications.map(p=>p.num)).size!==d.publications.length)throw Error('논문 데이터 구조를 확인해 주세요.');if([...d.publications,...d.patent].some(p=>p.leaderProject!==undefined&&typeof p.leaderProject!=='boolean'))throw Error('리더과제성과 분류값을 확인하세요.');return d}
 function encodeData(v){return Array.isArray(v)?'[\n'+v.map(r=>JSON.stringify(r)).join(',\n')+'\n]\n':JSON.stringify(v,null,2)+'\n'}
-function serialize(s,d){const json='{\n'+Object.entries(d).map(([k,v])=>JSON.stringify(k)+':'+(Array.isArray(v)?'[\n'+v.map(r=>JSON.stringify(r)).join(',\n')+'\n]':JSON.stringify(v))).join(',\n')+'\n}';const out=s.replace(pattern,()=> 'const legacyRecords='+json+';');if(new TextEncoder().encode(out).length>=990000)throw Error('호환 데이터 파일 한도에 도달했습니다. Worker v6를 배포하고 데이터 분리 전환을 완료하세요.');return out}
 /* Cache immutable JSON source by Git blob SHA only; never cache a mutable draft. */
 const adminReadCache=new Map();
 let adminReadCacheAccount='';
@@ -148,14 +147,10 @@ async function readLatest(signal){
  isolatedPreviewOrigin=versionInfo.previewOrigin===ISOLATED_PREVIEW_ORIGIN?ISOLATED_PREVIEW_ORIGIN:'';
  workerVersion=Number(String(versionInfo.version||'').match(/^anml-auth-v(\d+)(?:-[a-z0-9]+)*$/i)?.[1]);
  if(adminReadCacheAccount!==adminDraftAccount){adminReadCache.clear();adminReadCacheAccount=adminDraftAccount}
- let head,manifest=null;
- if(workerVersion>=15){
-  const response=await gh('/data-manifest','GET',undefined,signal);
-  head=response.head;manifest=response.files;
-  if(!isCommitSHA(head)||!manifest||!['content.js',...Object.values(dataFiles)].every(p=>isCommitSHA(manifest[p]?.sha)))throw Error('데이터 목록 검증 실패');
- }else{
-  const ref=await gh('/git/ref/heads/'+branch,'GET',undefined,signal);head=ref.object.sha;
- }
+ if(!Number.isSafeInteger(workerVersion)||workerVersion<25)throw Error('Cloudflare Worker v25 이상을 배포한 뒤 다시 접속하세요.');
+ const manifestResponse=await gh('/data-manifest','GET',undefined,signal);
+ const head=manifestResponse.head,manifest=manifestResponse.files;
+ if(!isCommitSHA(head)||!manifest||!['content.js',...Object.values(dataFiles)].every(p=>isCommitSHA(manifest[p]?.sha)))throw Error('데이터 목록 검증 실패');
  const read=async path=>{
   const expected=manifest?.[path]?.sha,cached=adminReadCache.get(path);
   if(expected&&cached?.sha===expected)return cached;
@@ -164,17 +159,13 @@ async function readLatest(signal){
   const value={sha:file.sha,text:decode(file.content)};
   if(manifest)adminReadCache.set(path,value);return value;
  };
- const marker=await read('content.js'),legacy=marker.text.match(pattern),supportsSplit=workerVersion>=6;
- const active=marker.text.includes('ANML_SPLIT_ACTIVE_V2');
- if(!legacy&&!active)throw Error('데이터 저장 방식이 일치하지 않습니다. 최신 관리자 페이지를 새로고침하세요.');
- if(active&&!supportsSplit)throw Error('데이터가 분리되었습니다. Cloudflare Worker v6 이상으로 업데이트하세요.');
- if(legacy&&!supportsSplit){const data=validateData(JSON.parse(legacy[1]));return {head,sha:marker.sha,src:marker.text,data,snapshot:JSON.stringify(data),legacy:true,canActivate:false}}
+ const marker=await read('content.js');
+ if(!marker.text.includes('ANML_SPLIT_ACTIVE_V2'))throw Error('분리 데이터 저장소가 아닙니다. 정상 백업과 저장소 상태를 확인하세요.');
  const parts=await Promise.all(Object.entries(dataFiles).map(async ([k,path])=>[k,await read(path)]));
  const data=validateData(Object.fromEntries(parts.map(([k,f])=>[k,JSON.parse(f.text)])));
- if(legacy){const old=validateData(JSON.parse(legacy[1]));for(const k of Object.keys(dataFiles))if(JSON.stringify(old[k])!==JSON.stringify(data[k]))throw Error('호환 데이터와 분리 파일이 일치하지 않습니다. 관리자에게 문의하세요.')}
- return {head,sha:[marker.sha,...parts.map(([,f])=>f.sha)].join(':'),src:marker.text,data,snapshot:JSON.stringify(data),legacy:false,canActivate:!!legacy}
+ return {head,sha:[marker.sha,...parts.map(([,f])=>f.sha)].join(':'),data,snapshot:JSON.stringify(data)};
 }
-function install(latest){adminListCaches.clear();records=latest.data;source=latest.src;sourceSha=latest.sha;installedHead=latest.head;splitCanActivate=latest.canActivate;$('activateSplit').hidden=!splitCanActivate;$('storageStatus').textContent=latest.legacy?'호환 모드 · 분리 파일과 동시 저장':latest.canActivate?'분리 파일 검증 완료 · 전환 버튼 또는 다음 저장 시 호환 파일 제거':'분리 데이터 모드 · 변경된 파일만 저장'}
+function install(latest){adminListCaches.clear();records=latest.data;sourceSha=latest.sha;installedHead=latest.head;$('storageStatus').textContent='분리 데이터 모드 · 변경된 파일만 저장'}
 function normalize(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').replace(/\.\s*-/g,'.-').trim()}
 const adminListCaches=new Map(),adminSearchCache=new WeakMap();
 function adminSearchText(record,build){
