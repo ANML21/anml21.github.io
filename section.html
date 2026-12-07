@@ -843,7 +843,8 @@ html.scroll-reveal-enabled [data-scroll-reveal]{
  transition-delay:var(--scroll-reveal-delay,0ms);
 }
 html.scroll-reveal-enabled [data-scroll-reveal].is-visible{opacity:1;translate:0 0}
-html.scroll-reveal-enabled .research-topic-detail > [data-scroll-reveal]{transition-duration:420ms;transition-delay:0ms}
+html.scroll-reveal-enabled .research-topic-detail > [data-scroll-reveal],html.scroll-reveal-enabled :is(.professor-page .professor-profile,.professor-page #professor-section-5,.professor-page .professor-summary-group,.professor-page .professor-section > .section-accordion > summary,.seminar-content .weekly-next,.seminar-content .weekly-upcoming > h2,.seminar-content .weekly-history > summary)[data-scroll-reveal]{transition-duration:420ms;transition-delay:0ms}
+html.scroll-reveal-enabled :is(.professor-page .professor-profile,.professor-page #professor-section-5,.professor-page .professor-summary-group,.professor-page .professor-section > .section-accordion > summary,.seminar-content .weekly-next,.seminar-content .weekly-upcoming > h2,.seminar-content .weekly-history > summary)[data-scroll-reveal]:focus-within{opacity:1;translate:none;transition:none}
 @media(max-width:690px){html.scroll-reveal-enabled [data-scroll-reveal]{translate:0 12px}}
 @media(prefers-reduced-motion:reduce){html.scroll-reveal-enabled [data-scroll-reveal]{opacity:1!important;translate:none!important;transition:none!important}}
 </style>
@@ -1105,9 +1106,9 @@ html.scroll-reveal-enabled .research-topic-detail > [data-scroll-reveal]{transit
 </style>
 <style id="paper-record-scroll-motion">
 @media(prefers-reduced-motion:no-preference){
- :is(.paper-page .paper-list .paper-item,.archive-records .archive-entry,.news-page .news-archive .news-record).paper-scroll-pending{opacity:0;transform:translateY(14px)}
- :is(.paper-page .paper-list .paper-item,.archive-records .archive-entry,.news-page .news-archive .news-record).paper-scroll-entered{opacity:1;transform:translateY(0);transition:opacity 550ms cubic-bezier(.22,.61,.36,1),transform 550ms cubic-bezier(.22,.61,.36,1);transition-delay:var(--paper-scroll-delay,0ms)}
- :is(.paper-page .paper-list .paper-item,.archive-records .archive-entry,.news-page .news-archive .news-record):focus-within{opacity:1;transform:none;transition:none}
+ :is(.paper-page .paper-list .paper-item,.archive-records .archive-entry,.news-page .news-archive .news-record,.alumni-table tbody tr,.weekly-schedule tbody tr).paper-scroll-pending{opacity:0;transform:translateY(14px)}
+ :is(.paper-page .paper-list .paper-item,.archive-records .archive-entry,.news-page .news-archive .news-record,.alumni-table tbody tr,.weekly-schedule tbody tr).paper-scroll-entered{opacity:1;transform:translateY(0);transition:opacity 550ms cubic-bezier(.22,.61,.36,1),transform 550ms cubic-bezier(.22,.61,.36,1);transition-delay:var(--paper-scroll-delay,0ms)}
+ :is(.paper-page .paper-list .paper-item,.archive-records .archive-entry,.news-page .news-archive .news-record,.alumni-table tbody tr,.weekly-schedule tbody tr):focus-within{opacity:1;transform:none;transition:none}
 }
 </style>
 <style id="archive-immediate-visibility">
@@ -1918,8 +1919,10 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
  if(!('IntersectionObserver' in window)||(reduce&&reduce.matches))return;
  const topicTargets='.research-topic-detail > .research-field-image,.research-topic-detail > .research-topic-subsection,.research-topic-detail > .research-topic-publications';
+ const contentBlockTargets='.professor-page .professor-profile,.professor-page #professor-section-5,.professor-page .professor-summary-group,.professor-page .professor-section > .section-accordion > summary,.seminar-content .weekly-next,.seminar-content .weekly-upcoming > h2,.seminar-content .weekly-history > summary';
+ const blockTargets=topicTargets+','+contentBlockTargets;
  const targets=[
-  topicTargets,
+  blockTargets,
   '.hero-copy > .eyebrow','.hero-copy > .hero-main-title','.hero-copy > .hero-accent','.hero-copy > .hero-tagline','.hero-copy > .hero-links',
   '.home-research-integrated .research-mission','.home-research-integrated .research-integrated-areas > .section-head','.research-editorial-list > *',
   '.home-featured .section-head','.featured-grid > *',
@@ -1946,16 +1949,18 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
   });
  }
  const observer=new IntersectionObserver(revealEntries,{threshold:.08,rootMargin:'0px 0px -6% 0px'});
- // Long research subsections need no minimum visible-area ratio on small screens.
+ // Long semantic blocks need no minimum visible-area ratio on small screens.
  const topicObserver=new IntersectionObserver(revealEntries,{threshold:0,rootMargin:'0px 0px -6% 0px'});
  // Elements already visible at initialization must never be hidden for a reveal.
  const immediate=new WeakSet();
  function mark(el,delay){
   if(!(el instanceof Element)||el.closest('[hidden],[aria-hidden="true"]')||immediate.has(el))return;
+  const closed=el.closest('details:not([open])');
+  if(closed&&el!==closed&&!el.closest('summary'))return;
   // Long record groups may never satisfy the intersection threshold on small screens.
   if(el.closest('.archive-records,.paper-year-group,.paper-item,.archive-entry,.news-year,.record-pagination'))return;
   if(delay!==undefined)el.style.setProperty('--scroll-reveal-delay',Math.min(delay,400)+'ms');
-  const revealObserver=el.matches(topicTargets)?topicObserver:observer;
+  const revealObserver=el.matches(blockTargets)?topicObserver:observer;
   if(el.hasAttribute('data-scroll-reveal')){
    if(!el.classList.contains('is-visible'))revealObserver.observe(el);
    return;
@@ -2000,9 +2005,10 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
    }
   }
  });
- // Keyboard navigation must not focus a still-hidden research block.
+ document.addEventListener('toggle',e=>{if(e.target instanceof Element&&e.target.matches('details[open]'))scan(e.target)},true);
+ // Keyboard navigation must not focus a still-hidden content block.
  document.addEventListener('focusin',e=>{
-  const el=e.target instanceof Element?e.target.closest(topicTargets):null;
+  const el=e.target instanceof Element?e.target.closest(blockTargets):null;
   if(el&&el.hasAttribute('data-scroll-reveal')){el.classList.add('is-visible');topicObserver.unobserve(el)}
  });
  // One initial viewport entrance, independent of subsequent scroll reveals.
@@ -2014,9 +2020,9 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
   const main=document.getElementById('detail-content');
   if(!main||main.querySelector('.research-topic-detail')||reduce?.matches||typeof Element.prototype.animate!=='function'||location.hash||window.scrollY>8||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
   const viewport=window.innerHeight, candidates=[];
-  const skip='.accordion-controls,.paper-controls,.news-controls,.news-category-tabs,.record-pagination,nav,.gallery-scroll-room,script,style,[aria-hidden="true"],[hidden]';
-  const split='.archive-records,.paper-list,.paper-year-group,.news-year,.section-accordion,.section-accordion-body,.album-grid,.gallery-grid,.member-grid,.facility-grid,.facility-model-grid,.intro-editorial-chapters,.research-field-list,.lecture-grid,[role="tabpanel"]';
-  const records='.paper-item,.archive-entry,.album-card,.member-card,.facility-card,.research-field-block,.intro-editorial-chapter,.lecture-card,.news-record';
+  const skip='.accordion-controls,.paper-controls,.news-controls,.news-category-tabs,.record-pagination,nav,.gallery-scroll-room,.alumni-table thead,.weekly-schedule thead,script,style,[aria-hidden="true"],[hidden]';
+  const split='.archive-records,.paper-list,.paper-year-group,.news-year,.section-accordion,.section-accordion-body,.album-grid,.gallery-grid,.member-grid,.facility-grid,.facility-model-grid,.intro-editorial-chapters,.research-field-list,.lecture-grid,.professor-summary-grid,.alumni-table-wrap,.alumni-table,.alumni-table tbody,.weekly-table-wrap,.weekly-schedule,.weekly-schedule tbody,[role="tabpanel"]';
+  const records='.paper-item,.archive-entry,.album-card,.member-card,.facility-card,.research-field-block,.intro-editorial-chapter,.lecture-card,.news-record,.alumni-table tbody tr,.weekly-schedule tbody tr,'+contentBlockTargets;
   function visible(el){if(el.closest('[hidden],[aria-hidden="true"]')||!el.getClientRects().length)return false;const r=el.getBoundingClientRect();return r.height>0&&r.bottom>0&&r.top<viewport}
   function collect(el){
    if(el.matches(skip)||!visible(el))return;
@@ -2047,14 +2053,14 @@ if(['paper','leader-paper','professor','facilities','lecture'].includes(key)){wi
  }
  document.addEventListener('anml-detail-rendered',initialContentEntrance,{once:true});
  if(window.ANMLDetailRendered)initialContentEntrance();
- // Research outputs and news: animate individual complete records, not their potentially huge year groups.
+ // Research outputs, news and roster/schedule tables: animate complete records, not huge parent groups.
  // Use one pending/entered state for every record type; never hide an already visible record.
  function setupOutputRecordReveal(){
   const key=window.ANMLPageContext?.key;
-  if(!['paper','leader-paper','patent','leader-patent','international-conference','local-conference','book','news'].includes(key))return;
+  if(!['paper','leader-paper','patent','leader-patent','international-conference','local-conference','book','news','alumni','seminar'].includes(key))return;
   const main=document.getElementById('detail-content');
   if(!main)return;
-  const recordSelector=key==='news'?'.news-archive .news-record':key==='paper'||key==='leader-paper'?'.paper-list .paper-item':'.archive-records .archive-entry';
+  const recordSelector=key==='alumni'?'.alumni-table tbody tr':key==='seminar'?'.weekly-schedule tbody tr':key==='news'?'.news-archive .news-record':key==='paper'||key==='leader-paper'?'.paper-list .paper-item':'.archive-records .archive-entry';
    const records=[...main.querySelectorAll(recordSelector)];
    const pending=new Set();
    const available=el=>!el.closest('[hidden],details:not([open]),[aria-hidden="true"]')&&el.getClientRects().length>0;
