@@ -1,5 +1,7 @@
 # Phase 1 — Public/admin origin boundary (2026-12-07)
 
+> **Historical design record:** this document describes its original phase, not the current deployment procedure. For v26 and later, follow the [current README release checklist](../README.md#v26-이후-운영-승인-체크리스트). A pinned CODE_RELEASE_SHA and isolated preview origin are mandatory; do not unset the SHA or disable isolation as a rollback. Roll back only to a compatible known-good Worker and approved release.
+
 ## Status
 Phase 1A is an interim defense-in-depth change, not origin isolation. The existing public proxy and admin UI continue to share the Worker origin. No authorization boundary is created by CSP alone.
 

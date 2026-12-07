@@ -1,5 +1,7 @@
 # Phase 4 — Server-side data integrity (v24)
 
+> **Historical design record:** this document describes its original phase, not the current deployment procedure. For v26 and later, follow the [current README release checklist](../README.md#v26-이후-운영-승인-체크리스트). A pinned CODE_RELEASE_SHA and isolated preview origin are mandatory; do not unset the SHA or disable isolation as a rollback. Roll back only to a compatible known-good Worker and approved release.
+
 ## Scope
 
 The existing generated per-file JSON contract now includes PI original-entry identifiers and summary references, bilingual PI fields, profile URL and email constraints, site page structures, lecture bounds, homepage selection shapes and seminar speaker structure/duplicates. It remains synchronized across the admin, Worker and public data loader. The existing admin reference rules have been moved into a canonical generated reference contract shared with the Worker, preserving the client's explicit detach confirmation.
