@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v22-approved-code-release';
+const BUILD = 'anml-auth-v23-admin-csp';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const PREVIEW = 'https://anml21-preview.mseanml21.workers.dev';
@@ -15,22 +15,60 @@ const random = n => b64(crypto.getRandomValues(new Uint8Array(n)));
 const cookie = (name,value,age) => name+'='+value+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+age;
 const getCookie = (request,name) => (request.headers.get('Cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='))?.slice(name.length+1)||'';
 /* BEGIN ADMIN SCRIPT POLICY */
-function adminScriptBodies(html){
- // This is a trusted, commit-pinned document with exactly two plain inline scripts.
- // Match the HTML parser's newline normalization before hashing.
+// The HTML is trusted release code, not user content. Hash each inline body
+// independently. External modules must belong to the configured immutable release.
+const ADMIN_CODE_HOST='https://anml21-auth.mseanml21.workers.dev';
+const ADMIN_CODE_NAME=/^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\.(?:js|mjs|css)$/;
+const ADMIN_CODE_SHA=/^[a-f0-9]{40}$/;
+function adminScriptEntries(html,sha=''){
  const normalized=html.replace(/\r\n?/g,'\n');
  const matches=[...normalized.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)];
- if(matches.length!==2||matches.some(m=>m[1].trim()||!m[2].trim()||m[2].includes('\0')))throw Error('Unexpected admin script structure');
+ const entries=matches.map(m=>{
+  const attrs=m[1].trim(),body=m[2];
+  if(!attrs||/^type=["']module["']$/i.test(attrs)){
+   if(body.includes('\0'))throw Error('Invalid inline script');
+   return {body,tag:m[0]};
+  }
+  // Keep a deliberately small markup contract; source ordering is not a security invariant.
+  const src=attrs.match(/^(?:(?:type=["']module["']|defer)\s+)?src=(["'])(\/admin-code\/[^"']+)\1(?:\s+(?:type=["']module["']|defer))?$/i);
+  if(!src||!ADMIN_CODE_SHA.test(sha)||body.trim())throw Error('Unexpected external admin script');
+  const name=src[2].slice('/admin-code/'.length);
+  if(!ADMIN_CODE_NAME.test(name)||!/\.(?:js|mjs)$/.test(name))throw Error('Invalid admin module path');
+  return {name,src:src[2],tag:m[0]};
+ });
  const markup=normalized.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi,'');
  if(/<[\w-]+\b[^>]*\son[a-z]+\s*=/i.test(markup))throw Error('Unexpected inline event handler');
- return matches.map(m=>m[2]);
+ return entries;
 }
-async function adminScriptPolicy(html){
- const hashes=await Promise.all(adminScriptBodies(html).map(async script=>{
-  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(script)));
+function adminScriptBodies(html,sha=''){return adminScriptEntries(html,sha).filter(x=>!x.name&&x.body.trim()).map(x=>x.body)}
+function adminStyleEntries(html,sha=''){
+ const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi,'').replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi,'');
+ return [...markup.matchAll(/<link\b([^>]*)>/gi)].filter(m=>/\brel\s*=\s*(?:"stylesheet"|'stylesheet'|stylesheet)(?=\s|\/?$)/i.test(m[1])).map(m=>{
+  const a=m[1].trim().match(/^rel=(["'])stylesheet\1\s+href=(["'])(\/admin-code\/[^"']+)\2\s*\/?$/i);
+  if(!a||!ADMIN_CODE_SHA.test(sha))throw Error('Unexpected admin stylesheet');
+  const name=a[3].slice('/admin-code/'.length);
+  if(!ADMIN_CODE_NAME.test(name)||!name.endsWith('.css'))throw Error('Invalid admin stylesheet path');
+  return {name,src:a[3],tag:m[0]};
+ });
+}
+async function adminScriptPolicy(html,sha=''){
+ const entries=adminScriptEntries(html,sha),styles=adminStyleEntries(html,sha);
+ const hashes=await Promise.all(entries.filter(x=>!x.name&&x.body.trim()).map(async x=>{
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x.body)));
   return "'sha256-"+btoa(String.fromCharCode(...digest))+"'";
  }));
- return "default-src 'none'; script-src "+hashes.join(' ')+"; script-src-attr 'none'; style-src 'unsafe-inline'; connect-src 'self' https://api.crossref.org https://api.github.com; img-src 'self' data: blob: https://yssmc.yonsei.ac.kr; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; worker-src 'none'";
+ const prefix=ADMIN_CODE_HOST+'/admin-code/'+sha+'/';
+ const sources=[...new Set(hashes)];if(entries.some(x=>x.name))sources.push(prefix);
+ return "default-src 'none'; script-src "+(sources.join(' ')||"'none'")+"; script-src-attr 'none'; style-src 'unsafe-inline'"+(styles.length?' '+prefix:'')+"; connect-src 'self' https://api.crossref.org https://api.github.com; img-src 'self' data: blob: https://yssmc.yonsei.ac.kr; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; worker-src 'none'";
+}
+async function prepareAdminDocument(html,sha=''){
+ const policy=await adminScriptPolicy(html,sha),entries=[...adminScriptEntries(html,sha),...adminStyleEntries(html,sha)];
+ let body=html.replace(/\r\n?/g,'\n');
+ // The old meta policy is a standalone-source fallback only. The delivered
+ // authenticated document has one authoritative HTTP policy, generated here.
+ body=body.replace(/<meta\b[^>]*\bhttp-equiv\s*=\s*["']Content-Security-Policy["'][^>]*>/gi,'');
+ for(const x of entries)if(x.name)body=body.replace(x.tag,x.tag.replace(x.src,'/admin-code/'+sha+'/'+x.name));
+ return {body,policy};
 }
 /* END ADMIN SCRIPT POLICY */
 function response(body,status=200,type='text/plain; charset=utf-8',extra={}){
@@ -629,6 +667,17 @@ export default {async fetch(request,env){
  if(url.origin!==HOST)return response('Unknown host',404);
  if(method==='GET'&&path==='/version'){try{return json({version:BUILD,...(isolated(env)?{previewOrigin:PREVIEW}:{}),...releaseFields(env)})}catch(e){return json({version:BUILD,codeMode:'invalid'},503)}}
  if(isolated(env)&&method==='GET'&&path==='/edit-bridge')return editBridge();
+ if(path.startsWith('/admin-code/')){
+  if(!['GET','HEAD'].includes(method)||url.search)return response('Not found',404);
+  try{
+   const sha=codeRelease(env),m=path.match(/^\/admin-code\/([a-f0-9]{40})\/(.+)$/);
+   if(!sha||!m||m[1]!==sha||!ADMIN_CODE_NAME.test(m[2]))return response('Not found',404);
+   const raw=await releaseAsset(sha,'admin-code/'+m[2]);
+   const type=m[2].endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8';
+   if(method==='HEAD')await raw.body?.cancel();
+   return response(method==='HEAD'?null:raw.body,200,type,{'Content-Security-Policy':"default-src 'none'; sandbox",'X-ANML-Code-Release':sha});
+  }catch(e){return response('Approved admin code unavailable',e instanceof RequestError?e.status:502)}
+ }
  // Public requests must not depend on OAuth configuration or trigger GitHub identity calls.
  const reserved=['/login','/callback','/logout','/signed-out','/admin','/admin.html','/session','/version','/api','/admin-assets','/admin-navigation-source','/edit-bridge'];
  const isAuth=reserved.includes(path)||path.startsWith('/api/')||path.startsWith('/admin-assets/');
@@ -704,9 +753,8 @@ export default {async fetch(request,env){
    }
    const r=await releaseAsset(sha,'admin.html');
    const html=await r.text();
-    let policy;try{policy=await adminScriptPolicy(html)}catch{return errorPage('관리자 화면 보안 검사에 실패했습니다. 최신 코드와 Worker 버전을 확인하세요.',502)}
-    // The strict HTTP header and existing meta policy are enforced together.
-    return response(html,200,'text/html; charset=utf-8',{'Content-Security-Policy':policy,'X-Robots-Tag':'noindex, nofollow','X-ANML-Code-Release':sha});
+   let prepared;try{prepared=await prepareAdminDocument(html,codeRelease(env))}catch{return errorPage('관리자 화면 보안 검사에 실패했습니다. 승인된 코드와 Worker 버전을 확인하세요.',502)}
+   return response(prepared.body,200,'text/html; charset=utf-8',{'Content-Security-Policy':prepared.policy,'X-Robots-Tag':'noindex, nofollow','X-ANML-Code-Release':sha});
   }
   if(method==='GET'&&path==='/admin-navigation-source'&&isolated(env)){
    if(!session||!await identity(session.token,env))return response('Unauthorized',401);

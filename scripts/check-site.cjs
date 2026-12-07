@@ -35,7 +35,7 @@ for(const p of ['index.html','section.html','admin.html']){
  // Check scripts as scripts, not function bodies, and confirm local scripts exist.
  for(const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
   const attrs=m[1],src=attrs.match(/\bsrc=["']([^"']+)["']/i)?.[1];
-  if(src&&!/^https?:\/\//i.test(src))assert(fs.existsSync(src.split('?')[0]),p+' missing script '+src);
+  if(src&&!/^https?:\/\//i.test(src))assert(fs.existsSync(src.split('?')[0].replace(/^\//,'')),p+' missing script '+src);
   if(!src&&!/\btype=["'](?:application\/ld\+json|module)["']/i.test(attrs)&&m[2].trim())new vm.Script(m[2],{filename:p});
  }
  // Inspect only the static markup outside scripts/styles.
@@ -62,14 +62,14 @@ assert(admin.includes("gh('/data-manifest'"));assert(worker.includes("endpoint==
 const {webcrypto,createHash}=require('node:crypto');
 const block=worker.match(/\/\* BEGIN ADMIN SCRIPT POLICY \*\/([\s\S]*?)\/\* END ADMIN SCRIPT POLICY \*\//)?.[1];
 assert(block,'Missing admin CSP policy');
-const {adminScriptBodies,adminScriptPolicy}=new Function('crypto','TextEncoder','btoa',block+'\nreturn {adminScriptBodies,adminScriptPolicy}')(webcrypto,TextEncoder,btoa);
+const {adminScriptBodies,adminScriptPolicy,prepareAdminDocument}=new Function('crypto','TextEncoder','btoa',block+'\nreturn {adminScriptBodies,adminScriptPolicy,prepareAdminDocument}')(webcrypto,TextEncoder,btoa);
 (async()=>{
  const scripts=adminScriptBodies(admin);
- assert.equal(scripts.length,2);
+ assert(scripts.length>0,'Existing admin application must contain executable code');
  const policy=await adminScriptPolicy(admin);
  const hashes=scripts.map(s=>"'sha256-"+createHash('sha256').update(s,'utf8').digest('base64')+"'");
  const directive=policy.split(';').find(s=>s.trim().startsWith('script-src ')).trim();
- assert.equal(directive,'script-src '+hashes.join(' '));
+ assert.equal(directive,'script-src '+[...new Set(hashes)].join(' '));
  assert(policy.includes("script-src-attr 'none'"));
  assert(policy.includes("img-src 'self' data: blob: https://yssmc.yonsei.ac.kr;"));
  assert(admin.includes("img-src 'self' data: blob: https://yssmc.yonsei.ac.kr;"));
@@ -106,7 +106,27 @@ const {adminScriptBodies,adminScriptPolicy}=new Function('crypto','TextEncoder',
  assert(policy.includes("frame-ancestors 'none'"));
  assert(!directive.includes('unsafe-inline')&&!directive.includes('unsafe-eval'));
  assert.equal(await adminScriptPolicy(admin.replace(/\n/g,'\r\n')),policy);
- assert.throws(()=>adminScriptBodies(admin+'<script>alert(1)</script>'));
+ // Script count is deliberately not a security requirement.
+ const added='<script>window.fixtureExtra=true;</script>';
+ const withExtra=admin.replace('</body>',added+'</body>');
+ assert.equal(adminScriptBodies(withExtra).length,scripts.length+1);
+ assert((await adminScriptPolicy(withExtra)).includes("'sha256-"+createHash('sha256').update('window.fixtureExtra=true;').digest('base64')+"'"));
+ assert.equal(adminScriptBodies('<script>window.fixture=1;</script>').length,1);
+ assert((await adminScriptPolicy('<html></html>')).includes("script-src 'none';"));
+ const approvedSHA='a'.repeat(40);
+ const moduleHTML='<html><head><meta http-equiv="Content-Security-Policy" content="script-src \'unsafe-inline\'"><link rel="stylesheet" href="/admin-code/ui.css"></head><body><script type="module" src="/admin-code/core/main.mjs"></script></body></html>';
+ const prepared=await prepareAdminDocument(moduleHTML,approvedSHA),prefix='https://anml21-auth.mseanml21.workers.dev/admin-code/'+approvedSHA+'/';
+ assert(prepared.body.includes('/admin-code/'+approvedSHA+'/core/main.mjs'));
+ assert(prepared.body.includes('/admin-code/'+approvedSHA+'/ui.css'));
+ assert(!prepared.body.includes('http-equiv="Content-Security-Policy"'));
+ assert(prepared.policy.includes('script-src '+prefix+';'));
+ assert(prepared.policy.includes("style-src 'unsafe-inline' "+prefix+';'));
+ assert(!prepared.policy.includes("script-src 'self'"));
+ await assert.rejects(prepareAdminDocument(moduleHTML));
+ for(const path of ['/admin-code/../evil.js','/admin-code/%2e%2e/evil.js','https://example.org/main.js','/content.js','/admin-code/data.json']){
+  await assert.rejects(prepareAdminDocument('<script src="'+path+'"></script>',approvedSHA));
+ }
+ await assert.rejects(prepareAdminDocument('<script src="/admin-code/main.js" onload="alert(1)"></script>',approvedSHA));
  assert.throws(()=>adminScriptBodies(admin.replace('<script>','<script src="unknown.js">')));
  assert.throws(()=>adminScriptBodies(admin.replace('</body>','<img src=x onerror="alert(1)"></body>')));
  // R03: both overview and detail files must survive restore, including conflicting names.
