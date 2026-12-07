@@ -7,7 +7,7 @@ const previewOrigin='https://anml21-preview.mseanml21.workers.dev';
 const read=p=>fs.readFileSync(p);
 const admin=read('admin.html').toString(),worker=read('auth-worker.js').toString();
 const block=worker.match(/\/\* BEGIN ADMIN SCRIPT POLICY \*\/([\s\S]*?)\/\* END ADMIN SCRIPT POLICY \*\//)[1];
-const {adminScriptPolicy}=new Function('crypto','TextEncoder','btoa',block+'\nreturn {adminScriptPolicy}')(webcrypto,TextEncoder,btoa);
+const {prepareAdminDocument}=new Function('crypto','TextEncoder','btoa',block+'\nreturn {prepareAdminDocument}')(webcrypto,TextEncoder,btoa);
 const publicBlock=worker.match(/\/\* BEGIN PUBLIC PROXY SCRIPT POLICY \*\/([\s\S]*?)\/\* END PUBLIC PROXY SCRIPT POLICY \*\//)[1];
 const {publicProxyPolicy}=new Function('crypto','TextEncoder','btoa',publicBlock+'\nreturn {publicProxyPolicy}')(webcrypto,TextEncoder,btoa);
 const head='a'.repeat(40),old='b'.repeat(40);
@@ -23,7 +23,10 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
  const browser=await chromium.launch({headless:true});
  try{
   const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'no-preference'});
-  const policy=await adminScriptPolicy(admin);
+  const adminDocument=await prepareAdminDocument(admin);
+  const fixtureRelease='c'.repeat(40);
+  const moduleFixture=await prepareAdminDocument('<!doctype html><html><head><link rel="stylesheet" href="/admin-code/fixture.css"></head><body><div id="fixture">Approved module</div><script type="module" src="/admin-code/fixture.mjs"></script></body></html>',fixtureRelease);
+  const fixturePrefix='/admin-code/'+fixtureRelease+'/';
   const workerHandler=(await import('data:text/javascript;base64,'+Buffer.from(worker).toString('base64'))).default;
   const isolatedEnv={PREVIEW_ISOLATION:'1'};
   for(const pathname of ['/admin.html','/session','/api/save','/api/data-manifest','/login','/edit-bridge','/admin-assets/example.jpg']){
@@ -49,6 +52,10 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    const p=decodeURIComponent(u.pathname);
    const json=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
    if(p===failPath)return json({message:'Fixture outage'},503);
+   if(u.origin===adminOrigin&&p==='/module-policy-fixture')return route.fulfill({contentType:'text/html',headers:{'Content-Security-Policy':moduleFixture.policy},body:moduleFixture.body});
+   if(u.origin===adminOrigin&&p===fixturePrefix+'fixture.mjs')return route.fulfill({contentType:'text/javascript',body:"import {approved} from './dependency.mjs';window.approvedModule=approved"});
+   if(u.origin===adminOrigin&&p===fixturePrefix+'dependency.mjs')return route.fulfill({contentType:'text/javascript',body:'export const approved=true;'});
+   if(u.origin===adminOrigin&&p===fixturePrefix+'fixture.css')return route.fulfill({contentType:'text/css',body:'#fixture{color:rgb(1, 2, 3)}'});
    if(u.origin===previewOrigin&&(/^\/(?:admin(?:[\/.-]|$)|api(?:\/|$)|session(?:\/|$)|login(?:\/|$)|edit-bridge(?:\/|$))/i.test(p)))return route.fulfill({status:404,body:'Not found'});
    if(p==='/edit-bridge'&&isolatedMode){const res=await workerHandler.fetch(new Request(u.href),isolatedEnv);return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()})}
    if(p==='/admin-navigation-source'&&isolatedMode)return route.fulfill({contentType:'text/plain',body:read('index.html')});
@@ -91,9 +98,24 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    const rel=p==='/'?'index.html':p.replace(/^\/admin-assets\//,'/').slice(1);
    const target=path.resolve(root,/^section-[a-z0-9-]+\.html$/.test(rel)?'_site/'+rel:rel);
    if(!target.startsWith(root+path.sep)||!fs.existsSync(target)||!fs.statSync(target).isFile())return route.fulfill({status:404,body:'Not found'});
-   const headers=rel==='admin.html'?{'Content-Security-Policy':policy}:u.origin===adminOrigin&&publicPolicies.has(rel)?{'Content-Security-Policy':publicPolicies.get(rel)}:u.origin===previewOrigin&&previewPolicies.has(rel)?{'Content-Security-Policy':previewPolicies.get(rel)}:{};
+   if(rel==='admin.html')return route.fulfill({contentType:'text/html',headers:{'Content-Security-Policy':adminDocument.policy},body:adminDocument.body});
+   const headers=u.origin===adminOrigin&&publicPolicies.has(rel)?{'Content-Security-Policy':publicPolicies.get(rel)}:u.origin===previewOrigin&&previewPolicies.has(rel)?{'Content-Security-Policy':previewPolicies.get(rel)}:{};
    return route.fulfill({path:target,contentType:mime[path.extname(target)]||'application/octet-stream',headers});
   });
+  const modulePage=await context.newPage();
+  await modulePage.goto(adminOrigin+'/module-policy-fixture');
+  await modulePage.waitForFunction(()=>window.approvedModule===true&&getComputedStyle(document.querySelector('#fixture')).color==='rgb(1, 2, 3)');
+  const moduleDenials=await modulePage.evaluate(async()=>{
+   const blocked=[];document.addEventListener('securitypolicyviolation',e=>blocked.push(e.blockedURI));
+   const inline=document.createElement('script');inline.textContent='window.unapproved=true';document.head.append(inline);
+   const external=document.createElement('script');external.src='/content.js';document.head.append(external);
+   const button=document.createElement('button');button.setAttribute('onclick','window.unapproved=true');document.body.append(button);button.click();
+   await new Promise(r=>setTimeout(r,500));return {executed:window.unapproved===true,blocked};
+  });
+  assert.equal(moduleDenials.executed,false);
+  assert(moduleDenials.blocked.includes('inline'));
+  assert(moduleDenials.blocked.some(x=>x.endsWith('/content.js')));
+  await modulePage.close();
   const page=await context.newPage();
   page.setDefaultTimeout(20000);
   await page.goto(origin+'/');
