@@ -19,6 +19,8 @@ on:
       - 'sitemap.xml'
       - 'content.js'
       - 'back-to-top.js'
+      - 'scroll-reveal.js'
+      - 'fonts/site-fonts.css'
       - '.github/workflows/validate-data.yml'
   pull_request:
     # Also validate stacked fixes targeting a feature branch.
