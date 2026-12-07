@@ -68,7 +68,7 @@
 ### 자동 검사 및 공급망 보안 (8단계)
 
 - main의 모든 push와 pull request에 Validate website data를 실행합니다. 경로 필터로 새 파일의 검사가 누락되지 않게 합니다.
-- 저장소의 7개 워크플로 모두 외부 Actions를 전체 커밋 SHA로 고정하며 checkout 자격 증명을 보존하지 않습니다. 검증·백업·성능·링크 보고서 4개는 contents: read만 사용합니다. DOI·Scholar·링크 자동 갱신 3개는 main/스케줄/수동 실행에 한해 필요한 contents: write 및 pages: write를 유지하고, 쓰기 단계에서 명시적 인증을 사용합니다. scripts/check-ci-policy.cjs는 기본 정책을 검사하지만 조직 강제 정책이나 실제 원격 쓰기 성공을 보장하지 않습니다.
+- 기존 7개 워크플로 모두 외부 Actions를 전체 커밋 SHA로 고정하며 checkout 자격 증명을 보존하지 않습니다. 검증·백업·성능·링크 보고서 4개는 contents: read만 사용합니다. DOI·Scholar·링크 자동 갱신 3개는 main/스케줄/수동 실행에 한해 필요한 contents: write 및 pages: write를 유지하고, 쓰기 단계에서 명시적 인증을 사용합니다. scripts/check-ci-policy.cjs는 기본 정책을 검사하지만 조직 강제 정책이나 실제 원격 쓰기 성공을 보장하지 않습니다.
 - 브라우저 테스트는 scripts/package.json 및 scripts/package-lock.json으로 Playwright 1.56.1과 하위 의존성을 고정합니다. 로컬에서는 npm ci --prefix scripts --ignore-scripts --no-audit --no-fund, node scripts/node_modules/playwright/cli.js install chromium, node scripts/check-browser.cjs 순서로 실행하세요. 테스트 전에 정적 경로 페이지를 빌드해야 합니다.
 - Action 또는 의존성 업데이트는 별도의 검토 브랜치에서 공식 배포 정보와 변경 내용을 확인하고 전체 자동 검사를 통과한 후 적용합니다. 전체 SHA 고정은 자동 보안 패치 적용을 의미하지 않습니다.
 - GitHub Pages의 관리형 빌드, Actions가 내부적으로 사용하는 이미지·도구, 러너 OS 패키지(rclone 포함), Chromium 다운로드와 Cloudflare 자체 런타임은 이 작업에서 완전히 고정하지 않았습니다. 저장소 보호 규칙과 Actions 허용 정책, 비밀키 및 백업 실제 성공은 운영자가 별도 확인해야 합니다.
@@ -80,3 +80,10 @@
 - 관리자 로그인, 미저장 작성 복구, 저장·충돌 처리, 모바일/PC 미리보기, 영역 편집 연결, 갤러리 정렬 및 사진 확대를 실제 브라우저에서 검증합니다. 테스트용 변경은 별도 승인 및 복원 절차를 사용합니다.
 - 자동 갱신의 다음 성공 기록(실제 변경이 있는 경우 push 및 Pages 반영 포함), Drive의 실제 백업 및 복원 검증, GitHub 권한 정책을 확인합니다. 정적 검사와 모의 브라우저 통과만으로 운영 승인을 대신하지 않습니다.
 - 장애 시 동일한 이전 정상 승인 SHA 및 호환 Worker 버전으로 되돌립니다. CODE_RELEASE_SHA를 비우거나 origin 분리를 해제하는 과거 단계별 절차는 사용하지 않습니다. 콘텐츠를 자동으로 롤백하지 않습니다.
+
+### 승인형 Worker SHA 갱신 (초기 운영)
+
+- Cloudflare의 두 Worker에만 제한된 Individual Workers Editor API 토큰을 GitHub `worker-production` 환경의 `CLOUDFLARE_API_TOKEN` 및 `CLOUDFLARE_ACCOUNT_ID` Secret으로 등록합니다. main 브랜치만 허용하며 Required reviewers를 설정합니다. 토큰을 채팅, 로그, 파일에 노출하지 않습니다.
+- Actions → Promote approved Worker release → Run workflow (main) → inspect를 선택하고 환경 배포 승인합니다. 동일 SHA의 main 검증이 성공해야 합니다. inspect는 API 권한, 현재 배포, 승인 SHA, Worker 소스 및 바인딩을 읽기만 합니다.
+- inspect 성공 후 같은 워크플로에서 promote를 선택하고 승인합니다. 두 새 버전을 준비하고 검증한 후 미리보기, 관리자 순으로 적용하며 /version과 활성 배포를 재확인합니다. 실패 시 확인 가능한 기존 버전으로 복구합니다. 복구 실패, 강제 중단 또는 외부 동시 배포 시 수동 확인이 필요합니다. 두 Worker의 적용은 원자적이지 않습니다.
+- 기존 Worker 소스 변경, 비정상 바인딩이나 배포 불일치는 자동 처리하지 않고 중단합니다. 인증 비밀은 기존 활성 버전에서 상속하며 값 자체를 출력하거나 복사하지 않습니다. 이 초기 단계는 수동 실행+환경 승인 방식이며 실사용 검증 후 자동 시작 여부를 결정합니다.

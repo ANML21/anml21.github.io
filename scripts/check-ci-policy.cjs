@@ -18,7 +18,14 @@ for(const file of files){
  const permissions=source.match(/^permissions:\s*\n((?:  [\w-]+:\s*(?:read|write|none)\s*\n)+)/m);
  assert(permissions,file+' must explicitly declare permissions');
  const pairs=Object.fromEntries([...permissions[1].matchAll(/^  ([\w-]+):\s*(read|write|none)\s*$/gm)].map(m=>[m[1],m[2]]));
- assert.deepEqual(pairs,writer?{contents:'write',pages:'write'}:{contents:'read'},file+' unexpected permissions');
+ const deploy=file==='promote-worker.yml';
+ assert.deepEqual(pairs,writer?{contents:'write',pages:'write'}:deploy?{contents:'read',actions:'read'}:{contents:'read'},file+' unexpected permissions');
+ if(deploy){
+  assert(/^  workflow_dispatch:/m.test(source)&&!/^\s*(?:pull_request|push|workflow_run|schedule):/m.test(source),'Deployment must be manually dispatched during initial rollout');
+  assert(source.includes('environment: worker-production')&&source.includes("github.ref == 'refs/heads/main'"),'Deployment must use protected main environment');
+  assert(source.includes('needs: gate')&&source.includes('validate-data.yml/runs?head_sha='),'Deployment must require validation of exact commit');
+  assert(source.includes('cancel-in-progress: false'),'Never cancel a deployment in progress');
+ }else assert(!/secrets\.CLOUDFLARE_API_TOKEN/.test(source),'Cloudflare credential must be limited to deployment workflow');
  if(writer){
   assert(!/^\s*pull_request\s*:/m.test(source),file+' must not write from pull requests');
   assert(/GH_TOKEN:\s*\$\{\{ github\.token \}\}/.test(source),file+' must scope authentication to the write step');
