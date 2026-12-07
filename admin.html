@@ -2407,9 +2407,9 @@ function homeMove(arr,i,delta){const j=i+delta;if(j<0||j>=arr.length)return;[arr
 function homeRow(parent,arr,i,title,remove=true){const row=el('div','home-config-row');row.append(el('strong','',title),homeButton('↑',()=>homeMove(arr,i,-1),i===0),homeButton('↓',()=>homeMove(arr,i,1),i===arr.length-1));if(remove)row.append(homeButton('제거',()=>{arr.splice(i,1);renderHome()}));parent.append(row);bindAdminReorder(parent.classList.contains('home-config-feature')?parent:row,arr,i,renderHome);return row}
 function homePicker(parent,rows,key,label,onAdd,excluded=[],maxed=false){const w=el('div','home-config-pick'),q=el('input'),select=el('select');q.type='search';q.placeholder='제목·연도·저널 검색';q.setAttribute('aria-label','항목 검색');select.setAttribute('aria-label','상세 페이지 목록');const add=homeButton('+ 선택',()=>{if(select.value)onAdd(select.value)},maxed);function fill(){const term=normalize(q.value),current=select.value;select.replaceChildren();const placeholder=el('option','','목록에서 선택');placeholder.value='';select.append(placeholder);for(const r of rows){const id=String(key(r)),name=label(r);if(!id||excluded.map(String).includes(id)||!normalize(name).includes(term))continue;const o=el('option','',name);o.value=id;select.append(o)}if([...select.options].some(o=>o.value===current))select.value=current;add.disabled=maxed||!select.value}q.addEventListener('input',fill);select.addEventListener('change',()=>add.disabled=maxed||!select.value);w.append(q,select,add);parent.append(w);fill()}
 const homeFeatureFields=[['title','논문 제목',true],['authors','저자',true],['journal','저널명',true],['impact','Impact Factor',true],['date','출판일',true],['publisher','출판사',false],['citation','권·호·페이지 / Article number',false],['note','핵심 성과 설명',true],['link','논문 보기 링크',true]];
-function homeFeatureVisibility(saved){return Object.fromEntries(homeFeatureFields.map(([key,,def])=>[key,typeof saved?.[key]==='boolean'?saved[key]:def]))}
+function homeFeatureVisibility(saved){const show=Object.fromEntries(homeFeatureFields.map(([key,,def])=>[key,typeof saved?.[key]==='boolean'?saved[key]:def]));if(show.date&&saved?.dateYearOnly===true)show.dateYearOnly=true;return show}
 function homePaperLabel(p){return '#'+p.num+' · '+p.year+' · '+p.journal+' · '+p.title}
-function homeFeatureDate(p){return formatPaperDate(p.date||p.dateLabel||p.year)}
+function homeFeatureDate(p,yearOnly=false){const date=formatPaperDate(p.date||p.dateLabel||p.year);return yearOnly?(date.match(/(?:^|\D)((?:19|20)\d{2})(?!\d)/)?.[1]||String(p.year??'').match(/^(?:19|20)\d{2}$/)?.[0]||''):date}
 function homeFeatureLink(p){try{const u=new URL(p.url);if(['http:','https:'].includes(u.protocol))return u.href}catch{}return adminPublicOrigin()+'/section.html?view=paper#paper-'+p.num}
 function homeFeatureSource(box,p){
  const panel=el('section','home-feature-source'),dl=el('dl');panel.append(el('h4','','원본 논문 정보 · 자동 연동'),dl);
@@ -2424,7 +2424,7 @@ function homeFeaturePreview(box,p,r,data){
 
  let pos=0;const names=String(p.authors||'');for(const m of names.matchAll(/(?<![\p{L}\p{N}])(?:S\.?\s*[-‐‑‒–—−]?\s*J\.?\s*Hwang|Seong\s*[-‐‑‒–—−]?\s*Ju\s+Hwang|황\s*성\s*주)(?![\p{L}\p{N}])/giu)){authors.append(document.createTextNode(names.slice(pos,m.index)),el('strong','',m[0]));pos=m.index+m[0].length}authors.append(document.createTextNode(names.slice(pos)));authors.hidden=!names;
  a.href=homeFeatureLink(p);a.target='_blank';a.rel='noopener noreferrer';const copy=el('div','preview-copy');copy.append(meta,title,authors,bib,note,a);panel.append(head,img,copy);box.append(panel);
- const refresh=()=>{const show=homeFeatureVisibility(r.show),journal=show.journal?String(p.journal??'').trim():'',impact=show.impact?String(p.impact??'').trim():'',date=show.date?homeFeatureDate(p).trim():'',journalLine=[journal,impact?(journal?'(IF='+impact+')':'IF='+impact):''].filter(Boolean).join(' ');
+ const refresh=()=>{const show=homeFeatureVisibility(r.show),journal=show.journal?String(p.journal??'').trim():'',impact=show.impact?String(p.impact??'').trim():'',date=show.date?homeFeatureDate(p,show.dateYearOnly).trim():'',journalLine=[journal,impact?(journal?'(IF='+impact+')':'IF='+impact):''].filter(Boolean).join(' ');
  meta.replaceChildren();if(journalLine)meta.append(el('span','',journalLine));if(date)meta.append(el('span','preview-date',date));meta.hidden=!meta.childElementCount;
  bib.replaceChildren();for(const key of ['publisher','citation'])if(show[key]&&String(p[key]??'').trim())bib.append(el('span','',String(p[key]).trim()));bib.hidden=!bib.childElementCount;
  title.hidden=!show.title;authors.hidden=!show.authors||!names;a.hidden=!show.link;copy.hidden=!homeFeatureFields.some(([key])=>show[key]);
@@ -2523,10 +2523,14 @@ function renderHome(){
    file.addEventListener('change',async()=>{const f=file.files[0];if(!f||busy)return;setBusy(true);try{const data=await optimizeUpload(f,'facility'),path='covers/research-admin-'+crypto.randomUUID()+'.webp';homeImages.set(path,{path,data});r.image=path;notify('전용 WebP 이미지 준비 완료 · '+Math.ceil(imageByteLength(data)/1000)+'KB','success')}catch(e){notify(e.message,'error')}finally{setBusy(false);renderHome()}});
    if(r.image)imageGroup.append(homeButton('전용 이미지 연결 해제',()=>{r.image='';renderHome()}));else imageGroup.append(el('p','home-config-warning','전용 이미지를 업로드해야 저장할 수 있습니다.'));
    const overrides=el('details','home-feature-overrides'),fields=el('div','fields');overrides.open=!!(r.titleEn||r.titleKo||r.noteEn||r.noteKo);overrides.append(el('summary','','메인 전용 제목·성과 설명 설정 (선택)'),el('p','hint','비워 두면 원본 제목과 비고를 사용합니다. 한글 제목이 비어 있으면 영문 표시 제목 또는 원본 제목을 사용합니다. 설명을 한 언어만 작성하면 양쪽 언어에 표시됩니다.'),fields);box.append(overrides);
-   const display=el('section','home-feature-display'),checks=el('div','home-feature-checks');display.append(el('h4','','메인페이지 표시 항목'),el('p','hint','체크한 정보만 공개됩니다. 원본 논문 정보와 전용 이미지에는 영향을 주지 않습니다.'),checks);box.insertBefore(display,overrides);
+   const display=el('section','home-feature-display'),checks=el('div','home-feature-checks');display.append(el('h4','','메인페이지 표시 항목'),el('p','hint','정보별 표시 여부와 출판일 형식을 선택합니다. 원본 논문 정보와 전용 이미지에는 영향을 주지 않습니다.'),checks);box.insertBefore(display,overrides);
    r.show=homeFeatureVisibility(r.show);
    const refresh=p?homeFeaturePreview(box,p,r,data):()=>{};
-   for(const [key,label] of homeFeatureFields)homeCheck(checks,label,r.show[key],checked=>{r.show[key]=checked;refresh()});
+   for(const [key,label] of homeFeatureFields){
+    if(key==='date'){
+     homeSelect(checks,'출판일',[['full','전체 날짜'],['year','연도만'],['hidden','숨김']],r.show.date?(r.show.dateYearOnly?'year':'full'):'hidden',mode=>{r.show.date=mode!=='hidden';if(mode==='year')r.show.dateYearOnly=true;else delete r.show.dateYearOnly;refresh();homeStatus()});
+    }else homeCheck(checks,label,r.show[key],checked=>{r.show[key]=checked;refresh()});
+   }
    for(const [key,label,area] of [['titleEn','표시 제목 (영문, 선택)',false],['titleKo','표시 제목 (한글, 선택)',false],['noteEn','핵심 성과 설명 (영문, 선택)',true],['noteKo','핵심 성과 설명 (한글, 선택)',true]])homeInput(fields,label,r[key],v=>{r[key]=v;refresh()},area);
    overrides.append(homeButton('별도 입력 초기화 · 원본 연동으로 복귀',()=>{for(const key of ['titleEn','titleKo','noteEn','noteKo'])r[key]='';renderHome()}));
   });

@@ -845,9 +845,9 @@ if(newsFailed)showLoadError(document.getElementById('recent-news'),'Unable to lo
 else renderList(document.getElementById('recent-news'),notices,'news');
 document.getElementById('home-paper-count').textContent=papersFailed?'—':papers.filter(p=>p.status==='published').length.toLocaleString('en-US');
 // Each metadata group is built from available values; missing groups create no element.
-function featuredMetadata(p,show=()=>true){
+function featuredMetadata(p,show=()=>true,yearOnly=false){
  const value=k=>show(k)?String(p[k]??'').trim():'';
- const journal=value('journal'),impact=value('impact'),date=show('date')?String(p.date||p.dateLabel||p.year||'').replace(/[-/]/g,'.').trim():'';
+ const journal=value('journal'),impact=value('impact'),fullDate=String(p.date||p.dateLabel||p.year||'').replace(/[-/]/g,'.').trim(),date=show('date')?(yearOnly?(fullDate.match(/(?:^|\D)((?:19|20)\d{2})(?!\d)/)?.[1]||String(p.year??'').match(/^(?:19|20)\d{2}$/)?.[0]||''):fullDate):'';
  const line=make('div','featured-journal');
  const name=[journal,impact?(journal?'(IF='+impact+')':'IF='+impact):''].filter(Boolean).join(' ');
  if(name)line.append(make('span','featured-journal-name',name));
@@ -870,7 +870,7 @@ for(const {p,c} of picks){
   if(img.complete&&img.naturalWidth>0)classify();
  }else card.classList.add('no-featured-image');
  const show=k=>typeof c.show?.[k]==='boolean'?c.show[k]:!['publisher','citation'].includes(k);
- const copy=make('div','featured-copy'),journal=featuredMetadata(p,show),title=make('h3'),titleLink=paperLink(p);
+ const copy=make('div','featured-copy'),journal=featuredMetadata(p,show,c.show?.dateYearOnly===true),title=make('h3'),titleLink=paperLink(p);
  const titleEn=String(c.titleEn||'').trim(),titleKo=String(c.titleKo||'').trim();
  if(titleEn||titleKo){const original=make('span');ANMLContent.renderTitle(original,p);const source=original.innerHTML;titleLink.dataset.en=titleEn||source;titleLink.dataset.ko=titleKo||titleEn||source;renderInline(titleLink,document.documentElement.lang==='ko'?titleLink.dataset.ko:titleLink.dataset.en)}else ANMLContent.renderTitle(titleLink,p);
  title.append(titleLink);if(journal)copy.append(journal);if(show('title'))copy.append(title);if(show('authors')){const authors=homePaperAuthors(p,'featured-authors');if(authors)copy.append(authors)}
