@@ -1,6 +1,3 @@
-
-(()=>{'use strict';
-if(location.origin!=='https://anml21-auth.mseanml21.workers.dev')return;
 const $=id=>document.getElementById(id);
 const repo='ANML21/anml21.github.io',branch='main';
 const fieldNames=['title','authors','journal','impact','status','year','date','citation','publisher','url','note'];
