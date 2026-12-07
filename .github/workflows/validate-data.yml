@@ -2,29 +2,6 @@ name: Validate website data
 on:
   push:
     branches: [main]
-    paths:
-      - 'data/**'
-      - 'scripts/**'
-      - 'admin.html'
-      - 'admin-code/**'
-      - 'admin-src/**'
-      - 'auth-worker.js'
-      - 'site-content.js'
-      - 'index.html'
-      - 'section.html'
-      - 'public-*.js'
-      - 'section-*.html'
-      - '_includes/**'
-      - 'seo.js'
-      - 'editor-navigation.js'
-      - '*.css'
-      - 'robots.txt'
-      - 'sitemap.xml'
-      - 'content.js'
-      - 'back-to-top.js'
-      - 'scroll-reveal.js'
-      - 'fonts/site-fonts.css'
-      - '.github/workflows/validate-data.yml'
   pull_request:
     # Also validate stacked fixes targeting a feature branch.
   workflow_dispatch:
@@ -35,10 +12,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # previously verified v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
+      - run: node scripts/check-ci-policy.cjs
       - run: node scripts/build-admin.cjs
       - run: node scripts/check-site.cjs
       - run: node scripts/validate-data.cjs
@@ -56,11 +36,11 @@ jobs:
       - run: node scripts/check-release.cjs
       - run: node scripts/check-data-integrity.cjs
       - name: Build static route pages with GitHub Pages Jekyll
-        uses: actions/jekyll-build-pages@v1
+        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # previously verified v1
         with:
           source: ./
           destination: ./_site
       - run: node scripts/check-static-seo.cjs
-      - run: npm install --no-save --no-package-lock playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
+      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      - run: node scripts/node_modules/playwright/cli.js install --with-deps chromium
       - run: node scripts/check-browser.cjs
