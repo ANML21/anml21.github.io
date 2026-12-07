@@ -288,4 +288,3 @@ window.addEventListener('message',event=>{
 
 window.ANMLAdminAuthStarting?.();
 checkAdminSession();
-})();
