@@ -1018,11 +1018,25 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert((await splitPreview.locator('.professor-summary-grid').textContent()).includes('Isolated preview draft fixture')||await splitPreview.locator('.professor-summary-grid [data-ko]').evaluateAll(nodes=>nodes.some(n=>n.dataset.ko?.includes('Isolated preview draft fixture'))));
   await splitPreview.setViewportSize({width:390,height:844});assert.equal(await splitPreview.locator('.professor-summary-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
   await splitPreview.close();
+  // A public view opened from an admin link retains a direct cross-origin
+  // WindowProxy. Navigation must not create a bridge or reload the draft.
+  const [linkedPage]=await Promise.all([context.waitForEvent('page'),splitAdmin.locator('#adminPublicLink').click()]);
+  await linkedPage.getByRole('button',{name:'관리자 편집 시작',exact:true}).click();
+  await linkedPage.locator('.anml-visual-toolbar').waitFor({state:'visible'});
+  await linkedPage.getByRole('button',{name:'영역 선택',exact:true}).click();
+  await linkedPage.locator('.professor-profile').click();
+  const linkedPageCount=context.pages().length;
+  await linkedPage.locator('.anml-visual-toolbar button').filter({hasText:/^(선택 영역 편집|이 페이지 편집)$/}).click();
+  await linkedPage.waitForFunction(()=>document.querySelector('.anml-visual-mode')?.textContent.includes('관리자 탭의 편집 위치를 열었습니다.'));
+  assert.equal(context.pages().length,linkedPageCount);
+  assert.equal(await splitTitle.inputValue(),'Isolated preview draft fixture');
+  assert.equal(saveCalls,splitWrites);
+  await linkedPage.close();
   const selectPage=await context.newPage();await selectPage.goto(previewOrigin+'/section.html?view=professor&anml-admin-entry=1');
   await selectPage.locator('.anml-visual-toolbar').waitFor({state:'visible'});
   await selectPage.getByRole('button',{name:'영역 선택',exact:true}).click();await selectPage.locator('.professor-profile').click();
   await selectPage.locator('.anml-visual-toolbar button').filter({hasText:/^(선택 영역 편집|이 페이지 편집)$/}).click();
-  await selectPage.waitForFunction(()=>document.querySelector('.anml-visual-mode')?.textContent.includes('기존 관리자 탭에 편집 위치를 전달했습니다.'));
+  await selectPage.waitForFunction(()=>/기존 관리자 탭에 편집 위치를 전달했습니다\.|관리자 탭의 편집 위치를 열었습니다\./.test(document.querySelector('.anml-visual-mode')?.textContent||''));
   assert.equal(await splitTitle.inputValue(),'Isolated preview draft fixture');assert.equal(saveCalls,splitWrites);
   await context.close();
   console.log('Isolated origin: Worker route denial, draft preview, mobile layout and existing-tab bridge passed.');

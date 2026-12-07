@@ -4320,6 +4320,17 @@ function visualRoute(key){
  if(view){url.pathname='/section.html';url.searchParams.set('view',view)}
  url.searchParams.set('anml-edit','1');url.searchParams.set('anml-focus',key);return url.href;
 }
+// Keep an explicit WindowProxy when an administrator opens a public view.
+for(const link of [document.querySelector('header a'),$('adminPublicLink')]){
+ link.addEventListener('click',event=>{
+  if(!isolatedPreviewOrigin||!sessionRole||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+  let url;try{url=new URL(link.href)}catch{return}
+  if(url.origin!==isolatedPreviewOrigin||!['/','/index.html','/section.html'].includes(url.pathname))return;
+  event.preventDefault();url.searchParams.set('anml-linked','1');
+  let next;try{next=window.open(url.href,'_blank')}catch{}
+  if(next)try{next.focus()}catch{}else notify('팝업 차단을 해제한 후 다시 시도하세요.','error');
+ });
+}
 $('adminDirectSite').addEventListener('click',event=>{if(workerVersion<13||!sessionRole)return;event.preventDefault();openVisualEditor('home',false)});
 function openVisualEditor(key,preview){
  if(busy||!sessionRole)return;
@@ -4403,9 +4414,14 @@ $('workspace').addEventListener('change',scheduleVisualUpdate,true);
 window.addEventListener('message',event=>{
  if(event.origin!==visualSite||!sessionRole)return;
  const d=event.data;if(!d||typeof d!=='object')return;
- if(d.type==='ANML_ADMIN_DIRECT_EDIT'&&workerVersion>=13&&event.origin===location.origin&&event.source&&!$('workspace').hidden&&typeof d.target==='string'&&d.target.length<200&&typeof d.request==='string'){
+ const isolatedSender=!!isolatedPreviewOrigin&&event.origin===isolatedPreviewOrigin;
+ // These messages allow navigation only, never draft disclosure or authenticated API calls.
+ if(d.type==='ANML_ADMIN_LINK_CHECK'&&isolatedSender&&event.source&&!$('workspace').hidden){
+  try{event.source.postMessage({type:'ANML_ADMIN_LINK_READY'},event.origin)}catch{}return;
+ }
+ if(d.type==='ANML_ADMIN_DIRECT_EDIT'&&workerVersion>=13&&(event.origin===location.origin||isolatedSender)&&event.source&&!$('workspace').hidden&&typeof d.target==='string'&&d.target.length<200&&/^[A-Za-z0-9:_-]+$/.test(d.target)&&typeof d.request==='string'&&/^[a-f0-9-]{36}$/.test(d.request)){
   let ok=false;try{ok=navigateVisualAdmin(d.target)}catch(e){notify('편집 위치를 열지 못했습니다. '+e.message,'error')}
-  try{event.source.postMessage({type:'ANML_ADMIN_DIRECT_RESULT',request:d.request,ok},location.origin)}catch{}return;
+  try{event.source.postMessage({type:'ANML_ADMIN_DIRECT_RESULT',request:d.request,ok},event.origin)}catch{}return;
  }
  if(d.type==='ANML_VISUAL_RECONNECT'&&event.source===window.opener&&typeof d.target==='string'&&d.target.length<200){
   visualWindow=event.source;visualPreview=false;visualTarget=d.target;visualLastPayload='';

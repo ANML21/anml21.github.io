@@ -7,11 +7,12 @@
  const unified=location.origin===admin;
  const isolated=location.origin==='https://anml21-preview.mseanml21.workers.dev';
  const requestedEntry=(unified||isolated)&&params.get('anml-admin-entry')==='1';
+ const linkedEntry=isolated&&params.get('anml-linked')==='1'&&!!window.opener;
  const related=!requestedEntry&&params.get('anml-edit')==='1'&&!!window.opener;
  const historyKey='anml21-admin-visited-v1',returnKey='anml21-admin-return-v1';
  const remembered=()=>{try{return localStorage.getItem(historyKey)==='1'}catch{return false}};
  const remember=()=>{try{localStorage.setItem(historyKey,'1');return true}catch{return false}};
- function publicRoute(){const u=new URL(location.href);if(document.documentElement.dataset.anmlRoute){u.pathname='/section.html';u.search=(window.ANMLRouteParams?window.ANMLRouteParams():new URLSearchParams(location.search)).toString()}for(const key of ['anml-admin-entry','anml-admin-remember','anml-edit','anml-focus'])u.searchParams.delete(key);return u.pathname+u.search+u.hash}
+ function publicRoute(){const u=new URL(location.href);if(document.documentElement.dataset.anmlRoute){u.pathname='/section.html';u.search=(window.ANMLRouteParams?window.ANMLRouteParams():new URLSearchParams(location.search)).toString()}for(const key of ['anml-admin-entry','anml-admin-remember','anml-edit','anml-focus','anml-linked'])u.searchParams.delete(key);return u.pathname+u.search+u.hash}
  function beginLogin(){try{sessionStorage.setItem(returnKey,publicRoute())}catch{}location.assign(admin+'/login')}
  function entryButton(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='position:fixed;bottom:20px;left:18px;z-index:2147483000;background:#102946;color:white;border:1px solid #8fb2c6;border-radius:5px;padding:8px 12px;font:13px system-ui,sans-serif;cursor:pointer';b.addEventListener('click',action);document.body.append(b);return b}
  if(!unified&&!isolated){
@@ -46,10 +47,10 @@
    window.addEventListener('focus',retry);document.addEventListener('visibilitychange',retry);return;
   }
  }
- if(isolated&&requestedEntry){remember();history.replaceState(history.state,'',publicRoute())}
+ if(isolated&&(requestedEntry||linkedEntry)){remember();history.replaceState(history.state,'',publicRoute())}
  if(isolated&&!related&&!requestedEntry&&!remembered())return;
  if(isolated)authorized=true;
- let adminTab=related?window.opener:null,pendingEdit='',pendingDirect=null,bridgeWindow=null,bridgeNonce='',bridgeTarget='';
+ let adminTab=related||linkedEntry?window.opener:null,pendingEdit='',pendingDirect=null,bridgeWindow=null,bridgeNonce='',bridgeTarget='',skipNamedLookup=false;
  const view=params.get('view')||'home',tab=params.get('tab')==='leader'?'leader':'general',topic=params.get('topic');
  let enabled=false,preview=false,current='',focused=false,payload=null,frame=0,readyTimer=0,hovered=null;
  const standalone=(unified||isolated)&&!related;
@@ -146,10 +147,36 @@
   applyPreview();placeFloat();
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(refresh)}
+ function directIsolatedEdit(ref,target){
+  adminTab=ref;const request=crypto.randomUUID();pendingDirect={request,target};
+  try{
+   // Focus is requested during the original user gesture, not after a bridge round trip.
+   ref.focus();ref.postMessage({type:'ANML_ADMIN_DIRECT_EDIT',request,target},admin);
+   note.textContent='관리자 탭에서 편집 위치를 여는 중입니다.';
+   setTimeout(()=>{if(pendingDirect?.request!==request)return;pendingDirect=null;adminTab=null;skipNamedLookup=true;note.textContent='관리자 탭 연결을 확인하지 못했습니다. 선택 영역 편집을 다시 누르면 연결 창을 사용합니다.';offerAdminTab(true)},2200);
+   return true;
+  }catch{pendingDirect=null;adminTab=null;return false}
+ }
  function sendIsolatedEdit(target){
   if(bridgeWindow&&!bridgeWindow.closed){try{bridgeWindow.focus()}catch{}note.textContent='열린 관리자 연결 창을 확인해 주세요.';return}
+  if(adminTab&&!adminTab.closed&&directIsolatedEdit(adminTab,target))return;
   bridgeNonce=crypto.randomUUID();bridgeTarget=target;
   const u=new URL(admin+'/edit-bridge');u.searchParams.set('nonce',bridgeNonce);
+  // A named lookup can return a familiar cross-origin WindowProxy. Never navigate
+  // an existing named window; only a newly created blank window becomes a bridge.
+  if(!skipNamedLookup){
+   let ref=null;try{ref=window.open('','anml21Admin')}catch{}
+   if(ref){
+    let href;try{href=ref.location.href}catch{}
+    if(href===undefined){if(directIsolatedEdit(ref,target))return}
+    else if(href==='about:blank'){
+     try{ref.name='anml21Bridge-'+bridgeNonce;ref.location.replace(u.href);bridgeWindow=ref;ref.focus();note.textContent='관리자 탭 연결 중입니다.';return}catch{}
+    }
+    // Do not overwrite an unrelated same-origin page.
+    skipNamedLookup=true;note.textContent='선택 영역 편집을 다시 눌러 관리자 연결 창을 열어 주세요.';return;
+   }
+  }
+  skipNamedLookup=false;
   bridgeWindow=window.open(u.href,'_blank','popup,width=460,height=260');
   note.textContent=bridgeWindow?'관리자 탭 연결 중입니다.':'팝업을 허용한 뒤 다시 시도하세요.';
  }
@@ -160,7 +187,7 @@
   if(d.type!=='ANML_EDIT_BRIDGE_RESULT')return;
   if(d.state==='reused'){note.textContent='기존 관리자 탭에 편집 위치를 전달했습니다. 자동 전환되지 않으면 해당 탭을 선택하세요.';bridgeWindow=null;bridgeNonce=''}
   else if(d.state==='busy'){note.textContent='기존 관리자 탭의 작업 상태를 확인하거나 연결 창에서 새 탭을 열어 주세요.'}
-  else if(d.state==='login'||d.state==='opening'){note.textContent='관리자 탭을 열었습니다. 필요한 경우 로그인하세요.';bridgeWindow=null;bridgeNonce=''}
+  else if(d.state==='login'||d.state==='opening'){adminTab=bridgeWindow;note.textContent='관리자 탭을 열었습니다. 필요한 경우 로그인하세요.';bridgeWindow=null;bridgeNonce=''}
  });
  function sendEdit(){
   if(!enabled||unified&&!authorized)return;
@@ -223,7 +250,9 @@
  }
  exit.addEventListener('click',()=>{if(standalone){stop();if(launch){launch.textContent=authorized?'관리자 편집 시작':'관리자 인증';launch.hidden=!authorized&&!remembered()}return}adminTab?.postMessage({type:'ANML_VISUAL_DISABLE'},admin);const u=new URL(location.href);u.searchParams.delete('anml-edit');u.searchParams.delete('anml-focus');location.replace(u.href)});
  window.addEventListener('message',e=>{
-  if(e.origin!==admin||e.source!==adminTab||!e.data)return;
+  if(e.origin!==admin||!e.data)return;
+  if(isolated&&standalone&&e.source===window.opener&&e.data.type==='ANML_ADMIN_LINK_READY'){adminTab=e.source;return}
+  if(e.source!==adminTab)return;
   const d=e.data;
   if(standalone){
    if(d.type==='ANML_ADMIN_DIRECT_RESULT'&&d.request===pendingDirect?.request){pendingDirect=null;pendingEdit='';note.textContent=d.ok?'관리자 탭의 편집 위치를 열었습니다.':'관리자 탭의 미저장 변경사항 또는 작업 상태를 확인하세요.';offerAdminTab(!!d.ok&&document.hasFocus())}
@@ -240,6 +269,7 @@
  window.addEventListener('research-tab-change',()=>{focused=true;choose(pageTarget());schedule()});
  if(typeof MutationObserver==='function'){new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','lang']});new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
  function ready(){try{adminTab?.postMessage({type:'ANML_VISUAL_READY'},admin)}catch{}}
+ if(isolated&&standalone&&window.opener&&!linkedEntry)try{window.opener.postMessage({type:'ANML_ADMIN_LINK_CHECK'},admin)}catch{}
  if(requestedEntry&&standalone)activateStandalone();
  if(related){ready();let attempts=0;readyTimer=setInterval(()=>{if(++attempts>15)clearInterval(readyTimer);else ready()},1000);}Promise.resolve(window.ANMLContentReady).then(schedule,schedule);window.addEventListener('load',schedule,{once:true});
 })();
