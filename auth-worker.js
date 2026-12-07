@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v24-server-data-integrity';
+const BUILD = 'anml-auth-v25-public-rendering';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const PREVIEW = 'https://anml21-preview.mseanml21.workers.dev';
@@ -654,7 +654,7 @@ async function maintenanceDelete(request,env,user){
 }
 
 /* BEGIN PUBLIC PROXY SCRIPT POLICY */
-const PUBLIC_SCRIPT_PATHS=new Set(['/seo.js','/site-content.js','/back-to-top.js','/scroll-reveal.js','/editor-navigation.js']);
+const PUBLIC_SCRIPT_PATHS=new Set(['/seo.js','/site-content.js','/back-to-top.js','/scroll-reveal.js','/editor-navigation.js','/public-home-render.js','/public-home-stage.js','/public-home-motion.js','/public-section-route.js','/public-section-render.js','/public-section-motion.js']);
 async function publicProxyPolicy(html,origin){
  const normalized=html.replace(/\r\n?/g,'\n');
  const hashes=new Set(),sources=new Set();
