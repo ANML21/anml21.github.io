@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v23-admin-csp';
+const BUILD = 'anml-auth-v24-server-data-integrity';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const PREVIEW = 'https://anml21-preview.mseanml21.workers.dev';
@@ -428,6 +428,29 @@ async function uploadImage(request,env,user){
  requireOK(SHA.test(blob.sha),'이미지 저장 응답 오류',502);
  return json({receipt:await seal({kind:'upload-v7',user:user.id,path:body.path,sha:blob.sha,exp:Date.now()+3600000},env)});
 }
+// Validate an atomic candidate against the exact base commit, never a moving main.
+const REFERENCE_FILES={'professor':'data/professor.json','publications':'data/papers.json','news':'data/news.json','gallery':'data/gallery.json','members':'data/members.json','seminars':'data/seminars.json'};
+async function validateDataTransaction(token,head,baseTree,changes){
+ const changed=new Map(changes.filter(x=>DATA_PATHS.has(x.path)).map(x=>[x.path,x.content]));
+ const required=Object.entries(REFERENCE_FILES);
+ if(!required.some(([,path])=>changed.has(path)))return;
+ const snapshot=await apiJSON(token,'/git/trees/'+baseTree+'?recursive=1');
+ requireOK(!snapshot.truncated&&Array.isArray(snapshot.tree),'참조 검증용 저장소 목록을 읽을 수 없습니다.',409);
+ const files=new Map(snapshot.tree.map(x=>[x.path,x]));
+ const base=Object.fromEntries(await Promise.all(required.map(async ([key,path])=>{
+  const blob=files.get(path);
+  requireOK(blob?.type==='blob'&&/^100(?:644|755)$/.test(blob.mode)&&SHA.test(blob.sha)&&Number.isSafeInteger(blob.size)&&blob.size>0&&blob.size<990000,'참조 검증용 데이터 파일 오류: '+path,409);
+  const text=await readScanText(head,blob);
+  // Existing data must be readable; newly introduced errors are compared below.
+  let value;try{value=JSON.parse(text)}catch{throw new RequestError('기존 데이터 JSON 오류: '+path,409)}
+  return [key,value];
+ })));
+ const next={...base};
+ for(const [key,path] of required)if(changed.has(path))next[key]=validateJSON(path,changed.get(path));
+ let issues;
+ try{issues=introducedReferenceIssues(base,next)}catch{throw new RequestError('기존 데이터 또는 변경 데이터의 연결 구조가 올바르지 않습니다.',409)}
+ requireOK(!issues.length,'연결이 끊기는 변경은 저장할 수 없습니다. 관련 항목을 해제하거나 교체하여 함께 저장하세요.\n'+issues.map(issue=>issue.label).join('\n'),400);
+}
 async function saveContent(request,env,user){
  const b=await readBody(request,5*1024*1024);
  requireOK(typeof b.head==='string'&&SHA.test(b.head)&&Array.isArray(b.files)&&b.files.length<=DATA_PATHS.size&&Array.isArray(b.images)&&b.images.length<=160&&(b.files.length+b.images.length)>0,'저장 요청 형식 오류');
@@ -439,6 +462,7 @@ async function saveContent(request,env,user){
  requireOK(ref.object?.sha===b.head,'다른 관리자가 변경했습니다. 최신 데이터를 다시 불러오세요.',409);
  const commitBase=await apiJSON(token,'/git/commits/'+b.head);
  requireOK(SHA.test(commitBase.tree?.sha),'저장 기준 오류',502);
+ await validateDataTransaction(token,b.head,commitBase.tree.sha,tree);
  const tr=await apiJSON(token,'/git/trees','POST',{base_tree:commitBase.tree.sha,tree});
  requireOK(SHA.test(tr.sha),'GitHub 트리 응답 오류',502);
  const title=typeof b.message==='string'?b.message.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,180):'Update website content';
@@ -505,6 +529,7 @@ async function maintenanceRestore(request,env,user){
   baseTree=base.tree?.sha;
  }
  requireOK(SHA.test(baseTree||''),'복원 기준 버전 확인 오류',502);
+ await validateDataTransaction(token,b.head,baseTree,tree);
  const tr=await apiJSON(token,'/git/trees','POST',{base_tree:baseTree,tree});
  requireOK(SHA.test(tr.sha||''),'GitHub 트리 저장 오류',502);
  const label=typeof b.label==='string'?b.label.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,100):'';
