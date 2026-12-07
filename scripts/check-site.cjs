@@ -112,6 +112,26 @@ const {adminScriptBodies,adminScriptPolicy,prepareAdminDocument}=new Function('c
   new Function('window','document','location',loader)(w,{currentScript:{dataset:{page}}},{search:'?view='+view});
   return w.ANMLContentReady;
  }
+ // The retired migration path must never attempt a legacy direct repository read.
+ const readLatestSource=admin.slice(admin.indexOf('/* Cache immutable JSON source'),admin.indexOf('function install(latest)'));
+ const validSHA='a'.repeat(40),dataFilesFixture={publications:'data/papers.json'};
+ function storageFixture(version,marker){
+  const calls=[],manifest={head:validSHA,files:{'content.js':{sha:validSHA},'data/papers.json':{sha:validSHA}}};
+  const gh=async path=>{calls.push(path);if(path==='/data-manifest')return manifest;
+   if(path==='/contents/content.js?ref='+validSHA)return {sha:validSHA,encoding:'base64',content:marker};
+   if(path==='/contents/data/papers.json?ref='+validSHA)return {sha:validSHA,encoding:'base64',content:'[]'};
+   throw Error('Unexpected storage read: '+path)};
+  const read=new Function('fetch','gh','dataFiles','isCommitSHA','decode','validateData',
+   "let workerVersion=0,isolatedPreviewOrigin='';const ISOLATED_PREVIEW_ORIGIN='https://anml21-preview.mseanml21.workers.dev',adminDraftAccount='fixture';\n"+readLatestSource+'\nreturn readLatest')(
+   async()=>({ok:true,json:async()=>({version})}),gh,dataFilesFixture,v=>v===validSHA,v=>v,v=>v);
+  return {read,calls};
+ }
+ const obsolete=storageFixture('anml-auth-v24-server-data-integrity','ANML_SPLIT_ACTIVE_V2');
+ await assert.rejects(obsolete.read(),/v25/);assert.equal(obsolete.calls.length,0);
+ const migration=storageFixture('anml-auth-v26-retire-legacy','legacy fixture');
+ await assert.rejects(migration.read(),/분리 데이터 저장소/);assert.equal(migration.calls.length,2);
+ const modern=storageFixture('anml-auth-v26-retire-legacy','ANML_SPLIT_ACTIVE_V2');
+ assert.deepEqual((await modern.read()).data,{publications:[]});assert.equal(modern.calls.length,3);
  const homePaperFailure=await loadWithFailure('home','introduction','papers');
  assert(homePaperFailure.dataErrors.has('publications'));assert.equal(homePaperFailure.news.length,1);
  const homeNewsFailure=await loadWithFailure('home','introduction','news');
