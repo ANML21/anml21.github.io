@@ -1060,6 +1060,12 @@ window.ANMLFocusDraftPreview?.();
   '.people-editorial','.intro-editorial-chapters','.research-field-list','.lecture-grid','.gallery-grid','.album-grid','.archive-records'];
  const selector=targets.join(',');
  const groupSelector=groups.join(',');
+ // An animation unit owns its descendants; never stack a parent fade and a child fade.
+ const isRevealUnit=el=>el.matches(selector)||Boolean(el.parentElement?.matches(groupSelector));
+ function hasRevealAncestor(el){
+  for(let parent=el.parentElement;parent;parent=parent.parentElement){if(isRevealUnit(parent))return true}
+  return false;
+ }
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
    if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
@@ -1067,8 +1073,14 @@ window.ANMLFocusDraftPreview?.();
  },{threshold:.08,rootMargin:'0px 0px -6% 0px'});
  // Elements already visible at initialization must never be hidden for a reveal.
  const immediate=new WeakSet();
+ function clearReveal(el){
+  observer.unobserve(el);
+  el.removeAttribute('data-scroll-reveal');el.style.removeProperty('--scroll-reveal-delay');
+ }
  function mark(el,delay){
-  if(!(el instanceof Element)||el.closest('[hidden],[aria-hidden="true"]')||immediate.has(el))return;
+  if(!(el instanceof Element)||el.closest('[hidden],[aria-hidden="true"]'))return;
+  if(hasRevealAncestor(el)){if(el.hasAttribute('data-scroll-reveal'))clearReveal(el);return}
+  if(immediate.has(el))return;
   if(delay!==undefined)el.style.setProperty('--scroll-reveal-delay',Math.min(delay,400)+'ms');
   if(el.hasAttribute('data-scroll-reveal')){
    if(!el.classList.contains('is-visible'))observer.observe(el);
