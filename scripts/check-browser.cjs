@@ -1085,6 +1085,13 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   const linkedPageCount=context.pages().length;
   await linkedPage.locator('.anml-visual-toolbar button').filter({hasText:/^(선택 영역 편집|이 페이지 편집)$/}).click();
   await linkedPage.waitForFunction(()=>document.querySelector('.anml-visual-mode')?.textContent.includes('관리자 탭의 편집 위치를 열었습니다.'));
+  const banner=linkedPage.locator('.anml-edit-confirmation');
+  await banner.waitFor({state:'visible'});
+  assert((await banner.innerText()).includes('관리자 탭으로 직접 전환'));
+  await linkedPage.setViewportSize({width:390,height:844});
+  const bounds=await banner.boundingBox();assert(bounds&&bounds.x>=0&&bounds.x+bounds.width<=390&&bounds.y>=0&&bounds.y+bounds.height<=844);
+  await banner.getByRole('button',{name:'편집 위치 안내 닫기'}).click();
+  assert.equal(await banner.isVisible(),false);
   assert.equal(context.pages().length,linkedPageCount);
   assert.equal(await splitTitle.inputValue(),'Isolated preview draft fixture');
   assert.equal(saveCalls,splitWrites);
@@ -1095,6 +1102,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await selectPage.locator('.anml-visual-toolbar button').filter({hasText:/^(선택 영역 편집|이 페이지 편집)$/}).click();
   await selectPage.waitForFunction(()=>/기존 관리자 탭에 편집 위치를 전달했습니다\.|관리자 탭의 편집 위치를 열었습니다\./.test(document.querySelector('.anml-visual-mode')?.textContent||''));
   assert.equal(await splitTitle.inputValue(),'Isolated preview draft fixture');assert.equal(saveCalls,splitWrites);
+  await selectPage.locator('.anml-edit-confirmation').waitFor({state:'visible'});
   await selectPage.close();
   // Reuse the already connected administrator. The dashboard intentionally
   // hides its contextual public link, and another tab may have a pending draft.
@@ -1125,6 +1133,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    assert.equal(await recordPage.locator('.anml-visual-selected').getAttribute('data-visual-target'),key);
    await recordPage.getByRole('button',{name:'선택 영역 편집',exact:true}).click();
    await recordPage.waitForFunction(()=>/기존 관리자 탭에 편집 위치를 전달했습니다\.|관리자 탭의 편집 위치를 열었습니다\./.test(document.querySelector('.anml-visual-mode')?.textContent||''));
+   await recordPage.locator('.anml-edit-confirmation').waitFor({state:'visible'});
    await recordAdmin.locator(editor).waitFor({state:'visible'});
    const parts=key.split(':');
    if(parts[0]==='archive'||parts[0]==='gallery'){
