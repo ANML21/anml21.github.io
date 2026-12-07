@@ -1,9 +1,8 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v25-public-rendering';
+const BUILD = 'anml-auth-v26-retire-legacy';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const PREVIEW = 'https://anml21-preview.mseanml21.workers.dev';
-const isolated = env => env.PREVIEW_ISOLATION==='1';
 const REPO = 'ANML21/anml21.github.io';
 const API = 'https://api.github.com/repos/' + REPO;
 const RAW = 'https://raw.githubusercontent.com/' + REPO + '/main/';
@@ -121,11 +120,11 @@ const SHA=/^[0-9a-f]{40}$/;
 // A Cloudflare-controlled immutable release reference is independent of GitHub App content writes.
 function codeRelease(env){
  const value=String(env.CODE_RELEASE_SHA??'').trim();
- if(value&&!SHA.test(value))throw new RequestError('Invalid CODE_RELEASE_SHA configuration',503);
+ if(!SHA.test(value))throw new RequestError('Missing or invalid CODE_RELEASE_SHA configuration',503);
  return value;
 }
 function releaseFields(env){
- const sha=codeRelease(env);return sha?{codeRelease:sha,codeMode:'pinned'}:{codeMode:'main'};
+ return {codeRelease:codeRelease(env),codeMode:'pinned'};
 }
 async function releaseAsset(sha,path){
  if(!SHA.test(sha))throw new RequestError('Invalid release reference',503);
@@ -687,15 +686,16 @@ function publicPath(path){
  if(p.split('/').some(x=>/^admin(?:[-_.]|$)/i.test(x)))return false;
  return /\.(?:css|js|json|woff2?|ttf|otf|jpe?g|png|webp|gif|svg|ico|avif|pdf|txt|xml|webmanifest)$/i.test(p);
 }
-async function publicSite(request,url){
+// Only live data and images may be fetched from mutable Pages.
+async function livePublicAsset(request,url){
  if(!['GET','HEAD'].includes(request.method))return response('Method not allowed',405,'text/plain; charset=utf-8',{'Allow':'GET, HEAD'});
  if(!publicPath(url.pathname))return response('Not found',404);
  const upstream=new URL(SITE);upstream.pathname=url.pathname;upstream.search=url.search;
- const isDoc=['/','/index.html','/section.html'].includes(url.pathname);
+ const livePath=decodeURIComponent(url.pathname).slice(1);
+ if(!DATA_PATHS.has(livePath)&&!LIVE_IMAGE.test(livePath))return response('Not found',404);
  // New, minimal headers (not a copy of the inbound request).
  const headers=new Headers();
  for(const name of ['Accept','Accept-Language','If-None-Match','If-Modified-Since','Range']){
-  if(isDoc&&['If-None-Match','If-Modified-Since','Range'].includes(name))continue;
   const value=request.headers.get(name);if(value!==null)headers.set(name,value);
  }
  const r=await fetch(upstream.toString(),{method:request.method,headers,redirect:'manual'});
@@ -716,17 +716,7 @@ async function publicSite(request,url){
  }
  // Treat HTML from missing assets as an error, not as executable public content.
  const type=h.get('Content-Type')||'';
- if(!isDoc&&/^text\/html(?:;|$)/i.test(type))return response('Not found',404);
- if(isDoc){
-  h.set('Cache-Control','no-store');h.delete('ETag');h.delete('Last-Modified');h.delete('Content-Range');h.delete('Accept-Ranges');
-  if(request.method==='GET'){
-   if(r.status!==200||!/^text\/html(?:;|$)/i.test(type))return response('Public website temporarily unavailable',r.status>=400?r.status:502);
-   const html=await r.text();
-   let policy;try{policy=await publicProxyPolicy(html,url.origin)}catch{return response('Public website security policy validation failed',502)}
-   h.set('Content-Security-Policy',policy);
-   return new Response(html,{status:200,headers:h});
-  }
- }
+ if(/^text\/html(?:;|$)/i.test(type))return response('Not found',404);
  if(/\.svg$/i.test(url.pathname))h.set('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; sandbox");
  return new Response(request.method==='HEAD'||[204,205,304].includes(r.status)?null:r.body,{status:r.status,headers:h});
 }
@@ -741,7 +731,7 @@ async function pinnedPublicSite(request,url,sha){
  const path=url.pathname==='/'?'index.html':decodeURIComponent(url.pathname).slice(1);
  const isData=DATA_PATHS.has(path),isImage=LIVE_IMAGE.test(path);
  if(isData||isImage){
-  const asset=await publicSite(request,url);
+  const asset=await livePublicAsset(request,url);
   const type=asset.headers.get('Content-Type')||'';
   if(![200,206,304].includes(asset.status))return response('Content unavailable',asset.status===404?404:502);
   if(asset.status!==304&&!(isData?/^application\/json(?:;|$)/i.test(type):IMAGE_MIME.test(type)))return response('Invalid content type',415);
@@ -762,7 +752,7 @@ async function pinnedPublicSite(request,url,sha){
  return response(body,200,type,{'Content-Security-Policy':policy,'X-ANML-Code-Release':sha});
 }
 async function servePublic(request,url,env){
- try{const sha=codeRelease(env);return sha?await pinnedPublicSite(request,url,sha):await publicSite(request,url)}
+ try{return await pinnedPublicSite(request,url,codeRelease(env))}
  catch(e){return response(e instanceof RequestError?e.message:'Public website temporarily unavailable',e instanceof RequestError?e.status:502)}
 }
 
@@ -820,13 +810,13 @@ export default {async fetch(request,env){
   return servePublic(request,url,env);
  }
  if(url.origin!==HOST)return response('Unknown host',404);
- if(method==='GET'&&path==='/version'){try{return json({version:BUILD,...(isolated(env)?{previewOrigin:PREVIEW}:{}),...releaseFields(env)})}catch(e){return json({version:BUILD,codeMode:'invalid'},503)}}
- if(isolated(env)&&method==='GET'&&path==='/edit-bridge')return editBridge();
+ if(method==='GET'&&path==='/version'){try{return json({version:BUILD,previewOrigin:PREVIEW,...releaseFields(env)})}catch(e){return json({version:BUILD,codeMode:'invalid'},503)}}
+ if(method==='GET'&&path==='/edit-bridge')return editBridge();
  if(path.startsWith('/admin-code/')){
   if(!['GET','HEAD'].includes(method)||url.search)return response('Not found',404);
   try{
    const sha=codeRelease(env),m=path.match(/^\/admin-code\/([a-f0-9]{40})\/(.+)$/);
-   if(!sha||!m||m[1]!==sha||!ADMIN_CODE_NAME.test(m[2]))return response('Not found',404);
+   if(!m||m[1]!==sha||!ADMIN_CODE_NAME.test(m[2]))return response('Not found',404);
    const raw=await releaseAsset(sha,'admin-code/'+m[2]);
    const type=m[2].endsWith('.css')?'text/css; charset=utf-8':'text/javascript; charset=utf-8';
    if(method==='HEAD')await raw.body?.cancel();
@@ -837,18 +827,15 @@ export default {async fetch(request,env){
  const reserved=['/login','/callback','/logout','/signed-out','/admin','/admin.html','/session','/version','/api','/admin-assets','/admin-navigation-source','/edit-bridge'];
  const isAuth=reserved.includes(path)||path.startsWith('/api/')||path.startsWith('/admin-assets/');
  if(!isAuth){
-  if(isolated(env)){
    if(['GET','HEAD'].includes(method)&&['/','/index.html','/section.html'].includes(path))return redirect(PREVIEW+path+url.search);
    // Keep image display on the admin origin, never executable public resources.
    if(!/\.(?:jpe?g|png|webp|gif|svg|ico|avif)$/i.test(path))return response('Not found',404);
-   try{const asset=await publicSite(request,url);
+   try{const asset=await livePublicAsset(request,url);
     if(![200,206,304].includes(asset.status))return response('Not found',404);
     if(asset.status!==304&&!/^image\/(?:jpeg|png|webp|gif|svg\+xml|x-icon|vnd\.microsoft\.icon|avif)(?:;|$)/i.test(asset.headers.get('Content-Type')||''))return response('Invalid image',415);
     const headers=new Headers(asset.headers);headers.set('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; sandbox");
     return new Response(asset.body,{status:asset.status,headers});
    }catch{return response('Public image unavailable',502)}
-  }
-  return servePublic(request,url,env);
  }
  if(!env.GITHUB_CLIENT_ID||!env.GITHUB_CLIENT_SECRET||!env.SESSION_SECRET||env.SESSION_SECRET.length<32)return errorPage('인증 서버 설정이 완료되지 않았습니다.',503);
  let stage='request';
@@ -899,22 +886,15 @@ export default {async fetch(request,env){
    if(!session)return loginPage();
    stage='A1';
    if(!await identity(session.token,env))return errorPage('홈페이지 관리자 권한이 없습니다.',403);
-   let sha=codeRelease(env);
-   if(!sha){
-    const ref=await githubFetch(API+'/git/ref/heads/main',{headers:ghHeaders(session.token)});
-    if(!ref.ok)return errorPage('관리자 화면의 최신 버전을 확인하지 못했습니다.',502);
-    sha=(await ref.json())?.object?.sha;
-    if(!SHA.test(sha||''))return errorPage('관리자 화면의 버전 정보가 올바르지 않습니다.',502);
-   }
+   const sha=codeRelease(env);
    const r=await releaseAsset(sha,'admin.html');
    const html=await r.text();
-   let prepared;try{prepared=await prepareAdminDocument(html,codeRelease(env))}catch{return errorPage('관리자 화면 보안 검사에 실패했습니다. 승인된 코드와 Worker 버전을 확인하세요.',502)}
+   let prepared;try{prepared=await prepareAdminDocument(html,sha)}catch{return errorPage('관리자 화면 보안 검사에 실패했습니다. 승인된 코드와 Worker 버전을 확인하세요.',502)}
    return response(prepared.body,200,'text/html; charset=utf-8',{'Content-Security-Policy':prepared.policy,'X-Robots-Tag':'noindex, nofollow','X-ANML-Code-Release':sha});
   }
-  if(method==='GET'&&path==='/admin-navigation-source'&&isolated(env)){
+  if(method==='GET'&&path==='/admin-navigation-source'){
    if(!session||!await identity(session.token,env))return response('Unauthorized',401);
-   const sha=codeRelease(env),raw=sha?await releaseAsset(sha,'index.html'):await fetch(SITE+'/index.html',{redirect:'manual'});
-   if(!raw.ok||(!sha&&!/^text\/html(?:;|$)/i.test(raw.headers.get('Content-Type')||'')))return response('Public navigation unavailable',502);
+   const sha=codeRelease(env),raw=await releaseAsset(sha,'index.html');
    return response(await raw.text(),200,'text/plain; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; sandbox"});
   }
   if(method==='GET'&&path==='/session'){
