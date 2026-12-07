@@ -19,8 +19,10 @@ jobs:
     env:
       ANML_PERF_BASE: ${{ github.event.pull_request.base.sha || inputs.baseline }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # previously verified v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
       - name: Fetch baseline source
@@ -29,10 +31,10 @@ jobs:
           set -euo pipefail
           [[ "$ANML_PERF_BASE" =~ ^[a-f0-9]{40}$ ]]
           git fetch --depth=1 origin "$ANML_PERF_BASE"
-      - run: npm install --no-save --no-package-lock playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
+      - run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+      - run: node scripts/node_modules/playwright/cli.js install --with-deps chromium
       - run: node scripts/benchmark-lists.cjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: list-performance

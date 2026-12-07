@@ -12,8 +12,18 @@ for(const file of files){
   assert(m,file+' unrecognized action reference: '+line);
   assert(/^[\w.-]+\/[\w.-]+(?:\/[\w./-]+)?@[0-9a-f]{40}$/.test(m[2]),file+' action must use a full commit SHA: '+m[2]);
  }
- assert(/^\s*permissions:\s*\n\s+contents:\s*read\s*$/m.test(source),file+' must declare read-only contents permissions');
- assert(!/^\s*[\w-]+:\s*write\s*(?:#.*)?$/m.test(source),file+' unexpected write permission');
+ // The three scheduled/main-only data writers intentionally retain the
+ // minimum GitHub permissions required for content commits and Pages rebuilds.
+ const writer=['audit-links.yml','scholar-metrics.yml','sync-doi.yml'].includes(file);
+ const permissions=source.match(/^permissions:\s*\n((?:  [\w-]+:\s*(?:read|write|none)\s*\n)+)/m);
+ assert(permissions,file+' must explicitly declare permissions');
+ const pairs=Object.fromEntries([...permissions[1].matchAll(/^  ([\w-]+):\s*(read|write|none)\s*$/gm)].map(m=>[m[1],m[2]]));
+ assert.deepEqual(pairs,writer?{contents:'write',pages:'write'}:{contents:'read'},file+' unexpected permissions');
+ if(writer){
+  assert(!/^\s*pull_request\s*:/m.test(source),file+' must not write from pull requests');
+  assert(/GH_TOKEN:\s*\$\{\{ github\.token \}\}/.test(source),file+' must scope authentication to the write step');
+  assert(source.includes("credential.helper=!gh auth git-credential"),file+' must authenticate pushes explicitly');
+ }
  assert(/^\s+persist-credentials:\s*false\s*$/m.test(source),file+' must not persist checkout credentials');
 }
 const pkg=JSON.parse(fs.readFileSync('scripts/package.json','utf8')),lock=JSON.parse(fs.readFileSync('scripts/package-lock.json','utf8'));
@@ -32,4 +42,4 @@ const validation=fs.readFileSync(dir+'/validate-data.yml','utf8');
 assert(/npm ci --prefix scripts --ignore-scripts/.test(validation),'Install only locked dependencies, without lifecycle scripts');
 assert(!/\bnpx\b/.test(validation),'Do not resolve a browser CLI dynamically');
 assert(!/^\s+paths(?:-ignore)?:/m.test(validation),'Run CI on every main push');
-console.log('CI policy: '+files.length+' workflow(s), pinned actions, read-only permissions and locked browser dependencies.');
+console.log('CI policy: '+files.length+' workflow(s), pinned actions, explicit least-privilege permissions and locked browser dependencies.');
