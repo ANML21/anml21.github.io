@@ -765,6 +765,8 @@ function cancelDoiLookup(){
 }
 let records=null,source='',sourceSha='',installedHead='',selected=null,baseline=null,coverData='',coverRemoved=false,busy=false,busyProtect=false;
 let workerVersion=0,sessionRole='',maintenanceResult=null,figureDraft=[];
+const ISOLATED_PREVIEW_ORIGIN='https://anml21-preview.mseanml21.workers.dev';
+let isolatedPreviewOrigin='';
 let module='paper',extraSelected=null,extraBaseline=null,extraImageData='',extraRemoved=false;
 const pattern=/const legacyRecords=(\{[\s\S]*?\n\});/;
 const dataFiles={"publications":"data/papers.json","patent":"data/patents.json","international":"data/international-conferences.json","local":"data/local-conferences.json","book":"data/books.json","members":"data/members.json","professor":"data/professor.json","news":"data/news.json","gallery":"data/gallery.json","seminars":"data/seminars.json"};
@@ -1171,6 +1173,7 @@ async function readLatest(signal){
  const versionResponse=await fetch('/version',{cache:'no-store',signal});
  if(!versionResponse.ok)throw Error('Worker 버전을 확인할 수 없습니다.');
  const versionInfo=await versionResponse.json();
+ isolatedPreviewOrigin=versionInfo.previewOrigin===ISOLATED_PREVIEW_ORIGIN?ISOLATED_PREVIEW_ORIGIN:'';
  workerVersion=Number(String(versionInfo.version||'').match(/^anml-auth-v(\d+)(?:-[a-z0-9]+)*$/i)?.[1]);
  if(adminReadCacheAccount!==adminDraftAccount){adminReadCache.clear();adminReadCacheAccount=adminDraftAccount}
  let head,manifest=null;
@@ -2679,7 +2682,7 @@ function labelNavigationFromHTML(html){
  return main.length>=7?{main:[...new Set(main)],children:[...new Set(children)]}:null;
 }
 async function refreshLabelNavigation(draft){
- try{const res=await fetch('/index.html',{credentials:'same-origin',cache:'no-store'});if(!res.ok)return;const next=labelNavigationFromHTML(await res.text());if(!next||module!=='labels'||labelsDraft!==draft)return;const before=JSON.stringify(labelNavOrder);labelNavOrder=next;if(before!==JSON.stringify(next)&&!labelsChanged()&&!$('labelsFields').contains(document.activeElement))renderLabels()}catch{}
+ try{const res=await fetch(isolatedPreviewOrigin?'/admin-navigation-source':'/index.html',{credentials:'same-origin',cache:'no-store'});if(!res.ok)return;const next=labelNavigationFromHTML(await res.text());if(!next||module!=='labels'||labelsDraft!==draft)return;const before=JSON.stringify(labelNavOrder);labelNavOrder=next;if(before!==JSON.stringify(next)&&!labelsChanged()&&!$('labelsFields').contains(document.activeElement))renderLabels()}catch{}
 }
 function orderedLabelCatalog(){
  const order=(list,key)=>{const i=list.indexOf(key);return i<0?1000:i};
@@ -4150,7 +4153,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)persistAdmi
 /* Visual navigation is an explicit, authenticated-admin-initiated public preview tab.
    It never transfers tokens, full records, unpublished papers or personal records. */
 let visualSite='https://anml21.github.io';
-const adminPublicOrigin=()=>workerVersion>=13?location.origin:'https://anml21.github.io';
+const adminPublicOrigin=()=>isolatedPreviewOrigin||(workerVersion>=13?location.origin:'https://anml21.github.io');
 const adminAsset=path=>(workerVersion>=13?'/admin-assets/':'/')+String(path).replace(/^\//,'');
 const previewAsset=src=>workerVersion>=13&&safeCover(src)?adminAsset(src):src;
 let adminChannel=null;
@@ -4158,7 +4161,7 @@ const adminTabId=crypto.randomUUID();
 const adminRememberKey='anml21-admin-visited-v1',adminReturnKey='anml21-admin-return-v1';
 let rememberLegacyWindow=null,rememberLegacyNonce='';
 function returnToPublicAfterAuth(){
- try{const raw=sessionStorage.getItem(adminReturnKey);if(!raw)return false;sessionStorage.removeItem(adminReturnKey);const u=new URL(raw,location.origin);if(u.origin!==location.origin||!['/','/index.html','/section.html'].includes(u.pathname))return false;for(const key of ['anml-admin-entry','anml-admin-remember','anml-edit','anml-focus'])u.searchParams.delete(key);u.searchParams.set('anml-admin-entry','1');location.replace(u.href);return true}catch{return false}
+ try{if(sessionStorage.getItem('anml21-bridge-edit')){sessionStorage.removeItem(adminReturnKey);return false}const raw=sessionStorage.getItem(adminReturnKey);if(!raw)return false;sessionStorage.removeItem(adminReturnKey);const u=new URL(raw,location.origin);if(u.origin!==location.origin||!['/','/index.html','/section.html'].includes(u.pathname))return false;for(const key of ['anml-admin-entry','anml-admin-remember','anml-edit','anml-focus'])u.searchParams.delete(key);u.searchParams.set('anml-admin-entry','1');location.replace(u.href);return true}catch{return false}
 }
 $('adminRememberLegacy').addEventListener('click',()=>{if(!sessionRole||workerVersion<13)return;rememberLegacyNonce=crypto.randomUUID();const u=new URL('https://anml21.github.io/');u.searchParams.set('anml-admin-remember',rememberLegacyNonce);rememberLegacyWindow=window.open(u.href,'_blank');$('adminRememberStatus').textContent=rememberLegacyWindow?'기존 홈페이지에서 버튼 등록을 확인합니다.':'팝업 차단을 해제한 뒤 다시 시도하세요.';});
 window.addEventListener('message',event=>{if(event.origin!=='https://anml21.github.io'||event.source!==rememberLegacyWindow||!sessionRole||$('workspace').hidden||!rememberLegacyNonce||event.data?.nonce!==rememberLegacyNonce)return;if(event.data.type==='ANML_ADMIN_HISTORY_REQUEST'){event.source.postMessage({type:'ANML_ADMIN_HISTORY_CONFIRMED',nonce:rememberLegacyNonce},event.origin)}else if(event.data.type==='ANML_ADMIN_HISTORY_SAVED'){rememberLegacyNonce='';$('adminRememberStatus').textContent=event.data.ok?'기존 홈페이지의 관리자 진입 버튼이 등록되었습니다.':'브라우저 저장소에 기록할 수 없습니다.';}});
@@ -4283,10 +4286,10 @@ function openRenderedPreview(key='',mobile=false){
  renderedPreviewTimer=setTimeout(()=>{if(renderedPreviewNonce===nonce)notify('실제 화면 미리보기 연결을 확인하지 못했습니다. 공개 코드 배포 후 다시 시도하세요.','error')},20000);
 }
 window.addEventListener('message',event=>{
- if(event.origin!==location.origin||event.source!==renderedPreviewWindow||!sessionRole||$('workspace').hidden||adminRecoveryAuthBlocked)return;
+ if(!renderedPreviewSnapshot||event.origin!==renderedPreviewSnapshot.route.origin||event.source!==renderedPreviewWindow||!sessionRole||$('workspace').hidden||adminRecoveryAuthBlocked)return;
  const d=event.data;if(d?.type!=='ANML_DRAFT_PREVIEW_REQUEST'||d.nonce!==renderedPreviewNonce||!renderedPreviewSnapshot)return;
  clearTimeout(renderedPreviewTimer);
- event.source.postMessage({type:'ANML_DRAFT_PREVIEW_DATA',nonce:d.nonce,files:renderedPreviewSnapshot.files,assets:renderedPreviewSnapshot.assets,focus:renderedPreviewSnapshot.focus},location.origin);
+ event.source.postMessage({type:'ANML_DRAFT_PREVIEW_DATA',nonce:d.nonce,files:renderedPreviewSnapshot.files,assets:renderedPreviewSnapshot.assets,focus:renderedPreviewSnapshot.focus},renderedPreviewSnapshot.route.origin);
 });
 $('adminRenderPreview').addEventListener('click',()=>openRenderedPreview());
 $('adminRenderPreviewMobile').addEventListener('click',()=>openRenderedPreview('',true));
@@ -4363,7 +4366,8 @@ function sendVisualUpdate(){
 }
 function scheduleVisualUpdate(){if(!visualWindow||!visualPreview)return;clearTimeout(visualTimer);visualTimer=setTimeout(sendVisualUpdate,220)}
 function handleVisualAdminEntry(){
- const params=new URLSearchParams(location.search),target=params.get('edit');
+ const params=new URLSearchParams(location.search);let bridgeTarget='';try{bridgeTarget=sessionStorage.getItem('anml21-bridge-edit')||'';sessionStorage.removeItem('anml21-bridge-edit')}catch{}
+ const target=params.get('edit')||bridgeTarget;
  if(target&&target.length<200){try{navigateVisualAdmin(target)}catch(e){notify('편집 위치를 열지 못했습니다. '+e.message,'error')}params.delete('edit');history.replaceState(history.state,'',location.pathname+(params.toString()?'?'+params.toString():'')+location.hash)}
  if(window.opener&&!window.opener.closed)try{window.opener.postMessage({type:'ANML_ADMIN_READY'},visualSite)}catch{}
 }
