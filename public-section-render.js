@@ -347,24 +347,29 @@ if(foldYears)archiveRows.start();
     if(!valid())return;
     job.frame=requestAnimationFrame(()=>{
      if(!valid())return;
-     const started=performance.now();let lastMoved=started,lastY=window.scrollY,alignedSince=null;
-     window.scrollTo({top:target(),behavior:reduce.matches?'instant':'smooth'});
+     const started=performance.now(),from=window.scrollY;
+     let stableSince=null;
+     // Own the animation instead of relying on a native smooth scroll whose
+     // destination can be clamped or cancelled by a collapsing grid or focus.
      function settle(now){
       if(!valid())return;
-      const desired=target(),y=window.scrollY;
-      if(Math.abs(y-lastY)>.5){lastY=y;lastMoved=now}
-      if(Math.abs(desired-y)<=2){
-       alignedSince??=now;
-       if(now-alignedSince>=120){cancelAlbumAlignment();return}
-      }else{
-       alignedSince=null;
-       // The native smooth scroll can be cancelled by layout/focus changes;
-       // verify the actual destination instead of assuming it completed.
-       if(now-lastMoved>=140||now-started>=1100||reduce.matches){
-        window.scrollTo({top:desired,behavior:'instant'});lastY=window.scrollY;lastMoved=now;
-       }
+      const elapsed=now-started,desired=target();
+      const progress=reduce.matches?1:Math.min(1,elapsed/360);
+      const next=from+(desired-from)*(1-Math.pow(1-progress,3));
+      if(Math.abs(window.scrollY-next)>1)window.scrollTo({top:next,behavior:'instant'});
+      if(progress===1&&Math.abs(position()-window.scrollY)<=2){
+       stableSince??=now;
+      }else stableSince=null;
+      // Keep the guard active after reaching the title: lazy images, fonts,
+      // focus and scroll-height clamping can change the layout a little later.
+      // Explicit user scrolling or interaction cancels it immediately.
+      if(elapsed>=1400&&stableSince!==null&&now-stableSince>=250){
+       cancelAlbumAlignment();return;
       }
-      if(now-started>=1500){window.scrollTo({top:target(),behavior:'instant'});cancelAlbumAlignment();return}
+      if(elapsed>=2500){
+       window.scrollTo({top:target(),behavior:'instant'});
+       cancelAlbumAlignment();return;
+      }
       job.frame=requestAnimationFrame(settle);
      }
      job.frame=requestAnimationFrame(settle);
