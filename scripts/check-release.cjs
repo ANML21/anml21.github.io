@@ -23,7 +23,7 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
    if(path==='admin.html'&&moduleFixture)return new Response('<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src \'none\'"><link rel="stylesheet" href="/admin-code/ui.css"></head><body><script type="module" src="/admin-code/core/main.mjs"></script></body></html>');
    if(path==='admin-code/core/main.mjs')return new Response('export const fixture=1;');
    if(path==='admin-code/ui.css')return new Response('body{color:green}');
-   if(['admin.html','index.html','section.html','editor-navigation.js','site-footer.css'].includes(path))return new Response(fs.readFileSync(path),{headers:{'Content-Type':'text/plain'}});
+   if(['admin.html','index.html','section.html','editor-navigation.js','site-footer.css','admin-code/bootstrap.js','admin-code/admin-app.js','admin-code/admin.css'].includes(path))return new Response(fs.readFileSync(path),{headers:{'Content-Type':'text/plain'}});
    return new Response('missing',{status:404});
   }
   if(u.origin===site){
@@ -37,7 +37,8 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  const get=(url,settings=env,authenticated=false)=>instance.default.fetch(new Request(url,authenticated?{headers:{Cookie:'__Host-anml_session='+session}}:{}),settings);
  let r=await get(admin+'/version');assert.equal((await r.json()).codeRelease,approved);
  r=await get(preview+'/version');assert.equal((await r.json()).codeMode,'pinned');
- r=await get(admin+'/admin.html',env,true);assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),approved);assert.equal(await r.text(),fs.readFileSync('admin.html','utf8').replace(/<meta\b[^>]*\bhttp-equiv\s*=\s*["']Content-Security-Policy["'][^>]*>/gi,''));
+ r=await get(admin+'/admin.html',env,true);assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),approved);const prepared=await r.text();for(const asset of ['bootstrap.js','admin-app.js','admin.css'])assert(prepared.includes('/admin-code/'+approved+'/'+asset));assert(!prepared.includes('http-equiv="Content-Security-Policy"'));
+ for(const asset of ['bootstrap.js','admin-app.js','admin.css']){r=await get(admin+'/admin-code/'+approved+'/'+asset);assert.equal(r.status,200);assert.equal(await r.text(),fs.readFileSync('admin-code/'+asset,'utf8'));assert.match(r.headers.get('Content-Type'),asset.endsWith('.css')?/^text\/css/:/^text\/javascript/);}
  assert(!calls.some(x=>x.endsWith('/git/ref/heads/main')),'Pinned admin must not resolve mutable main');
  r=await get(preview+'/');assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),approved);assert.match(r.headers.get('Content-Security-Policy'),/sha256-/);
  r=await get(preview+'/section.html?view=professor');assert.equal(r.status,200);assert.equal(await r.text(),fs.readFileSync('section.html','utf8'));
@@ -52,7 +53,7 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  assert.equal((await get(admin+'/editor-navigation.js')).status,404);
  assert.equal((await get(preview+'/version',{...env,CODE_RELEASE_SHA:'main'})).status,503);
  assert.equal((await get(preview+'/',{...env,CODE_RELEASE_SHA:'main'})).status,503);
- r=await get(admin+'/admin.html',{...env,CODE_RELEASE_SHA:''},true);assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),main);
+ r=await get(admin+'/admin.html',{...env,CODE_RELEASE_SHA:''},true);assert.equal(r.status,502); // External admin code requires explicit approval.
  assert(calls.some(x=>x.endsWith('/git/ref/heads/main')));
  moduleFixture=true;
  r=await get(admin+'/admin.html',env,true);assert.equal(r.status,200);
