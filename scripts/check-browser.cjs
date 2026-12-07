@@ -329,6 +329,38 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await addLecture.scrollIntoViewIfNeeded();await addLecture.focus();
   await editor.waitForFunction(key=>document.getElementById('researchLocationPublic').href.endsWith('#lecture-'+key.split(':').slice(2).join('-')),lectureKey);
   await editor.locator('#tabHome').click();
+  // Featured date modes must preserve old boolean visibility, affect only the
+  // selected card, and agree in the inline and actual bilingual page previews.
+  const featureGroup=editor.locator('#homeFields > details[data-visual-target="home:featured"]');
+  if(!(await featureGroup.evaluate(e=>e.open)))await featureGroup.locator(':scope > summary').click();
+  const featureCards=featureGroup.locator('[data-feature-slot]');
+  const dateControls=featureCards.locator('.home-feature-checks select');
+  assert.equal(await dateControls.count(),3);
+  const originalModes=await dateControls.evaluateAll(nodes=>nodes.map(n=>n.value));
+  const originalDates=await featureCards.evaluateAll(nodes=>nodes.map(n=>n.querySelector('.preview-date')?.textContent||''));
+  await dateControls.nth(0).selectOption('year');
+  const year=await featureCards.nth(0).locator('.preview-date').textContent();assert.match(year,/^(?:19|20)\d{2}$/);
+  await dateControls.nth(1).selectOption('hidden');
+  assert.equal(await featureCards.nth(1).locator('.preview-date').count(),0);
+  await dateControls.nth(2).selectOption('full');
+  const full=await featureCards.nth(2).locator('.preview-date').textContent();
+  const beforeFeaturePreview=saveCalls;
+  const [featurePreview]=await Promise.all([context.waitForEvent('page'),editor.locator('#adminRenderPreview').click()]);
+  await featurePreview.waitForFunction(()=>document.querySelectorAll('#home-featured-papers .featured-paper').length===3);
+  for(const lang of ['ko','en']){
+   await featurePreview.evaluate(lang=>{localStorage.setItem('anml21-language',lang);document.documentElement.lang=lang},lang);
+   const cards=featurePreview.locator('#home-featured-papers .featured-paper');
+   assert.equal(await cards.nth(0).locator('.featured-date').textContent(),year);
+   assert.equal(await cards.nth(1).locator('.featured-date').count(),0);
+   assert.equal(await cards.nth(2).locator('.featured-date').textContent(),full);
+  }
+  const savedFeature=await featurePreview.evaluate(async()=>(await window.ANMLDraftPreviewReady)['data/professor.json'].homepage.featured);
+  assert.equal(savedFeature[0].show.dateYearOnly,true);assert.equal(savedFeature[0].show.date,true);assert.equal(savedFeature[1].show.date,false);assert.equal(savedFeature[2].show.date,true);assert.equal(saveCalls,beforeFeaturePreview);
+  await featurePreview.close();
+  for(let i=0;i<originalModes.length;i++)await dateControls.nth(i).selectOption(originalModes[i]);
+  assert.deepEqual(await featureCards.evaluateAll(nodes=>nodes.map(n=>n.querySelector('.preview-date')?.textContent||'')),originalDates);
+  await editor.waitForFunction(()=>document.getElementById('adminSaveBar').hidden);
+  console.log('Featured publication date: year-only, full date, hidden, legacy settings and page preview passed.');
   const homeGroup=editor.locator('#homeFields > details[data-visual-target="home:research"]');
   if(!(await homeGroup.evaluate(e=>e.open)))await homeGroup.locator(':scope > summary').click();
   const homeField=homeGroup.locator('.inline-rich-editor:visible,input:not([type=hidden]):visible,textarea:visible').last();
