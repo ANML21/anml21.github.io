@@ -29,7 +29,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   const fixturePrefix='/admin-code/'+fixtureRelease+'/';
   const workerHandler=(await import('data:text/javascript;base64,'+Buffer.from(worker).toString('base64'))).default;
   const isolatedEnv={PREVIEW_ISOLATION:'1'};
-  for(const pathname of ['/admin.html','/session','/api/save','/api/data-manifest','/login','/edit-bridge','/admin-assets/example.jpg']){
+  for(const pathname of ['/admin.html','/session','/api/save','/api/write/commit','/api/data-manifest','/login','/edit-bridge','/admin-assets/example.jpg']){
    const denied=await workerHandler.fetch(new Request(previewOrigin+pathname),{});assert.equal(denied.status,404,pathname);assert.equal(denied.headers.get('Access-Control-Allow-Origin'),null);
   }
   assert.equal((await workerHandler.fetch(new Request(adminOrigin+'/site-content.js'),isolatedEnv)).status,404);
@@ -45,6 +45,16 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await assert.rejects(()=>publicProxyPolicy(read('index.html').toString()+'<script src="/content.js"></script>',adminOrigin),/Unexpected public script source/);
   let failPath='',failAfterSave=false,dropSaveResponse=false,saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false,applyMockSaves=false;
   let savedHead='d'.repeat(40);const fixtureCommits=new Map(),fixtureDiffs=new Map();let applyMaintenanceRestore=false,restoreCalls=0,deleteCalls=0,unusedFixture=[];
+  let preparedWrites=false,prepareCalls=0,publishCalls=0,dropPrepare=false,dropPublishBefore=false,dropPublishAfter=false;
+  const stagedSaves=new Map();
+  function applyFixtureSave(body,sha){
+   for(const f of body.files){
+    const bytes=Buffer.from(f.content),blob=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+    fileMap.set(f.path,{sha:blob,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[f.path]={sha:blob,size:bytes.length};
+   }
+   fixtureCommits.set(sha,{sha,message:body.message,parents:[{sha:body.head}]});
+   manifest.head=sha;
+  }
   let historicalPapers=null;
   await context.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
@@ -66,7 +76,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(p==='/admin-navigation-source'&&isolatedMode)return route.fulfill({contentType:'text/plain',body:read('index.html')});
    if(p==='/session')return json({id:42,login:'fixture',role:'owner'});
    if(p==='/version')return json(isolatedMode?{version:'anml-auth-v26-retire-legacy',previewOrigin}:{version:'anml-auth-v25-public-rendering'});
-   if(p==='/api/data-manifest')return json(manifest);
+   if(p==='/api/data-manifest')return json({...manifest,writeProtocol:preparedWrites?'prepared-v1':undefined});
    if(p.startsWith('/api/contents/')){
     if(p==='/api/contents/data/professor.json'&&u.searchParams.get('ref')===old)return json(historyFixture);
     if(p==='/api/contents/data/papers.json'&&u.searchParams.get('ref')===old&&historicalPapers)return json({encoding:'base64',content:Buffer.from(JSON.stringify(historicalPapers)).toString('base64')});
@@ -95,7 +105,34 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
     return json({sha:savedHead,deleted:b.paths.length});
    }
    if(p==='/api/upload'&&req.method()==='POST'){if(uploadDelay)await new Promise(r=>setTimeout(r,120));return json({receipt:'fixture-only'})}
-   if(p==='/api/save'&&req.method()==='POST'){saveCalls++;lastSaveBody=req.postDataJSON();if(saveStatus===200&&applyMockSaves){for(const f of lastSaveBody.files){const bytes=Buffer.from(f.content),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');fileMap.set(f.path,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'});manifest.files[f.path]={sha,size:bytes.length}}fixtureCommits.set(savedHead,{sha:savedHead,message:lastSaveBody.message,parents:[{sha:lastSaveBody.head}]});manifest.head=savedHead;if(failAfterSave)failPath='/api/data-manifest';if(dropSaveResponse){failPath='/api/git/ref/heads/main';return route.abort('failed')}}return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus)}
+   if(p==='/api/save'&&req.method()==='POST'){
+    if(u.search==='?prepare=1'){
+     assert(preparedWrites);
+     prepareCalls++;
+     if(dropPrepare)return route.abort('failed');
+     const ticket='prepared-'+prepareCalls;
+     stagedSaves.set(ticket,{body:req.postDataJSON(),sha:savedHead});
+     return json({ticket,sha:savedHead});
+    }
+    saveCalls++;lastSaveBody=req.postDataJSON();
+    if(saveStatus===200&&applyMockSaves){
+     applyFixtureSave(lastSaveBody,savedHead);
+     if(failAfterSave)failPath='/api/data-manifest';
+     if(dropSaveResponse){failPath='/api/git/ref/heads/main';return route.abort('failed')}
+    }
+    return saveStatus===200?json({sha:savedHead}):json({message:'Fixture save rejection'},saveStatus);
+   }
+   if(p==='/api/write/commit'&&req.method()==='POST'){
+    publishCalls++;
+    if(dropPublishBefore)return route.abort('failed');
+    const {body,sha}=stagedSaves.get(req.postDataJSON().ticket);
+    if(manifest.head!==sha){
+     assert.equal(manifest.head,body.head);
+     saveCalls++;applyFixtureSave(body,sha);
+    }
+    if(dropPublishAfter){failPath='/api/git/ref/heads/main';return route.abort('failed')}
+    return json({sha});
+   }
    if(p==='/api/actions/runs'){deployCalls++;return json({workflow_runs:[{name:'pages build and deployment',head_sha:savedHead,status:deployStatus==='in_progress'?'in_progress':'completed',conclusion:deployStatus==='in_progress'?null:deployStatus,created_at:'2026-12-05T00:00:00Z',html_url:'https://github.com/ANML21/anml21.github.io/actions/runs/123'}]})}
    if(p==='/api/maintenance/history-tree')return json(u.searchParams.get('ref')===old?[[img1,'old1'],[img2,'old2']]:[[img2,'new2']]);
    if(p.startsWith('/api/'))return json({message:'Unexpected mock API'},404);
@@ -1062,6 +1099,56 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(deleteCalls,beforeDelete+1);assert.equal(unusedFixture.length,0);
   await maint.close();
   console.log('Maintenance restore and exact removed-path verification after lost responses passed.');
+  preparedWrites=true;
+  const interruptedSave=await context.newPage();
+  interruptedSave.on('dialog',d=>d.accept());
+  await interruptedSave.goto(adminOrigin+'/admin.html');
+  await interruptedSave.locator('#workspace').waitFor();
+  await interruptedSave.locator('#tabPaper').click();await interruptedSave.locator('#add').click();
+  await interruptedSave.locator('#titleEditor').fill('Prepared write fixture');
+  await interruptedSave.locator('#authors').fill('Fixture Author');
+  const beforePreparedCommit=manifest.head,preparedSaveCalls=saveCalls;
+  savedHead='5'.repeat(40);dropPrepare=true;
+  await interruptedSave.locator('#adminSaveNow').click();
+  await interruptedSave.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 준비 단계에서 중단'));
+  assert.equal(manifest.head,beforePreparedCommit);
+  assert.equal(await interruptedSave.locator('#titleEditor').textContent(),'Prepared write fixture');
+  assert.equal(await interruptedSave.locator('#adminSaveNow').isEnabled(),true);
+
+  dropPrepare=false;dropPublishBefore=true;
+  const firstPublish=publishCalls;
+  await interruptedSave.locator('#adminSaveNow').click();
+  await interruptedSave.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중')&&!document.getElementById('reload').disabled);
+  assert.equal(manifest.head,beforePreparedCommit);
+  assert.equal(prepareCalls,2);
+  assert.equal(publishCalls,firstPublish+1);
+  await interruptedSave.reload();await interruptedSave.locator('#workspace').waitFor();
+  await interruptedSave.locator('#reload').click();
+  await interruptedSave.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중')&&!document.getElementById('reload').disabled);
+  assert.equal(publishCalls,firstPublish+1,'Latest data must remain read-only');
+  dropPublishBefore=false;
+  await interruptedSave.getByRole('button',{name:'결과 확인 후 같은 요청 재시도',exact:true}).click();
+  await interruptedSave.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 완료'));
+  assert.equal(publishCalls,firstPublish+2);
+  assert.equal(prepareCalls,2,'Retry must publish the already prepared commit');
+  assert.equal(saveCalls,preparedSaveCalls+1);
+
+  await interruptedSave.locator('#add').click();
+  await interruptedSave.locator('#titleEditor').fill('Prepared write with lost success response');
+  await interruptedSave.locator('#authors').fill('Fixture Author');
+  savedHead='6'.repeat(40);dropPublishAfter=true;
+  await interruptedSave.locator('#adminSaveNow').click();
+  await interruptedSave.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중')&&!document.getElementById('reload').disabled);
+  const publishedBeforeLookup=publishCalls;
+  dropPublishAfter=false;failPath='';
+  await interruptedSave.getByRole('button',{name:'결과 확인 후 같은 요청 재시도',exact:true}).click();
+  await interruptedSave.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 완료'));
+  assert.equal(publishCalls,publishedBeforeLookup,'An already published commit is confirmed without another POST');
+  assert.equal(saveCalls,preparedSaveCalls+2);
+  await interruptedSave.close();
+  preparedWrites=false;
+  console.log('Prepared saves: interrupted preparation, read-only reload and exact resume after refresh, and lost success without repeat publication passed.');
+
   for(const p of context.pages())await p.close();
   isolatedMode=true;
   const splitAdmin=await context.newPage();splitAdmin.on('dialog',d=>d.accept());await splitAdmin.goto(adminOrigin+'/admin.html');await splitAdmin.locator('#workspace').waitFor();
