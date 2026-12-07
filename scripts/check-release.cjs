@@ -7,7 +7,7 @@ const approved='a'.repeat(40),main='b'.repeat(40);
 const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'test-client',GITHUB_CLIENT_SECRET:'test-only-client-secret',SESSION_SECRET:'test-only-session-secret-at-least-32-characters'};
 (async()=>{
  const instance=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
- const calls=[];let badLiveType=false;
+ const calls=[];let badLiveType=false,moduleFixture=false;
  const json=data=>new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}});
  instance.bindReleaseFixture(async(url,options={})=>{
   const u=new URL(url);calls.push(u.href);
@@ -20,6 +20,9 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
   if(u.origin==='https://raw.githubusercontent.com'){
    const m=u.pathname.match(/^\/ANML21\/anml21\.github\.io\/([a-f0-9]{40})\/(.+)$/);assert(m);
    const [,sha,path]=m;assert([approved,main].includes(sha));assert.equal(new Headers(options.headers).has('Authorization'),false);assert.equal(options.redirect,'manual');
+   if(path==='admin.html'&&moduleFixture)return new Response('<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src \'none\'"><link rel="stylesheet" href="/admin-code/ui.css"></head><body><script type="module" src="/admin-code/core/main.mjs"></script></body></html>');
+   if(path==='admin-code/core/main.mjs')return new Response('export const fixture=1;');
+   if(path==='admin-code/ui.css')return new Response('body{color:green}');
    if(['admin.html','index.html','section.html','editor-navigation.js','site-footer.css'].includes(path))return new Response(fs.readFileSync(path),{headers:{'Content-Type':'text/plain'}});
    return new Response('missing',{status:404});
   }
@@ -34,7 +37,7 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  const get=(url,settings=env,authenticated=false)=>instance.default.fetch(new Request(url,authenticated?{headers:{Cookie:'__Host-anml_session='+session}}:{}),settings);
  let r=await get(admin+'/version');assert.equal((await r.json()).codeRelease,approved);
  r=await get(preview+'/version');assert.equal((await r.json()).codeMode,'pinned');
- r=await get(admin+'/admin.html',env,true);assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),approved);assert.equal(await r.text(),fs.readFileSync('admin.html','utf8'));
+ r=await get(admin+'/admin.html',env,true);assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),approved);assert.equal(await r.text(),fs.readFileSync('admin.html','utf8').replace(/<meta\b[^>]*\bhttp-equiv\s*=\s*["']Content-Security-Policy["'][^>]*>/gi,''));
  assert(!calls.some(x=>x.endsWith('/git/ref/heads/main')),'Pinned admin must not resolve mutable main');
  r=await get(preview+'/');assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),approved);assert.match(r.headers.get('Content-Security-Policy'),/sha256-/);
  r=await get(preview+'/section.html?view=professor');assert.equal(r.status,200);assert.equal(await r.text(),fs.readFileSync('section.html','utf8'));
@@ -51,5 +54,16 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  assert.equal((await get(preview+'/',{...env,CODE_RELEASE_SHA:'main'})).status,503);
  r=await get(admin+'/admin.html',{...env,CODE_RELEASE_SHA:''},true);assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),main);
  assert(calls.some(x=>x.endsWith('/git/ref/heads/main')));
+ moduleFixture=true;
+ r=await get(admin+'/admin.html',env,true);assert.equal(r.status,200);
+ const modulePrefix='/admin-code/'+approved+'/';
+ assert((await r.text()).includes(modulePrefix+'core/main.mjs'));
+ assert(r.headers.get('Content-Security-Policy').includes(admin+modulePrefix));
+ r=await get(admin+modulePrefix+'core/main.mjs');assert.equal(r.status,200);assert.match(r.headers.get('Content-Type'),/^text\/javascript/);assert.equal(await r.text(),'export const fixture=1;');
+ r=await get(admin+modulePrefix+'ui.css');assert.equal(r.status,200);assert.match(r.headers.get('Content-Type'),/^text\/css/);
+ for(const path of ['/admin-code/'+main+'/core/main.mjs',modulePrefix+'core/main.mjs?ref=main',modulePrefix+'data.json',modulePrefix+'%2fmain.js'])assert.equal((await get(admin+path)).status,404);
+ assert.equal((await get(preview+modulePrefix+'core/main.mjs')).status,404);
+ assert.equal((await get(admin+modulePrefix+'core/main.mjs',{...env,CODE_RELEASE_SHA:''})).status,404);
+ assert.equal((await get(admin+'/admin.html',{...env,CODE_RELEASE_SHA:''},true)).status,502);
  console.log('Release: pinned admin/preview code, live data/images, MIME restrictions, isolation, invalid configuration and explicit rollback passed.');
 })().catch(e=>{console.error(e);process.exitCode=1});
