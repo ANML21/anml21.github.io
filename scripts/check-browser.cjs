@@ -23,8 +23,8 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
  const browser=await chromium.launch({headless:true});
  try{
   const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'no-preference'});
-  const adminDocument=await prepareAdminDocument(admin);
   const fixtureRelease='c'.repeat(40);
+  const adminDocument=await prepareAdminDocument(admin,fixtureRelease);
   const moduleFixture=await prepareAdminDocument('<!doctype html><html><head><link rel="stylesheet" href="/admin-code/fixture.css"></head><body><div id="fixture">Approved module</div><script type="module" src="/admin-code/fixture.mjs"></script></body></html>',fixtureRelease);
   const fixturePrefix='/admin-code/'+fixtureRelease+'/';
   const workerHandler=(await import('data:text/javascript;base64,'+Buffer.from(worker).toString('base64'))).default;
@@ -56,6 +56,11 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(u.origin===adminOrigin&&p===fixturePrefix+'fixture.mjs')return route.fulfill({contentType:'text/javascript',body:"import {approved} from './dependency.mjs';window.approvedModule=approved"});
    if(u.origin===adminOrigin&&p===fixturePrefix+'dependency.mjs')return route.fulfill({contentType:'text/javascript',body:'export const approved=true;'});
    if(u.origin===adminOrigin&&p===fixturePrefix+'fixture.css')return route.fulfill({contentType:'text/css',body:'#fixture{color:rgb(1, 2, 3)}'});
+   if(u.origin===adminOrigin&&p.startsWith(fixturePrefix)){
+    const asset=p.slice(fixturePrefix.length);
+    if(!['bootstrap.js','admin-app.js','admin.css'].includes(asset))return route.fulfill({status:404,body:'Not found'});
+    return route.fulfill({path:'admin-code/'+asset,contentType:mime[path.extname(asset)]});
+   }
    if(u.origin===previewOrigin&&(/^\/(?:admin(?:[\/.-]|$)|api(?:\/|$)|session(?:\/|$)|login(?:\/|$)|edit-bridge(?:\/|$))/i.test(p)))return route.fulfill({status:404,body:'Not found'});
    if(p==='/edit-bridge'&&isolatedMode){const res=await workerHandler.fetch(new Request(u.href),isolatedEnv);return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()})}
    if(p==='/admin-navigation-source'&&isolatedMode)return route.fulfill({contentType:'text/plain',body:read('index.html')});
