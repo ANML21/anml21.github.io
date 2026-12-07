@@ -7,6 +7,8 @@ const read=p=>fs.readFileSync(p);
 const admin=read('admin.html').toString(),worker=read('auth-worker.js').toString();
 const block=worker.match(/\/\* BEGIN ADMIN SCRIPT POLICY \*\/([\s\S]*?)\/\* END ADMIN SCRIPT POLICY \*\//)[1];
 const {adminScriptPolicy}=new Function('crypto','TextEncoder','btoa',block+'\nreturn {adminScriptPolicy}')(webcrypto,TextEncoder,btoa);
+const publicBlock=worker.match(/\/\* BEGIN PUBLIC PROXY SCRIPT POLICY \*\/([\s\S]*?)\/\* END PUBLIC PROXY SCRIPT POLICY \*\//)[1];
+const {publicProxyPolicy}=new Function('crypto','TextEncoder','btoa',publicBlock+'\nreturn {publicProxyPolicy}')(webcrypto,TextEncoder,btoa);
 const head='a'.repeat(40),old='b'.repeat(40);
 const files=['content.js',...fs.readdirSync('data').filter(f=>f.endsWith('.json')).map(f=>'data/'+f)];
 const fileMap=new Map(files.map(p=>{const bytes=read(p),sha=createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');return [p,{sha,size:bytes.length,content:bytes.toString('base64'),encoding:'base64'}]}));
@@ -21,6 +23,13 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
  try{
   const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'no-preference'});
   const policy=await adminScriptPolicy(admin);
+  const publicPolicies=new Map(await Promise.all(['index.html','section.html'].map(async file=>[file,await publicProxyPolicy(read(file).toString(),adminOrigin)])));
+  for(const csp of publicPolicies.values()){
+   assert(csp.includes("script-src-attr 'none'"));
+   assert(csp.includes(adminOrigin+'/site-content.js'));
+   assert(!csp.split(';').find(x=>x.trim().startsWith('script-src ')).includes("'unsafe-inline'"));
+  }
+  await assert.rejects(()=>publicProxyPolicy(read('index.html').toString()+'<script src="/content.js"></script>',adminOrigin),/Unexpected public script source/);
   let failPath='',failAfterSave=false,dropSaveResponse=false,saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false,applyMockSaves=false;
   let savedHead='d'.repeat(40);const fixtureCommits=new Map(),fixtureDiffs=new Map();let applyMaintenanceRestore=false,restoreCalls=0,deleteCalls=0,unusedFixture=[];
   let historicalPapers=null;
@@ -69,7 +78,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    const rel=p==='/'?'index.html':p.replace(/^\/admin-assets\//,'/').slice(1);
    const target=path.resolve(root,/^section-[a-z0-9-]+\.html$/.test(rel)?'_site/'+rel:rel);
    if(!target.startsWith(root+path.sep)||!fs.existsSync(target)||!fs.statSync(target).isFile())return route.fulfill({status:404,body:'Not found'});
-   const headers=rel==='admin.html'?{'Content-Security-Policy':policy}:{};
+   const headers=rel==='admin.html'?{'Content-Security-Policy':policy}:u.origin===adminOrigin&&publicPolicies.has(rel)?{'Content-Security-Policy':publicPolicies.get(rel)}:{};
    return route.fulfill({path:target,contentType:mime[path.extname(target)]||'application/octet-stream',headers});
   });
   const page=await context.newPage();
@@ -276,6 +285,19 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await cleanPage.waitForFunction(()=>window.ANMLDetailRendered===true&&document.querySelector('.professor-summary-grid'));
   assert(!(await cleanPage.locator('.professor-summary-grid').textContent()).includes('검수용 학력 및 경력'));
   assert.equal(await cleanPage.locator('#anml-draft-preview-status').count(),0);
+  const denied=await cleanPage.evaluate(async()=>{
+   const violations=[];
+   const listener=e=>{if(e.effectiveDirective.startsWith('script-src'))violations.push(e.blockedURI)};
+   document.addEventListener('securitypolicyviolation',listener);
+   const inline=document.createElement('script');inline.textContent='window.__anmlUnexpectedScript=true';document.head.append(inline);
+   const external=document.createElement('script');external.src='/content.js';document.head.append(external);
+   await new Promise(resolve=>setTimeout(resolve,500));
+   document.removeEventListener('securitypolicyviolation',listener);
+   return {executed:window.__anmlUnexpectedScript===true,violations};
+  });
+  assert.equal(denied.executed,false);
+  assert(denied.violations.includes('inline'),'Unexpected inline script must be blocked');
+  assert(denied.violations.some(uri=>uri.endsWith('/content.js')),'Unapproved same-origin script must be blocked');
   await cleanPage.close();await preview.close();
   const orphan=await context.newPage();await orphan.goto(adminOrigin+'/section.html?view=professor&anml-draft-preview=00000000-0000-4000-8000-000000000000');
   await orphan.waitForFunction(()=>document.getElementById('anml-draft-preview-status')?.textContent.includes('관리자 화면에서만'));
