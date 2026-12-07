@@ -81,9 +81,12 @@
 - 자동 갱신의 다음 성공 기록(실제 변경이 있는 경우 push 및 Pages 반영 포함), Drive의 실제 백업 및 복원 검증, GitHub 권한 정책을 확인합니다. 정적 검사와 모의 브라우저 통과만으로 운영 승인을 대신하지 않습니다.
 - 장애 시 동일한 이전 정상 승인 SHA 및 호환 Worker 버전으로 되돌립니다. CODE_RELEASE_SHA를 비우거나 origin 분리를 해제하는 과거 단계별 절차는 사용하지 않습니다. 콘텐츠를 자동으로 롤백하지 않습니다.
 
-### 승인형 Worker SHA 갱신 (초기 운영)
+### 승인형 Worker SHA 갱신
 
 - Cloudflare의 두 Worker에만 제한된 Individual Workers Editor API 토큰을 GitHub `worker-production` 환경의 `CLOUDFLARE_API_TOKEN` 및 `CLOUDFLARE_ACCOUNT_ID` Secret으로 등록합니다. main 브랜치만 허용하며 Required reviewers를 설정합니다. 토큰을 채팅, 로그, 파일에 노출하지 않습니다.
 - Actions → Promote approved Worker release → Run workflow (main) → inspect를 선택하고 환경 배포 승인합니다. 동일 SHA의 main 검증이 성공해야 합니다. inspect는 API 권한, 현재 배포, 승인 SHA, Worker 소스 및 바인딩을 읽기만 합니다.
 - inspect 성공 후 같은 워크플로에서 promote를 선택하고 승인합니다. 두 새 버전을 준비하고 검증한 후 미리보기, 관리자 순으로 적용하며 /version과 활성 배포를 재확인합니다. 실패 시 확인 가능한 기존 버전으로 복구합니다. 복구 실패, 강제 중단 또는 외부 동시 배포 시 수동 확인이 필요합니다. 두 Worker의 적용은 원자적이지 않습니다.
-- 기존 Worker 소스 변경, 비정상 바인딩이나 배포 불일치는 자동 처리하지 않고 중단합니다. 인증 비밀은 기존 활성 버전에서 상속하며 값 자체를 출력하거나 복사하지 않습니다. 이 초기 단계는 수동 실행+환경 승인 방식이며 실사용 검증 후 자동 시작 여부를 결정합니다.
+- 기존 Worker 소스 변경, 비정상 바인딩이나 배포 불일치는 자동 처리하지 않고 중단합니다. 인증 비밀은 기존 활성 버전에서 상속하며 값 자체를 출력하거나 복사하지 않습니다. 수동 inspect/promote는 유지합니다.
+
+- main의 Validate website data 성공 후 승인 요청을 자동 생성합니다. 배포된 SHA와 검증된 main SHA를 비교해 실제 고정 실행 파일 변경이 있을 때만 release 승인 단계에 진입합니다. 일반 콘텐츠 JSON·사진, 문서와 테스트 스크립트만 변경한 경우 요청하지 않습니다. 현재 v26에서 scholar-metrics.json은 고정 자산이므로 해당 파일의 변경은 예외적으로 승인 대상입니다.
+- 승인 대기 중 main이 변경되면 기존 요청은 배포하지 않고 새 검증 결과를 사용합니다. 자동 승인 자체는 수행하지 않습니다. 실행 중인 배포는 취소하지 않으며 GitHub concurrency의 대기열 특성상 중간 요청은 최신 요청으로 대체될 수 있습니다. Worker 소스 변경은 기존과 같이 수동 호환 배포를 요구합니다.
