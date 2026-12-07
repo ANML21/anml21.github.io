@@ -30,7 +30,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    const denied=await workerHandler.fetch(new Request(previewOrigin+pathname),{});assert.equal(denied.status,404,pathname);assert.equal(denied.headers.get('Access-Control-Allow-Origin'),null);
   }
   assert.equal((await workerHandler.fetch(new Request(adminOrigin+'/site-content.js'),isolatedEnv)).status,404);
-  const moved=await workerHandler.fetch(new Request(adminOrigin+'/section.html?view=professor'),isolatedEnv);assert.equal(moved.status,303);assert.equal(moved.headers.get('Location'),previewOrigin+'/section.html?view=professor');
+  const redirectedPublicDocument=await workerHandler.fetch(new Request(adminOrigin+'/section.html?view=professor'),isolatedEnv);assert.equal(redirectedPublicDocument.status,303);assert.equal(redirectedPublicDocument.headers.get('Location'),previewOrigin+'/section.html?view=professor');
   const previewPolicies=new Map(await Promise.all(['index.html','section.html'].map(async file=>[file,await publicProxyPolicy(read(file).toString(),previewOrigin)])));
   let isolatedMode=false;
   const publicPolicies=new Map(await Promise.all(['index.html','section.html'].map(async file=>[file,await publicProxyPolicy(read(file).toString(),adminOrigin)])));
