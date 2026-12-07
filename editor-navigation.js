@@ -103,6 +103,7 @@
  }
  const style=document.createElement('style');style.textContent=
  '.anml-visual-toolbar{position:fixed;z-index:2147483000;bottom:12px;left:12px;right:12px;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #8fb2c6;background:#102946;color:#fff;border-radius:8px;box-shadow:0 3px 18px #0003;font:13px/1.4 system-ui,sans-serif;flex-wrap:wrap}.anml-visual-toolbar strong{font-size:14px}.anml-visual-toolbar span{flex:1;min-width:130px}.anml-visual-toolbar button{font:inherit;padding:8px 11px;border:1px solid #9db5c8;border-radius:5px;background:#fff;color:#102946;cursor:pointer;white-space:nowrap}.anml-visual-toolbar button[aria-pressed=true]{background:#d6edf1}.anml-visual-selected{outline:3px solid #2796ac!important;outline-offset:4px!important;scroll-margin-top:110px!important}.anml-visual-hover{outline:2px dashed #2796ac!important;outline-offset:2px!important}.anml-visual-toolbar .anml-visual-mode{font-size:11px;color:#c8dbe8}.anml-visual-edit-float{position:fixed;z-index:2147482999;background:#102946;color:white;border:1px solid #8fb2c6;border-radius:5px;padding:7px 10px;font:13px system-ui,sans-serif;cursor:pointer}.anml-visual-edit-float[hidden]{display:none!important}body.anml-visual-active{padding-bottom:100px}@media(max-width:600px){.anml-visual-toolbar{bottom:5px;left:5px;right:5px;padding:9px}.anml-visual-toolbar span{flex-basis:100%}body.anml-visual-active{padding-bottom:155px}}';
+ style.textContent+='.anml-edit-confirmation{position:fixed;top:clamp(16px,12vh,96px);left:50%;transform:translateX(-50%);width:min(540px,calc(100% - 24px));box-sizing:border-box;z-index:2147483001;display:flex;align-items:flex-start;gap:12px;padding:16px 18px;background:#fff;color:#102946;border:2px solid #2796ac;border-left:6px solid #2796ac;border-radius:9px;box-shadow:0 8px 32px #10294640;font:14px/1.55 system-ui,sans-serif;text-align:left}.anml-edit-confirmation[hidden]{display:none!important}.anml-edit-confirmation-icon{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:#102946;color:#fff;font-size:20px;font-weight:700}.anml-edit-confirmation-copy{flex:1;min-width:0;overflow-wrap:anywhere}.anml-edit-confirmation-copy strong{display:block;font-size:17px;line-height:1.4;margin:0 0 5px}.anml-edit-confirmation-copy p{font:inherit;margin:0}.anml-edit-confirmation button{flex:none;background:#fff;border:1px solid #9db5c8;border-radius:5px;color:#102946;padding:6px 10px;cursor:pointer;font:inherit}.anml-edit-confirmation button:focus-visible{outline:2px solid #2796ac;outline-offset:3px}@media(max-width:600px){.anml-edit-confirmation{top:16px;padding:13px 11px;gap:8px}.anml-edit-confirmation-copy strong{font-size:15px}.anml-edit-confirmation-copy p{font-size:13px}.anml-edit-confirmation-icon{flex-basis:25px;height:25px;font-size:17px}}';
  document.head.append(style);
  const bar=document.createElement('div');bar.className='anml-visual-toolbar';bar.hidden=true;bar.style.display='none';
  const status=document.createElement('span'),title=document.createElement('strong'),note=document.createElement('div');note.className='anml-visual-mode';status.append(title,note);
@@ -112,8 +113,23 @@
  const openAdmin=document.createElement('button');openAdmin.type='button';openAdmin.textContent='새 관리자 탭 열기';openAdmin.hidden=true;openAdmin.style.display='none';
  function offerAdminTab(show){openAdmin.hidden=!show;openAdmin.style.display=show?'':'none'}
  function adminURL(target){const url=new URL(admin+'/admin.html');url.searchParams.set('edit',target);return url.href}
- openAdmin.addEventListener('click',()=>{if(!enabled||!authorized)return;const target=find(current)?current:pageTarget();const ref=window.open(adminURL(target),'_blank');if(ref){adminTab=ref;offerAdminTab(false);try{ref.focus()}catch{}note.textContent='별도 관리자 탭을 열었습니다. 기존 탭의 작업은 유지됩니다.'}else note.textContent='팝업 차단을 해제한 후 다시 시도하세요.'});
+ openAdmin.addEventListener('click',()=>{if(!enabled||!authorized)return;hideConfirmation();const target=find(current)?current:pageTarget();const ref=window.open(adminURL(target),'_blank');if(ref){adminTab=ref;offerAdminTab(false);try{ref.focus()}catch{}note.textContent='별도 관리자 탭을 열었습니다. 기존 탭의 작업은 유지됩니다.'}else note.textContent='팝업 차단을 해제한 후 다시 시도하세요.'});
  bar.append(status,select,edit,openAdmin,exit);document.body.append(bar);
+ // Success is acknowledged by the administrator, never inferred from focus or a popup.
+ const confirmation=document.createElement('div');confirmation.className='anml-edit-confirmation';confirmation.hidden=true;
+ const confirmationIcon=document.createElement('span');confirmationIcon.className='anml-edit-confirmation-icon';confirmationIcon.textContent='✓';confirmationIcon.setAttribute('aria-hidden','true');
+ const confirmationCopy=document.createElement('div');confirmationCopy.className='anml-edit-confirmation-copy';confirmationCopy.setAttribute('role','status');confirmationCopy.setAttribute('aria-live','polite');confirmationCopy.setAttribute('aria-atomic','true');
+ const confirmationClose=document.createElement('button');confirmationClose.type='button';confirmationClose.textContent='닫기';confirmationClose.setAttribute('aria-label','편집 위치 안내 닫기');
+ confirmation.append(confirmationIcon,confirmationCopy,confirmationClose);document.body.append(confirmation);
+ function hideConfirmation(){confirmation.hidden=true;confirmationCopy.replaceChildren()}
+ function showConfirmation(){
+  if(!enabled)return;
+  const heading=document.createElement('strong'),body=document.createElement('p');
+  heading.textContent='관리자 탭에 편집 위치를 표시했습니다.';
+  body.textContent='브라우저 상단에서 관리자 탭으로 직접 전환하여 선택한 항목을 확인하세요.';
+  confirmation.hidden=false;confirmationCopy.replaceChildren(heading,body);
+ }
+ confirmationClose.addEventListener('click',hideConfirmation);
  function activateStandalone(){if(!standalone||!authorized)return;enabled=true;launch.hidden=true;bar.hidden=false;bar.style.display='flex';document.body.classList.add('anml-visual-active');focused=false;schedule()}
  if(standalone){launch=document.createElement('button');launch.type='button';launch.className='anml-visual-edit-float';launch.style.cssText='bottom:20px;left:18px;z-index:2147483000';launch.textContent='관리자 편집 시작';launch.hidden=requestedEntry;document.body.append(launch);launch.addEventListener('click',async()=>{if(!await verify()){beginLogin();return}activateStandalone()});}
  const float=document.createElement('button');float.type='button';float.className='anml-visual-edit-float';float.hidden=true;float.textContent='이 영역 편집';document.body.append(float);
@@ -127,7 +143,7 @@
  function name(n){const h=n?.matches('h1,h2,h3,h4')?n:n?.querySelector('h1,h2,h3,h4,th,td');return (h?.textContent||n?.dataset.visualTarget||'현재 페이지').trim().slice(0,80)}
  function placeFloat(){const n=find(current);if(!visible(n)||!enabled){float.hidden=true;return}const r=n.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-100){float.hidden=true;return}float.hidden=false;float.style.top=Math.max(65,Math.min(innerHeight-165,r.top+5))+'px';float.style.right=Math.max(8,innerWidth-r.right+5)+'px'}
  function choose(key,scroll=false){
-  current=key||pageTarget();all('.anml-visual-selected').forEach(n=>n.classList.remove('anml-visual-selected'));
+  hideConfirmation();current=key||pageTarget();all('.anml-visual-selected').forEach(n=>n.classList.remove('anml-visual-selected'));
   const n=find(current);if(n){if(scroll)reveal(n);n.classList.add('anml-visual-selected');if(scroll)requestAnimationFrame(()=>n.scrollIntoView({block:'center',behavior:'auto'}))}
   title.textContent=n?name(n):'현재 페이지';note.textContent=preview&&current===params.get('anml-focus')?'저장 전 텍스트 미리보기 · 실제 홈페이지에는 반영되지 않습니다.':'영역 선택을 누르고 수정할 부분을 클릭하세요.';edit.textContent=n?'선택 영역 편집':'이 페이지 편집';placeFloat();return !!n;
  }
@@ -187,13 +203,13 @@
   const d=e.data;
   if(d.type==='ANML_EDIT_BRIDGE_READY'){bridgeWindow.postMessage({type:'ANML_EDIT_BRIDGE_REQUEST',nonce:bridgeNonce,target:bridgeTarget},admin);return}
   if(d.type!=='ANML_EDIT_BRIDGE_RESULT')return;
-  if(d.state==='reused'){note.textContent='기존 관리자 탭에 편집 위치를 전달했습니다. 자동 전환되지 않으면 해당 탭을 선택하세요.';bridgeWindow=null;bridgeNonce=''}
+  if(d.state==='reused'){note.textContent='기존 관리자 탭에 편집 위치를 전달했습니다. 자동 전환되지 않으면 해당 탭을 선택하세요.';showConfirmation();bridgeWindow=null;bridgeNonce=''}
   else if(d.state==='busy'){note.textContent='기존 관리자 탭의 작업 상태를 확인하거나 연결 창에서 새 탭을 열어 주세요.'}
   else if(d.state==='login'||d.state==='opening'){adminTab=bridgeWindow;note.textContent='관리자 탭을 열었습니다. 필요한 경우 로그인하세요.';bridgeWindow=null;bridgeNonce=''}
  });
  function sendEdit(){
   if(!enabled||unified&&!authorized)return;
-  const target=find(current)?current:pageTarget();pendingEdit=target;offerAdminTab(false);
+  hideConfirmation();const target=find(current)?current:pageTarget();pendingEdit=target;offerAdminTab(false);
   if(isolated&&standalone){sendIsolatedEdit(target);return}
   if(!standalone&&adminTab&&!adminTab.closed){
    // A related tab can be focused directly inside the user's click.
@@ -226,23 +242,23 @@
   try{adminTab.focus()}catch{}note.textContent='관리자 탭을 열었습니다. 필요하면 로그인하세요.';
  }
  edit.addEventListener('click',sendEdit);float.addEventListener('click',sendEdit);
- select.addEventListener('click',()=>{picking=!picking;select.setAttribute('aria-pressed',String(picking));note.textContent=picking?'수정하려는 영역을 클릭하세요. 링크 이동은 영역 선택을 해제한 뒤 가능합니다.':'영역 선택이 해제되었습니다.';if(hovered)hovered.classList.remove('anml-visual-hover')});
+ select.addEventListener('click',()=>{hideConfirmation();picking=!picking;select.setAttribute('aria-pressed',String(picking));note.textContent=picking?'수정하려는 영역을 클릭하세요. 링크 이동은 영역 선택을 해제한 뒤 가능합니다.':'영역 선택이 해제되었습니다.';if(hovered)hovered.classList.remove('anml-visual-hover')});
  document.addEventListener('pointerover',e=>{if(!enabled||!picking)return;const n=e.target.closest?.('[data-visual-target]');if(hovered!==n){hovered?.classList.remove('anml-visual-hover');hovered=n;hovered?.classList.add('anml-visual-hover')}},true);
  document.addEventListener('click',e=>{
-  if(!enabled||bar.contains(e.target)||float.contains(e.target))return;
+  if(!enabled||bar.contains(e.target)||float.contains(e.target)||confirmation.contains(e.target))return;
   const n=e.target.closest?.('[data-visual-target]');
   if(picking&&n){e.preventDefault();e.stopImmediatePropagation();picking=false;select.setAttribute('aria-pressed','false');hovered?.classList.remove('anml-visual-hover');choose(n.dataset.visualTarget);return}
   const link=e.target.closest?.('a[href]');if(link&&!link.target&&!link.getAttribute('href').startsWith('#')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
    const u=new URL(link.href);if(u.origin===location.origin&&(u.pathname==='/'||u.pathname.endsWith('/index.html')||u.pathname.endsWith('/section.html'))){u.searchParams.set(standalone?'anml-admin-entry':'anml-edit','1');u.searchParams.delete(standalone?'anml-edit':'anml-admin-entry');u.searchParams.delete('anml-focus');link.href=u.href}
   }
  },true);
- function stop(){enabled=false;bar.style.display='none';float.hidden=true;document.body.classList.remove('anml-visual-active');all('.anml-visual-selected,.anml-visual-hover').forEach(n=>n.classList.remove('anml-visual-selected','anml-visual-hover'))}
+ function stop(){hideConfirmation();enabled=false;bar.style.display='none';float.hidden=true;document.body.classList.remove('anml-visual-active');all('.anml-visual-selected,.anml-visual-hover').forEach(n=>n.classList.remove('anml-visual-selected','anml-visual-hover'))}
  const knownTabs=new Map();
  function discover(){if(channel)channel.postMessage({type:'discover',request:crypto.randomUUID()})}
  if(unified&&typeof BroadcastChannel==='function'){
   try{channel=new BroadcastChannel('anml21-admin-navigation-v1');channel.onmessage=event=>{const d=event.data;if(!d||typeof d!=='object')return;
    if(d.type==='present'&&typeof d.id==='string'){knownTabs.set(d.id,{id:d.id,time:Date.now(),active:!!d.active});return}
-   if(d.type==='result'&&d.request===pendingRequest){pendingRequest=null;note.textContent=d.ok?'기존 관리자 탭의 편집 위치를 열었습니다. 브라우저가 자동 전환을 차단하면 해당 탭을 선택하거나 새 탭을 여세요.':'관리자 탭의 미저장 변경사항 또는 작업 상태를 확인하세요.';offerAdminTab(!!d.ok&&document.hasFocus())}
+   if(d.type==='result'&&d.request===pendingRequest){pendingRequest=null;note.textContent=d.ok?'기존 관리자 탭의 편집 위치를 열었습니다. 브라우저가 자동 전환을 차단하면 해당 탭을 선택하거나 새 탭을 여세요.':'관리자 탭의 미저장 변경사항 또는 작업 상태를 확인하세요.';if(d.ok)showConfirmation();else hideConfirmation();offerAdminTab(!!d.ok&&document.hasFocus())}
    if(d.type==='logout'){knownTabs.delete(d.id);authorized=false;stop();if(launch){launch.textContent='관리자 인증';launch.hidden=!remembered();}}
   };discover();if(standalone){window.addEventListener('focus',discover);setInterval(()=>{if(!document.hidden&&authorized)discover()},10000)}}catch{}
  }
@@ -257,14 +273,14 @@
   if(e.source!==adminTab)return;
   const d=e.data;
   if(standalone){
-   if(d.type==='ANML_ADMIN_DIRECT_RESULT'&&d.request===pendingDirect?.request){pendingDirect=null;pendingEdit='';note.textContent=d.ok?'관리자 탭의 편집 위치를 열었습니다.':'관리자 탭의 미저장 변경사항 또는 작업 상태를 확인하세요.';offerAdminTab(!!d.ok&&document.hasFocus())}
+   if(d.type==='ANML_ADMIN_DIRECT_RESULT'&&d.request===pendingDirect?.request){pendingDirect=null;pendingEdit='';note.textContent=d.ok?'관리자 탭의 편집 위치를 열었습니다.':'관리자 탭의 미저장 변경사항 또는 작업 상태를 확인하세요.';if(d.ok)showConfirmation();else hideConfirmation();offerAdminTab(!!d.ok&&document.hasFocus())}
    else if(d.type==='ANML_ADMIN_READY'&&pendingDirect)adminTab.postMessage({type:'ANML_ADMIN_DIRECT_EDIT',...pendingDirect},admin);
    return;
   }
   if(d.type==='ANML_ADMIN_READY'&&enabled&&pendingEdit){adminTab.postMessage({type:'ANML_VISUAL_RECONNECT',target:pendingEdit},admin);return}
   if(d.type==='ANML_VISUAL_ENABLE'){remember();enabled=true;clearInterval(readyTimer);preview=!!d.preview&&params.has('anml-focus')&&d.target===params.get('anml-focus');bar.hidden=false;bar.style.display='flex';document.body.classList.add('anml-visual-active');schedule()}
   else if(d.type==='ANML_VISUAL_PREVIEW'&&enabled&&preview&&d.target===params.get('anml-focus')&&d.fields&&typeof d.fields==='object'){payload=d;schedule()}
-  else if(d.type==='ANML_VISUAL_RESULT'&&enabled){pendingEdit='';note.textContent=d.ok?'편집 위치를 열었습니다. 자동 전환되지 않으면 관리자 탭을 선택하세요.':'관리자 탭의 미저장 변경사항을 확인하세요.'}
+  else if(d.type==='ANML_VISUAL_RESULT'&&enabled){pendingEdit='';note.textContent=d.ok?'편집 위치를 열었습니다. 자동 전환되지 않으면 관리자 탭을 선택하세요.':'관리자 탭의 미저장 변경사항을 확인하세요.';if(d.ok)showConfirmation();else hideConfirmation()}
   else if(d.type==='ANML_VISUAL_END'){stop();const u=new URL(location.href);u.searchParams.delete('anml-edit');u.searchParams.delete('anml-focus');location.replace(u.href)}
  });
  window.addEventListener('scroll',placeFloat,{passive:true});window.addEventListener('resize',schedule,{passive:true});
