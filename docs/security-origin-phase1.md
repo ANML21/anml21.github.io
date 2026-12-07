@@ -17,3 +17,18 @@ Acceptance: desktop/mobile login, direct edit navigation (including existing tab
 
 ## Release
 Run the full validation workflow on a PR. Review and deploy the Worker only after passing CI, then perform logged-in checks. Revert the Worker deployment if existing editing flows regress. Never weaken the existing admin CSP to work around a preview issue.
+
+## Phase 1B — opt-in implementation (v21)
+
+The preview host is `https://anml21-preview.mseanml21.workers.dev` (proposed deployment name, not automatically provisioned). The current admin host stays unchanged. The same Worker source can be deployed to both hosts; **do not copy OAuth secrets, installation credentials or SESSION_SECRET into the preview Worker**. The preview branch runs before any authentication handling and rejects privileged paths. The administrator host keeps existing OAuth and secrets. Enabling `PREVIEW_ISOLATION=1` only on the admin Worker makes public HTML requests redirect to the preview host, blocks public JS and other executable assets on the privileged origin, and exposes a text-only authenticated navigation-source endpoint for the menu editor. Admin image display is retained with image MIME checks and sandboxing.
+
+The public editing surface only selects public element identifiers; its local editing mode is not an authorization claim. Each actual standalone edit opens an exact-origin, nonce-bound navigation bridge on the admin origin. The bridge authenticates with /session and discovers existing admin tabs through an admin-origin BroadcastChannel. When a tab responds it forwards only the target; if none responds it opens the authenticated admin page. The browser may deny focusing an independently opened tab; the existing draft remains intact. Related visual previews and full snapshot previews use explicit WindowProxy, expected origin and existing snapshot nonce checks. Preview drafts remain in memory; no token or admin API is exposed to the preview origin. A compromised renderer can still observe draft data deliberately supplied to it: pinning a reviewed renderer release is a separate phase 2 requirement.
+
+Deployment order:
+1. Merge only after PR CI passes; confirm public Pages deployment includes site-content.js?v=30 and editor-navigation.js?v=12.
+2. Create a new Cloudflare Worker named anml21-preview, paste the exact v21 auth-worker.js and deploy. Do not add credentials/secrets or custom domains to this Worker. Confirm /version reports mode preview and /admin.html, /session and /api/data-manifest return 404.
+3. Update existing admin Worker to v21 while leaving PREVIEW_ISOLATION unset. Existing v20 behavior remains available.
+4. Set PREVIEW_ISOLATION (plain text environment variable) to 1 on the existing admin Worker and deploy. Confirm /version exposes previewOrigin. Test existing-tab reuse, new tab/login, mobile preview, edit/restore/labels, logout and both hosts. The admin and preview Worker deployments must remain aligned.
+5. Rollback: remove PREVIEW_ISOLATION or set it to 0 and redeploy the existing admin Worker; old same-origin behavior returns without data changes. The credential-free preview Worker can remain deployed or be deleted.
+
+Do not mark phase 1B operationally complete until live authenticated testing passes. The automatic browser tests use local fixtures, not the actual Cloudflare environment.
