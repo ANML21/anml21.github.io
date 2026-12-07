@@ -3,6 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {createHash,webcrypto}=require('node:crypto');
 const {chromium}=require('playwright');
 const root=process.cwd(),origin='http://localhost:4173',adminOrigin='https://anml21-auth.mseanml21.workers.dev';
+const previewOrigin='https://anml21-preview.mseanml21.workers.dev';
 const read=p=>fs.readFileSync(p);
 const admin=read('admin.html').toString(),worker=read('auth-worker.js').toString();
 const block=worker.match(/\/\* BEGIN ADMIN SCRIPT POLICY \*\/([\s\S]*?)\/\* END ADMIN SCRIPT POLICY \*\//)[1];
@@ -23,6 +24,15 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
  try{
   const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block',reducedMotion:'no-preference'});
   const policy=await adminScriptPolicy(admin);
+  const workerHandler=(await import('data:text/javascript;base64,'+Buffer.from(worker).toString('base64'))).default;
+  const isolatedEnv={PREVIEW_ISOLATION:'1'};
+  for(const pathname of ['/admin.html','/session','/api/save','/api/data-manifest','/login','/edit-bridge','/admin-assets/example.jpg']){
+   const denied=await workerHandler.fetch(new Request(previewOrigin+pathname),{});assert.equal(denied.status,404,pathname);assert.equal(denied.headers.get('Access-Control-Allow-Origin'),null);
+  }
+  assert.equal((await workerHandler.fetch(new Request(adminOrigin+'/site-content.js'),isolatedEnv)).status,404);
+  const moved=await workerHandler.fetch(new Request(adminOrigin+'/section.html?view=professor'),isolatedEnv);assert.equal(moved.status,303);assert.equal(moved.headers.get('Location'),previewOrigin+'/section.html?view=professor');
+  const previewPolicies=new Map(await Promise.all(['index.html','section.html'].map(async file=>[file,await publicProxyPolicy(read(file).toString(),previewOrigin)])));
+  let isolatedMode=false;
   const publicPolicies=new Map(await Promise.all(['index.html','section.html'].map(async file=>[file,await publicProxyPolicy(read(file).toString(),adminOrigin)])));
   for(const csp of publicPolicies.values()){
    assert(csp.includes("script-src-attr 'none'"));
@@ -35,12 +45,15 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   let historicalPapers=null;
   await context.route('**/*',async route=>{
    const req=route.request(),u=new URL(req.url());
-   if(u.origin!==origin&&u.origin!==adminOrigin)return route.abort();
+   if(u.origin!==origin&&u.origin!==adminOrigin&&u.origin!==previewOrigin)return route.abort();
    const p=decodeURIComponent(u.pathname);
    const json=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
    if(p===failPath)return json({message:'Fixture outage'},503);
+   if(u.origin===previewOrigin&&(/^\/(?:admin(?:[\/.-]|$)|api(?:\/|$)|session(?:\/|$)|login(?:\/|$)|edit-bridge(?:\/|$))/i.test(p)))return route.fulfill({status:404,body:'Not found'});
+   if(p==='/edit-bridge'&&isolatedMode){const res=await workerHandler.fetch(new Request(u.href),isolatedEnv);return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()})}
+   if(p==='/admin-navigation-source'&&isolatedMode)return route.fulfill({contentType:'text/plain',body:read('index.html')});
    if(p==='/session')return json({id:42,login:'fixture',role:'owner'});
-   if(p==='/version')return json({version:'anml-auth-v19-resumable-scan'});
+   if(p==='/version')return json(isolatedMode?{version:'anml-auth-v21-origin-isolation',previewOrigin}:{version:'anml-auth-v20-public-csp'});
    if(p==='/api/data-manifest')return json(manifest);
    if(p.startsWith('/api/contents/')){
     if(p==='/api/contents/data/professor.json'&&u.searchParams.get('ref')===old)return json(historyFixture);
@@ -78,7 +91,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    const rel=p==='/'?'index.html':p.replace(/^\/admin-assets\//,'/').slice(1);
    const target=path.resolve(root,/^section-[a-z0-9-]+\.html$/.test(rel)?'_site/'+rel:rel);
    if(!target.startsWith(root+path.sep)||!fs.existsSync(target)||!fs.statSync(target).isFile())return route.fulfill({status:404,body:'Not found'});
-   const headers=rel==='admin.html'?{'Content-Security-Policy':policy}:u.origin===adminOrigin&&publicPolicies.has(rel)?{'Content-Security-Policy':publicPolicies.get(rel)}:{};
+   const headers=rel==='admin.html'?{'Content-Security-Policy':policy}:u.origin===adminOrigin&&publicPolicies.has(rel)?{'Content-Security-Policy':publicPolicies.get(rel)}:u.origin===previewOrigin&&previewPolicies.has(rel)?{'Content-Security-Policy':previewPolicies.get(rel)}:{};
    return route.fulfill({path:target,contentType:mime[path.extname(target)]||'application/octet-stream',headers});
   });
   const page=await context.newPage();
@@ -992,7 +1005,27 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(deleteCalls,beforeDelete+1);assert.equal(unusedFixture.length,0);
   await maint.close();
   console.log('Maintenance restore and exact removed-path verification after lost responses passed.');
+  for(const p of context.pages())await p.close();
+  isolatedMode=true;
+  const splitAdmin=await context.newPage();splitAdmin.on('dialog',d=>d.accept());await splitAdmin.goto(adminOrigin+'/admin.html');await splitAdmin.locator('#workspace').waitFor();
+  await splitAdmin.locator('#tabPI').click();
+  const splitTitle=splitAdmin.locator('[data-pi-summary-slot="0"]').getByLabel('소주제 제목 (한글)',{exact:true});
+  await splitTitle.fill('Isolated preview draft fixture');
+  const splitWrites=saveCalls;
+  const [splitPreview]=await Promise.all([context.waitForEvent('page'),splitAdmin.locator('#adminRenderPreview').click()]);
+  await splitPreview.waitForFunction(()=>window.ANMLDetailRendered===true&&document.getElementById('anml-draft-preview-status')?.textContent.includes('공개되지 않음'));
+  assert.equal(new URL(splitPreview.url()).origin,previewOrigin);
+  assert((await splitPreview.locator('.professor-summary-grid').textContent()).includes('Isolated preview draft fixture')||await splitPreview.locator('.professor-summary-grid [data-ko]').evaluateAll(nodes=>nodes.some(n=>n.dataset.ko?.includes('Isolated preview draft fixture'))));
+  await splitPreview.setViewportSize({width:390,height:844});assert.equal(await splitPreview.locator('.professor-summary-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
+  await splitPreview.close();
+  const selectPage=await context.newPage();await selectPage.goto(previewOrigin+'/section.html?view=professor&anml-admin-entry=1');
+  await selectPage.locator('.anml-visual-toolbar').waitFor({state:'visible'});
+  await selectPage.getByRole('button',{name:'영역 선택',exact:true}).click();await selectPage.locator('.professor-profile').click();
+  await selectPage.locator('.anml-visual-toolbar button').filter({hasText:/^(선택 영역 편집|이 페이지 편집)$/}).click();
+  await selectPage.waitForFunction(()=>document.querySelector('.anml-visual-mode')?.textContent.includes('기존 관리자 탭에 편집 위치를 전달했습니다.'));
+  assert.equal(await splitTitle.inputValue(),'Isolated preview draft fixture');assert.equal(saveCalls,splitWrites);
   await context.close();
+  console.log('Isolated origin: Worker route denial, draft preview, mobile layout and existing-tab bridge passed.');
   console.log('Chromium: keyboard focus, home and PI failure isolation, mobile lectures/research history, admin CSP, 22-image draft tab isolation, mock 409/401 and overview restore passed.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
