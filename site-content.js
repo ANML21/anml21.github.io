@@ -216,7 +216,7 @@ window.ANMLShowScholarSource=(container,d)=>{
     label.textContent='저장 전 미리보기 · 공개되지 않음 · 신규 번호는 임시이며 편집 순서, 선택 저장 또는 최신 데이터 변경에 따라 달라질 수 있습니다.';resolve(files);
    }catch{fail('미리보기 데이터 검증 실패 · 관리자 입력 내용을 확인하세요.')}
   }
-  if(location.origin!==trusted||!opener||!/^[a-f0-9-]{36}$/i.test(nonce)){fail('미리보기는 로그인된 관리자 화면에서만 열 수 있습니다.');return}
+  if(![trusted,'https://anml21-preview.mseanml21.workers.dev'].includes(location.origin)||!opener||!/^[a-f0-9-]{36}$/i.test(nonce)){fail('미리보기는 로그인된 관리자 화면에서만 열 수 있습니다.');return}
   window.addEventListener('message',receive);timer=setTimeout(()=>fail('관리자 미리보기 연결 실패 · 관리자에서 다시 열어 주세요.'),15000);
   opener.postMessage({type:'ANML_DRAFT_PREVIEW_REQUEST',nonce},trusted);
  });
