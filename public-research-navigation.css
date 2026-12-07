@@ -1,0 +1,6 @@
+
+header.top #nav-links .research-nav-category+.research-nav-category{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff24}
+header.top #nav-links .research-nav-overview{color:#fff;font-weight:600;white-space:normal;overflow-wrap:anywhere}
+header.top #nav-links .research-nav-topics{margin:0 0 5px 9px;padding-left:8px;border-left:1px solid #ffffff30}
+header.top #nav-links .research-nav-topics a{padding:5px 8px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+header.top #nav-links>.nav-group{flex-shrink:0}

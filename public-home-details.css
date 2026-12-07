@@ -1,0 +1,35 @@
+
+#home .featured-copy .featured-authors,#home #recent-publications .item .recent-paper-authors{
+ font-size:var(--site-size-meta);font-weight:500;line-height:1.55;
+ margin:0 0 7px;color:#485d70;max-width:none;overflow-wrap:anywhere
+}
+#home .featured-copy h3,#home #recent-publications .item h3{margin-bottom:8px}
+#home .featured-journal{font-weight:700;font-style:normal}
+#home #recent-publications .item>small{color:#80334f}
+#home .publication-pi-author{font-weight:750;color:inherit}
+
+
+/* Optional metadata must not reserve space or leave orphan separators. */
+#home .featured-copy{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+#home .featured-copy>:is(h3,.featured-journal,.featured-authors,.featured-note,.featured-bibliography){margin:0;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#home .featured-copy h3{font-weight:700;line-height:1.45}
+#home .featured-copy .featured-journal{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;line-height:1.45}
+#home .featured-journal .featured-date{color:#485d70;font-weight:500}
+#home .featured-bibliography{display:flex;flex-wrap:wrap;gap:3px 10px;color:#485d70;font-size:var(--site-size-meta);line-height:1.5}
+#home .featured-copy .featured-read{display:inline-block;margin-top:2px}
+#home .featured-paper.no-featured-image{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-content:start}
+#home .featured-paper{align-content:start}
+#home .featured-paper.featured-image-only{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+@media(min-width:821px){
+ #home .featured-paper:first-child:not(.no-featured-image):not(.featured-image-only){grid-template-rows:auto auto;align-content:start}
+ #home .featured-paper:first-child .featured-image{height:clamp(245px,24vw,340px);min-height:0}
+}
+
+
+#home .home-news-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 9px;margin-bottom:5px}
+#home .home-updates .item .home-news-meta>small,#home .home-news-meta>.home-news-highlight{display:inline-block;margin:0;padding:0;font-size:var(--site-size-meta);line-height:1.4;vertical-align:baseline}
+#home .home-news-highlight{font-size:var(--site-size-meta);font-weight:650;color:#167c7a;line-height:1.4}
+
+
+#home .home-news-title-link{color:inherit;text-decoration:none}
+#home .home-news-title-link:hover,#home .home-news-title-link:focus-visible{text-decoration:underline;text-underline-offset:3px}

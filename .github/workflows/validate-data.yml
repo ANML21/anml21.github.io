@@ -12,6 +12,7 @@ on:
       - 'site-content.js'
       - 'index.html'
       - 'section.html'
+      - 'public-*.js'
       - 'section-*.html'
       - '_includes/**'
       - 'seo.js'

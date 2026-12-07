@@ -8,7 +8,7 @@ function featuredMetadataSource(html){
  assert.equal(blocks.length,1,'Expected one featured publication metadata block');
  return blocks[0][0];
 }
-const canonicalFeatured=featuredMetadataSource(read('index.html'));
+const canonicalFeatured=featuredMetadataSource(read('public-home-render.js'));
 const adminHTML=read('admin.html'),featuredFile='admin-src/js/12-homepage.js';
 if(process.argv.includes('--sync-featured-metadata')){
  const source=read(featuredFile);featuredMetadataSource(source);
@@ -17,7 +17,7 @@ if(process.argv.includes('--sync-featured-metadata')){
 }
 build();
 assert.equal(featuredMetadataSource(read('admin-code/admin-app.js')),canonicalFeatured,
- 'Run node scripts/check-site.cjs --sync-featured-metadata after editing the formatter in index.html');
+ 'Run node scripts/check-site.cjs --sync-featured-metadata after editing the formatter in public-home-render.js');
 const featuredMetadata=new vm.Script(canonicalFeatured+'\nfeaturedPublicationMetadata').runInNewContext();
 const samplePublication={journal:' Journal ',impact:12.3,date:'2021/04/06',year:2020};
 const checkFeatured=(paper,options,journalLine,date)=>{
@@ -47,7 +47,14 @@ for(const p of ['index.html','section.html','admin.html']){
 }
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'anml-check-'));
 try{const file=path.join(dir,'worker.mjs');fs.writeFileSync(file,read('auth-worker.js'));cp.execFileSync(process.execPath,['--check',file],{stdio:'inherit'})}finally{fs.rmSync(dir,{recursive:true,force:true})}
-const home=read('index.html'),section=read('section.html'),admin=adminHTML+'\n'+read('admin-code/admin-app.js'),worker=read('auth-worker.js'),shared=read('site-content.js');
+// Retain source-level assertions after moving page code into external assets.
+function publicSources(file){
+ const html=read(file),assets=[...html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="(public-[\w-]+\.(?:js|css))\?v=\d+"[^>]*>/g)].map(m=>m[1]);
+ for(const asset of assets)if(asset.endsWith('.js'))new vm.Script(read(asset),{filename:asset});
+ assert.equal(new Set(assets).size,assets.length,file+' duplicate public asset');
+ return html+'\n'+assets.map(read).join('\n');
+}
+const home=publicSources('index.html'),section=publicSources('section.html'),admin=adminHTML+'\n'+read('admin-code/admin-app.js'),worker=read('auth-worker.js'),shared=read('site-content.js');
 // The admin filters by semester. Public schedule sections use date ranges.
 const termSource=admin.match(/^function termOf\(date\)\{.*\}$/m)?.[0];
 assert.ok(termSource,'Missing admin seminar semester classifier');

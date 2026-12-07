@@ -254,7 +254,7 @@ if(require.main===module){
  reject("data/professor.json",d=>d.sitePages.facilities.categories[0].ids.push(d.sitePages.facilities.categories[0].ids[0]));
  reject("data/professor.json",d=>d.sitePages.research.fields[0].overviewImg='../unsafe.png');
  const piSource=admin.match(/\/\* BEGIN PI SUMMARY MODEL \*\/[\s\S]*?\/\* END PI SUMMARY MODEL \*\//)[0];
- assert.ok(read('section.html').includes(piSource),'PI summary model mismatch');
+ assert.ok(read('public-section-render.js').includes(piSource),'PI summary model mismatch');
  const {validatePISummary}=new Function(piSource+'\nreturn {validatePISummary}')();
  const pi=records.get('data/professor.json');validatePISummary(pi);
  for(const mutate of [d=>d.piSummary.pop(),d=>d.piSummary[0].titleKo='',d=>d.piSummary[0].items.push('nonexistent'),d=>d.cv.career[0].piId=d.cv.education[0].piId]){const d=structuredClone(pi);mutate(d);assert.throws(()=>validatePISummary(d))}

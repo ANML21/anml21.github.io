@@ -1,0 +1,6 @@
+
+header.top .brand.brand-dual{display:grid;grid-template-columns:minmax(0,9fr) 1px minmax(0,9fr);align-items:center;gap:14px;width:403px;min-width:0;flex-shrink:1}
+header.top .brand-dual .brand-lockup,header.top .brand-dual .brand-dem{display:block;width:100%;height:auto;max-width:100%;min-width:0}
+header.top .brand-divider{display:block;width:1px;height:44px;background:#d8e0e5}
+@media(max-width:820px){header.top .brand.brand-dual{width:330px;gap:10px}header.top .brand-divider{height:36px}}
+@media(max-width:540px){header.top .brand.brand-dual{width:clamp(174.4px,calc(54vw + 15px),295px);gap:7px}header.top .brand-divider{height:27px}}

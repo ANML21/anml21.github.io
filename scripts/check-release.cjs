@@ -23,7 +23,7 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
    if(path==='admin.html'&&moduleFixture)return new Response('<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src \'none\'"><link rel="stylesheet" href="/admin-code/ui.css"></head><body><script type="module" src="/admin-code/core/main.mjs"></script></body></html>');
    if(path==='admin-code/core/main.mjs')return new Response('export const fixture=1;');
    if(path==='admin-code/ui.css')return new Response('body{color:green}');
-   if(['admin.html','index.html','section.html','editor-navigation.js','site-footer.css','admin-code/bootstrap.js','admin-code/admin-app.js','admin-code/admin.css'].includes(path))return new Response(fs.readFileSync(path),{headers:{'Content-Type':'text/plain'}});
+   if(['admin.html','index.html','section.html','editor-navigation.js','site-footer.css','admin-code/bootstrap.js','admin-code/admin-app.js','admin-code/admin.css','public-home-render.js','public-home-stage.js','public-home-motion.js','public-section-route.js','public-section-render.js','public-section-motion.js','public-home-base.css','public-section-base.css','public-nav-drawer.css'].includes(path))return new Response(fs.readFileSync(path),{headers:{'Content-Type':'text/plain'}});
    return new Response('missing',{status:404});
   }
   if(u.origin===site){
@@ -42,6 +42,11 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  assert(!calls.some(x=>x.endsWith('/git/ref/heads/main')),'Pinned admin must not resolve mutable main');
  r=await get(preview+'/');assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),approved);assert.match(r.headers.get('Content-Security-Policy'),/sha256-/);
  r=await get(preview+'/section.html?view=professor');assert.equal(r.status,200);assert.equal(await r.text(),fs.readFileSync('section.html','utf8'));
+ assert(r.headers.get('Content-Security-Policy').includes(preview+'/public-section-render.js'));
+ assert(!r.headers.get('Content-Security-Policy').includes(preview+'/public-home-render.js'));
+ for(const asset of ['public-home-render.js','public-home-stage.js','public-home-motion.js','public-section-route.js','public-section-render.js','public-section-motion.js','public-home-base.css','public-section-base.css','public-nav-drawer.css']){
+  r=await get(preview+'/'+asset+'?v=1');assert.equal(r.status,200);assert.equal(await r.text(),fs.readFileSync(asset,'utf8'));assert.match(r.headers.get('Content-Type'),asset.endsWith('.js')?/^text\/javascript/:/^text\/css/);
+ }
  r=await get(preview+'/editor-navigation.js?v=13');assert.equal(r.status,200);assert.match(r.headers.get('Content-Type'),/^text\/javascript/);
  r=await get(preview+'/site-footer.css');assert.equal(r.status,200);assert.match(r.headers.get('Content-Type'),/^text\/css/);
  r=await get(admin+'/admin-navigation-source',env,true);assert.equal(r.status,200);assert.equal(await r.text(),fs.readFileSync('index.html','utf8'));assert.match(r.headers.get('Content-Type'),/^text\/plain/);
