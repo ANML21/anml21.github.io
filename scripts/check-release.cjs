@@ -8,12 +8,13 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
 (async()=>{
  const instance=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
  const calls=[];let badLiveType=false,moduleFixture=false;
+ let repoPermissions={admin:true};
  const json=data=>new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}});
  instance.bindReleaseFixture(async(url,options={})=>{
   const u=new URL(url);calls.push(u.href);
   if(u.origin==='https://api.github.com'){
    if(u.pathname==='/user')return json({id:123,login:'fixture-owner'});
-   if(u.pathname==='/repositories/1474254861')return json({id:1474254861,full_name:'ANML21/anml21.github.io',permissions:{admin:true}});
+   if(u.pathname==='/repositories/1474254861')return json({id:1474254861,full_name:'ANML21/anml21.github.io',permissions:repoPermissions});
    if(u.pathname.endsWith('/git/ref/heads/main'))return json({object:{sha:main}});
    throw Error('Unexpected API route');
   }
@@ -37,6 +38,17 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  const get=(url,settings=env,authenticated=false)=>instance.default.fetch(new Request(url,authenticated?{headers:{Cookie:'__Host-anml_session='+session}}:{}),settings);
  let r=await get(admin+'/version');assert.equal((await r.json()).codeRelease,approved);
  r=await get(preview+'/version');assert.equal((await r.json()).codeMode,'pinned');
+ r=await get(admin+'/session',env,true);assert.equal(r.status,200);assert.equal((await r.json()).role,'owner');
+ for(const permissions of [{push:true,pull:true},{maintain:true,push:true,pull:true}]){
+  repoPermissions=permissions;
+  r=await get(admin+'/session',env,true);assert.equal(r.status,200);assert.equal((await r.json()).role,'editor');
+  assert.equal((await get(admin+'/api/maintenance/history',env,true)).status,403);
+ }
+ for(const permissions of [{pull:true},{triage:true,pull:true},undefined]){
+  repoPermissions=permissions;
+  assert.equal((await get(admin+'/session',{...env,EDITOR_GITHUB_IDS:'123'},true)).status,401);
+ }
+ repoPermissions={admin:true};
  r=await get(admin+'/admin.html',env,true);assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),approved);const prepared=await r.text();for(const asset of ['bootstrap.js','admin-app.js','admin.css'])assert(prepared.includes('/admin-code/'+approved+'/'+asset));assert(!prepared.includes('http-equiv="Content-Security-Policy"'));
  for(const asset of ['bootstrap.js','admin-app.js','admin.css']){r=await get(admin+'/admin-code/'+approved+'/'+asset);assert.equal(r.status,200);assert.equal(await r.text(),fs.readFileSync('admin-code/'+asset,'utf8'));assert.match(r.headers.get('Content-Type'),asset.endsWith('.css')?/^text\/css/:/^text\/javascript/);}
  assert(!calls.some(x=>x.endsWith('/git/ref/heads/main')),'Pinned admin must not resolve mutable main');

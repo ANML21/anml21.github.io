@@ -80,7 +80,7 @@ function redirect(to,cookies=[]){
 }
 function json(data,status=200){return response(JSON.stringify(data),status,'application/json; charset=utf-8')}
 function loginPage(){
- return response('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANML21 관리자 로그인</title><style>body{font:16px/1.6 system-ui;color:#102946;background:#f3f6f9;margin:0}main{max-width:540px;margin:70px auto;padding:30px;background:white;border:1px solid #dce4eb;border-radius:8px}a{display:inline-block;background:#102946;color:white;text-decoration:none;border-radius:5px;padding:12px 20px}small{color:#647789}</style><main><h1>ANML21 관리자 로그인</h1><p>등록된 홈페이지 관리자 또는 저장소 관리 권한이 있는 GitHub 계정으로 로그인하세요.</p><p><a href="/login">GitHub 계정으로 로그인</a></p><small>ANML21 · Publication management</small></main></html>',200,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",'X-Robots-Tag':'noindex, nofollow'});
+ return response('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANML21 관리자 로그인</title><style>body{font:16px/1.6 system-ui;color:#102946;background:#f3f6f9;margin:0}main{max-width:540px;margin:70px auto;padding:30px;background:white;border:1px solid #dce4eb;border-radius:8px}a{display:inline-block;background:#102946;color:white;text-decoration:none;border-radius:5px;padding:12px 20px}small{color:#647789}</style><main><h1>ANML21 관리자 로그인</h1><p>저장소 Write 이상 권한이 있는 GitHub 계정으로 로그인하세요.</p><p><a href="/login">GitHub 계정으로 로그인</a></p><small>ANML21 · Publication management</small></main></html>',200,'text/html; charset=utf-8',{'Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",'X-Robots-Tag':'noindex, nofollow'});
 }
 function errorPage(message,status=400){
  message=String(message).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -148,9 +148,9 @@ async function identity(token,env){
  if(!rr.ok)throw new GitHubRequestError('repo_http_'+rr.status);
  const r=await rr.json();
  if(r.id!==REPO_ID||r.full_name?.toLowerCase()!==REPO.toLowerCase())return null;
- const editors=new Set(String(env.EDITOR_GITHUB_IDS||'').split(/[\s,]+/).filter(x=>/^\d+$/.test(x)));
- if(r.permissions?.admin===true)return {id:u.id,login:u.login,role:'owner'};
- if(editors.has(String(u.id)))return {id:u.id,login:u.login,role:'editor'};
+ const permissions=r.permissions;
+ if(permissions?.admin===true)return {id:u.id,login:u.login,role:'owner'};
+ if(permissions?.push===true||permissions?.maintain===true)return {id:u.id,login:u.login,role:'editor'};
  return null;
 }
 function concatBytes(...arrays){const out=new Uint8Array(arrays.reduce((n,a)=>n+a.length,0));let pos=0;for(const a of arrays){out.set(a,pos);pos+=a.length}return out}
@@ -894,7 +894,7 @@ export default {async fetch(request,env){
    const token=d.access_token;
    stage='C4';
    const user=await identity(token,env);
-   if(!user)return errorPage('홈페이지 관리자 권한이 없습니다. 등록된 관리자 또는 저장소 관리자 계정을 확인하세요. ('+BUILD+')',403);
+   if(!user)return errorPage('홈페이지 관리자 권한이 없습니다. GitHub 저장소의 Write 이상 권한을 확인하세요. ('+BUILD+')',403);
    const age=Math.min(8*3600,Number(d.expires_in)||8*3600)-60;
    if(age<=0)return errorPage('로그인 토큰이 만료되었습니다.');
    stage='C6';

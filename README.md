@@ -5,6 +5,7 @@
 - 공개 페이지는 GitHub Pages에서 배포하며 관리자 인증은 Cloudflare Worker를 사용합니다. Worker의 실제 운영 버전과 저장소의 `auth-worker.js`를 일치시키세요.
 - 관리자 저장·복원은 파일 SHA 및 최신 HEAD 검사를 거칩니다. 충돌 시 자동 덮어쓰지 말고 작성 백업을 먼저 확보하세요.
 - 이미지 삭제는 관리자 생성 파일 중 참조가 확인되지 않은 후보만 허용합니다. 외부 직접 링크는 저장소 검사로 확인할 수 없으므로 삭제 전에 별도로 확인하세요.
+- 홈페이지 편집 권한은 GitHub 저장소 권한을 따릅니다. Write·Maintain은 일반 편집자, Admin은 총괄 관리자입니다. Read·Triage는 편집이 차단됩니다. 후임에게 저장소 권한을 부여하고, 전임 권한을 회수한 뒤 기존 세션으로도 편집이 차단되는지 확인하세요.
 - 데이터 및 코드 검사는 GitHub Actions의 Validate website data에서 실행됩니다.
 
 ### 검증된 GitHub Pages 배포
