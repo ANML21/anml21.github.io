@@ -351,7 +351,7 @@ $('deployRefresh').addEventListener('click',()=>checkDeploy(true));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&deployWatch&&!deployRequest&&deployWatch.attempts<30&&Date.now()-deployWatch.started<15*60*1000){try{if(sessionStorage.getItem(deployStorageKey))checkDeploy()}catch{}}});
 window.addEventListener('storage',event=>{if(event.key===deployRateKey)updateDeployRefresh()});
 $('publishMinimize').addEventListener('click',()=>{clearTimeout(publishCollapseTimer);publishCollapse($('deployProgress').dataset.minimized!=='true')});
-$('publishRecovery').addEventListener('click',()=>{if(batchRefresh?.uncertain){reload();return}const target=$('adminRecoveryActions').hidden?$('notice'):$('adminRecoveryActions');target.scrollIntoView({block:'center',behavior:'smooth'});publishCollapse(true)});
+$('publishRecovery').addEventListener('click',()=>{if(batchRefresh?.uncertain){const job=batchRefresh;if(job.journal.prepared){if(job.direct)resolveDirectWrite(job,true);else resolveUncertainBatch(job,true)}else reload();return}const target=$('adminRecoveryActions').hidden?$('notice'):$('adminRecoveryActions');target.scrollIntoView({block:'center',behavior:'smooth'});publishCollapse(true)});
 $('deployDismiss').addEventListener('click',()=>{clearTimeout(publishCollapseTimer);stopDeployWatch();deployWatch=null;deployRemember();publishJob=null;$('deployProgress').hidden=true});
 function resumeDeploymentCheck(){try{const item=JSON.parse(sessionStorage.getItem(deployStorageKey)||'null');if(item&&isCommitSHA(item.sha)&&Number.isFinite(Number(item.started))&&Date.now()-Number(item.started)<15*60*1000)trackDeploy(item.sha,Number(item.started),item);else sessionStorage.removeItem(deployStorageKey)}catch{}}
 
@@ -364,7 +364,7 @@ function notify(message,type='',commit=''){
  if(directWrite?.journal.commit&&type==='success'&&commit===directWrite.journal.commit){if(directWrite.recovery)rememberBatchReceipt(directWrite.journal,commit);clearDirectWrite();draftTransaction=''}
  if(type==='error'||commit)publishFinish(message,type,commit);if(type==='error'){ $('adminSaveMessage').textContent=message;const status=String(message).match(/GitHub (401|403|409):/)?.[1]||(/같은 데이터 또는 관련 데이터가 다른 관리자/.test(message)?'409':'');if(status)showAdminRecovery(status,!!commit); }else $('adminSaveMessage').textContent='';if(commit&&type==='success'){hideSaveErrors();clearActiveAdminDraft();$('adminRecoveryActions').hidden=true;}scheduleAdminUX();const n=$('notice');n.hidden=!message;n.className='notice'+(type?' '+type:'');n.textContent=message;if(commit){const a=el('a','','변경 이력 확인 ↗');a.href='https://github.com/'+repo+'/commit/'+commit;a.target='_blank';a.rel='noopener noreferrer';n.append(a);trackDeploy(commit)}}
 function setBusy(value,protect=true){busy=value;busyProtect=value&&protect;const uncertain=!!batchRefresh?.uncertain;value=value||uncertain;$('boardPhotoDrop').setAttribute('aria-disabled',String(value));if(value)$('boardPhotoDrop').classList.remove('drag-active');for(const id of ['adminDashboardButton','adminVisualOpen','reload','logout','add','query','filter','paperLeaderOnly','tabPaper','tabNews','tabMembers','tabAlumni','tabPI','tabArchive','tabGallery','tabSeminars','tabLectures','tabHome','tabLabels','tabIntro','tabResearch','tabFacilities','tabSystem','boardSearch','boardAdd','extraAdd','extraQuery','extraFilter'])$(id).disabled=value;$('editor').disabled=value;$('extraEditor').disabled=value;$('piLayout').disabled=value;$('archiveLayout').disabled=value;$('boardLayout').disabled=value;$('weeklyLayout').disabled=value;$('lectureLayout').disabled=value;$('sitePageLayout').disabled=value;$('homeLayout').disabled=value;$('labelsLayout').disabled=value;$('systemLayout').disabled=value;titleEditor.contentEditable=String(!value);document.querySelectorAll('.inline-rich-editor').forEach(e=>e.contentEditable=String(!value));if($('arc-title'))$('arc-title').contentEditable=String(!value);for(const id of ['list','extraList'])$(id).style.pointerEvents=value?'none':'';if(uncertain&&!busy)$('reload').disabled=false;scheduleAdminUX();}
-async function gh(path,method='GET',body,signal){if(method!=='GET'&&batchRefresh?.uncertain)throw Error('저장 결과를 확인한 뒤 다시 진행하세요.');if(method!=='GET'&&adminRecoveryAuthBlocked)throw Error('GitHub 401: 기존 관리자 계정의 로그인 상태를 먼저 확인하세요.');const res=await fetch('/api'+path,{method,signal,headers:{Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',redirect:'error'});let data;try{data=await res.json()}catch{data={}}if(!res.ok){throw Error('GitHub '+res.status+': '+(data.message||res.statusText))}return data}
+async function gh(path,method='GET',body,signal){if(method!=='GET'&&batchRefresh?.uncertain&&!(method==='POST'&&path==='/write/commit'&&body?.ticket&&body.ticket===batchRefresh.journal.prepared?.ticket))throw Error('저장 결과를 확인한 뒤 다시 진행하세요.');if(method!=='GET'&&adminRecoveryAuthBlocked)throw Error('GitHub 401: 기존 관리자 계정의 로그인 상태를 먼저 확인하세요.');const res=await fetch('/api'+path,{method,signal,headers:{Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',redirect:'error'});let data;try{data=await res.json()}catch{data={}}if(!res.ok){throw Error('GitHub '+res.status+': '+(data.message||res.statusText))}return data}
 function decode(b64){return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
 /* BEGIN GENERATED ANML DATA CONTRACT */
 function validateANMLData(path,content){
@@ -507,7 +507,7 @@ function validateData(d){if(d.professor)validatePISummary(d.professor);if(d.prof
 function encodeData(v){return Array.isArray(v)?'[\n'+v.map(r=>JSON.stringify(r)).join(',\n')+'\n]\n':JSON.stringify(v,null,2)+'\n'}
 /* Cache immutable JSON source by Git blob SHA only; never cache a mutable draft. */
 const adminReadCache=new Map();
-let adminReadCacheAccount='';
+let adminReadCacheAccount='',adminPreparedWrites=false;
 async function readLatest(signal){
  const versionResponse=await fetch('/version',{cache:'no-store',signal});
  if(!versionResponse.ok)throw Error('Worker 버전을 확인할 수 없습니다.');
@@ -531,9 +531,9 @@ async function readLatest(signal){
  if(!marker.text.includes('ANML_SPLIT_ACTIVE_V2'))throw Error('분리 데이터 저장소가 아닙니다. 정상 백업과 저장소 상태를 확인하세요.');
  const parts=await Promise.all(Object.entries(dataFiles).map(async ([k,path])=>[k,await read(path)]));
  const data=validateData(Object.fromEntries(parts.map(([k,f])=>[k,JSON.parse(f.text)])));
- return {head,sha:[marker.sha,...parts.map(([,f])=>f.sha)].join(':'),data,snapshot:JSON.stringify(data)};
+ return {head,preparedWrites:manifestResponse.writeProtocol==='prepared-v1',sha:[marker.sha,...parts.map(([,f])=>f.sha)].join(':'),data,snapshot:JSON.stringify(data)};
 }
-function install(latest){adminListCaches.clear();records=latest.data;sourceSha=latest.sha;installedHead=latest.head;$('storageStatus').textContent='분리 데이터 모드 · 변경된 파일만 저장'}
+function install(latest){adminListCaches.clear();records=latest.data;sourceSha=latest.sha;installedHead=latest.head;adminPreparedWrites=latest.preparedWrites===true;$('storageStatus').textContent='분리 데이터 모드 · 변경된 파일만 저장'}
 function normalize(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').replace(/\.\s*-/g,'.-').trim()}
 const adminListCaches=new Map(),adminSearchCache=new WeakMap();
 function adminSearchText(record,build){
@@ -3041,22 +3041,40 @@ async function refreshCommittedBatch(){
   notify('커밋은 생성됐지만 최신 데이터를 다시 읽지 못했습니다. 상단의 최신 데이터 불러오기로 다시 확인하세요. '+e.message,'error',job.commit);
  }finally{setBusy(false);scheduleAdminUX()}
 }
-// A lost response is not evidence of failure. Find this exact request on
-// main's first-parent history; do not match by title/data alone or resend.
+function verifyWriteResult(result,journal){
+ if(!isCommitSHA(result?.sha)||(journal.prepared&&journal.prepared.sha!==result.sha)||
+  (journal.kind==='restore'&&result.previous!==journal.baseHead)||
+  (journal.kind==='delete'&&result.deleted!==journal.paths.length)){
+  throw Error('저장 응답의 커밋 또는 작업 결과가 올바르지 않습니다.');
+ }
+ return result;
+}
+async function publishTrackedWrite(journal){
+ const result=await withAuthTimeout(45000,signal=>gh('/write/commit','POST',{ticket:journal.prepared.ticket},signal));
+ return verifyWriteResult(result,journal);
+}
 async function sendTrackedWrite(path,body,journal,key){
- // All publishing endpoints share the same durable pre-request journal and
- // classification. Image uploads and read-only scans cannot change main.
  const request={...body};
  if(path==='/save')request.message=(journal.kind?'ANML write ':'ANML batch ')+journal.transaction+' '+body.message;
  if(path==='/maintenance/restore')request.label=('ANML write '+journal.transaction+' '+(body.label||'')).trim().slice(0,100);
+ if(adminPreparedWrites){
+  // The prepare endpoint never moves main, even when its response is lost.
+  let prepared;
+  try{prepared=await withAuthTimeout(120000,signal=>gh(path+'?prepare=1','POST',request,signal))}
+  catch(e){throw Error(e.message+' · 저장 준비 단계에서 중단되었습니다. 초안으로 다시 저장할 수 있습니다.')}
+  verifyWriteResult(prepared,journal);
+  if(typeof prepared.ticket!=='string'||!prepared.ticket)throw Error('저장을 확정할 확인 정보를 받지 못했습니다.');
+  journal.prepared={sha:prepared.sha,ticket:prepared.ticket};
+ }
+ // Record the exact commit before the first request that can move main.
  sessionStorage.setItem(key,JSON.stringify(journal));
  try{
-  const result=await withAuthTimeout(120000,signal=>gh(path,'POST',request,signal));
-  if(!isCommitSHA(result?.sha)||path==='/maintenance/restore'&&result.previous!==body.head||path==='/maintenance/delete'&&result.deleted!==body.paths.length)throw Error('저장 응답의 커밋 또는 작업 결과가 올바르지 않습니다.');
-  return result;
+  return journal.prepared
+   ?await publishTrackedWrite(journal)
+   :verifyWriteResult(await withAuthTimeout(120000,signal=>gh(path,'POST',request,signal)),journal);
  }catch(e){
   const status=Number(String(e.message).match(/^GitHub (\d{3}):/)?.[1]);
-  if(status>=400&&status<500&&status!==408&&status!==429){try{sessionStorage.removeItem(key)}catch{}}
+  if(!journal.prepared&&status>=400&&status<500&&status!==408&&status!==429){try{sessionStorage.removeItem(key)}catch{}}
   else e.saveOutcomeUnknown=true;
   throw e;
  }
@@ -3100,11 +3118,11 @@ async function trackedDirectWrite(path,body,options={}){
   throw Error('저장 결과 확인 중');
  }
 }
-async function resolveDirectWrite(job){
+async function resolveDirectWrite(job,retry=false){
  if(busy||batchRunning)return;
  setBusy(true);showUncertainBatch();
  try{
-  const outcome=isCommitSHA(job.journal.commit)?{commit:job.journal.commit}:await findBatchOutcome(job.journal);
+  const outcome=isCommitSHA(job.journal.commit)?{commit:job.journal.commit}:await resolveWriteOutcome(job.journal,retry);
   if(outcome.pending){showUncertainBatch('아직 저장 여부를 확정할 수 없습니다. 다시 저장하지 마세요. 최신 데이터 불러오기로 확인하세요.');return}
   const fresh=await withAuthTimeout(45000,signal=>readLatest(signal));
   // On successful reconciliation, discard only the confirmed saved draft.
@@ -3130,6 +3148,14 @@ async function findBatchOutcome(journal){
  return withAuthTimeout(20000,async signal=>{
   const ref=await gh('/git/ref/heads/'+branch,'GET',undefined,signal),head=ref.object?.sha;
   if(!isCommitSHA(head)||!isCommitSHA(journal.baseHead))throw Error('최신 커밋을 확인하지 못했습니다.');
+  const prepared=journal.prepared?.sha;
+  if(isCommitSHA(prepared)){
+   if(head===prepared)return {commit:prepared};
+   if(head===journal.baseHead)return {pending:true,canRetry:true};
+   const comparison=await gh('/compare/'+prepared+'...'+head,'GET',undefined,signal);
+   if(!isCommitSHA(comparison.merge_base_commit?.sha))throw Error('저장된 커밋의 이력을 확인하지 못했습니다.');
+   return comparison.merge_base_commit.sha===prepared?{commit:prepared}:{notCommitted:true};
+  }
   if(head===journal.baseHead)return {pending:true};
   let cursor=head;
   for(let n=0;n<32&&cursor!==journal.baseHead;n++){
@@ -3155,10 +3181,24 @@ async function findBatchOutcome(journal){
   return cursor===journal.baseHead?{notCommitted:true}:{pending:true};
  });
 }
-function showUncertainBatch(detail='최신 커밋에서 저장 결과를 확인하고 있습니다. 다시 저장하지 마세요.'){
+async function resolveWriteOutcome(journal,retry){
+ const outcome=await findBatchOutcome(journal);
+ if(!retry||!outcome.canRetry)return outcome;
+ try{return {commit:(await publishTrackedWrite(journal)).sha}}
+ catch(e){
+  if(!/^GitHub 409:/.test(e.message))throw e;
+  const latest=await findBatchOutcome(journal);
+  if(latest.pending)throw e;
+  return latest;
+ }
+}
+function showUncertainBatch(detail='최신 커밋에서 저장 결과를 확인하고 있습니다.'){
  if(!publishJob)publishBegin();
- publishJob.writing=false;publishRender('verifying',detail);
- notify('저장 결과 확인 중 · 최신 데이터 불러오기로 다시 확인할 수 있습니다.');
+ const prepared=batchRefresh?.journal.prepared;
+ publishJob.writing=false;
+ publishRender('verifying',detail+(prepared?' 아래 버튼으로 결과를 확인하고 같은 요청만 이어서 저장할 수 있습니다.':''));
+ if(prepared)$('publishRecovery').textContent='결과 확인 후 같은 요청 재시도';
+ notify('저장 결과 확인 중 · 최신 데이터 불러오기로 조회할 수 있습니다.');
  scheduleAdminUX();
 }
 function rememberBatchReceipt(journal,commit){
@@ -3174,11 +3214,11 @@ async function finishConfirmedBatch(job,commit){
  setBusy(true);await savedBackup;setBusy(false);
  await refreshCommittedBatch();
 }
-async function resolveUncertainBatch(job){
+async function resolveUncertainBatch(job,retry=false){
  if(busy||batchRunning)return;
  setBusy(true);showUncertainBatch();
  try{
-  const outcome=await findBatchOutcome(job.journal);
+  const outcome=await resolveWriteOutcome(job.journal,retry);
   if(outcome.pending){showUncertainBatch('아직 저장 결과를 확정할 수 없습니다. 작성 내용은 보존됩니다. 최신 데이터 불러오기로 다시 확인하세요.');return}
   if(outcome.commit){
    if(job.recovery){
@@ -3420,7 +3460,7 @@ function showAdminDraftOffer(){
  if(!d){$('adminDraftRestore').disabled=true;if(adminDraftReadError)$('adminDraftInfo').textContent=adminDraftReadError;return;}
  const items=recoveryItems(d),safe=items.filter(singleDraftMatches).length,conflicts=items.length-safe;
  $('adminDraftInfo').textContent='이어서 편집할 수 있는 초안 '+safe+'건'+(conflicts?' · 원본 변경으로 적용할 수 없는 초안 '+conflicts+'건 · 작성 백업에서 확인하세요.':'');
- $('adminDraftRestore').disabled=safe===0||!!batchRefresh?.uncertain;if(batchRefresh?.uncertain)$('adminDraftInfo').textContent='저장 결과 확인 중 · 최신 데이터 불러오기로 확인하세요. 작성 백업은 내려받을 수 있습니다.';
+ $('adminDraftRestore').disabled=safe===0||!!batchRefresh?.uncertain;if(batchRefresh?.uncertain)$('adminDraftInfo').textContent='저장 결과 확인 중 · 최신 데이터 불러오기로 조회할 수 있습니다. '+(batchRefresh.journal.prepared?'아래 저장 진행 화면에서 같은 요청을 재시도할 수 있습니다. ':'')+'작성 백업은 내려받을 수 있습니다.';
 }
 function downloadAdminDraft(d){
  if(!d){notify('백업할 작성 내용이 없습니다.','error');return}

@@ -139,7 +139,7 @@ function validateData(d){if(d.professor)validatePISummary(d.professor);if(d.prof
 function encodeData(v){return Array.isArray(v)?'[\n'+v.map(r=>JSON.stringify(r)).join(',\n')+'\n]\n':JSON.stringify(v,null,2)+'\n'}
 /* Cache immutable JSON source by Git blob SHA only; never cache a mutable draft. */
 const adminReadCache=new Map();
-let adminReadCacheAccount='';
+let adminReadCacheAccount='',adminPreparedWrites=false;
 async function readLatest(signal){
  const versionResponse=await fetch('/version',{cache:'no-store',signal});
  if(!versionResponse.ok)throw Error('Worker 버전을 확인할 수 없습니다.');
@@ -163,9 +163,9 @@ async function readLatest(signal){
  if(!marker.text.includes('ANML_SPLIT_ACTIVE_V2'))throw Error('분리 데이터 저장소가 아닙니다. 정상 백업과 저장소 상태를 확인하세요.');
  const parts=await Promise.all(Object.entries(dataFiles).map(async ([k,path])=>[k,await read(path)]));
  const data=validateData(Object.fromEntries(parts.map(([k,f])=>[k,JSON.parse(f.text)])));
- return {head,sha:[marker.sha,...parts.map(([,f])=>f.sha)].join(':'),data,snapshot:JSON.stringify(data)};
+ return {head,preparedWrites:manifestResponse.writeProtocol==='prepared-v1',sha:[marker.sha,...parts.map(([,f])=>f.sha)].join(':'),data,snapshot:JSON.stringify(data)};
 }
-function install(latest){adminListCaches.clear();records=latest.data;sourceSha=latest.sha;installedHead=latest.head;$('storageStatus').textContent='분리 데이터 모드 · 변경된 파일만 저장'}
+function install(latest){adminListCaches.clear();records=latest.data;sourceSha=latest.sha;installedHead=latest.head;adminPreparedWrites=latest.preparedWrites===true;$('storageStatus').textContent='분리 데이터 모드 · 변경된 파일만 저장'}
 function normalize(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').replace(/\.\s*-/g,'.-').trim()}
 const adminListCaches=new Map(),adminSearchCache=new WeakMap();
 function adminSearchText(record,build){

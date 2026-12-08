@@ -450,7 +450,40 @@ async function validateDataTransaction(token,head,baseTree,changes){
  try{issues=introducedReferenceIssues(base,next)}catch{throw new RequestError('기존 데이터 또는 변경 데이터의 연결 구조가 올바르지 않습니다.',409)}
  requireOK(!issues.length,'연결이 끊기는 변경은 저장할 수 없습니다. 관련 항목을 해제하거나 교체하여 함께 저장하세요.\n'+issues.map(issue=>issue.label).join('\n'),400);
 }
-async function saveContent(request,env,user){
+// Preparing writes creates an unreferenced commit. Only finalization may move main.
+async function writeResult(token,env,user,head,kind,result,prepare){
+ requireOK(SHA.test(result.sha||''),'GitHub 커밋 응답 오류',502);
+ if(prepare)return json({...result,ticket:await seal({purpose:'prepared-write-v1',user:user.id,head,kind,result},env)});
+ await apiJSON(token,'/git/refs/heads/main','PATCH',{sha:result.sha,force:false});
+ return json(result);
+}
+async function publishPreparedWrite(request,env,user){
+ const {ticket}=await readBody(request,2048);
+ let write;
+ try{
+  const [iv,cipher]=ticket.split('.');
+  write=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(iv),additionalData:enc.encode(HOST)},await key(env),unb64(cipher))));
+ }catch{}
+ requireOK(write?.purpose==='prepared-write-v1'&&write.user===user.id&&
+  (write.kind==='save'||user.role==='owner'&&['restore','delete'].includes(write.kind))&&
+  SHA.test(write.head||'')&&SHA.test(write.result?.sha||''),'유효한 저장 확인 정보가 필요합니다.',403);
+ const token=await installationToken(env),{sha}=write.result;
+ async function alreadyPublished(){
+  const head=(await apiJSON(token,'/git/ref/heads/main')).object?.sha;
+  requireOK(SHA.test(head||''),'최신 저장소 버전을 확인할 수 없습니다.',502);
+  if(head===sha)return true;
+  if(head===write.head)return false;
+  const comparison=await apiJSON(token,'/compare/'+sha+'...'+head);
+  requireOK(comparison.merge_base_commit?.sha===sha,'다른 변경이 먼저 저장되었습니다. 최신 데이터를 다시 불러오세요.',409);
+  return true;
+ }
+ if(!await alreadyPublished()){
+  try{await apiJSON(token,'/git/refs/heads/main','PATCH',{sha,force:false})}
+  catch(e){if(!(e instanceof RequestError&&e.status===409)||!await alreadyPublished())throw e}
+ }
+ return json(write.result);
+}
+async function saveContent(request,env,user,prepare=false){
  const b=await readBody(request,5*1024*1024);
  requireOK(typeof b.head==='string'&&SHA.test(b.head)&&Array.isArray(b.files)&&b.files.length<=DATA_PATHS.size&&Array.isArray(b.images)&&b.images.length<=160&&(b.files.length+b.images.length)>0,'저장 요청 형식 오류');
  const tree=[],seen=new Set();
@@ -466,8 +499,7 @@ async function saveContent(request,env,user){
  requireOK(SHA.test(tr.sha),'GitHub 트리 응답 오류',502);
  const title=typeof b.message==='string'?b.message.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,180):'Update website content';
  const commit=await apiJSON(token,'/git/commits','POST',{message:title+'\n\nEditor: '+user.login+' (GitHub ID '+user.id+')',tree:tr.sha,parents:[b.head]});
- requireOK(SHA.test(commit.sha),'GitHub 커밋 응답 오류',502);
- await apiJSON(token,'/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});return json({sha:commit.sha});
+ return writeResult(token,env,user,b.head,'save',{sha:commit.sha},prepare);
 }
 
 
@@ -502,7 +534,7 @@ async function historyImageTree(token,sha){
   images:paths.filter(f=>f.type==='blob'&&/^100(?:644|755)$/.test(f.mode)).map(f=>[f.path,f.sha])
  };
 }
-async function maintenanceRestore(request,env,user){
+async function maintenanceRestore(request,env,user,prepare=false){
  const b=await readBody(request,3*1024*1024);
  requireOK(SHA.test(b.head||'')&&SHA.test(b.source||'')&&b.source!==b.head&&
   DATA_PATHS.has(b.path)&&Array.isArray(b.images)&&b.images.length<=500,'복원 요청 형식 오류');
@@ -534,9 +566,7 @@ async function maintenanceRestore(request,env,user){
  const label=typeof b.label==='string'?b.label.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,100):'';
  const title='Restore '+b.path+(label?' · '+label:'')+' from '+b.source.slice(0,12);
  const commit=await apiJSON(token,'/git/commits','POST',{message:title+'\n\nSource: '+b.source+'\nEditor: '+user.login+' (GitHub ID '+user.id+')',tree:tr.sha,parents:[b.head]});
- requireOK(SHA.test(commit.sha||''),'GitHub 복원 커밋 응답 오류',502);
- await apiJSON(token,'/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});
- return json({sha:commit.sha,previous:b.head});
+ return writeResult(token,env,user,b.head,'restore',{sha:commit.sha,previous:b.head},prepare);
 }
 
 /* Authenticated immutable data manifest: no arbitrary repository access. */
@@ -551,7 +581,7 @@ async function dataManifest(token){
   requireOK(b&&SHA.test(b.sha)&&b.size<1000000,'데이터 파일 확인 실패: '+path,409);
   files[path]={sha:b.sha,size:b.size};
  }
- return json({head,files,version:BUILD});
+ return json({head,files,version:BUILD,writeProtocol:'prepared-v1'});
 }
 /* Maintenance scan: authenticated continuation independent of instance memory. */
 const managedDeletionPath=path=>/^covers\/(?:(?:pi-admin|member-admin|research-admin|facility-admin|gallery|paper-admin|restored)-[a-f0-9-]{36}|paper-admin-\d+|thumb-(?:news-)?[a-f0-9-]{36}|thumb-gallery-[a-f0-9-]{36})\.(?:jpe?g|png|webp)$/i.test(path);
@@ -633,7 +663,7 @@ async function maintenanceScan(token,env,user,proof){
  if(state.next<texts.length)return {head,scanComplete:false,scannedFiles:state.next,totalScanFiles:texts.length,proof:nextProof};
  return completedScanResult(snapshot,state,nextProof);
 }
-async function maintenanceDelete(request,env,user){
+async function maintenanceDelete(request,env,user,prepare=false){
  const b=await readBody(request,128000);
  requireOK(SHA.test(b.head||'')&&Array.isArray(b.paths)&&b.paths.length>0&&b.paths.length<=100&&b.paths.every(p=>typeof p==='string')&&new Set(b.paths).size===b.paths.length,'삭제 요청 형식 오류');
  const state=await openScanProof(b.proof,env,user);
@@ -648,8 +678,7 @@ async function maintenanceDelete(request,env,user){
  requireOK(ref.object?.sha===scan.head,'삭제 직전에 저장소가 변경되었습니다. 다시 검사하세요.',409);
  const tr=await apiJSON(token,'/git/trees','POST',{base_tree:scan.treeSHA,tree:b.paths.map(path=>({path,mode:'100644',type:'blob',sha:null}))});
  const commit=await apiJSON(token,'/git/commits','POST',{message:'Remove '+b.paths.length+' unreferenced image files\n\nEditor: '+user.login+' (GitHub ID '+user.id+')',tree:tr.sha,parents:[scan.head]});
- await apiJSON(token,'/git/refs/heads/main','PATCH',{sha:commit.sha,force:false});
- return json({sha:commit.sha,deleted:b.paths.length});
+ return writeResult(token,env,user,b.head,'delete',{sha:commit.sha,deleted:b.paths.length},prepare);
 }
 
 /* BEGIN PUBLIC PROXY SCRIPT POLICY */
@@ -924,7 +953,7 @@ export default {async fetch(request,env){
   if(path.startsWith('/api/')){
    const user=session?await identity(session.token,env):null;
    if(!user)return json({message:'로그인이 만료되었거나 관리자 권한이 없습니다.'},401);
-   const endpoint=path.slice(4);
+   const endpoint=path.slice(4),prepare=url.search==='?prepare=1';
    if(endpoint==='/data-manifest'&&method==='GET'&&!url.search){
     return await dataManifest(session.token);
    }
@@ -936,9 +965,13 @@ export default {async fetch(request,env){
     if(user.role!=='owner')return json({message:'총괄 관리자 전용 기능입니다.'},403);
     return json((await historyImageTree(await installationToken(env),url.searchParams.get('ref'))).images);
    }
-   if(endpoint==='/maintenance/restore'&&method==='POST'&&!url.search){
+   if(endpoint==='/write/commit'&&method==='POST'&&!url.search){
+    if(request.headers.get('Origin')!==HOST)return json({message:'Invalid origin'},403);
+    return await publishPreparedWrite(request,env,user);
+   }
+   if(endpoint==='/maintenance/restore'&&method==='POST'&&(!url.search||prepare)){
     if(user.role!=='owner'||request.headers.get('Origin')!==HOST)return json({message:'총괄 관리자 전용 기능입니다.'},403);
-    return await maintenanceRestore(request,env,user);
+    return await maintenanceRestore(request,env,user,prepare);
    }
    if(endpoint==='/maintenance/scan'&&!url.search){
     if(user.role!=='owner')return json({message:'총괄 관리자 전용 기능입니다.'},403);
@@ -948,9 +981,9 @@ export default {async fetch(request,env){
     requireOK(b.proof===undefined||typeof b.proof==='string','검사 요청 형식 오류');
     return json(await maintenanceScan(await installationToken(env),env,user,b.proof));
    }
-   if(endpoint==='/maintenance/delete'&&method==='POST'&&!url.search){
+   if(endpoint==='/maintenance/delete'&&method==='POST'&&(!url.search||prepare)){
     if(user.role!=='owner'||request.headers.get('Origin')!==HOST)return json({message:'총괄 관리자 전용 기능입니다.'},403);
-    return await maintenanceDelete(request,env,user);
+    return await maintenanceDelete(request,env,user,prepare);
    }
    // Deployment tracking: fixed read-only paths; use the authenticated user session.
    if(method==='GET'&&((endpoint==='/actions/runs'&&url.search==='?branch=main&per_page=20')||(/^\/compare\/[a-f0-9]{40}\.\.\.[a-f0-9]{40}$/.test(endpoint)&&!url.search))){
@@ -963,7 +996,7 @@ export default {async fetch(request,env){
     const r=await githubFetch(API+endpoint+url.search,{headers:ghHeaders(session.token)});
     return response(await r.text(),r.status,'application/json; charset=utf-8');
    }
-   if(method!=='POST'||url.search||!['/upload','/save','/check-installation'].includes(endpoint))return json({message:'허용되지 않은 API입니다.'},403);
+   if(method!=='POST'||(url.search&&!(prepare&&endpoint==='/save'))||!['/upload','/save','/check-installation'].includes(endpoint))return json({message:'허용되지 않은 API입니다.'},403);
    if(request.headers.get('Origin')!==HOST)return json({message:'Invalid origin'},403);
    if(endpoint==='/check-installation'){
     if(user.role!=='owner')return json({message:'관리자 전용 확인 기능입니다.'},403);
@@ -972,7 +1005,7 @@ export default {async fetch(request,env){
     return json({ok:SHA.test(ref.object?.sha),role:user.role,login:user.login,id:user.id});
    }
    if(endpoint==='/upload')return await uploadImage(request,env,user);
-   return await saveContent(request,env,user);
+   return await saveContent(request,env,user,prepare);
   }
   return response('Not found',404);
  }catch(e){if(e instanceof RequestError)return json({message:e.message},e.status);const kind=e instanceof GitHubRequestError?e.code:['TypeError','OperationError','DataError','InvalidAccessError','SyntaxError','NetworkError','NotSupportedError'].includes(e?.name)?e.name:'Error';console.error('ANML21 auth failure',stage,kind);const msg='인증 서버 요청에 실패했습니다. ('+BUILD+' / '+stage+' / '+kind+')';return path.startsWith('/api/')||path==='/session'?json({message:msg},502):errorPage(msg,502)}
