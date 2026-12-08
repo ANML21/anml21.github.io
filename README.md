@@ -7,6 +7,14 @@
 - 이미지 삭제는 관리자 생성 파일 중 참조가 확인되지 않은 후보만 허용합니다. 외부 직접 링크는 저장소 검사로 확인할 수 없으므로 삭제 전에 별도로 확인하세요.
 - 데이터 및 코드 검사는 GitHub Actions의 Validate website data에서 실행됩니다.
 
+### 검증된 GitHub Pages 배포
+
+저장소 설정의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 선택하고, Actions의 **Publish verified GitHub Pages**를 `main`에서 한 번 실행합니다. `github-pages` 환경은 `main`의 배포를 허용하도록 설정합니다.
+
+이 워크플로는 `Validate website data`의 검사와 Jekyll 빌드를 재사용합니다. 검사 성공 후 해당 SHA의 빌드 결과를 업로드하고, 배포 직전에 최신 `main` SHA를 다시 확인합니다. 검증 실패 시 현재 공개본을 유지합니다. DOI·Scholar·링크 자동 갱신은 데이터 커밋 후 이 워크플로를 호출합니다. 관리자 페이지에서는 GitHub 저장과 Pages 반영을 각각 확인합니다.
+
+Worker 승격은 기존 승인 워크플로에서 확인합니다. Pages 배포의 성공 여부는 **Publish verified GitHub Pages**의 배포 작업에서 확인합니다. 중간에 새 커밋이 반영되거나 실행이 실패한 경우 최신 `main`의 검사 결과를 확인하고 필요하면 워크플로를 다시 실행합니다.
+
 ### Google Drive 백업
 
 **현재 운영 방식:** Google Apps Script의 주간 시간 기반 트리거가 변경된 main의 ZIP을 공용 Google Drive의 `ANML21-Backups` 폴더에 저장합니다. 기존 정책은 변경된 백업 최근 12개를 보존하는 것입니다(반드시 12주치라는 뜻은 아님). 해당 스크립트의 실행 기록과 Drive의 최근 ZIP 생성 여부를 확인하세요. GitHub Actions의 성공 상태만으로 Apps Script 백업의 성공을 판단하지 마세요.

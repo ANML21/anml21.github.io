@@ -2,7 +2,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const dir='.github/workflows';
 const files=fs.readdirSync(dir).filter(f=>/\.ya?ml$/i.test(f));
-assert(files.includes('validate-data.yml')&&files.includes('backup-drive.yml'));
+assert(files.includes('validate-data.yml')&&files.includes('backup-drive.yml')&&files.includes('pages-build-deployment.yml'));
 for(const file of files){
  const source=fs.readFileSync(dir+'/'+file,'utf8');
  assert(!/^\s*pull_request_target\s*:/m.test(source),file+' must not run untrusted PR code with target privileges');
@@ -10,16 +10,17 @@ for(const file of files){
   const m=line.match(/^\s*(?:-\s*)?uses:\s*(['"]?)([^'"\s#]+)\1(?:\s+#.*)?\s*$/);
   if(!/^\s*(?:-\s*)?uses\s*:/.test(line))continue;
   assert(m,file+' unrecognized action reference: '+line);
+  if(file==='pages-build-deployment.yml'&&m[2]==='./.github/workflows/validate-data.yml')continue;
   assert(/^[\w.-]+\/[\w.-]+(?:\/[\w./-]+)?@[0-9a-f]{40}$/.test(m[2]),file+' action must use a full commit SHA: '+m[2]);
  }
  // The three scheduled/main-only data writers intentionally retain the
- // minimum GitHub permissions required for content commits and Pages rebuilds.
+ // minimum GitHub permissions required for content commits and dispatch.
  const writer=['audit-links.yml','scholar-metrics.yml','sync-doi.yml'].includes(file);
  const permissions=source.match(/^permissions:\s*\n((?:  [\w-]+:\s*(?:read|write|none)\s*\n)+)/m);
  assert(permissions,file+' must explicitly declare permissions');
  const pairs=Object.fromEntries([...permissions[1].matchAll(/^  ([\w-]+):\s*(read|write|none)\s*$/gm)].map(m=>[m[1],m[2]]));
  const deploy=file==='promote-worker.yml';
- assert.deepEqual(pairs,writer?{contents:'write',pages:'write'}:deploy?{contents:'read',actions:'read'}:{contents:'read'},file+' unexpected permissions');
+ assert.deepEqual(pairs,writer?{contents:'write'}:deploy?{contents:'read',actions:'read'}:{contents:'read'},file+' unexpected permissions');
  if(deploy){
   assert(/^  workflow_dispatch:/m.test(source)&&/^  workflow_run:/m.test(source)&&!/^  (?:pull_request|push|schedule):/m.test(source),'Only manual or completed validation may initiate deployment');
   assert(source.includes("workflows: ['Validate website data']")&&source.includes('types: [completed]')&&source.includes("github.event.workflow_run.conclusion == 'success'")&&source.includes('github.event.workflow_run.head_repository.full_name == github.repository')&&source.includes("github.event.workflow_run.head_branch == 'main'")&&source.includes("github.event.workflow_run.event == 'push'"),'Automatic release must originate from trusted main validation');
@@ -29,12 +30,23 @@ for(const file of files){
   assert(source.includes('needs: gate')&&source.includes('validate-data.yml/runs?head_sha='),'Deployment must require validation of exact commit');
   assert(source.includes('cancel-in-progress: false'),'Never cancel a deployment in progress');
  }else assert(!/secrets\.CLOUDFLARE_API_TOKEN/.test(source),'Cloudflare credential must be limited to deployment workflow');
+ const pages=file==='pages-build-deployment.yml';
+ assert(!/pages\/builds/.test(source),file+' must not request a legacy Pages build');
+ if(pages){
+  assert(!/^  pull_request:/m.test(source)&&source.includes('types: [anml-pages-content]'),'Only trusted main events may request publication');
+  assert(source.includes('uses: ./.github/workflows/validate-data.yml')&&source.includes('pages_artifact: true'),'Pages must reuse full validation and its build');
+  const publish=source.split('  deploy:')[1];
+  assert(publish&&publish.includes('needs: validate')&&publish.includes("github.ref == 'refs/heads/main'")&&publish.includes('name: github-pages'),'Only a successful main validation may publish');
+  assert(/^      pages: write$/m.test(publish)&&/^      id-token: write$/m.test(publish),'Only the deploy job needs Pages and OIDC permissions');
+  assert(publish.includes('artifact_name: website-${{ github.sha }}')&&publish.indexOf('git/ref/heads/main')<publish.indexOf('uses: actions/deploy-pages@')&&publish.includes('[[ "$current" != "$GITHUB_SHA" ]]'),'Publish only the artifact for the verified main SHA');
+ }
  if(writer){
   assert(!/^\s*pull_request\s*:/m.test(source),file+' must not write from pull requests');
   assert(/GH_TOKEN:\s*\$\{\{ github\.token \}\}/.test(source),file+' must scope authentication to the write step');
   assert(source.includes("credential.helper=!gh auth git-credential"),file+' must authenticate pushes explicitly');
+  assert(source.indexOf('push origin HEAD:main')>=0&&source.indexOf('event_type=anml-pages-content')>source.indexOf('push origin HEAD:main'),file+' must request validated publication after writing');
  }
- assert(/^\s+persist-credentials:\s*false\s*$/m.test(source),file+' must not persist checkout credentials');
+ if(/uses: actions\/checkout@/.test(source))assert(/^\s+persist-credentials:\s*false\s*$/m.test(source),file+' must not persist checkout credentials');
 }
 const pkg=JSON.parse(fs.readFileSync('scripts/package.json','utf8')),lock=JSON.parse(fs.readFileSync('scripts/package-lock.json','utf8'));
 assert.equal(pkg.private,true);assert.equal(lock.lockfileVersion,3);
@@ -50,6 +62,8 @@ assert.equal(lock.packages['node_modules/playwright'].version,pkg.devDependencie
 assert.equal(lock.packages['node_modules/playwright-core'].version,pkg.devDependencies.playwright);
 const validation=fs.readFileSync(dir+'/validate-data.yml','utf8');
 assert(/npm ci --prefix scripts --ignore-scripts/.test(validation),'Install only locked dependencies, without lifecycle scripts');
+const pagesUpload=validation.indexOf('uses: actions/upload-pages-artifact@');
+assert(pagesUpload>validation.indexOf('node scripts/check-browser.cjs')&&validation.includes('if: inputs.pages_artifact')&&validation.includes('name: website-${{ github.sha }}'),'Upload only the build that passed browser validation');
 assert(!/\bnpx\b/.test(validation),'Do not resolve a browser CLI dynamically');
 assert(!/^\s+paths(?:-ignore)?:/m.test(validation),'Run CI on every main push');
 console.log('CI policy: '+files.length+' workflow(s), pinned actions, explicit least-privilege permissions and locked browser dependencies.');

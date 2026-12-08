@@ -8,7 +8,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
 concurrency:
   group: publication-link-audit
   cancel-in-progress: false
@@ -51,4 +50,4 @@ jobs:
           git add data/papers.json
           git commit -m "Upgrade independently verified publication links to HTTPS"
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '.status'
+          gh api --method POST "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=anml-pages-content

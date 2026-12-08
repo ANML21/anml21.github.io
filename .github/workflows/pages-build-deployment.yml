@@ -1,0 +1,46 @@
+name: Publish verified GitHub Pages
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [anml-pages-content]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: anml-pages-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/validate-data.yml
+    with:
+      pages_artifact: true
+  deploy:
+    needs: validate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Verify the artifact is still the latest main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "::error::A newer main commit has superseded this validated artifact."
+            exit 1
+          fi
+      - name: Deploy the verified Pages artifact
+        id: publish
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+        with:
+          artifact_name: website-${{ github.sha }}
