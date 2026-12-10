@@ -433,6 +433,25 @@ const opsDefs=[
  ['Scholar 지표 자동 갱신',/scholar/i,false],
  ['주 백업 (GitHub Actions)',/^backup website to google drive$/i,false]
 ];
+// UTC schedules mirror the repository cron configuration; see browser regression tests.
+const opsSchedules={
+ '논문 DOI 자동 갱신':{hour:20,minute:23,day:null,grace:6,label:'매일 05:23 KST'},
+ 'Scholar 지표 자동 갱신':{hour:0,minute:17,day:null,grace:6,label:'매일 09:17 KST'},
+ '주 백업 (GitHub Actions)':{hour:18,minute:15,day:6,grace:12,label:'매주 일요일 03:15 KST',since:Date.parse('2026-12-10T05:05:35Z')}
+};
+const opsFailed=new Set(['failure','timed_out','action_required','startup_failure']);
+const opsKnownJobs=new Set(['validate','validate / validate','deploy','gate','release','sync','update','backup']);
+const opsKnownSteps=new Set([
+ 'Set up job','Complete job','Check backup configuration','Install rclone','Back up and verify','Report backup failure',
+ 'Require successful validation of this exact main commit','Recheck approved commit after approval','Inspect or promote both pinned Workers',
+ 'Verify the artifact is still the latest main commit','Deploy the verified Pages artifact',
+ 'Validate shared data contract','Test manual priority rules','Fetch Crossref metadata','Validate updated data','Save only changed publication records',
+ 'Fetch and validate Scholar metrics','Save metrics only','Verify a disposable backup snapshot','Build static route pages with GitHub Pages Jekyll','Upload the verified Pages artifact',
+ 'Run node scripts/check-ci-policy.cjs','Run node scripts/promote-worker.cjs --test','Run node scripts/worker-release-diff.cjs --test','Run node scripts/build-admin.cjs',
+ 'Run node scripts/check-site.cjs','Run node scripts/validate-data.cjs','Run node scripts/sync-doi.cjs --test','Run node scripts/audit-links.mjs --test',
+ 'Run python3 scripts/retain-drive-backups.py --test','Run node scripts/check-maintenance.cjs','Run node scripts/check-release.cjs','Run node scripts/check-data-integrity.cjs',
+ 'Run node scripts/check-static-seo.cjs','Run npm ci --prefix scripts --ignore-scripts --no-audit --no-fund','Run node scripts/node_modules/playwright/cli.js install --with-deps chromium','Run node scripts/check-browser.cjs'
+]);
 const opsSha=v=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v)?v:'';
 const opsDate=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(v)&&Number.isFinite(Date.parse(v))?v:'';
 function opsRow(label,state,detail,link,action){return {label,state,detail,link,action}}
@@ -463,19 +482,55 @@ async function opsFetch(url,parse=true){
  }catch{return {ok:false,status:0}}finally{clearTimeout(timer)}
 }
 function opsFailure(r){return r?.status===403||r?.status===429?'공개 API 접근 제한 또는 요청 한도':r?.status?'HTTP '+r.status:'네트워크 또는 응답 확인 불가'}
-async function opsDeploymentRun(label,run,head,exact,fallback,release){
+function opsRunTime(run){return opsDate(run?.created_at)||opsDate(run?.updated_at)}
+function opsCompletionTime(run){return opsDate(run?.updated_at)||opsDate(run?.created_at)}
+function opsSlotAt(ms,schedule){
+ const d=new Date(ms);d.setUTCHours(schedule.hour,schedule.minute,0,0);
+ if(schedule.day!==null)d.setUTCDate(d.getUTCDate()-((d.getUTCDay()-schedule.day+7)%7));
+ const period=(schedule.day===null?1:7)*86400000;
+ return d.getTime()>ms?d.getTime()-period:d.getTime();
+}
+function opsScheduleInfo(label,entries,now){
+ const schedule=opsSchedules[label];if(!schedule)return null;
+ const period=(schedule.day===null?1:7)*86400000;
+ const due=opsSlotAt(now-schedule.grace*3600000,schedule);
+ const next=opsSlotAt(now,schedule)+period;
+ const latestScheduled=entries.find(r=>r.event==='schedule'&&opsRunTime(r));
+ const seen=entries.some(r=>r.event==='schedule'&&Date.parse(opsRunTime(r))>=due);
+ const active=!schedule.since||due>=schedule.since;
+ const detail=schedule.label+' · 유예 '+schedule.grace+'시간 · 다음 예정 '+new Date(next).toISOString()+
+  ' · 유예가 지난 최근 예정 '+(active?new Date(due).toISOString():'전환 이전으로 판단 제외')+
+  ' · 최근 정기 실행 '+(latestScheduled?opsRunTime(latestScheduled):'최근 20건 내 확인되지 않음');
+ return {detail,overdue:active&&!seen};
+}
+function opsJobFailures(jobs){
+ if(!jobs?.ok||!Array.isArray(jobs.value?.jobs))return '실패 단계 조회 불가 ('+opsFailure(jobs)+') · 실행 상세에서 확인';
+ const failures=[];
+ jobs.value.jobs.forEach((j,i)=>{
+  if(!opsFailed.has(j?.conclusion))return;
+  const name=opsKnownJobs.has(j.name)?j.name:'작업 #'+(i+1)+' (이름 생략)';
+  const steps=Array.isArray(j.steps)?j.steps.filter(st=>opsFailed.has(st?.conclusion)):[];
+  const details=steps.slice(0,8).map((st,k)=>{
+   const known=opsKnownSteps.has(st.name)?st.name:/^Run actions\/(checkout|setup-node)@[a-f0-9]{40}$/.test(st.name||'')?'GitHub Actions '+st.name.split('/')[1].split('@')[0]:'단계 #'+(Number.isSafeInteger(st.number)&&st.number>0?st.number:k+1)+' (이름 생략)';
+   return known+' ('+st.conclusion+')';
+  });
+  failures.push(name+' ('+j.conclusion+')'+(details.length?' → '+details.join(', '):' · 세부 단계 미확인'));
+ });
+ return failures.length?failures.slice(0,8).join(' / '):'실패 단계 정보 없음 · 실행 상세에서 확인';
+}
+async function opsDeploymentRun(label,run,head,exact,fallback,release,jobs){
  const row=opsRun(label,run,head,exact,fallback);
  // A failed automatic preflight is historical if its target is already pinned.
  // Never infer Preview health or suppress a release job that actually ran.
  if(label!=='관리자 코드 승인·배포'||!release||opsSha(run?.head_sha)!==release||run?.event!=='workflow_run'||run.status!=='completed'||run.conclusion!=='failure'||!Number.isSafeInteger(run.id)||run.id<=0)return row;
- const jobs=await opsFetch(opsApi+'/actions/runs/'+run.id+'/jobs?filter=latest&per_page=100');
- const entries=jobs.value?.jobs;
- if(!jobs.ok||!Array.isArray(entries)||jobs.value.total_count!==2||entries.length!==2)return row;
+ const entries=jobs?.value?.jobs;
+ if(!jobs?.ok||!Array.isArray(entries)||jobs.value.total_count!==2||entries.length!==2)return row;
  const gate=entries.find(x=>x.name==='gate'),deploy=entries.find(x=>x.name==='release');
  if(gate?.status!=='completed'||gate.conclusion!=='failure'||deploy?.status!=='completed'||deploy.conclusion!=='skipped')return row;
  return opsRow(label,'적용 버전 확인','과거 자동 배포 사전 검사 실패 · 실제 배포 단계 미실행 · 현재 관리자 승인 버전은 해당 실행 대상과 일치 ('+release+')',row.link,'과거 실패 기록은 유지됩니다. 미리보기 버전 일치와 실제 기능은 별도로 확인할 수 있습니다.');
 }
 async function opsCollect(){
+ const now=Date.now();
  const [version,session,ref,workflows]=await Promise.all([opsFetch('/version'),opsFetch('/session',false),opsFetch(opsApi+'/git/ref/heads/main'),opsFetch(opsApi+'/actions/workflows?per_page=100')]);
  const head=opsSha(ref.value?.object?.sha),release=opsSha(version.value?.codeRelease);
  const rows=[
@@ -490,12 +545,28 @@ async function opsCollect(){
   const matches=available.filter(w=>typeof w?.name==='string'&&pattern.test(w.name)&&Number.isSafeInteger(w.id)&&w.id>0);
   if(matches.length!==1)return opsRow(label,'미확인',workflows.ok?'대상 워크플로를 유일하게 찾지 못함':opsFailure(workflows),opsLinks.actions,'GitHub 실행 기록에서 직접 확인하세요.');
   const id=matches[0].id;
-  const runs=await opsFetch(opsApi+'/actions/workflows/'+id+'/runs?branch=main&per_page=1');
-  if(!runs.ok)return opsRow(label,'미확인',opsFailure(runs),opsLinks.actions,'GitHub 실행 기록에서 직접 확인하세요.');
-  return opsDeploymentRun(label,runs.value?.workflow_runs?.[0],head,exact,opsLinks.actions,version.ok&&version.value?.codeMode==='pinned'?release:'');
+  const runs=await opsFetch(opsApi+'/actions/workflows/'+id+'/runs?branch=main&per_page=20');
+  if(!runs.ok||!Array.isArray(runs.value?.workflow_runs))return opsRow(label,'미확인',opsFailure(runs),opsLinks.actions,'GitHub 실행 기록에서 직접 확인하세요.');
+  const entries=runs.value.workflow_runs.slice(0,20).filter(r=>r&&typeof r==='object'),run=entries[0];
+  const failed=run?.status==='completed'&&opsFailed.has(run.conclusion);
+  const jobs=failed&&Number.isSafeInteger(run.id)&&run.id>0?await opsFetch(opsApi+'/actions/runs/'+run.id+'/jobs?filter=latest&per_page=100'):null;
+  const row=await opsDeploymentRun(label,run,head,exact,opsLinks.actions,version.ok&&version.value?.codeMode==='pinned'?release:'',jobs);
+  const good=entries.filter(r=>r.status==='completed'&&r.conclusion==='success'&&opsCompletionTime(r)).sort((a,b)=>Date.parse(opsCompletionTime(b))-Date.parse(opsCompletionTime(a)))[0];
+  row.lastSuccess=good?opsCompletionTime(good)+(Number.isSafeInteger(good.id)&&good.id>0?' · '+opsRepo+'/actions/runs/'+good.id:''):'최근 20건 내 확인되지 않음';
+  if(failed)row.failure=opsJobFailures(jobs);
+  const schedule=opsScheduleInfo(label,entries,now);
+  if(schedule){
+   row.schedule=schedule.detail;
+   if(schedule.overdue){
+    row.scheduleWarning='예정 시각과 유예 시간이 지났으나 최근 20건에서 해당 정기 실행 기록이 확인되지 않습니다. 수동 성공과 정기 실행은 별개입니다.';
+    if(row.state==='실행 성공'){row.state='확인 필요';row.action='Actions에서 예약 실행 기록 및 활성화 여부를 확인하세요. 지연·조회 한도 가능성이 있으며 장애 확정은 아닙니다.'}
+   }
+  }
+  return row;
  }));
- rows.push(...runRows,opsRow('Drive 실제 파일·보조 백업','직접 확인','주 백업: ANML21-Backups-GitHub / 보조: ANML21-Backups (Apps Script)',opsLinks.drive,'필요할 때 실제 Drive 백업 파일과 Apps Script 실행 기록을 확인하세요. 주 백업의 첫 검증 성공 전까지 기존 Apps Script 주간 백업을 유지하세요.'));
- return {checked:new Date().toISOString(),head,release,rows};
+ rows.push(...runRows,opsRow('Drive 실제 파일·보조 백업','직접 확인','주 백업: ANML21-Backups-GitHub / 보조: ANML21-Backups (Apps Script)',opsLinks.drive,'필요할 때 실제 Drive 백업 파일과 Apps Script 실행 기록을 확인하세요. 주 백업: 주간·최근 12개 / 보조: 매월 1일 06~07시 KST·최근 3개. 보조 백업의 실행·실제 파일은 자동 조회하지 않습니다.'));
+ const workerVersion=version.ok&&typeof version.value?.version==='string'&&/^anml-auth-v\d{1,4}(?:-[a-z0-9-]{1,80})?$/.test(version.value.version)?version.value.version:'미확인';
+ return {checked:new Date(now).toISOString(),head,release,workerVersion,rows};
 }
 const opsFriendly={
  '공개 홈페이지':['공개 홈페이지 보기','홈페이지를 열어 최근 수정한 내용과 화면을 확인하세요.','홈페이지 열기'],
@@ -508,7 +579,7 @@ const opsFriendly={
  '관리자 코드 승인·배포':['관리자 기능 변경 승인','관리자 기능 변경을 승인하거나 최근 승인 절차를 확인합니다.','승인·실행 화면 열기'],
  '논문 DOI 자동 갱신':['논문 정보 자동 갱신','논문 정보 자동 갱신의 최근 실행을 확인합니다.','갱신 결과 보기'],
  'Scholar 지표 자동 갱신':['인용 지표 자동 갱신','Google Scholar 인용 지표의 최근 갱신 실행을 확인합니다.','갱신 결과 보기'],
- '주 백업 (GitHub Actions)':['홈페이지·수정 이력 자동 백업','매주 일요일 홈페이지 파일과 수정 이력을 Drive에 저장하고 복원 가능성을 검사합니다. 첫 성공 전까지 기존 백업을 유지하세요.','백업 실행 기록 보기'],
+ '주 백업 (GitHub Actions)':['홈페이지·수정 이력 자동 백업','매주 일요일 03:15에 홈페이지 파일과 수정 이력을 Drive에 저장하고 복원 가능성을 검사합니다. 최근 검증된 복구 지점 12개를 보존합니다.','백업 실행 기록 보기'],
  'Drive 실제 파일·보조 백업':['Google Drive 백업 파일','ANML21-Backups-GitHub(주 백업)와 ANML21-Backups(Apps Script)의 실제 파일을 필요할 때 확인하세요.','Google Drive 열기']
 };
 function opsGroup(r){
@@ -535,10 +606,15 @@ function opsCard(r){
  let action=description;
  if(r.state==='적용 버전 확인')action='이전 자동 배포는 시작 전에 중단됐지만 해당 관리자 버전은 이미 적용되어 있습니다. 이전 실패 기록을 다시 실행할 필요는 없습니다. 미리보기 상태는 별도 점검 항목입니다.';
  else if(r.state==='대기·진행')action=r.detail.startsWith('승인 또는')?'승인 요청이 있을 수 있습니다. 실행 화면에서 Review deployments 버튼을 확인하세요.':'작업이 진행 중입니다. 잠시 후 다시 확인하세요.';
- else if(r.state==='조치 필요')action=r.label==='관리자 인증'?'현재 로그인 권한을 확인하고 다시 로그인하세요.':r.label==='주 백업 (GitHub Actions)'?'자동 백업이 완료되지 않았습니다. 실행 기록에서 Drive 인증 또는 검증 오류를 확인하세요. 첫 성공 전까지 기존 Apps Script를 유지하세요.':'최근 실행에 문제가 있습니다. 아래 실행 화면을 확인하거나 AI 상담용 정보를 복사하세요.';
- else if(r.state==='확인 필요')action='최근 실행이 현재 수정본과 다르거나 종료되었습니다. 최신 실행 결과를 확인하세요.';
+ else if(r.state==='조치 필요')action=r.label==='관리자 인증'?'현재 로그인 권한을 확인하고 다시 로그인하세요.':r.label==='주 백업 (GitHub Actions)'?'자동 백업이 완료되지 않았습니다. 실행 기록에서 Drive 인증 또는 검증 오류를 확인하세요. 실패가 지속되면 보조 백업의 주간 실행을 임시 복구할 수 있습니다.':'최근 실행에 문제가 있습니다. 아래 실행 화면을 확인하거나 AI 상담용 정보를 복사하세요.';
+ else if(r.state==='확인 필요')action=r.scheduleWarning?'정기 실행 기록을 확인하세요. 예정 시각과 유예 시간이 지났지만 최근 기록에서 찾을 수 없습니다. 장애가 확정된 것은 아닙니다.':'최근 실행이 현재 수정본과 다르거나 종료되었습니다. 최신 실행 결과를 확인하세요.';
  else if(r.state==='미확인')action='자동으로 확인하지 못했습니다. 관련 화면에서 직접 확인하세요. 이것만으로 장애라고 판단하지 않습니다.';
- const detail=el('details','ops-detail');detail.append(el('summary','','기술 정보 및 상세 안내'),el('p','',r.detail),el('p','',r.action));
+ const detail=el('details','ops-detail');detail.append(el('summary','','기술 정보 및 상세 안내'),el('p','',r.detail));
+ if(r.lastSuccess)detail.append(el('p','','최근 성공: '+r.lastSuccess));
+ if(r.failure)detail.append(el('p','','실패 단계: '+r.failure));
+ if(r.schedule)detail.append(el('p','','실행 주기: '+r.schedule));
+ if(r.scheduleWarning)detail.append(el('p','',r.scheduleWarning));
+ detail.append(el('p','',r.action));
  card.append(head,el('p','ops-description',action),link,detail);return card;
 }
 function opsRender(s){
@@ -556,7 +632,25 @@ function opsRender(s){
  }
 }
 function opsText(s){
- return ['ANML21 운영 진단 (읽기 전용)','조회 시각: '+s.checked,'main: '+(s.head||'미확인'),'Auth 승인 SHA: '+(s.release||'미확인'),...s.rows.map(r=>r.label+' | '+r.state+' | '+r.detail+' | '+r.link+' | '+r.action),'요청: 실제 원인을 확인하고 기존 안전장치를 유지하는 수정 순서를 제안해 주세요. 운영 main 직접 변경, 비밀키 노출, 보안검사 우회 금지.'].join('\n');
+ const docs=opsRepo+'/blob/main/';
+ return [
+  'ANML21 운영 진단 (읽기 전용) · v2','조회 시각(UTC): '+s.checked,
+  'main: '+(s.head||'미확인'),'Auth 승인 SHA: '+(s.release||'미확인'),'Auth Worker 버전: '+s.workerVersion,
+  '','[시스템 구성]','GitHub main: 홈페이지 코드와 데이터 원본. GitHub Pages: 공개 서비스. GitHub Actions: 검사·배포·자동 갱신·주 백업.',
+  'Cloudflare Auth Worker: GitHub OAuth 로그인, 권한, 저장 API 및 관리자 화면. Preview Worker: 격리된 미리보기. 두 승인 SHA는 별도 확인.',
+  '연구실 공용 Google Drive: 주 백업(검증된 ZIP+Git bundle, 주 1회·12개) 및 독립 실행 방식의 Apps Script 보조 ZIP(월 1회·3개). 같은 계정 장애에는 동시에 취약.',
+  '총괄 관리자: GitHub Admin / 일반 편집자: Write 또는 Maintain / Read·Triage: 편집 불가. 일반 콘텐츠 저장과 Worker 승인 배포는 별개.',
+  '','[운영·복구 문서]','비전문가용 인수인계: '+docs+'docs/operations-handover.md','운영 규정·복원 절차: '+docs+'README.md','백업 및 인증 복구: '+docs+'docs/primary-drive-backup.md','GitHub Actions: '+opsLinks.actions,'Cloudflare: https://dash.cloudflare.com/','Apps Script: '+opsLinks.script,
+  '','[조회 결과]','최근 실행·성공 시각은 UTC입니다. 최근 20건 기준이며 원본 로그·인증 정보·임의 응답 본문은 포함하지 않습니다. 공개 화면·미리보기·Drive 실제 파일 및 보조 백업은 별도 확인.',
+  ...s.rows.flatMap(r=>[r.label+' | '+r.state+' | '+r.detail+' | '+r.link+' | '+r.action,...(r.lastSuccess?['  최근 성공: '+r.lastSuccess]:[]),...(r.failure?['  실패 단계: '+r.failure]:[]),...(r.schedule?['  실행 주기: '+r.schedule]:[]),...(r.scheduleWarning?['  일정 확인: '+r.scheduleWarning]:[])]),
+  '','[AI 상담 요청]','사용자는 프로그래밍 전문 지식이 없는 연구실 홈페이지 관리자입니다. 위 상태 및 실제 증상에 근거해 다음 원칙으로 진단해 주세요.',
+  '1. 먼저 정상 기능, 현재 조치 필요, 직접 확인, 자동 조회 불가를 구분하세요. 과거 오류·일시적 지연·현재 지속 장애를 구분하고 조회 불가를 장애로 단정하지 마세요.',
+  '2. 제공된 저장소, 운영 문서, 실행 링크 및 실패 단계에서 실제 원인을 확인하세요. 접근 불가 또는 근거 부족이면 추정과 확인된 사실을 구분하고 필요한 정보와 확인 방법을 안내하세요.',
+  '3. 조치는 접속 링크, 화면·버튼 이름, 순서, 예상 결과를 포함해 한 단계씩 설명하세요. 필요한 경우에만 별도 브랜치와 PR을 만들고 자동 검사 후 병합·승인하세요.',
+  '4. 기존 안전장치와 기능을 유지하세요. 운영 main 직접 변경, 강제 push, 운영 데이터 덮어쓰기, 비밀키 노출, 보안검사 우회, 불필요한 재구축 금지.',
+  '5. 실제 문제가 없다면 수정이나 재배포를 권장하지 마세요. 인증 정보·비밀번호·전체 설정 파일을 요청하지 마세요.',
+  '','추가 증상(필요 시 사용자가 입력): 어떤 화면에서 어떤 동작을 했고 무엇이 발생했는지, 오류 문구 및 시각.'
+ ].join('\n');
 }
 async function opsRefresh(){
  if(opsRunning||sessionRole!=='owner')return;
