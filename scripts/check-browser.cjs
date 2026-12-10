@@ -755,6 +755,17 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await editor.locator('#historyFile').selectOption('professor');
   await editor.locator('#historyLoad').click();
   await editor.getByRole('button',{name:'비교 및 복원',exact:true}).click();
+  await editor.locator('#historyPreview').waitFor({state:'visible'});
+  const historyToggle=editor.getByRole('button',{name:'비교 접기',exact:true});
+  assert.equal(await historyToggle.getAttribute('aria-expanded'),'true');
+  await historyToggle.click();
+  await editor.locator('#historyPreview').waitFor({state:'hidden'});
+  assert.equal(await editor.getByRole('button',{name:'비교 및 복원',exact:true}).getAttribute('aria-expanded'),'false');
+  await editor.getByRole('button',{name:'비교 및 복원',exact:true}).click();
+  await editor.getByRole('button',{name:'비교 창 닫기',exact:true}).click();
+  await editor.locator('#historyPreview').waitFor({state:'hidden'});
+  assert.equal(await editor.getByRole('button',{name:'비교 및 복원',exact:true}).evaluate(b=>b===document.activeElement),true);
+  await editor.getByRole('button',{name:'비교 및 복원',exact:true}).click();
   await editor.locator('#historyPreview .history-change summary').first().click();
   await editor.locator('#historyPreview .history-change').first().getByRole('button',{name:'이전 내용 적용',exact:true}).click();
   await editor.waitForFunction(()=>document.getElementById('historyStatus').textContent.includes('Fixture: no real restore'));
