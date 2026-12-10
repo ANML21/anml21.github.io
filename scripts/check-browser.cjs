@@ -44,7 +44,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   }
   await assert.rejects(()=>publicProxyPolicy(read('index.html').toString()+'<script src="/content.js"></script>',adminOrigin),/Unexpected public script source/);
   let failPath='',failAfterSave=false,dropSaveResponse=false,saveStatus=409,saveCalls=0,lastSaveBody=null,restoreBody=null,deployStatus='in_progress',deployCalls=0,uploadDelay=false,applyMockSaves=false;
-  let savedHead='d'.repeat(40);const fixtureCommits=new Map(),fixtureDiffs=new Map();let applyMaintenanceRestore=false,restoreCalls=0,deleteCalls=0,unusedFixture=[];
+  let savedHead='d'.repeat(40);const fixtureCommits=new Map(),fixtureDiffs=new Map();let applyMaintenanceRestore=false,restoreCalls=0,deleteCalls=0,unusedFixture=[],maintenanceScanCalls=0;
   let preparedWrites=false,prepareCalls=0,publishCalls=0,dropPrepare=false,dropPublishBefore=false,dropPublishAfter=false;
   const stagedSaves=new Map();
   function applyFixtureSave(body,sha){
@@ -85,7 +85,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(p==='/api/git/ref/heads/main')return json({object:{sha:manifest.head}});
    if(p.startsWith('/api/git/commits/')&&fixtureCommits.has(p.split('/').at(-1)))return json(fixtureCommits.get(p.split('/').at(-1)));
    if(p.startsWith('/api/compare/')&&fixtureDiffs.has(p.split('...').at(-1)))return json(fixtureDiffs.get(p.split('...').at(-1)));
-   if(p==='/api/maintenance/scan'&&req.method()==='POST')return json({head:manifest.head,proof:'fixture',treeSHA:'c'.repeat(40),scanComplete:true,scannedFiles:1,protectedCount:0,groups:{images:0,data:0,other:0,thumbnails:0},total:0,count:1,unused:unusedFixture,legacy:[],largest:[]});
+   if(p==='/api/maintenance/scan'&&req.method()==='POST'){maintenanceScanCalls++;return json({head:manifest.head,proof:'fixture',treeSHA:'c'.repeat(40),scanComplete:true,scannedFiles:1,protectedCount:0,groups:{images:0,data:0,other:0,thumbnails:0},total:0,count:1,unused:unusedFixture,legacy:[],largest:[]});}
    if(p==='/api/maintenance/history')return json([manifest.head,old].map(sha=>({sha,commit:{message:'Fixture '+sha.slice(0,7),author:{name:'fixture',date:'2026-12-05T00:00:00Z'}}})));
    if(p==='/api/maintenance/restore'&&req.method()==='POST'){
     restoreCalls++;restoreBody=req.postDataJSON();
@@ -1084,7 +1084,12 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   // Existing Worker restore label supplies the transaction marker. Delete
   // proves the exact removed paths in its single-child compare instead.
   const maint=await context.newPage();maint.on('dialog',d=>d.accept());await maint.goto(adminOrigin+'/admin.html');await maint.locator('#workspace').waitFor();
+  const beforeOptionalScan=maintenanceScanCalls;
   await maint.locator('#tabSystem').click();
+  assert.match(await maint.locator('#systemStatus').innerText(),/필요할 때만/);
+  await maint.locator('#reload').click();
+  await maint.waitForFunction(()=>document.getElementById('notice').textContent.includes('최신 데이터 로드 완료'));
+  assert.equal(maintenanceScanCalls,beforeOptionalScan);
   const opsApi='https://api.github.com/repos/ANML21/anml21.github.io';
   const opsMain='a'.repeat(40),opsApproved='c'.repeat(40);
   let opsRequests=0,opsLive=opsApproved,opsDeployMode='waiting',opsBackupFail=false;
@@ -1126,6 +1131,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.match(await periodic.innerText(),/Google Drive 백업 파일/);
   assert.equal(await maint.locator('#opsRows .ops-item').filter({hasText:'홈페이지·수정 이력 자동 백업'}).getAttribute('data-group'),'ok');
   assert.equal(opsRequests,8);
+  assert.equal(maintenanceScanCalls,beforeOptionalScan);
   await maint.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('fixture clipboard denied')}}}));
   await maint.locator('#opsCopy').click();
   await maint.locator('#opsDiagnostic').waitFor();
@@ -1162,8 +1168,10 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(restoreCalls,beforeRestore+1);
   await maint.waitForFunction(()=>!document.getElementById('systemScan').disabled);
   unusedFixture=[{path:'covers/paper-admin-fixture-unused.webp',size:123}];
+  assert.equal(maintenanceScanCalls,beforeOptionalScan);
   await maint.locator('#systemScan').click();
   await maint.locator('#systemUnused input[type=checkbox]').check();
+  assert.equal(maintenanceScanCalls,beforeOptionalScan+1);
   const beforeDelete=deleteCalls;savedHead='4'.repeat(40);dropSaveResponse=true;
   await maint.getByRole('button',{name:'선택한 이미지 삭제 (1)',exact:true}).click();
   await maint.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중')&&!document.getElementById('reload').disabled);

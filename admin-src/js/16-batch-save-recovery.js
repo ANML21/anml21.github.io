@@ -285,10 +285,10 @@ async function resolveDirectWrite(job,retry=false){
   const start=job.journal.start;
   setModule(start==='system'&&sessionRole!=='owner'?'dashboard':start,true);
   showAdminDraftOffer();
-  if(start==='system'){$('maintenanceProgress').hidden=true;$('systemStatus').textContent='최신 저장소를 확인했습니다. 추가 작업은 새 검사 결과에서 선택하세요.'}
+  if(start==='system'){$('maintenanceProgress').hidden=true;$('systemStatus').textContent='최신 저장소를 확인했습니다. 이미지 정리를 계속하려면 이미지 참조 검사를 다시 실행하세요.'}
   if(outcome.commit){notify('저장 결과 확인 완료. 중복 저장하지 않았습니다.'+(start==='system'?' 확인된 요청(배치)만 완료되었으며, 남은 작업은 최신 검사 결과를 확인하세요.':''),'success',outcome.commit)}
   else{$('deployProgress').hidden=true;notify('해당 요청이 반영되지 않았음을 확인했습니다. 남은 초안을 확인한 뒤 다시 진행하세요.')}
-  // setModule already starts a fresh read-only maintenance scan.
+  // Maintenance scanning is explicit after recovery; never scan just to open the module.
  }catch(e){showUncertainBatch('저장 결과 조회에 실패했습니다. 다시 저장하지 마세요. '+e.message)}
  finally{setBusy(false);scheduleAdminUX()}
 }
