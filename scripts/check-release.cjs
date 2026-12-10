@@ -41,7 +41,8 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  const authorize=new URL(login.headers.get('Location'));assert.equal(authorize.origin,'https://github.com');assert.equal(authorize.pathname,'/login/oauth/authorize');assert.equal(authorize.searchParams.get('prompt'),'select_account');assert.equal(authorize.searchParams.get('code_challenge_method'),'S256');assert(authorize.searchParams.get('state'));assert(authorize.searchParams.get('code_challenge'));
  const flow=login.headers.get('Set-Cookie').split(';')[0];
  const callback=()=>instance.default.fetch(new Request(admin+'/callback?code=fixture-code&state='+encodeURIComponent(authorize.searchParams.get('state')),{headers:{Cookie:flow}}),env);
- repoPermissions={pull:true};const denied=await callback();assert.equal(denied.status,403);assert.match(await denied.text(),/href="\/login">다른 GitHub 계정으로 로그인/);assert.equal(denied.headers.get('Set-Cookie'),null);
+ repoPermissions={pull:true};const denied=await callback();assert.equal(denied.status,403);const deniedText=await denied.text();assert.match(deniedText,/href="\/login">다른 GitHub 계정으로 로그인/);assert.match(deniedText,/인증 계정: fixture-owner/);assert.match(deniedText,/Write 이상 권한이 없음/);assert(!deniedText.includes('fixture-login-token'));assert.equal(denied.headers.get('Set-Cookie'),null);
+ repoPermissions=undefined;const missingPermission=await callback();assert.equal(missingPermission.status,403);assert.match(await missingPermission.text(),/저장소 권한 정보가 없음/);
  repoPermissions={admin:true};const allowed=await callback();assert.equal(allowed.status,303);assert.equal(allowed.headers.get('Location'),admin+'/admin.html');assert.match(allowed.headers.get('Set-Cookie'),/__Host-anml_session=/);
  let r=await get(admin+'/version');assert.equal((await r.json()).codeRelease,approved);
  r=await get(preview+'/version');assert.equal((await r.json()).codeMode,'pinned');
