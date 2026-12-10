@@ -1170,7 +1170,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   const beforePreparedCommit=manifest.head,preparedSaveCalls=saveCalls;
   savedHead='5'.repeat(40);dropPrepare=true;
   await interruptedSave.locator('#adminSaveNow').click();
-  await interruptedSave.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 준비 단계에서 중단'));
+  await interruptedSave.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 준비 단계에서 중단')&&!document.getElementById('adminSaveNow').disabled);
   assert.equal(manifest.head,beforePreparedCommit);
   assert.equal(await interruptedSave.locator('#titleEditor').textContent(),'Prepared write fixture');
   assert.equal(await interruptedSave.locator('#adminSaveNow').isEnabled(),true);
