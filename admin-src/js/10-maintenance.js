@@ -551,7 +551,7 @@ function opsRender(s){
  for(const [n,v,key] of [['확인·조치',count,'action'],['자동 조회 불가',manual,'check'],['응답·실행 확인',groups.ok.length,'ok']]){const box=el('div','ops-metric');box.dataset.group=key;box.append(el('strong','',String(v)),el('span','',n));metrics.append(box)}
  root.append(metrics);
  if(count){const action=el('section','ops-group');action.append(el('h4','','먼저 확인할 일'));for(const r of groups.action)action.append(opsCard(r));root.append(action)}
- for(const [key,title,desc] of [['check','자동 조회가 안 된 항목','조회 제한 또는 응답 문제입니다. 실패로 판정된 것은 아닙니다.'],['ok','확인된 항목','최근 응답 또는 실행이 확인되었습니다.'],['periodic','가끔 확인하면 좋은 항목','평소에는 확인하지 않아도 됩니다. 필요할 때 홈페이지, 미리보기, 실제 백업을 점검하세요. 위 조치 건수에는 포함되지 않습니다.']]){
+ for(const [key,title,desc] of [['check','자동 조회가 안 된 항목','조회 제한 또는 응답 문제입니다. 실패로 판정된 것은 아닙니다.'],['ok','확인된 항목','최근 응답 또는 실행이 확인되었습니다.'],['periodic','가끔 확인하면 좋은 항목','평소에는 확인하지 않아도 됩니다. 필요할 때 홈페이지, 미리보기, 실제 백업을 점검하세요. 이미지 참조 검사는 아래 필요시 유지보수에서만 실행합니다. 위 조치 건수에는 포함되지 않습니다.']]){
   if(!groups[key].length)continue;const section=el('details','ops-group ops-fold');section.append(el('summary','',title+' ('+groups[key].length+')'),el('p','hint',desc));for(const r of groups[key])section.append(opsCard(r));root.append(section);
  }
 }
