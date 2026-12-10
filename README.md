@@ -18,17 +18,17 @@ Worker 승격은 기존 승인 워크플로에서 확인합니다. Pages 배포�
 
 ### Google Drive 백업
 
-**주 백업(전환 목표):** GitHub Actions의 Backup website to Google Drive가 매주 일요일 03:15(KST) 공용 계정의 내 드라이브 `ANML21-Backups-GitHub`에 ZIP, main Git bundle, manifest, SHA256SUMS 및 검증 완료 마커를 보관합니다. 실제 최초 성공 전에는 전환이 완료된 것이 아닙니다. 동일 커밋은 다시 내려받아 검증합니다. 신규 또는 기존 백업의 검증 성공 후에만 전용 폴더의 검증 완료 마커·manifest·파일 구성을 확인하여 최근 12개 복구 지점을 남깁니다. 방금 검증한 지점은 반드시 보존하며 불완전·미인식·중복 이름 데이터는 삭제하지 않습니다. 이전 백업은 Drive 휴지통으로 이동하고 전체 휴지통은 비우지 않습니다. 삭제 중 실패는 성공 처리하지 않습니다.
+**주 백업:** GitHub Actions의 Backup website to Google Drive가 매주 일요일 03:15(KST) 공용 계정의 내 드라이브 `ANML21-Backups-GitHub`에 ZIP, main Git bundle, manifest, SHA256SUMS 및 검증 완료 마커를 보관합니다. 2026-12-10 최초 원격 검증 성공 및 실제 Drive 파일을 확인했습니다. 동일 커밋은 다시 내려받아 검증합니다. 신규 또는 기존 백업의 검증 성공 후에만 전용 폴더의 검증 완료 마커·manifest·파일 구성을 확인하여 최근 12개 복구 지점을 남깁니다. 방금 검증한 지점은 반드시 보존하며 불완전·미인식·중복 이름 데이터는 삭제하지 않습니다. 이전 백업은 Drive 휴지통으로 이동하고 전체 휴지통은 비우지 않습니다. 삭제 중 실패는 성공 처리하지 않습니다.
 
-**보조 백업:** Apps Script의 기존 주간 백업과 최근 12개 보존을 그대로 유지하다가 주 백업의 최초 실제 원격 검증 성공 및 Drive의 파일을 확인한 후, 월 1회·최근 3개(변경된 ZIP 기준)로 변경합니다. 기존 `ANML21-Backups` 폴더는 GitHub Actions가 건드리지 않습니다. 기존 백업이 충분히 확인되기 전에는 수동 정리하지 않습니다.
+**보조 백업:** Apps Script는 매월 1일 06~07시 KST·최근 3개(변경된 ZIP 기준)로 운영합니다. 주 백업의 최초 검증 성공과 Drive 파일 확인 후 전환했습니다. 기존 `ANML21-Backups` 폴더는 GitHub Actions가 건드리지 않습니다. 기존 백업이 충분히 확인되기 전에는 수동 정리하지 않습니다.
 
 **초기 설정:** [백업 전환 및 최초 인증 안내](docs/primary-drive-backup.md). 연구실 공용 계정의 내 드라이브에 `anml`이라는 Google Drive rclone remote를 만들고 `drive.file` 범위(앱이 만든 파일만)를 사용합니다. 인증 정보는 GitHub repository secret `RCLONE_CONFIG`에만 등록합니다. Drive의 기존 폴더와 다른 Google 문서에 접근하는 전체 Drive 권한은 필요하지 않습니다. 최초 실행은 main에서 수동으로 실행하고 완료 로그 및 실제 파일을 확인합니다. 기존 Apps Script 코드는 저장소에 없으므로 보조 트리거/보존 정책 변경은 별도 작업입니다.
 
-`RCLONE_CONFIG` 및 인증 비밀은 저장소에 넣지 마세요. 보존 기간 및 삭제 정책은 기존 Google Apps Script와 충돌하지 않도록 이 워크플로에서 자동 삭제하지 않습니다.
+`RCLONE_CONFIG` 및 인증 비밀은 저장소에 넣지 마세요. GitHub Actions의 자동 보존 정리는 전용 주 백업 폴더의 검증된 복구 지점에만 적용하며 기존 Apps Script 폴더는 건드리지 않습니다.
 
 ### Google Apps Script ZIP 검증 및 복구 연습
 
-1. 공용 Google Drive에서 최신 ZIP을 내려받고 파일명에 기록된 커밋 식별자를 확인합니다. 기존 백업의 개수와 Apps Script 주간 실행 완료 기록도 확인합니다.
+1. 공용 Google Drive에서 최신 ZIP을 내려받고 파일명에 기록된 커밋 식별자를 확인합니다. 기존 백업의 개수와 Apps Script 월간 실행 완료 기록도 확인합니다.
 2. 이 저장소의 로컬 사본에서 `python scripts/verify-backup.py "백업파일.zip"`을 실행하면 압축 CRC, 필수 홈페이지 파일, JSON 구조를 검사합니다. Linux/macOS에서는 `python3`를 사용할 수 있습니다.
 3. Git 이력이 있는 로컬 저장소에서 `python scripts/verify-backup.py "백업파일.zip" --commit 커밋SHA`를 실행하면 모든 파일의 Git blob SHA와 목록이 해당 커밋과 일치하는지 추가 검사합니다. 커밋은 먼저 로컬 저장소에 가져와야 합니다. 이 검사는 파일을 추출하거나 덮어쓰지 않습니다.
 4. 별도 폴더에 ZIP을 풀어 공개 페이지를 확인합니다. 실제 복구가 필요한 경우 현재 main을 먼저 백업하고 정상 커밋/ZIP에서 필요한 파일만 복원 브랜치에 적용하세요.

@@ -4,10 +4,10 @@
 
 | 역할 | 실행 | 보관 위치 | 보존 |
 |---|---|---|---|
-| 주 백업 (최초 원격 검증 후 전환) | GitHub Actions, 매주 일요일 03:15 한국 시간 | 공용 Google 계정 내 드라이브 / ANML21-Backups-GitHub | 검증된 복구 지점 최근 12개 |
-| 보조 백업 | 기존 Apps Script, 전환 이후 월 1회 | ANML21-Backups (기존 위치 유지) | 변경된 ZIP 최근 3개 |
+| 주 백업 | GitHub Actions, 매주 일요일 03:15 한국 시간 | 공용 Google 계정 내 드라이브 / ANML21-Backups-GitHub | 검증된 복구 지점 최근 12개 |
+| 보조 백업 | 기존 Apps Script, 매월 1일 06~07시 KST | ANML21-Backups (기존 위치 유지) | 변경된 ZIP 최근 3개 |
 
-주 백업의 최초 실제 성공 확인 전에는 기존 Apps Script 주간 트리거와 최근 12개 보존 설정을 그대로 유지합니다. 두 백업은 같은 Google 계정이라면 계정 자체의 장애·접근 상실에는 동시에 영향을 받을 수 있습니다. 전체 GitHub 조직, PR/이슈, Cloudflare 설정 및 인증 비밀은 Git bundle에 포함되지 않습니다.
+2026-12-10 최초 주 백업의 원격 검증 성공 및 Drive 실제 파일 확인 후, 기존 Apps Script를 월 1회·최근 3개로 전환했습니다. 재구축 시에도 주 백업 검증 전에는 보조 백업을 축소하지 않습니다. 두 백업은 같은 Google 계정이라면 계정 자체의 장애·접근 상실에는 동시에 영향을 받을 수 있습니다. 전체 GitHub 조직, PR/이슈, Cloudflare 설정 및 인증 비밀은 Git bundle에 포함되지 않습니다.
 
 ## 1. 최초 인증 (Windows PowerShell)
 
@@ -16,7 +16,7 @@
 1. PowerShell에서 `winget install Rclone.Rclone`을 실행합니다. 필요하면 새 PowerShell을 열어 `rclone version`을 확인합니다.
 2. `rclone --config "$env:USERPROFILE\anml-backup.conf" config`를 실행합니다. 기존 rclone 설정과 분리된 새 파일입니다.
 3. New remote (n)를 선택하고 이름을 `anml`로 지정합니다. 저장소 종류는 Google Drive (`drive`)를 선택합니다. 숫자는 버전에 따라 바뀔 수 있으므로 화면의 항목명을 확인합니다.
-4. 기본 rclone OAuth client를 사용하려면 client_id, client_secret은 공란으로 둡니다. Scope는 반드시 `drive.file` (rclone으로 생성한 파일만 접근 가능)을 선택합니다. 서비스 계정 파일 공란, 고급 설정 n, 브라우저 인증 y, Shared Drive 설정 n을 선택합니다.
+4. 현재 운영에서는 공용 연구실 계정으로 생성한 Google Auth Platform Personal mode 데스크톱 OAuth 클라이언트를 사용합니다. 재인증 시 새 앱을 만들지 말고 동일한 기존 클라이언트 ID·보안 비밀번호를 안전하게 확인하여 입력합니다. 새로 구축해야 할 경우 [개인 모드 설정](https://console.cloud.google.com/auth/overview/personal)에서 데스크톱 앱을 생성하고 해당 프로젝트의 Google Drive API를 활성화합니다. 공용 rclone 기본 클라이언트는 사용하지 않습니다(최초 인증에서 요청 한도 오류 확인). Scope는 반드시 `drive.file` (앱이 만든 파일만 접근 가능)을 선택합니다. 서비스 계정 파일 공란, 고급 설정 n, 브라우저 인증 y, Shared Drive 설정 n을 선택합니다.
 5. 브라우저에서 연구실 공용 Google 계정으로 로그인하고 권한을 검토·승인합니다. 설정을 저장하고 q로 종료합니다.
 6. `rclone --config "$env:USERPROFILE\anml-backup.conf" lsd anml:`로 접근을 확인합니다. 새 권한으로 만든 파일이 없으면 아무 항목도 표시되지 않을 수 있습니다. Google Drive 웹 화면에서 주 백업 폴더를 직접 만들지 않습니다. 워크플로가 생성합니다.
 
@@ -32,7 +32,7 @@
 
 설정 파일에는 OAuth 접근·갱신 토큰이 있으므로 저장소, 이메일, AI 채팅, 화면 캡처에 노출하지 않습니다. GitHub에 등록한 뒤 PC에 불필요한 평문 인증 사본을 남기지 않습니다. 인증 재설정은 동일한 공용 계정 및 OAuth client를 사용하며, 새 인증으로 기존 백업을 읽을 수 있는지 확인한 후 Secret을 교체합니다. Google이 인증을 취소하거나 무효화하면 재인증이 필요할 수 있습니다.
 
-## 3. 최초 실제 백업 및 전환
+## 3. 재구축 시 최초 실제 백업 및 전환
 
 1. 관련 PR을 자동 검사 통과 후 병합합니다. [백업 워크플로](https://github.com/ANML21/anml21.github.io/actions/workflows/backup-drive.yml)에서 Run workflow → main으로 실행합니다. 이전 실패 기록을 재실행하지 않습니다.
 2. 성공 로그의 Verified backup 또는 Existing backup reverified와 Retention checked를 확인합니다. 공용 Drive의 새 ANML21-Backups-GitHub 폴더에서 website.zip, main-history.bundle, manifest.txt, SHA256SUMS, complete-커밋SHA.txt가 모두 존재하는지 확인합니다.
