@@ -26,6 +26,7 @@ jobs:
       - run: node scripts/check-ci-policy.cjs
       - run: node scripts/promote-worker.cjs --test
       - run: node scripts/worker-release-diff.cjs --test
+      - run: node scripts/public-domain.cjs
       - run: node scripts/build-admin.cjs
       - run: node scripts/check-site.cjs
       - run: node scripts/validate-data.cjs
