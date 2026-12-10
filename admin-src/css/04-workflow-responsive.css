@@ -129,3 +129,36 @@ body.admin-reordering,body.admin-reordering *{cursor:grabbing!important}
  body.admin-saving-bar .site-save-progress,body.admin-saving-bar .maintenance-progress{bottom:calc(var(--admin-float-save-height,135px) + 8px)}
 }
 
+
+/* Operations overview: summary first; technical data and routine checks collapsed. */
+#systemLayout .ops-panel{margin:16px 0 22px;padding:18px;border:1px solid #cddbe6;border-radius:8px;background:#fff}
+#systemLayout .ops-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#systemLayout .ops-header h3{margin:0 0 5px;font-size:19px}
+#systemLayout .ops-header p{margin:0}
+#systemLayout .ops-summary{background:#f3f7fa;border:1px solid #d5e1e9;border-radius:6px;padding:13px 15px;font-weight:700;font-size:16px;line-height:1.5;margin:14px 0 10px;overflow-wrap:anywhere}
+#systemLayout .ops-summary[data-state="action"]{border-left:4px solid #ad7521}
+#systemLayout .ops-summary[data-state="ok"]{border-left:4px solid #397255}
+#systemLayout .ops-summary small{display:block;color:#536779;font-weight:400;font-size:12px;margin-top:4px}
+#systemLayout .ops-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 20px}
+#systemLayout .ops-metric{border:1px solid #dce4eb;border-radius:6px;padding:10px;text-align:center;display:grid;gap:4px}
+#systemLayout .ops-metric strong{font-size:25px;line-height:1.1;color:#193d60}
+#systemLayout .ops-metric span{font-size:13px;color:#536779}
+#systemLayout .ops-group{margin:10px 0}
+#systemLayout .ops-group h4,#systemLayout .ops-support h4{font-size:16px;margin:0 0 9px}
+#systemLayout .ops-fold{border:1px solid #dce4eb;border-radius:6px;padding:10px 12px}
+#systemLayout .ops-fold>summary{font-size:15px;font-weight:700;cursor:pointer;padding:4px 0}
+#systemLayout .ops-item{border:1px solid #dce4eb;border-radius:6px;padding:11px 12px;margin:8px 0;background:white;min-width:0}
+#systemLayout .ops-item[data-group="action"]{border-left:3px solid #ad7521}
+#systemLayout .ops-item-head{display:flex;gap:6px 10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#systemLayout .ops-item-head strong{font-size:15px}
+#systemLayout .ops-state{font-size:12px;font-weight:700;border-radius:4px;background:#edf2f6;color:#40586c;padding:4px 7px;white-space:normal}
+#systemLayout .ops-item[data-group="action"] .ops-state{background:#fff2dc;color:#81500d}
+#systemLayout .ops-item[data-group="ok"] .ops-state{background:#e9f4ed;color:#245b39}
+#systemLayout .ops-description{margin:6px 0;color:#40586c;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#systemLayout .ops-link{display:inline-flex;align-items:center;min-height:36px;font-size:14px;font-weight:600}
+#systemLayout .ops-detail{margin-top:4px;color:#536779;font-size:12px;overflow-wrap:anywhere}
+#systemLayout .ops-detail summary{cursor:pointer}
+#systemLayout .ops-detail p{margin:4px 0}
+#systemLayout .ops-support{border-top:1px solid #dce4eb;margin-top:18px;padding-top:15px}
+#systemLayout #opsDiagnostic{width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+@media(max-width:600px){#systemLayout .ops-panel{padding:12px}#systemLayout .ops-header>button{width:100%;min-height:44px}#systemLayout .ops-metric{padding:7px 3px}#systemLayout .ops-metric span{font-size:12px}#systemLayout .ops-item{padding:10px}#systemLayout .ops-link{min-height:44px}#systemLayout #opsCopy{min-height:44px;width:100%}}
