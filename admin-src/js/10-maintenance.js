@@ -143,6 +143,25 @@ function resetFileHistory(){
  $('historyPreview').hidden=true;
  $('historyPreview').replaceChildren();
 }
+function syncHistoryPreviewButtons(){
+ for(const button of $('historyVersions').querySelectorAll('button[data-history-sha]')){
+  const expanded=fileHistory?.previewSha===button.dataset.historySha&&!$('historyPreview').hidden;
+  button.textContent=expanded?'비교 접기':'비교 및 복원';
+  button.setAttribute('aria-expanded',String(expanded));
+ }
+}
+function closeFileHistoryPreview(returnFocus=false){
+ const state=fileHistory;if(!state||busy)return;
+ const active=state.previewSha;
+ state.previewSha=null;
+ const root=$('historyPreview');root.hidden=true;root.replaceChildren();
+ syncHistoryPreviewButtons();
+ $('historyStatus').textContent=state.rows.length+'개 버전 · 한국 시간 기준';
+ if(returnFocus&&active){
+  const button=[...$('historyVersions').querySelectorAll('button[data-history-sha]')].find(b=>b.dataset.historySha===active);
+  button?.focus();
+ }
+}
 function renderFileHistory(){
  const state=fileHistory,list=$('historyVersions');list.replaceChildren();
  state.rows.forEach((entry,index)=>{
@@ -153,11 +172,14 @@ function renderFileHistory(){
   meta.append(el('strong','',message.split('\n')[0]||entry.sha.slice(0,7)),
    el('small','',[(Number.isNaN(+date)?'':historyDate.format(date)),editor,entry.sha.slice(0,7)].filter(Boolean).join(' · ')));
   if(index===0)actions.append(el('span','hint','현재 파일 버전'));
-  else maintenanceButton(actions,'비교 및 복원',()=>previewFileHistory(entry),'primary');
+  else{
+   const button=maintenanceButton(actions,'비교 및 복원',()=>previewFileHistory(entry),'primary');
+   button.dataset.historySha=entry.sha;button.setAttribute('aria-controls','historyPreview');
+  }
   actions.append(historyLink(entry.sha,'커밋 보기 ↗'));
   row.append(meta,actions);list.append(row);
  });
- $('historyMore').hidden=!state.more;
+ $('historyMore').hidden=!state.more;syncHistoryPreviewButtons();
 }
 async function loadFileHistory(append=false){
  if(busy||module!=='system'||sessionRole!=='owner')return;
@@ -345,9 +367,10 @@ function historyFieldCard(field,key){
 function drawHistoryPreview(preview){
  const root=$('historyPreview');root.replaceChildren();root.hidden=false;
  const actions=el('div','maintenance-action');
- root.append(el('h4','',historyFileLabels[preview.key]+' · '+preview.sha.slice(0,7)+' 버전'),
-  el('p','hint','현재 버전 '+preview.head.slice(0,7)+'과 비교 · 항목 차이 '+preview.changes.length+'건'),
-  actions);
+ const heading=el('div','maintenance-action');
+ heading.append(el('h4','',historyFileLabels[preview.key]+' · '+preview.sha.slice(0,7)+' 버전'));
+ maintenanceButton(heading,'비교 창 닫기',()=>closeFileHistoryPreview(true));
+ root.append(heading,el('p','hint','현재 버전 '+preview.head.slice(0,7)+'과 비교 · 항목 차이 '+preview.changes.length+'건'),actions);
  if(sameHistoryValue(preview.current,preview.historical)){
   root.append(el('p','hint','현재 파일과 내용이 같습니다.'));return;
  }
@@ -380,11 +403,14 @@ function drawHistoryPreview(preview){
 async function previewFileHistory(entry){
  const state=fileHistory;
  if(busy||module!=='system'||sessionRole!=='owner'||!state?.rows.includes(entry))return;
+ if(state.previewSha===entry.sha&&!$('historyPreview').hidden){closeFileHistoryPreview();return}
  const {key,head}=state,path=dataFiles[key];
- setBusy(true,false);$('historyStatus').textContent='데이터 버전 비교 중…';$('historyPreview').hidden=true;
+ state.previewSha=null;const root=$('historyPreview');root.hidden=true;root.replaceChildren();syncHistoryPreviewButtons();
+ setBusy(true,false);$('historyStatus').textContent='데이터 버전 비교 중…';
  try{
   const [current,historical]=await Promise.all([readHistoryFile(path,head),readHistoryFile(path,entry.sha)]);
   drawHistoryPreview({key,head,sha:entry.sha,current,historical,...historyDifferences(key,current,historical)});
+  state.previewSha=entry.sha;syncHistoryPreviewButtons();
   $('historyStatus').textContent='복원할 항목 또는 파일 전체를 선택하세요.';
  }catch(error){$('historyStatus').textContent=error.message;notify(error.message,'error')}
  finally{setBusy(false)}
