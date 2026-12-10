@@ -1092,20 +1092,25 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(maintenanceScanCalls,beforeOptionalScan);
   const opsApi='https://api.github.com/repos/ANML21/anml21.github.io';
   const opsMain='a'.repeat(40),opsApproved='c'.repeat(40);
-  let opsRequests=0,opsLive=opsApproved,opsDeployMode='waiting',opsBackupFail=false;
+  let opsRequests=0,opsLive=opsApproved,opsDeployMode='waiting',opsBackupFail=false,opsScholarMode='normal';
+  const opsNow=Date.now(),opsRecent=new Date(opsNow).toISOString(),opsOld=new Date(opsNow-3*86400000).toISOString();
+  for(const [file,cron] of [['sync-doi.yml','23 20 * * *'],['scholar-metrics.yml','17 0 * * *'],['backup-drive.yml','15 18 * * 6']])assert(read('.github/workflows/'+file).toString().includes("cron: '"+cron+"'"));
   await maint.route(adminOrigin+'/version',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({version:'anml-auth-v26-retire-legacy',codeRelease:opsLive,codeMode:'pinned',unexpected:'fixture-private-marker'})}));
   await maint.route(opsApi+'/**',async route=>{
    const req=route.request(),url=new URL(req.url());opsRequests++;
    assert.equal(req.method(),'GET');assert(!req.headers()['authorization']);assert(!req.headers()['cookie']);
-   const names=['Validate website data','Publish verified GitHub Pages','Promote approved Worker release','Update DOI','Update Google Scholar metrics','Backup website to Google Drive'];
+   const names=['Validate website data','Publish verified GitHub Pages','Promote approved Worker release','Sync publication DOI metadata','Update Google Scholar metrics','Backup website to Google Drive'];
    let body;
    if(url.pathname.endsWith('/git/ref/heads/main'))body={object:{sha:opsMain}};
    else if(url.pathname.endsWith('/actions/workflows'))body={workflows:names.map((name,i)=>({name,id:i+1}))};
    else if(url.pathname.endsWith('/actions/runs/103/jobs'))body={total_count:2,jobs:[{name:'gate',status:'completed',conclusion:opsDeployMode==='release-failed'?'success':'failure'},{name:'release',status:'completed',conclusion:opsDeployMode==='release-failed'?'failure':'skipped'}]};
+   else if(url.pathname.endsWith('/actions/runs/104/jobs'))body={total_count:1,jobs:[{name:'sync',conclusion:'failure',steps:[{number:3,name:'Fetch Crossref metadata',conclusion:'failure'},{number:4,name:'fixture-private-marker',conclusion:'failure'}],unexpected:'fixture-private-marker'}]};
+   else if(url.pathname.endsWith('/actions/runs/106/jobs'))body={total_count:1,jobs:[{name:'backup',conclusion:'failure',steps:[{number:2,name:'Back up and verify',conclusion:'failure'}]}]};
    else{
     const id=Number(url.pathname.match(/\/workflows\/(\d+)\/runs$/)?.[1]);
     assert(id>=1&&id<=6);
-    body={workflow_runs:[{id:100+id,status:id===3&&opsDeployMode==='waiting'?'waiting':'completed',conclusion:id===4||id===3&&opsDeployMode!=='waiting'||id===6&&opsBackupFail?'failure':'success',event:'workflow_run',head_sha:id===2?opsApproved:opsMain,updated_at:'2026-12-10T00:00:00Z',unexpected:'fixture-private-marker'}]};
+    const scheduled=id>=4,manual=id===5&&opsScholarMode==='manual',date=id===5&&opsScholarMode==='stale'?opsOld:opsRecent;
+    body={workflow_runs:[{id:100+id,status:id===3&&opsDeployMode==='waiting'?'waiting':'completed',conclusion:id===4||id===3&&opsDeployMode!=='waiting'||id===6&&opsBackupFail?'failure':'success',event:scheduled?(manual?'workflow_dispatch':'schedule'):'workflow_run',head_sha:id===2?opsApproved:opsMain,created_at:date,updated_at:date,unexpected:'fixture-private-marker'},...(id===4||manual?[{id:200+id,status:'completed',conclusion:'success',event:'schedule',head_sha:opsMain,created_at:opsOld,updated_at:opsOld}]:[])]};
    }
    return route.fulfill({contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify(body)});
   });
@@ -1130,7 +1135,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await periodic.locator('summary').first().click();
   assert.match(await periodic.innerText(),/Google Drive 백업 파일/);
   assert.equal(await maint.locator('#opsRows .ops-item').filter({hasText:'홈페이지·수정 이력 자동 백업'}).getAttribute('data-group'),'ok');
-  assert.equal(opsRequests,8);
+  assert.equal(opsRequests,9);
   assert.equal(maintenanceScanCalls,beforeOptionalScan);
   await maint.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('fixture clipboard denied')}}}));
   await maint.locator('#opsCopy').click();
@@ -1138,6 +1143,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   const opsDiagnostic=await maint.locator('#opsDiagnostic').inputValue();
   assert(opsDiagnostic.includes(opsApproved)&&opsDiagnostic.includes('https://github.com/ANML21/anml21.github.io/actions/runs/103'));
   assert(!opsDiagnostic.includes('fixture-private-marker')&&!opsDiagnostic.includes('login:')&&!opsDiagnostic.includes('token'));
+  for(const expected of ['Auth Worker 버전: anml-auth-v26-retire-legacy','docs/operations-handover.md','docs/primary-drive-backup.md','최근 성공: '+opsOld,'Fetch Crossref metadata (failure)','단계 #4 (이름 생략)','매일 05:23 KST','매일 09:17 KST','매주 일요일 03:15 KST','프로그래밍 전문 지식이 없는','실제 문제가 없다면'])assert(opsDiagnostic.includes(expected),expected);
   const opsDeployCard=maint.locator('#opsRows .ops-item').filter({hasText:'관리자 기능 변경 승인'});
   for(const [mode,live,expected] of [['gate-failed',opsMain,'ok'],['release-failed',opsMain,'action'],['gate-failed',opsApproved,'action']]){
    opsDeployMode=mode;opsLive=live;
@@ -1150,6 +1156,12 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await maint.locator('#opsRefresh').click();await maint.waitForFunction(()=>!document.getElementById('opsCopy').disabled);
   const backupCard=maint.locator('#opsRows .ops-item').filter({hasText:'홈페이지·수정 이력 자동 백업'});
   assert.equal(await backupCard.getAttribute('data-group'),'action');assert.match(await backupCard.innerText(),/자동 백업이 완료되지 않았습니다/);
+  const scholarCard=maint.locator('#opsRows .ops-item').filter({hasText:'인용 지표 자동 갱신'});
+  for(const mode of ['stale','manual','normal']){
+   opsScholarMode=mode;await maint.locator('#opsRefresh').click();await maint.waitForFunction(()=>!document.getElementById('opsCopy').disabled);
+   assert.equal(await scholarCard.getAttribute('data-group'),mode==='normal'?'ok':'action');
+   if(mode!=='normal')assert.match(await scholarCard.textContent(),/정기 실행 기록을 확인하세요/);
+  }
   await maint.unroute(adminOrigin+'/version');await maint.unroute(opsApi+'/**');
   console.log('Read-only operations status, approval waiting, stale Pages, and safe diagnostic fallback passed.');
   await maint.locator('#historyFile').selectOption('professor');await maint.locator('#historyLoad').click();
