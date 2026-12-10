@@ -30,6 +30,14 @@ for(const file of files){
   assert(source.includes('needs: gate')&&source.includes('validate-data.yml/runs?head_sha='),'Deployment must require validation of exact commit');
   assert(source.includes('cancel-in-progress: false'),'Never cancel a deployment in progress');
  }else assert(!/secrets\.CLOUDFLARE_API_TOKEN/.test(source),'Cloudflare credential must be limited to deployment workflow');
+ if(file==='backup-drive.yml'){
+  assert(!/^  pull_request:/m.test(source)&&source.includes("github.ref == 'refs/heads/main'"),'Drive backup only runs on main');
+  assert(source.includes('anml:ANML21-Backups-GitHub')&&!source.includes('root="anml:ANML21-Backups"'),'Do not touch the independent Apps Script backup');
+  assert(source.includes('drive.file')&&source.includes('--drive-use-trash=true'),'Use restricted Drive credentials and trash');
+  assert.equal((source.match(/python3 scripts\/retain-drive-backups\.py --config/g)||[]).length,2,'Check retention only after new or existing backup verification');
+  assert(source.indexOf('verify_backup "$root/${marker%/*}"')<source.indexOf('python3 scripts/retain-drive-backups.py --config'),'Verify before retention');
+  assert(source.lastIndexOf('[[ "$(rc cat "$dest/complete-$sha.txt")" == "$sha" ]]')<source.lastIndexOf('python3 scripts/retain-drive-backups.py --config'),'Confirm new completion marker before retention');
+ }
  const pages=file==='pages-build-deployment.yml';
  assert(!/pages\/builds/.test(source),file+' must not request a legacy Pages build');
  if(pages){
@@ -61,6 +69,7 @@ for(const [path,p] of Object.entries(lock.packages)){
 assert.equal(lock.packages['node_modules/playwright'].version,pkg.devDependencies.playwright);
 assert.equal(lock.packages['node_modules/playwright-core'].version,pkg.devDependencies.playwright);
 const validation=fs.readFileSync(dir+'/validate-data.yml','utf8');
+assert(validation.includes('python3 scripts/retain-drive-backups.py --test'),'Retention test is required');
 assert(/npm ci --prefix scripts --ignore-scripts/.test(validation),'Install only locked dependencies, without lifecycle scripts');
 const pagesUpload=validation.indexOf('uses: actions/upload-pages-artifact@');
 assert(pagesUpload>validation.indexOf('node scripts/check-browser.cjs')&&validation.includes('if: inputs.pages_artifact')&&validation.includes('name: website-${{ github.sha }}'),'Upload only the build that passed browser validation');
