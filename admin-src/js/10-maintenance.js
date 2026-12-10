@@ -232,6 +232,44 @@ function historyDifferences(key,current,historical){
  }
  return {changes,ambiguous};
 }
+const historyFieldLabels={num:'번호',year:'연도',title:'제목',titleKo:'한글 제목',titleEn:'영문 제목',authors:'저자',journal:'학술지',status:'상태',date:'날짜',dateLabel:'표시 날짜',citation:'권·호·페이지',publisher:'출판사',url:'링크 주소',doi:'DOI',impact:'Impact Factor',sourceLinks:'원본 링크',originalDetailUrls:'기존 상세 페이지 주소',legacyId:'기존 항목 식별자',directLink:'직접 연결 여부',titleRuns:'제목 서식',text:'텍스트',tags:'서식',name:'이름',ko:'한글 이름·내용',en:'영문 이름·내용',position:'직함',affiliation:'소속',photo:'사진',image:'이미지',cover:'표지 이미지',tel:'전화',fax:'팩스',email:'이메일',scholar:'Google Scholar',cv:'주요 경력',interests:'연구 관심 분야',stats:'연구 지표',personal:'개인 정보',piSummary:'교수 소개 요약',homepage:'메인 페이지',siteLabels:'메뉴·제목',sitePages:'페이지 설정',lectures:'강의',level:'과정',semester:'학기',code:'과목 코드',role:'직함·과정',nation:'국적',grade:'학기',history:'이력',destination:'현재 소속 및 진로',description:'설명',descriptionKo:'한글 설명',descriptionEn:'영문 설명',content:'내용',body:'본문',label:'표시 이름',order:'순서',id:'항목 식별자',enabled:'사용 여부',visible:'표시 여부',href:'링크 주소'};
+function historyFieldName(key){return typeof key==='number'?'항목 '+(key+1):Object.hasOwn(historyFieldLabels,key)?historyFieldLabels[key]:'기타 설정 ('+key+')'}
+function historyFieldPath(path,key){
+ return path.map(k=>k==='url'&&key==='publications'?'논문 링크':historyFieldName(k)).join(' › ')||'항목 전체';
+}
+function historyFieldDifferences(before,after){
+ const result=[],plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+ function visit(a,b,path,depth){
+  if(sameHistoryValue(a,b))return;
+  if(plain(a)&&plain(b)&&depth<12){
+   const start=result.length;
+   for(const k of new Set([...Object.keys(a),...Object.keys(b)]))visit(Object.hasOwn(a,k)?a[k]:undefined,Object.hasOwn(b,k)?b[k]:undefined,[...path,k],depth+1);
+   if(start===result.length)result.push({path,before:a,after:b,orderOnly:true});
+  }else result.push({path,before:a,after:b});
+ }
+ visit(before,after,[],0);return result;
+}
+function historyReadableValue(value){
+ if(value===undefined)return '이 버전에 없음';
+ if(value===null)return '값 없음 (null)';
+ if(value==='')return '빈 값';
+ if(typeof value==='boolean')return value?'예 (true)':'아니요 (false)';
+ if(typeof value==='string'||typeof value==='number')return String(value);
+ if(Array.isArray(value))return value.length?value.map((v,i)=>(i+1)+'. '+historyReadableValue(v)).join('\n'):'비어 있는 목록';
+ return Object.keys(value).length?Object.entries(value).map(([k,v])=>historyFieldName(k)+': '+historyReadableValue(v)).join('\n'):'비어 있는 설정';
+}
+function historyValuePair(before,after){
+ const pair=el('div','history-field-pair');
+ for(const [label,value,kind] of [['현재 내용',before,'current'],['복원할 이전 내용',after,'previous']]){
+  const box=el('div','history-value');box.dataset.kind=kind;box.append(el('strong','history-value-label',label),el('div','history-readable-value',historyReadableValue(value)));pair.append(box);
+ }
+ return pair;
+}
+function historyFieldCard(field,key){
+ const box=el('div','history-field');box.append(el('h5','',historyFieldPath(field.path,key)));
+ if(field.orderOnly)box.append(el('p','hint','값은 같지만 내부 데이터 순서가 다릅니다.'));
+ box.append(historyValuePair(field.before,field.after));return box;
+}
 function drawHistoryPreview(preview){
  const root=$('historyPreview');root.replaceChildren();root.hidden=false;
  const actions=el('div','maintenance-action');
@@ -241,16 +279,24 @@ function drawHistoryPreview(preview){
  if(sameHistoryValue(preview.current,preview.historical)){
   root.append(el('p','hint','현재 파일과 내용이 같습니다.'));return;
  }
- maintenanceButton(actions,'파일 전체를 이 버전으로 복원',()=>restoreFileHistory(preview),'danger');
+ const whole=el('details','history-full-restore');whole.append(el('summary','','파일 전체 복원 (모든 변경 사항 되돌리기)'),el('p','hint','개별 항목이 아니라 이 파일의 전체 내용을 선택한 버전으로 되돌립니다.'));maintenanceButton(whole,'파일 전체를 이 버전으로 복원',()=>restoreFileHistory(preview),'danger');actions.append(whole);
  if(preview.ambiguous)root.append(el('p','hint','식별자가 중복된 항목 '+preview.ambiguous+'건은 파일 단위로만 복원할 수 있습니다.'));
  if(!preview.changes.length)root.append(el('p','hint','항목 순서 또는 파일 구조에 차이가 있습니다.'));
  const list=el('div','history-changes');
  for(const change of preview.changes){
-  const detail=el('details','history-change'),comparison=el('div','history-compare');
-  detail.append(adminAccordionSummary(change.action+' · '+change.label),comparison);
+  const detail=el('details','history-change'),fields=historyFieldDifferences(change.before?.value,change.after?.value);
+  const moved=!!(change.before&&change.after&&!sameHistoryValue(change.before.path,change.after.path));
+  const summary=change.before&&change.after?(fields.length+'개 변경'+(moved?' · 분류 이동':'')):change.action;
+  detail.append(adminAccordionSummary(summary+' · '+change.label));
+  const body=el('div','history-change-body');
+  if(moved){const row=el('div','history-field');row.append(el('h5','','분류·위치 변경'),historyValuePair(change.before.path.join(' / ')||'기본 위치',change.after.path.join(' / ')||'기본 위치'));body.append(row)}
+  for(const field of fields)body.append(historyFieldCard(field,preview.key));
+  if(change.before&&change.after)body.append(el('p','hint','위에 표시된 변경 사항 외의 내용은 동일합니다. 전체 항목을 이전 버전으로 복원합니다.'));
+  const raw=el('details','history-raw'),comparison=el('div','history-compare');raw.append(el('summary','','전체 데이터 비교 (기술 정보)'),comparison);
   for(const [label,entry] of [['현재',change.before],['선택 버전',change.after]]){
    const box=el('div');box.append(el('strong','',label),el('pre','',entry?JSON.stringify(entry.value,null,2):'이 버전에 항목 없음'));comparison.append(box);
   }
+  body.append(raw);detail.append(body);
   maintenanceButton(detail,change.action,()=>restoreFileHistory(preview,change),change.after?'primary':'danger');
   list.append(detail);
  }
