@@ -1,5 +1,7 @@
 
-(async()=>{try{await window.ANMLContentReady;
+(async()=>{try{
+// Resolve fonts before inserting the first content blocks, never after they are visible.
+await Promise.all([window.ANMLContentReady,window.ANMLInitialFontsReady]);
 
 (()=>{const {pages,id,key,page,main,group,title,translated,renderLeaderProgram,renderResearchApproach}=window.ANMLPageContext;
 function renderPublicationAuthors(className, text = '') {
