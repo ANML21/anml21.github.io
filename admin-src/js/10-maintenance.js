@@ -456,7 +456,8 @@ const opsFriendly={
 function opsGroup(r){
  if(r.label==='GitHub Actions 백업 (별도 방식)')return 'optional';
  if(r.state==='조치 필요'||r.state==='대기·진행'||r.state==='확인 필요')return 'action';
- if(r.state==='미확인'||r.state==='직접 확인')return 'check';
+ if(r.state==='직접 확인')return 'periodic';
+ if(r.state==='미확인')return 'check';
  return 'ok';
 }
 function opsUserStatus(r){
@@ -465,7 +466,7 @@ function opsUserStatus(r){
  if(r.state==='대기·진행')return r.detail.startsWith('승인 또는')?'승인 대기 가능':'진행 중';
  if(r.state==='조치 필요')return '오류 확인 필요';
  if(r.state==='확인 필요')return '결과 확인 필요';
- if(r.state==='직접 확인')return '직접 확인';
+ if(r.state==='직접 확인')return '수시 점검';
  return '자동 확인 불가';
 }
 function opsCard(r){
@@ -483,15 +484,15 @@ function opsCard(r){
 }
 function opsRender(s){
  const root=$('opsRows');root.replaceChildren();
- const groups={action:[],check:[],ok:[],optional:[]};for(const r of s.rows)groups[opsGroup(r)].push(r);
+ const groups={action:[],check:[],ok:[],periodic:[],optional:[]};for(const r of s.rows)groups[opsGroup(r)].push(r);
  const count=groups.action.length,manual=groups.check.length;
- const msg=$('opsMessage');msg.dataset.state=count?'action':'ok';msg.textContent=count?'확인할 일이 '+count+'개 있습니다. 아래 항목부터 확인하세요.':'자동 확인 결과에서 우선 조치가 필요한 항목은 없습니다.';
+ const msg=$('opsMessage');msg.dataset.state=count||manual?'action':'ok';msg.textContent=count?'확인할 일이 '+count+'개 있습니다. 아래 항목부터 확인하세요.':manual?'즉시 조치할 문제는 확인되지 않았습니다. 자동 조회가 완료되지 않은 항목이 있습니다.':'자동 확인 결과에서 우선 조치가 필요한 항목은 없습니다.';
  msg.append(el('small','', '마지막 확인: '+new Date(s.checked).toLocaleString('ko-KR')+' · 전체 서비스 정상 보장은 아닙니다.'));
  const metrics=el('div','ops-metrics');
- for(const [n,v,key] of [['확인·조치',count,'action'],['별도 확인',manual,'check'],['응답·실행 확인',groups.ok.length,'ok']]){const box=el('div','ops-metric');box.dataset.group=key;box.append(el('strong','',String(v)),el('span','',n));metrics.append(box)}
+ for(const [n,v,key] of [['확인·조치',count,'action'],['자동 조회 불가',manual,'check'],['응답·실행 확인',groups.ok.length,'ok']]){const box=el('div','ops-metric');box.dataset.group=key;box.append(el('strong','',String(v)),el('span','',n));metrics.append(box)}
  root.append(metrics);
  if(count){const action=el('section','ops-group');action.append(el('h4','','먼저 확인할 일'));for(const r of groups.action)action.append(opsCard(r));root.append(action)}
- for(const [key,title,desc] of [['check','직접 확인할 항목','자동으로 판단할 수 없는 항목입니다. 실패로 판정된 것은 아닙니다.'],['ok','확인된 항목','최근 응답 또는 실행이 확인되었습니다.'],['optional','선택 사항','현재 공용 Drive 운영 백업과 별개의 기능입니다.']]){
+ for(const [key,title,desc] of [['check','자동 조회가 안 된 항목','조회 제한 또는 응답 문제입니다. 실패로 판정된 것은 아닙니다.'],['ok','확인된 항목','최근 응답 또는 실행이 확인되었습니다.'],['periodic','가끔 확인하면 좋은 항목','평소에는 확인하지 않아도 됩니다. 필요할 때 홈페이지, 미리보기, 실제 백업을 점검하세요. 위 조치 건수에는 포함되지 않습니다.'],['optional','선택 사항','현재 공용 Drive 운영 백업과 별개의 기능입니다.']]){
   if(!groups[key].length)continue;const section=el('details','ops-group ops-fold');section.append(el('summary','',title+' ('+groups[key].length+')'),el('p','hint',desc));for(const r of groups[key])section.append(opsCard(r));root.append(section);
  }
 }
