@@ -18,9 +18,11 @@ Worker 승격은 기존 승인 워크플로에서 확인합니다. Pages 배포�
 
 ### Google Drive 백업
 
-**현재 운영 방식:** Google Apps Script의 주간 시간 기반 트리거가 변경된 main의 ZIP을 공용 Google Drive의 `ANML21-Backups` 폴더에 저장합니다. 기존 정책은 변경된 백업 최근 12개를 보존하는 것입니다(반드시 12주치라는 뜻은 아님). 해당 스크립트의 실행 기록과 Drive의 최근 ZIP 생성 여부를 확인하세요. GitHub Actions의 성공 상태만으로 Apps Script 백업의 성공을 판단하지 마세요.
+**주 백업(전환 목표):** GitHub Actions의 Backup website to Google Drive가 매주 일요일 03:15(KST) 공용 계정의 내 드라이브 `ANML21-Backups-GitHub`에 ZIP, main Git bundle, manifest, SHA256SUMS 및 검증 완료 마커를 보관합니다. 실제 최초 성공 전에는 전환이 완료된 것이 아닙니다. 동일 커밋은 다시 내려받아 검증합니다. 신규 또는 기존 백업의 검증 성공 후에만 전용 폴더의 검증 완료 마커·manifest·파일 구성을 확인하여 최근 12개 복구 지점을 남깁니다. 방금 검증한 지점은 반드시 보존하며 불완전·미인식·중복 이름 데이터는 삭제하지 않습니다. 이전 백업은 Drive 휴지통으로 이동하고 전체 휴지통은 비우지 않습니다. 삭제 중 실패는 성공 처리하지 않습니다.
 
-**별도 GitHub Actions 방식:** Backup website to Google Drive 워크플로는 일요일 03:15(KST)에 실행되도록 설정되어 있으며 `RCLONE_CONFIG`가 실제로 구성된 경우에만 ZIP, Git bundle, manifest, SHA256SUMS를 저장합니다. 완료 마커가 있는 기존 백업도 원격 파일을 다시 내려받아 검증합니다. 구성 누락 및 검증 실패는 실패 상태로 표시됩니다. 현재 Apps Script 운영 백업과 별개이며 이 워크플로의 실제 원격 백업 성공 여부는 별도 확인해야 합니다.
+**보조 백업:** Apps Script의 기존 주간 백업과 최근 12개 보존을 그대로 유지하다가 주 백업의 최초 실제 원격 검증 성공 및 Drive의 파일을 확인한 후, 월 1회·최근 3개(변경된 ZIP 기준)로 변경합니다. 기존 `ANML21-Backups` 폴더는 GitHub Actions가 건드리지 않습니다. 기존 백업이 충분히 확인되기 전에는 수동 정리하지 않습니다.
+
+**초기 설정:** [백업 전환 및 최초 인증 안내](docs/primary-drive-backup.md). 연구실 공용 계정의 내 드라이브에 `anml`이라는 Google Drive rclone remote를 만들고 `drive.file` 범위(앱이 만든 파일만)를 사용합니다. 인증 정보는 GitHub repository secret `RCLONE_CONFIG`에만 등록합니다. Drive의 기존 폴더와 다른 Google 문서에 접근하는 전체 Drive 권한은 필요하지 않습니다. 최초 실행은 main에서 수동으로 실행하고 완료 로그 및 실제 파일을 확인합니다. 기존 Apps Script 코드는 저장소에 없으므로 보조 트리거/보존 정책 변경은 별도 작업입니다.
 
 `RCLONE_CONFIG` 및 인증 비밀은 저장소에 넣지 마세요. 보존 기간 및 삭제 정책은 기존 Google Apps Script와 충돌하지 않도록 이 워크플로에서 자동 삭제하지 않습니다.
 
@@ -106,6 +108,6 @@ Worker 승격은 기존 승인 워크플로에서 확인합니다. Pages 배포�
 
 - 총괄 관리자 페이지 → 시스템 유지보수 → 시스템 운영 현황에서 **운영 상태 확인**을 누릅니다. 조회는 읽기 전용이며 저장·배포를 실행하지 않습니다.
 - GitHub 공개 API의 최신 main 실행 결과와 현재 관리자 세션·Auth 승인 SHA를 표시합니다. 성공 실행은 실제 서비스 정상이나 최신 데이터 반영을 보장하지 않습니다. 미확인·직접 확인은 장애가 확정되었다는 뜻이 아닙니다. 승인 대기는 실행 상세에서 확인합니다.
-- Preview와 공개 홈페이지는 링크로 직접 확인합니다. Google Drive 운영 백업은 공용 Drive와 Apps Script 실행 기록을 확인하며 GitHub Actions 백업 결과와 구분합니다.
+- Preview와 공개 홈페이지는 링크로 직접 확인합니다. 주 백업의 실행 상태는 GitHub Actions에서 조회하고, 공용 Drive 실제 파일 및 보조 Apps Script 기록은 가끔 별도 확인합니다. 첫 검증 성공 전에는 기존 Apps Script를 유지합니다.
 - 문제 발생 시 **AI 상담용 진단 정보 복사**를 사용합니다. 복사되는 것은 고정 항목명, 공개 링크, 상태, SHA 및 시각뿐이며 인증 토큰·세션·원본 로그·사용자 데이터는 포함하지 않습니다. 관리자 자체에 접속할 수 없으면 [Actions](https://github.com/ANML21/anml21.github.io/actions), [Auth 버전](https://anml21-auth.mseanml21.workers.dev/version), [Preview 버전](https://anml21-preview.mseanml21.workers.dev/version)을 직접 확인합니다.
 - AI에게는 오류 화면과 실패 실행 링크, 위 진단 정보만 제공합니다. 비밀키·토큰·쿠키·복구 코드는 공유하지 않습니다. 검토용 브랜치에서 수정하고 자동 검사를 통과한 후 병합하며, 보호 규칙 해제·강제 push·백업 덮어쓰기는 피합니다. 복구 시 이전 정상 Worker와 승인 SHA를 함께 확인합니다.

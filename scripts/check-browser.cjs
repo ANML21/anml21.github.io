@@ -1087,7 +1087,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await maint.locator('#tabSystem').click();
   const opsApi='https://api.github.com/repos/ANML21/anml21.github.io';
   const opsMain='a'.repeat(40),opsApproved='c'.repeat(40);
-  let opsRequests=0,opsLive=opsApproved,opsDeployMode='waiting';
+  let opsRequests=0,opsLive=opsApproved,opsDeployMode='waiting',opsBackupFail=false;
   await maint.route(adminOrigin+'/version',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({version:'anml-auth-v26-retire-legacy',codeRelease:opsLive,codeMode:'pinned',unexpected:'fixture-private-marker'})}));
   await maint.route(opsApi+'/**',async route=>{
    const req=route.request(),url=new URL(req.url());opsRequests++;
@@ -1100,7 +1100,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    else{
     const id=Number(url.pathname.match(/\/workflows\/(\d+)\/runs$/)?.[1]);
     assert(id>=1&&id<=6);
-    body={workflow_runs:[{id:100+id,status:id===3&&opsDeployMode==='waiting'?'waiting':'completed',conclusion:id===4||id===3&&opsDeployMode!=='waiting'?'failure':'success',event:'workflow_run',head_sha:id===2?opsApproved:opsMain,updated_at:'2026-12-10T00:00:00Z',unexpected:'fixture-private-marker'}]};
+    body={workflow_runs:[{id:100+id,status:id===3&&opsDeployMode==='waiting'?'waiting':'completed',conclusion:id===4||id===3&&opsDeployMode!=='waiting'||id===6&&opsBackupFail?'failure':'success',event:'workflow_run',head_sha:id===2?opsApproved:opsMain,updated_at:'2026-12-10T00:00:00Z',unexpected:'fixture-private-marker'}]};
    }
    return route.fulfill({contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify(body)});
   });
@@ -1123,7 +1123,8 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.match(await maint.locator('#opsRows .ops-metric[data-group="check"]').innerText(),/0/);
   const periodic=maint.locator('#opsRows .ops-fold').filter({has:maint.locator('summary').filter({hasText:'가끔 확인하면 좋은 항목'})});
   await periodic.locator('summary').first().click();
-  assert.match(await periodic.innerText(),/공용 Google Drive 백업/);
+  assert.match(await periodic.innerText(),/Google Drive 백업 파일/);
+  assert.equal(await maint.locator('#opsRows .ops-item').filter({hasText:'홈페이지·수정 이력 자동 백업'}).getAttribute('data-group'),'ok');
   assert.equal(opsRequests,8);
   await maint.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('fixture clipboard denied')}}}));
   await maint.locator('#opsCopy').click();
@@ -1139,6 +1140,10 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(expected==='ok')assert.match(await opsDeployCard.textContent(),/관리자 버전 적용 확인/);
    else assert.match(await opsDeployCard.textContent(),/오류 확인 필요/);
   }
+  opsBackupFail=true;
+  await maint.locator('#opsRefresh').click();await maint.waitForFunction(()=>!document.getElementById('opsCopy').disabled);
+  const backupCard=maint.locator('#opsRows .ops-item').filter({hasText:'홈페이지·수정 이력 자동 백업'});
+  assert.equal(await backupCard.getAttribute('data-group'),'action');assert.match(await backupCard.innerText(),/자동 백업이 완료되지 않았습니다/);
   await maint.unroute(adminOrigin+'/version');await maint.unroute(opsApi+'/**');
   console.log('Read-only operations status, approval waiting, stale Pages, and safe diagnostic fallback passed.');
   await maint.locator('#historyFile').selectOption('professor');await maint.locator('#historyLoad').click();
