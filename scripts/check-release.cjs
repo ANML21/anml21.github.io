@@ -12,6 +12,7 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  const json=data=>new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}});
  instance.bindReleaseFixture(async(url,options={})=>{
   const u=new URL(url);calls.push(u.href);
+  if(u.origin==='https://github.com'&&u.pathname==='/login/oauth/access_token')return json({access_token:'fixture-login-token',expires_in:3600});
   if(u.origin==='https://api.github.com'){
    if(u.pathname==='/user')return json({id:123,login:'fixture-owner'});
    if(u.pathname==='/repositories/1474254861')return json({id:1474254861,full_name:'ANML21/anml21.github.io',permissions:repoPermissions});
@@ -36,6 +37,12 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  });
  const session=await instance.seal({token:'fixture-token',login:'fixture-owner',exp:Date.now()+60000},env);
  const get=(url,settings=env,authenticated=false)=>instance.default.fetch(new Request(url,authenticated?{headers:{Cookie:'__Host-anml_session='+session}}:{}),settings);
+ const login=await get(admin+'/login');assert.equal(login.status,303);
+ const authorize=new URL(login.headers.get('Location'));assert.equal(authorize.origin,'https://github.com');assert.equal(authorize.pathname,'/login/oauth/authorize');assert.equal(authorize.searchParams.get('prompt'),'select_account');assert.equal(authorize.searchParams.get('code_challenge_method'),'S256');assert(authorize.searchParams.get('state'));assert(authorize.searchParams.get('code_challenge'));
+ const flow=login.headers.get('Set-Cookie').split(';')[0];
+ const callback=()=>instance.default.fetch(new Request(admin+'/callback?code=fixture-code&state='+encodeURIComponent(authorize.searchParams.get('state')),{headers:{Cookie:flow}}),env);
+ repoPermissions={pull:true};const denied=await callback();assert.equal(denied.status,403);assert.match(await denied.text(),/href="\/login">다른 GitHub 계정으로 로그인/);assert.equal(denied.headers.get('Set-Cookie'),null);
+ repoPermissions={admin:true};const allowed=await callback();assert.equal(allowed.status,303);assert.equal(allowed.headers.get('Location'),admin+'/admin.html');assert.match(allowed.headers.get('Set-Cookie'),/__Host-anml_session=/);
  let r=await get(admin+'/version');assert.equal((await r.json()).codeRelease,approved);
  r=await get(preview+'/version');assert.equal((await r.json()).codeMode,'pinned');
  r=await get(admin+'/session',env,true);assert.equal(r.status,200);assert.equal((await r.json()).role,'owner');
@@ -47,6 +54,7 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  for(const permissions of [{pull:true},{triage:true,pull:true},undefined]){
   repoPermissions=permissions;
   assert.equal((await get(admin+'/session',{...env,EDITOR_GITHUB_IDS:'123'},true)).status,401);
+  const blocked=await get(admin+'/admin.html',env,true);assert.equal(blocked.status,403);assert.match(await blocked.text(),/다른 GitHub 계정으로 로그인/);
  }
  repoPermissions={admin:true};
  r=await get(admin+'/admin.html',env,true);assert.equal(r.status,200);assert.equal(r.headers.get('X-ANML-Code-Release'),approved);const prepared=await r.text();for(const asset of ['bootstrap.js','admin-app.js','admin.css'])assert(prepared.includes('/admin-code/'+approved+'/'+asset));assert(!prepared.includes('http-equiv="Content-Security-Policy"'));
