@@ -1660,6 +1660,99 @@ $('historyLoad').addEventListener('click',()=>loadFileHistory());
 $('historyMore').addEventListener('click',()=>loadFileHistory(true));
 $('systemScan').addEventListener('click',scanMaintenance);
 
+// Read-only operations diagnostics. No credentials, arbitrary URLs or response bodies are exported.
+const opsRepo='https://github.com/ANML21/anml21.github.io',opsApi='https://api.github.com/repos/ANML21/anml21.github.io';
+const opsLinks={site:'https://anml21.github.io/',auth:'https://anml21-auth.mseanml21.workers.dev/version',preview:'https://anml21-preview.mseanml21.workers.dev/version',actions:opsRepo+'/actions',drive:'https://drive.google.com/',script:'https://script.google.com/'};
+let opsSnapshot=null,opsRunning=false;
+const opsDefs=[
+ ['자동 코드·데이터 검사',/^validate website data$/i,true],
+ ['공개 홈페이지 배포',/^publish verified github pages$/i,true],
+ ['관리자 코드 승인·배포',/^promote approved worker release$/i,false],
+ ['논문 DOI 자동 갱신',/doi/i,false],
+ ['Scholar 지표 자동 갱신',/scholar/i,false],
+ ['GitHub Actions 백업 (별도 방식)',/backup.*(?:drive|google)/i,false]
+];
+const opsSha=v=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v)?v:'';
+const opsDate=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(v)&&Number.isFinite(Date.parse(v))?v:'';
+function opsRow(label,state,detail,link,action){return {label,state,detail,link,action}}
+function opsRun(label,run,head,exact,fallback){
+ const link=Number.isSafeInteger(run?.id)&&run.id>0?opsRepo+'/actions/runs/'+run.id:fallback;
+ if(!run)return opsRow(label,'미확인','조회된 실행 없음',link,'실행 기록과 설정을 확인하세요.');
+ const date=opsDate(run.updated_at)||opsDate(run.created_at),sha=opsSha(run.head_sha);
+ const suffix=(date?' · '+date:'')+(sha?' · '+sha.slice(0,12):'');
+ if(['waiting','pending','requested','queued','in_progress'].includes(run.status)){
+  return opsRow(label,'대기·진행', (run.status==='waiting'?'승인 또는 환경 대기 가능':'실행 대기 또는 진행 중')+suffix,link,'실행 상세에서 승인 요청 여부를 확인하세요.');
+ }
+ if(run.status!=='completed')return opsRow(label,'미확인','실행 상태를 확인할 수 없음'+suffix,link,'실행 상세를 확인하세요.');
+ if(run.conclusion==='success'){
+  if(exact&&(!head||sha!==head))return opsRow(label,'확인 필요','최근 실행은 성공했으나 현재 main과의 일치 미확인'+suffix,link,'최신 main의 검사·배포 결과를 확인하세요.');
+  return opsRow(label,'실행 성공','최근 실행 성공'+suffix,link,'실제 서비스 접속·데이터 반영은 별도 확인하세요.');
+ }
+ if(['skipped','cancelled','neutral','stale'].includes(run.conclusion))return opsRow(label,'확인 필요','건너뜀 또는 종료됨'+suffix,link,'최신 실행으로 대체되었는지 상세 기록을 확인하세요.');
+ if(['failure','timed_out','action_required','startup_failure'].includes(run.conclusion))return opsRow(label,'조치 필요','실행 실패 또는 조치 필요'+suffix,link,'상세 실행의 실패 단계와 로그를 확인하세요. 안전 검사를 우회하지 마세요.');
+ return opsRow(label,'미확인','결과를 확인할 수 없음'+suffix,link,'실행 상세를 확인하세요.');
+}
+async function opsFetch(url,parse=true){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+ try{
+  const own=url.startsWith('/');
+  const r=await fetch(url,{signal:controller.signal,cache:'no-store',redirect:'error',credentials:own?'same-origin':'omit',headers:{Accept:'application/json'}});
+  if(!r.ok)return {ok:false,status:r.status};
+  return {ok:true,value:parse?await r.json():null};
+ }catch{return {ok:false,status:0}}finally{clearTimeout(timer)}
+}
+function opsFailure(r){return r?.status===403||r?.status===429?'공개 API 접근 제한 또는 요청 한도':r?.status?'HTTP '+r.status:'네트워크 또는 응답 확인 불가'}
+async function opsCollect(){
+ const [version,session,ref,workflows]=await Promise.all([opsFetch('/version'),opsFetch('/session',false),opsFetch(opsApi+'/git/ref/heads/main'),opsFetch(opsApi+'/actions/workflows?per_page=100')]);
+ const head=opsSha(ref.value?.object?.sha),release=opsSha(version.value?.codeRelease);
+ const rows=[
+  opsRow('공개 홈페이지','직접 확인','브라우저에서 실제 공개 페이지 열기',opsLinks.site,'페이지 표시와 최근 변경 반영을 확인하세요.'),
+  opsRow('관리자 인증',session.ok?'응답 정상':session.status===401||session.status===403?'조치 필요':'미확인',session.ok?'현재 세션 응답 성공':opsFailure(session),opsLinks.auth,'필요 시 다시 로그인하세요. 저장·권한 회수 검증은 별도입니다.'),
+  opsRow('Auth Worker 승인 버전',version.ok&&release&&version.value?.codeMode==='pinned'?'응답 정상':'미확인',release?'고정 버전 '+release:'승인 버전을 확인할 수 없음',opsLinks.auth,'버전 링크에서 codeMode와 codeRelease를 확인하세요.'),
+  opsRow('Preview Worker','직접 확인','관리자 보안 정책상 다른 origin의 실시간 응답은 여기에서 읽지 않음',opsLinks.preview,'Auth와 Preview의 codeRelease 및 pinned 상태가 동일한지 확인하세요.'),
+  opsRow('GitHub 저장소',head?'응답 정상':'미확인',head?'현재 main '+head:opsFailure(ref),opsRepo,'저장소와 접근 상태를 확인하세요.')
+ ];
+ const available=Array.isArray(workflows.value?.workflows)?workflows.value.workflows:[];
+ const runRows=await Promise.all(opsDefs.map(async ([label,pattern,exact])=>{
+  const matches=available.filter(w=>typeof w?.name==='string'&&pattern.test(w.name)&&Number.isSafeInteger(w.id)&&w.id>0);
+  if(matches.length!==1)return opsRow(label,'미확인',workflows.ok?'대상 워크플로를 유일하게 찾지 못함':opsFailure(workflows),opsLinks.actions,'GitHub 실행 기록에서 직접 확인하세요.');
+  const id=matches[0].id;
+  const runs=await opsFetch(opsApi+'/actions/workflows/'+id+'/runs?branch=main&per_page=1');
+  if(!runs.ok)return opsRow(label,'미확인',opsFailure(runs),opsLinks.actions,'GitHub 실행 기록에서 직접 확인하세요.');
+  return opsRun(label,runs.value?.workflow_runs?.[0],head,exact,opsLinks.actions);
+ }));
+ rows.push(...runRows,opsRow('Google Drive 운영 백업','직접 확인','Apps Script 실제 실행 및 Drive ZIP은 GitHub 결과로 확인할 수 없음',opsLinks.drive,'공용 Drive의 ANML21-Backups 최신 파일과 Apps Script 실행 기록을 확인하세요.'));
+ return {checked:new Date().toISOString(),head,release,rows};
+}
+function opsRender(s){
+ const root=$('opsRows');root.replaceChildren();
+ const counts=s.rows.filter(r=>r.state==='조치 필요').length,unknown=s.rows.filter(r=>['미확인','직접 확인','확인 필요'].includes(r.state)).length;
+ $('opsMessage').textContent='조회 '+new Date(s.checked).toLocaleString('ko-KR')+' · 조치 필요 '+counts+'개 · 별도 확인 '+unknown+'개 (실제 장애 수가 아님)';
+ for(const r of s.rows){
+  const box=el('section','maintenance-section'),title=el('h4','',r.label+' — '+r.state);
+  const link=el('a','','관련 화면 ↗');link.href=r.link;link.target='_blank';link.rel='noopener noreferrer';
+  box.append(title,el('p','hint',r.detail),el('p','hint',r.action),link);root.append(box);
+ }
+}
+function opsText(s){
+ return ['ANML21 운영 진단 (읽기 전용)','조회 시각: '+s.checked,'main: '+(s.head||'미확인'),'Auth 승인 SHA: '+(s.release||'미확인'),...s.rows.map(r=>r.label+' | '+r.state+' | '+r.detail+' | '+r.link+' | '+r.action),'요청: 실제 원인을 확인하고 기존 안전장치를 유지하는 수정 순서를 제안해 주세요. 운영 main 직접 변경, 비밀키 노출, 보안검사 우회 금지.'].join('\n');
+}
+async function opsRefresh(){
+ if(opsRunning||sessionRole!=='owner')return;
+ opsRunning=true;opsSnapshot=null;$('opsRefresh').disabled=true;$('opsCopy').disabled=true;$('opsRows').replaceChildren();$('opsDiagnostic').value='';$('opsDiagnostic').hidden=$('opsDiagnosticLabel').hidden=true;$('opsMessage').textContent='운영 상태 확인 중…';
+ try{const s=await opsCollect();if(sessionRole!=='owner')return;opsSnapshot=s;opsRender(s);$('opsCopy').disabled=false}
+ catch{$('opsMessage').textContent='조회 실패. GitHub 실행 기록에서 직접 확인하세요.'}
+ finally{opsRunning=false;$('opsRefresh').disabled=false}
+}
+$('opsRefresh').addEventListener('click',opsRefresh);
+$('opsCopy').addEventListener('click',async()=>{
+ if(sessionRole!=='owner'||!opsSnapshot)return;
+ const value=opsText(opsSnapshot);
+ try{await navigator.clipboard.writeText(value);$('opsMessage').textContent='AI 상담용 진단 정보 복사 완료 · 인증 정보 및 원본 로그 제외'}
+ catch{const field=$('opsDiagnostic');field.value=value;field.hidden=$('opsDiagnosticLabel').hidden=false;field.focus();field.select();$('opsMessage').textContent='자동 복사가 제한되었습니다. 선택된 내용을 직접 복사하세요.'}
+});
+
+
 function boardValues(){const v=Object.fromEntries(Object.entries(boardFields).map(([k,id])=>[k,$(id).value.trim()]));if(module==='gallery'){delete v.time;delete v.speaker;delete v.affiliation;delete v.venue;v.images=boardPhotos.map(p=>p.path)}return v}
 function boardChanged(){return boardBaseline!==null&&(JSON.stringify(boardValues())!==boardBaseline||boardPhotos.some(p=>p.data))}
 function clearBoard(){boardSelected=null;boardBaseline=null;boardPhotos=[];$('boardPhotos').value='';$('boardEditor').hidden=true;$('boardEmpty').hidden=false;$('boardPhotoList').replaceChildren()}
@@ -2182,12 +2275,12 @@ $('adminRecoveryBackup').addEventListener('click',()=>downloadAdminDraft(capture
 $('adminRecoveryDismiss').addEventListener('click',()=>{$('adminRecoveryActions').hidden=true});
 const adminSaveIds={paper:'save',news:'extraSave',members:'extraSave',alumni:'extraSave',archive:'archiveSave',gallery:'boardSave',seminars:'weeklySave',lectures:'lectureSave',professor:'piSave',labels:'labelsSave',home:'homeSave',introduction:'sitePageSave',research:'sitePageSave',facilities:'sitePageSave'};
 const adminResetIds={paper:'reset',news:'extraReset',members:'extraReset',alumni:'extraReset',gallery:'boardReset',seminars:'weeklyReset',lectures:'lectureReset',professor:'piReset',labels:'labelsReset',home:'homeReset',introduction:'sitePageReset',research:'sitePageReset',facilities:'sitePageReset'};
-const adminHelpText={paper:'새 논문은 DOI로 자동 입력한 뒤 저자, 출판 상태와 날짜를 확인하세요.',archive:'실적 분류를 먼저 선택하세요. 기존 항목은 검색으로 찾을 수 있습니다.',members:'신규 구성원을 추가하거나 기존 구성원을 선택해 졸업생으로 이동할 수 있습니다.',alumni:'졸업 이력과 현재 소속을 편집합니다. 이름과 이력의 중복을 확인하세요.',news:'주요 소식은 외부 기사·인터뷰, 연구실 소식은 일반 연구실 공지에 사용하세요.',gallery:'앨범을 선택하거나 새 앨범을 추가하고 사진을 올리세요. 첫 사진이 대표 이미지입니다.',seminars:'월요일 일정을 생성하고 구성원 이름을 검색해 발표자를 지정하세요. 휴회 설정은 이후 발표 순서를 자동 조정합니다.',lectures:'학위 과정과 학기를 펼쳐 강의를 추가·수정하세요.',professor:'상단 요약 구성에서 한영 제목과 표시 항목을 변경하세요. 기존 이력은 아래 분류에서 편집합니다.',labels:'메뉴와 제목의 한글·영문 표현을 변경합니다. 페이지 주소는 유지됩니다.',home:'홈페이지 첫 화면에 표시할 내용·사진·글자 크기를 설정합니다.',introduction:'소개 문단과 설명 카드, 사진을 수정합니다.',research:'연구 주제와 소주제, 관련 논문 및 대표 이미지를 수정합니다.',facilities:'장비 분류를 펼쳐 장비 정보와 사진을 수정합니다.',system:'총괄 관리자 전용입니다. 파일 점검 및 변경 이력 복원 전에 대상과 결과를 확인하세요.'};
+const adminHelpText={paper:'새 논문은 DOI로 자동 입력한 뒤 저자, 출판 상태와 날짜를 확인하세요.',archive:'실적 분류를 먼저 선택하세요. 기존 항목은 검색으로 찾을 수 있습니다.',members:'신규 구성원을 추가하거나 기존 구성원을 선택해 졸업생으로 이동할 수 있습니다.',alumni:'졸업 이력과 현재 소속을 편집합니다. 이름과 이력의 중복을 확인하세요.',news:'주요 소식은 외부 기사·인터뷰, 연구실 소식은 일반 연구실 공지에 사용하세요.',gallery:'앨범을 선택하거나 새 앨범을 추가하고 사진을 올리세요. 첫 사진이 대표 이미지입니다.',seminars:'월요일 일정을 생성하고 구성원 이름을 검색해 발표자를 지정하세요. 휴회 설정은 이후 발표 순서를 자동 조정합니다.',lectures:'학위 과정과 학기를 펼쳐 강의를 추가·수정하세요.',professor:'상단 요약 구성에서 한영 제목과 표시 항목을 변경하세요. 기존 이력은 아래 분류에서 편집합니다.',labels:'메뉴와 제목의 한글·영문 표현을 변경합니다. 페이지 주소는 유지됩니다.',home:'홈페이지 첫 화면에 표시할 내용·사진·글자 크기를 설정합니다.',introduction:'소개 문단과 설명 카드, 사진을 수정합니다.',research:'연구 주제와 소주제, 관련 논문 및 대표 이미지를 수정합니다.',facilities:'장비 분류를 펼쳐 장비 정보와 사진을 수정합니다.',system:'총괄 관리자 전용입니다. 운영 상태 확인 및 AI 진단 복사를 이용하세요. 파일 점검 및 복원 전에 대상을 확인하세요.'};
 const adminPublicViews={paper:'paper',news:'news',members:'student',alumni:'alumni',gallery:'gallery',seminars:'seminar',lectures:'lecture',professor:'professor',introduction:'introduction',research:'research',facilities:'facilities'};
 function renderAdminDashboard(){
  const root=$('adminTaskGrid');root.replaceChildren();
  const tasks=[['paper','새 논문 등록','DOI로 논문 정보 입력','add'],['seminars','세미나 일정 관리','발표자 지정 및 휴회 설정'],['gallery','새 앨범 등록','사진 업로드 및 대표 이미지 선택','boardAdd'],['news','새 소식 등록','주요 뉴스 및 연구실 소식','extraAdd'],['members','구성원 관리','신규 등록 및 졸업 처리'],['archive','특허·학회·저서 관리','연구 실적 등록 및 수정']];
- if(sessionRole==='owner')tasks.push(['system','변경 이력 및 복원','이전 데이터 확인 및 복원']);
+ if(sessionRole==='owner')tasks.push(['system','시스템 운영 현황 및 복원','운영 상태 확인 · 이전 데이터 복원']);
  for(const [key,title,desc,action] of tasks){const b=el('button','admin-task');b.type='button';b.append(el('strong','',title),el('small','',desc));b.addEventListener('click',()=>{if(busy)return;setModule(key);if(module===key&&action)$(action).click()});root.append(b)}
  $('stats').textContent='관리할 작업을 선택하세요.';
 }

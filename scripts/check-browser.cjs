@@ -1076,7 +1076,43 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   // Existing Worker restore label supplies the transaction marker. Delete
   // proves the exact removed paths in its single-child compare instead.
   const maint=await context.newPage();maint.on('dialog',d=>d.accept());await maint.goto(adminOrigin+'/admin.html');await maint.locator('#workspace').waitFor();
-  await maint.locator('#tabSystem').click();await maint.locator('#historyFile').selectOption('professor');await maint.locator('#historyLoad').click();
+  await maint.locator('#tabSystem').click();
+  const opsApi='https://api.github.com/repos/ANML21/anml21.github.io';
+  const opsMain='a'.repeat(40),opsApproved='c'.repeat(40);
+  let opsRequests=0;
+  await maint.route(adminOrigin+'/version',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({version:'anml-auth-v26-retire-legacy',codeRelease:opsApproved,codeMode:'pinned',unexpected:'fixture-private-marker'})}));
+  await maint.route(opsApi+'/**',async route=>{
+   const req=route.request(),url=new URL(req.url());opsRequests++;
+   assert.equal(req.method(),'GET');assert(!req.headers()['authorization']);assert(!req.headers()['cookie']);
+   const names=['Validate website data','Publish verified GitHub Pages','Promote approved Worker release','Update DOI','Update Google Scholar metrics','Backup website to Google Drive'];
+   let body;
+   if(url.pathname.endsWith('/git/ref/heads/main'))body={object:{sha:opsMain}};
+   else if(url.pathname.endsWith('/actions/workflows'))body={workflows:names.map((name,i)=>({name,id:i+1}))};
+   else{
+    const id=Number(url.pathname.match(/\/workflows\/(\d+)\/runs$/)?.[1]);
+    assert(id>=1&&id<=6);
+    body={workflow_runs:[{id:100+id,status:id===3?'waiting':'completed',conclusion:id===4?'failure':'success',head_sha:id===2?opsApproved:opsMain,updated_at:'2026-12-10T00:00:00Z',unexpected:'fixture-private-marker'}]};
+   }
+   return route.fulfill({contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify(body)});
+  });
+  await maint.locator('#opsRefresh').click();
+  await maint.waitForFunction(()=>!document.getElementById('opsCopy').disabled);
+  const opsStatus=await maint.locator('#opsRows').innerText();
+  assert.match(opsStatus,/자동 코드·데이터 검사 — 실행 성공/);
+  assert.match(opsStatus,/공개 홈페이지 배포 — 확인 필요/);
+  assert.match(opsStatus,/관리자 코드 승인·배포 — 대기·진행/);
+  assert.match(opsStatus,/논문 DOI 자동 갱신 — 조치 필요/);
+  assert.match(opsStatus,/Google Drive 운영 백업 — 직접 확인/);
+  assert.equal(opsRequests,8);
+  await maint.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('fixture clipboard denied')}}}));
+  await maint.locator('#opsCopy').click();
+  await maint.locator('#opsDiagnostic').waitFor();
+  const opsDiagnostic=await maint.locator('#opsDiagnostic').inputValue();
+  assert(opsDiagnostic.includes(opsApproved)&&opsDiagnostic.includes('https://github.com/ANML21/anml21.github.io/actions/runs/103'));
+  assert(!opsDiagnostic.includes('fixture-private-marker')&&!opsDiagnostic.includes('login:')&&!opsDiagnostic.includes('token'));
+  await maint.unroute(adminOrigin+'/version');await maint.unroute(opsApi+'/**');
+  console.log('Read-only operations status, approval waiting, stale Pages, and safe diagnostic fallback passed.');
+  await maint.locator('#historyFile').selectOption('professor');await maint.locator('#historyLoad').click();
   await maint.getByRole('button',{name:'비교 및 복원',exact:true}).last().click();
   await maint.locator('#historyPreview .history-change summary').first().click();
   const beforeRestore=restoreCalls;savedHead='3'.repeat(40);applyMaintenanceRestore=true;dropSaveResponse=true;
