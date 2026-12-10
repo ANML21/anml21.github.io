@@ -8,7 +8,7 @@ assert(u.protocol==='https:'&&u.origin===origin&&u.hostname.includes('.')&&/^[a-
 assert(!u.hostname.endsWith('.workers.dev')&&u.hostname!=='github.com'&&u.hostname!=='api.github.com','Public origin must not be an admin, preview or API origin');
 const host='([a-z0-9.-]+)';
 const slot=(prefix,suffix,count=1)=>[new RegExp('('+prefix+')'+host+'(?='+suffix+')','g'),count];
-const url=(prefix,suffix,count=1)=>slot(prefix+'https://',suffix,count);
+const url=(prefix,suffix,count=1)=>slot('(?:'+prefix+')https://',suffix,count);
 const analytics=slot("location\\.hostname==='","'",1);
 const shareImage=url('content="','/covers/anml21-share-symbol\\.png"',2);
 const routes=fs.readdirSync(root).filter(p=>/^section-[a-z0-9-]+\.html$/.test(p));
