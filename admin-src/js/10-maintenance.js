@@ -439,14 +439,60 @@ async function opsCollect(){
  rows.push(...runRows,opsRow('Google Drive 운영 백업','직접 확인','Apps Script 실제 실행 및 Drive ZIP은 GitHub 결과로 확인할 수 없음',opsLinks.drive,'공용 Drive의 ANML21-Backups 최신 파일과 Apps Script 실행 기록을 확인하세요.'));
  return {checked:new Date().toISOString(),head,release,rows};
 }
+const opsFriendly={
+ '공개 홈페이지':['공개 홈페이지 보기','홈페이지를 열어 최근 수정한 내용과 화면을 확인하세요.','홈페이지 열기'],
+ '관리자 인증':['관리자 로그인','현재 로그인 상태를 확인합니다. 문제가 있으면 GitHub 계정을 확인하고 다시 로그인하세요.','인증 정보 보기'],
+ 'Auth Worker 승인 버전':['관리자 기능 적용 상태','관리자 기능에 적용된 승인 버전을 확인합니다.','버전 정보 보기'],
+ 'Preview Worker':['미리보기 상태','실제 편집 화면에서 미리보기를 열어 확인하세요. 버전 정보도 비교할 수 있습니다.','미리보기 버전 보기'],
+ 'GitHub 저장소':['홈페이지 원본 연결','홈페이지 원본 저장소에서 정보를 읽어올 수 있는지 확인합니다.','원본 저장소 열기'],
+ '자동 코드·데이터 검사':['홈페이지 오류 자동 검사','최근 수정한 홈페이지가 자동 검사를 통과했는지 확인합니다.','검사 결과 보기'],
+ '공개 홈페이지 배포':['공개 홈페이지 반영','최근 수정 내용의 공개 홈페이지 배포 결과를 확인합니다.','반영 결과 보기'],
+ '관리자 코드 승인·배포':['관리자 기능 변경 승인','관리자 기능 변경을 승인하거나 최근 승인 절차를 확인합니다.','승인·실행 화면 열기'],
+ '논문 DOI 자동 갱신':['논문 정보 자동 갱신','논문 정보 자동 갱신의 최근 실행을 확인합니다.','갱신 결과 보기'],
+ 'Scholar 지표 자동 갱신':['인용 지표 자동 갱신','Google Scholar 인용 지표의 최근 갱신 실행을 확인합니다.','갱신 결과 보기'],
+ 'GitHub Actions 백업 (별도 방식)':['별도 백업 작업 (선택 사항)','별도로 구성할 수 있는 GitHub 백업입니다. 아래 공용 Drive 백업과는 다릅니다.','별도 백업 기록 보기'],
+ 'Google Drive 운영 백업':['공용 Google Drive 백업','공용 Drive의 ANML21-Backups 폴더에 최신 백업이 있는지 확인하세요. Apps Script 실행 기록도 확인하세요.','Google Drive 열기']
+};
+function opsGroup(r){
+ if(r.label==='GitHub Actions 백업 (별도 방식)')return 'optional';
+ if(r.state==='조치 필요'||r.state==='대기·진행'||r.state==='확인 필요')return 'action';
+ if(r.state==='미확인'||r.state==='직접 확인')return 'check';
+ return 'ok';
+}
+function opsUserStatus(r){
+ if(r.state==='응답 정상')return '응답 확인';
+ if(r.state==='실행 성공')return r.label==='관리자 코드 승인·배포'?'최근 절차 완료':'최근 실행 성공';
+ if(r.state==='대기·진행')return r.detail.startsWith('승인 또는')?'승인 대기 가능':'진행 중';
+ if(r.state==='조치 필요')return '오류 확인 필요';
+ if(r.state==='확인 필요')return '결과 확인 필요';
+ if(r.state==='직접 확인')return '직접 확인';
+ return '자동 확인 불가';
+}
+function opsCard(r){
+ const [name,description,linkLabel]=opsFriendly[r.label]||[r.label,r.action,'관련 화면 열기'];
+ const card=el('div','ops-item');card.dataset.group=opsGroup(r);
+ const head=el('div','ops-item-head'),label=el('strong','',name),status=el('span','ops-state',opsUserStatus(r));head.append(label,status);
+ const link=el('a','ops-link',linkLabel+' ↗');link.href=r.link;link.target='_blank';link.rel='noopener noreferrer';
+ let action=description;
+ if(r.state==='대기·진행')action=r.detail.startsWith('승인 또는')?'승인 요청이 있을 수 있습니다. 실행 화면에서 Review deployments 버튼을 확인하세요.':'작업이 진행 중입니다. 잠시 후 다시 확인하세요.';
+ else if(r.state==='조치 필요')action=r.label==='관리자 인증'?'현재 로그인 권한을 확인하고 다시 로그인하세요.':'최근 실행에 문제가 있습니다. 아래 실행 화면을 확인하거나 AI 상담용 정보를 복사하세요.';
+ else if(r.state==='확인 필요')action='최근 실행이 현재 수정본과 다르거나 종료되었습니다. 최신 실행 결과를 확인하세요.';
+ else if(r.state==='미확인')action='자동으로 확인하지 못했습니다. 관련 화면에서 직접 확인하세요. 이것만으로 장애라고 판단하지 않습니다.';
+ const detail=el('details','ops-detail');detail.append(el('summary','','기술 정보 및 상세 안내'),el('p','',r.detail),el('p','',r.action));
+ card.append(head,el('p','ops-description',action),link,detail);return card;
+}
 function opsRender(s){
  const root=$('opsRows');root.replaceChildren();
- const counts=s.rows.filter(r=>r.state==='조치 필요').length,unknown=s.rows.filter(r=>['미확인','직접 확인','확인 필요'].includes(r.state)).length;
- $('opsMessage').textContent='조회 '+new Date(s.checked).toLocaleString('ko-KR')+' · 조치 필요 '+counts+'개 · 별도 확인 '+unknown+'개 (실제 장애 수가 아님)';
- for(const r of s.rows){
-  const box=el('section','maintenance-section'),title=el('h4','',r.label+' — '+r.state);
-  const link=el('a','','관련 화면 ↗');link.href=r.link;link.target='_blank';link.rel='noopener noreferrer';
-  box.append(title,el('p','hint',r.detail),el('p','hint',r.action),link);root.append(box);
+ const groups={action:[],check:[],ok:[],optional:[]};for(const r of s.rows)groups[opsGroup(r)].push(r);
+ const count=groups.action.length,manual=groups.check.length;
+ const msg=$('opsMessage');msg.dataset.state=count?'action':'ok';msg.textContent=count?'확인할 일이 '+count+'개 있습니다. 아래 항목부터 확인하세요.':'자동 확인 결과에서 우선 조치가 필요한 항목은 없습니다.';
+ msg.append(el('small','', '마지막 확인: '+new Date(s.checked).toLocaleString('ko-KR')+' · 전체 서비스 정상 보장은 아닙니다.'));
+ const metrics=el('div','ops-metrics');
+ for(const [n,v,key] of [['확인·조치',count,'action'],['별도 확인',manual,'check'],['응답·실행 확인',groups.ok.length,'ok']]){const box=el('div','ops-metric');box.dataset.group=key;box.append(el('strong','',String(v)),el('span','',n));metrics.append(box)}
+ root.append(metrics);
+ if(count){const action=el('section','ops-group');action.append(el('h4','','먼저 확인할 일'));for(const r of groups.action)action.append(opsCard(r));root.append(action)}
+ for(const [key,title,desc] of [['check','직접 확인할 항목','자동으로 판단할 수 없는 항목입니다. 실패로 판정된 것은 아닙니다.'],['ok','확인된 항목','최근 응답 또는 실행이 확인되었습니다.'],['optional','선택 사항','현재 공용 Drive 운영 백업과 별개의 기능입니다.']]){
+  if(!groups[key].length)continue;const section=el('details','ops-group ops-fold');section.append(el('summary','',title+' ('+groups[key].length+')'),el('p','hint',desc));for(const r of groups[key])section.append(opsCard(r));root.append(section);
  }
 }
 function opsText(s){
@@ -454,7 +500,7 @@ function opsText(s){
 }
 async function opsRefresh(){
  if(opsRunning||sessionRole!=='owner')return;
- opsRunning=true;opsSnapshot=null;$('opsRefresh').disabled=true;$('opsCopy').disabled=true;$('opsRows').replaceChildren();$('opsDiagnostic').value='';$('opsDiagnostic').hidden=$('opsDiagnosticLabel').hidden=true;$('opsMessage').textContent='운영 상태 확인 중…';
+ opsRunning=true;opsSnapshot=null;$('opsRefresh').disabled=true;$('opsCopy').disabled=true;$('opsRows').replaceChildren();$('opsDiagnostic').value='';$('opsDiagnostic').hidden=$('opsDiagnosticLabel').hidden=true;$('opsMessage').dataset.state='';$('opsMessage').textContent='운영 상태 확인 중…';
  try{const s=await opsCollect();if(sessionRole!=='owner')return;opsSnapshot=s;opsRender(s);$('opsCopy').disabled=false}
  catch{$('opsMessage').textContent='조회 실패. GitHub 실행 기록에서 직접 확인하세요.'}
  finally{opsRunning=false;$('opsRefresh').disabled=false}
@@ -463,7 +509,7 @@ $('opsRefresh').addEventListener('click',opsRefresh);
 $('opsCopy').addEventListener('click',async()=>{
  if(sessionRole!=='owner'||!opsSnapshot)return;
  const value=opsText(opsSnapshot);
- try{await navigator.clipboard.writeText(value);$('opsMessage').textContent='AI 상담용 진단 정보 복사 완료 · 인증 정보 및 원본 로그 제외'}
- catch{const field=$('opsDiagnostic');field.value=value;field.hidden=$('opsDiagnosticLabel').hidden=false;field.focus();field.select();$('opsMessage').textContent='자동 복사가 제한되었습니다. 선택된 내용을 직접 복사하세요.'}
+ try{await navigator.clipboard.writeText(value);notify('AI 상담용 진단 정보 복사 완료 · 인증 정보 및 원본 로그 제외','success')}
+ catch{const field=$('opsDiagnostic');field.value=value;field.hidden=$('opsDiagnosticLabel').hidden=false;field.focus();field.select();notify('자동 복사가 제한되었습니다. 선택된 내용을 직접 복사하세요.')}
 });
 
