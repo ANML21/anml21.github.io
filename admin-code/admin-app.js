@@ -1526,10 +1526,21 @@ function historyFieldDifferences(before,after){
  const result=[],plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
  function visit(a,b,path,depth){
   if(sameHistoryValue(a,b))return;
-  if(plain(a)&&plain(b)&&depth<12){
-   const start=result.length;
-   for(const k of new Set([...Object.keys(a),...Object.keys(b)]))visit(Object.hasOwn(a,k)?a[k]:undefined,Object.hasOwn(b,k)?b[k]:undefined,[...path,k],depth+1);
-   if(start===result.length)result.push({path,before:a,after:b,orderOnly:true});
+  if((plain(a)||plain(b))&&(plain(a)||a===undefined)&&(plain(b)||b===undefined)&&depth<12){
+   const left=a||{},right=b||{},keys=new Set([...Object.keys(left),...Object.keys(right)]),start=result.length;
+   // The title and its formatting runs describe one visible field, not two.
+   const richTitle=(typeof left.title==='string'||typeof right.title==='string')&&
+    (typeof left.title==='string'||left.title===undefined)&&(typeof right.title==='string'||right.title===undefined);
+   if(richTitle&&(!sameHistoryValue(left.title,right.title)||!sameHistoryValue(left.titleRuns,right.titleRuns))){
+    result.push({path:[...path,'title'],before:left.title,after:right.title,
+     beforeRuns:typeof left.title==='string'?normalizedTitleRuns(left):null,
+     afterRuns:typeof right.title==='string'?normalizedTitleRuns(right):null,richTitle:true});
+   }
+   for(const k of keys){
+    if(richTitle&&(k==='title'||k==='titleRuns'))continue;
+    visit(Object.hasOwn(left,k)?left[k]:undefined,Object.hasOwn(right,k)?right[k]:undefined,[...path,k],depth+1);
+   }
+   if(start===result.length)result.push({path,before:a,after:b,orderOnly:plain(a)&&plain(b)});
   }else result.push({path,before:a,after:b});
  }
  visit(before,after,[],0);return result;
@@ -1543,17 +1554,78 @@ function historyReadableValue(value){
  if(Array.isArray(value))return value.length?value.map((v,i)=>(i+1)+'. '+historyReadableValue(v)).join('\n'):'비어 있는 목록';
  return Object.keys(value).length?Object.entries(value).map(([k,v])=>historyFieldName(k)+': '+historyReadableValue(v)).join('\n'):'비어 있는 설정';
 }
-function historyValuePair(before,after){
- const pair=el('div','history-field-pair');
- for(const [label,value,kind] of [['현재 내용',before,'current'],['복원할 이전 내용',after,'previous']]){
-  const box=el('div','history-value');box.dataset.kind=kind;box.append(el('strong','history-value-label',label),el('div','history-readable-value',historyReadableValue(value)));pair.append(box);
+// Compare visible Unicode code points and approved formatting, not raw HTML.
+function historyTextTokens(value,runs){
+ if(typeof value!=='string')return null;
+ const source=runs||(/<\/?(?:sub|sup|i)>/.test(value)?inlineTokens(value):[{text:value,tags:[]}]);
+ return source.flatMap(r=>{
+  const tags=['sub','sup','i'].filter(t=>r.tags.includes(t)).join(',');
+  return Array.from(r.text,ch=>({ch,tags}));
+ });
+}
+function historyTextDiff(current,previous){
+ const same=(a,b)=>a.ch===b.ch&&a.tags===b.tags;
+ const left=new Uint8Array(current.length),right=new Uint8Array(previous.length);
+ let prefix=0,suffix=0;
+ while(prefix<current.length&&prefix<previous.length&&same(current[prefix],previous[prefix]))prefix++;
+ while(suffix<current.length-prefix&&suffix<previous.length-prefix&&same(current[current.length-1-suffix],previous[previous.length-1-suffix]))suffix++;
+ const n=current.length-prefix-suffix,m=previous.length-prefix-suffix;
+ left.fill(1,prefix,prefix+n);right.fill(1,prefix,prefix+m);
+ // Bound time and memory: for unusually large text highlight the changed middle.
+ const coarse=n>0&&m>0&&(n+1)*(m+1)>300000;
+ if(n&&m&&!coarse){
+  const width=m+1,dp=new Uint32Array((n+1)*width);
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--){
+   const k=i*width+j;
+   dp[k]=same(current[prefix+i],previous[prefix+j])?1+dp[k+width+1]:Math.max(dp[k+width],dp[k+1]);
+  }
+  let i=0,j=0;
+  while(i<n&&j<m){
+   if(same(current[prefix+i],previous[prefix+j])){left[prefix+i++]=0;right[prefix+j++]=0}
+   else if(dp[(i+1)*width+j]>=dp[i*width+j+1])i++;
+   else j++;
+  }
  }
+ return {left,right,coarse};
+}
+function historyRenderText(target,tokens,marks,kind){
+ let i=0;
+ while(i<tokens.length){
+  const start=i,tags=tokens[i].tags,changed=marks[i]===1;
+  while(i<tokens.length&&tokens[i].tags===tags&&(marks[i]===1)===changed)i++;
+  let parent=target;
+  if(changed){
+   const mark=el(kind==='current'?'ins':'del',kind==='current'?'history-added':'history-removed');
+   parent.append(mark);parent=mark;
+  }
+  for(const tag of tags.split(','))if(['sub','sup','i'].includes(tag)){const node=el(tag);parent.append(node);parent=node}
+  parent.append(document.createTextNode(tokens.slice(start,i).map(t=>t.ch).join('')));
+ }
+}
+function historyValuePair(before,after,field={}){
+ const pair=el('div','history-field-pair');
+ const current=historyTextTokens(before,field.beforeRuns),previous=historyTextTokens(after,field.afterRuns);
+ const canDiff=(current!==null||before===undefined)&&(previous!==null||after===undefined)&&(current!==null||previous!==null);
+ const diff=canDiff?historyTextDiff(current||[],previous||[]):null;
+ for(const [label,value,kind,tokens,marks] of [['현재 내용',before,'current',current,diff?.left],['복원할 이전 내용',after,'previous',previous,diff?.right]]){
+  const box=el('div','history-value'),content=el('div','history-readable-value');
+  box.dataset.kind=kind;
+  if(diff&&tokens?.length)historyRenderText(content,tokens,marks,kind);
+  else content.textContent=historyReadableValue(value);
+  box.append(el('strong','history-value-label',label),content);pair.append(box);
+ }
+ if(diff?.coarse)pair.append(el('p','history-diff-note','긴 문장은 변경된 중간 구간 전체를 강조합니다.'));
  return pair;
 }
 function historyFieldCard(field,key){
  const box=el('div','history-field');box.append(el('h5','',historyFieldPath(field.path,key)));
  if(field.orderOnly)box.append(el('p','hint','값은 같지만 내부 데이터 순서가 다릅니다.'));
- box.append(historyValuePair(field.before,field.after));return box;
+ if(field.richTitle&&field.before!==undefined&&field.after!==undefined){
+  const a=historyTextTokens(field.before,field.beforeRuns),b=historyTextTokens(field.after,field.afterRuns);
+  if(sameHistoryValue(a,b))box.append(el('p','history-diff-note','화면에 표시되는 제목은 동일합니다. 내부 서식 저장 방식만 다릅니다.'));
+  else if(a.map(t=>t.ch).join('')===b.map(t=>t.ch).join(''))box.append(el('p','history-diff-note','문구는 같고 아래첨자·위첨자·기울임 등 서식만 변경되었습니다.'));
+ }
+ box.append(historyValuePair(field.before,field.after,field));return box;
 }
 function drawHistoryPreview(preview){
  const root=$('historyPreview');root.replaceChildren();root.hidden=false;
@@ -1567,6 +1639,9 @@ function drawHistoryPreview(preview){
  const whole=el('details','history-full-restore');whole.append(el('summary','','파일 전체 복원 (모든 변경 사항 되돌리기)'),el('p','hint','개별 항목이 아니라 이 파일의 전체 내용을 선택한 버전으로 되돌립니다.'));maintenanceButton(whole,'파일 전체를 이 버전으로 복원',()=>restoreFileHistory(preview),'danger');actions.append(whole);
  if(preview.ambiguous)root.append(el('p','hint','식별자가 중복된 항목 '+preview.ambiguous+'건은 파일 단위로만 복원할 수 있습니다.'));
  if(!preview.changes.length)root.append(el('p','hint','항목 순서 또는 파일 구조에 차이가 있습니다.'));
+ const legend=el('p','history-diff-legend');
+ legend.append(el('span','history-added','추가된 내용'),document.createTextNode(' · '),el('span','history-removed','삭제된 내용'),document.createTextNode(' · 현재 버전을 기준으로 비교합니다. 복원하면 이전 내용이 적용됩니다.'));
+ if(preview.changes.length)root.append(legend);
  const list=el('div','history-changes');
  for(const change of preview.changes){
   const detail=el('details','history-change'),fields=historyFieldDifferences(change.before?.value,change.after?.value);
