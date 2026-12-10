@@ -8,7 +8,7 @@ window.ANMLHomeHeroReady=Promise.resolve(window.ANMLProfessorSettingsReady).then
  }
  if(typeof hero.image==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(webp|png|jpe?g)$/i.test(hero.image))document.getElementById('home').style.setProperty('--home-hero-image','url("'+window.ANMLPreviewAsset(hero.image)+'")');
 }).catch(()=>{});
-Promise.allSettled([window.ANMLHomeHeroReady,window.ANMLTypographyReady,Promise.race([window.ANMLLatinFontsReady,new Promise(resolve=>setTimeout(resolve,350))])]).then(()=>window.ANMLHeroIntroStart?.());
+Promise.allSettled([window.ANMLHomeHeroReady,window.ANMLTypographyReady,window.ANMLInitialFontsReady]).then(()=>window.ANMLHeroIntroStart?.());
 
 
 (async()=>{try{await window.ANMLContentReady;

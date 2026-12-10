@@ -398,7 +398,17 @@ window.ANMLShowScholarSource=(container,d)=>{
   }
   try{if(!window.ANMLDraftPreview)localStorage.setItem('anml21-font-px-v1',JSON.stringify(values))}catch(e){}
  });
- window.ANMLLatinFontsReady=document.fonts?Promise.allSettled([400,500,600,650,700,750,800].map(weight=>document.fonts.load(weight+' 16px "Manrope Refined"','Aa0123'))):Promise.resolve();
+ // Warm only the common first-screen faces. The Korean variable font covers all weights.
+ window.ANMLLatinFontsReady=document.fonts?Promise.allSettled([400,500,550,600,650,700,750,800].map(weight=>document.fonts.load(weight+' 16px "Manrope Refined"','Aa0123'))):Promise.resolve();
+ const koreanFontsReady=document.fonts&&document.documentElement.lang==='ko'
+  ?document.fonts.load('400 16px "Pretendard Variable"','논허특국문가') // one representative glyph per preloaded subset 86–91
+  :Promise.resolve();
+ // Start in parallel with data loading; never wait for every font or hide painted content.
+ // The deadline also releases the page when fonts fail or a network request stalls.
+ window.ANMLInitialFontsReady=new Promise(resolve=>{
+  const timer=setTimeout(resolve,350);
+  Promise.allSettled([window.ANMLLatinFontsReady,koreanFontsReady]).then(()=>{clearTimeout(timer);resolve()});
+ });
  window.ANMLBrandReady=settings.then(config=>config.logos||{});
  window.ANMLBrandReady.then(logos=>document.querySelectorAll('img[data-brand-logo]').forEach(img=>window.ANMLApplyBrandLogo(img,logos)));
 })();
