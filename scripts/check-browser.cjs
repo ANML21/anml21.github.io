@@ -1012,11 +1012,19 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
 
   const featured=selectedProfessor.homepage.featured[0].num;
   historicalPapers=JSON.parse(Buffer.from(fileMap.get('data/papers.json').content,'base64')).filter(row=>row.num!==featured);
+  const changedPaper=historicalPapers.find(row=>typeof row.url==='string'&&row.url.length>0);assert(changedPaper);const currentPaperUrl=changedPaper.url;changedPaper.url='https://example.org/history-link-fixture';
   const restoration=await context.newPage();
   await restoration.goto(adminOrigin+'/admin.html');await restoration.locator('#workspace').waitFor();
   await restoration.locator('#tabSystem').click();await restoration.locator('#historyFile').selectOption('publications');
   await restoration.locator('#historyLoad').click();await restoration.getByRole('button',{name:'비교 및 복원',exact:true}).last().click();
+  const changedRecord=restoration.locator('#historyPreview .history-change').filter({has:restoration.locator('summary').filter({hasText:new RegExp('#'+changedPaper.num+' ')})});
+  await changedRecord.locator('summary').first().click();
+  assert.equal(await changedRecord.locator('.history-field').count(),1);
+  assert.equal(await changedRecord.locator('.history-field h5').innerText(),'논문 링크');
+  assert.deepEqual(await changedRecord.locator('.history-readable-value').allTextContents(),[currentPaperUrl,changedPaper.url]);
+  assert.equal(await changedRecord.locator('.history-raw pre').first().isVisible(),false);
   const previousRestore=restoreBody;
+  await restoration.locator('#historyPreview .history-full-restore summary').click();
   await restoration.getByRole('button',{name:'파일 전체를 이 버전으로 복원',exact:true}).click();
   await restoration.waitForFunction(()=>document.getElementById('historyStatus').textContent.includes('복원하면 연결이 끊깁니다'));
   assert((await restoration.locator('#historyStatus').textContent()).includes('대표 연구 › 논문 #'+featured));
@@ -1127,6 +1135,10 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await maint.locator('#historyFile').selectOption('professor');await maint.locator('#historyLoad').click();
   await maint.getByRole('button',{name:'비교 및 복원',exact:true}).last().click();
   await maint.locator('#historyPreview .history-change summary').first().click();
+  assert(await maint.locator('#historyPreview .history-field').first().isVisible());
+  assert.equal(await maint.locator('#historyPreview .history-raw[open]').count(),0);
+  assert.equal(await maint.locator('#historyPreview .history-compare pre').first().isVisible(),false);
+  assert((await maint.locator('#historyPreview .history-field-pair').first().innerText()).includes('복원할 이전 내용'));
   const beforeRestore=restoreCalls;savedHead='3'.repeat(40);applyMaintenanceRestore=true;dropSaveResponse=true;
   await maint.locator('#historyPreview .history-change').first().getByRole('button',{name:'이전 내용 적용',exact:true}).click();
   await maint.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중')&&!document.getElementById('reload').disabled);
