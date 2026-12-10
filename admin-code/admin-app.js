@@ -944,7 +944,7 @@ const memberLabels={'research-professor':'연구교수',postdoc:'박사후연구
 const extraInputs=['newsCategory','newsDate','newsEndDate','newsEn','newsKo','newsUrl','memberCategory','memberOrder','memberEn','memberKo','memberRole','memberEmail','memberNation','memberGrade','alumniDestination'];
 function memberGroup(category){return records?.members?.[category]||[]}
 function clearExtra(){extraSelected=null;extraBaseline=null;extraImageData='';extraRemoved=false;$('alumniHistory').replaceChildren();$('extraPhoto').value='';$('newsPhoto').value='';$('extraEditor').hidden=true;$('extraEmpty').hidden=false}
-function setModule(next,force=false){if(next==='system'&&sessionRole!=='owner')return;if(!force){if(busy||batchRunning)return;if(next===module)return;if(next==='system'&&(changed()||parkedAdminDrafts.size)){notify('변경사항을 저장 또는 취소한 후 시스템 유지보수로 이동하세요.','error');return}if(!parkCurrentAdminDraft())return;const pending=firstParkedFor(next);if(pending){const previous=currentDraftKey();if(!openParkedAdminDraft(draftKey(pending)))parkedAdminDrafts.delete(previous);return}}activeRecordDraftKey='';lastPreviewEdit=null;closeRenderedPreview();cancelDoiLookup();baseline=null;selected=null;resetCover();clearExtra();clearArchive();clearBoard();clearWeekly();clearLectures();clearSitePage();figureDraft=[];clearHome();clearLabels();module=next;$('adminDashboard').hidden=next!=='dashboard';$('labelsLayout').hidden=next!=='labels';$('homeLayout').hidden=next!=='home';$('moduleHeading').textContent=moduleNames[next];$('paperLayout').hidden=next!=='paper';$('extraLayout').hidden=next==='dashboard'||next==='labels'||next==='home'||next==='paper'||next==='professor'||next==='archive'||next==='seminars'||next==='lectures'||next==='system'||isSitePage(next)||isBoard(next);$('boardLayout').hidden=!isBoard(next);$('weeklyLayout').hidden=next!=='seminars';$('lectureLayout').hidden=next!=='lectures';$('sitePageLayout').hidden=!isSitePage(next);$('systemLayout').hidden=next!=='system';$('archiveLayout').hidden=next!=='archive';$('piLayout').hidden=next!=='professor';document.querySelectorAll('[data-module]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.module===next)));if(next==='dashboard'){renderAdminDashboard()}else if(next==='paper'){if(records)choose(null,true);else{$('stats').textContent='';$('editor').hidden=true;$('empty').hidden=false}}else if(next==='labels'){loadLabels()}else if(next==='home'){loadHome()}else if(next==='professor'){loadPI()}else if(next==='archive'){loadArchive(true)}else if(next==='seminars'){loadWeekly()}else if(next==='lectures'){loadLectures()}else if(isSitePage(next)){loadSitePage()}else if(next==='system'){resetFileHistory();maintenanceResult=null;renderMaintenance();$('systemStatus').textContent='필요할 때만 이미지 참조 검사를 실행하세요.'}else if(isBoard(next)){$('boardSearch').value='';$('boardAdd').textContent=next==='gallery'?'+ 앨범 추가':'+ 세미나 추가';renderBoardList()}else{$('extraQuery').value='';const extraFilter=$('extraFilter');extraFilter.replaceChildren();for(const [value,label] of [['','전체'],...Object.entries(next==='news'?newsCategoryLabels:memberLabels).filter(([key])=>next==='news'||key!=='alumni')]){const option=el('option','',label);option.value=value;extraFilter.append(option)}extraFilter.value='';extraFilter.setAttribute('aria-label',next==='news'?'소식 분류':'구성원 분류');extraFilter.hidden=!['members','news'].includes(next);$('extraAdd').textContent=next==='news'?'+ 소식 추가':next==='alumni'?'+ 졸업생 추가':'+ 구성원 추가';$('extraSearchLabel').textContent=next==='news'?'소식 검색':next==='alumni'?'졸업생 검색':'구성원 검색';renderExtraList()}updateAdminContext();syncEditorLocation();scheduleAdminUX();if(!force)persistAdminDraft()}
+function setModule(next,force=false){if(next==='system'&&sessionRole!=='owner')return;if(!force){if(busy||batchRunning)return;if(next===module)return;if(next==='system'&&(changed()||parkedAdminDrafts.size)){notify('변경사항을 저장 또는 취소한 후 시스템 유지보수로 이동하세요.','error');return}if(!parkCurrentAdminDraft())return;const pending=firstParkedFor(next);if(pending){const previous=currentDraftKey();if(!openParkedAdminDraft(draftKey(pending)))parkedAdminDrafts.delete(previous);return}}clearVisualAdminHighlight();activeRecordDraftKey='';lastPreviewEdit=null;closeRenderedPreview();cancelDoiLookup();baseline=null;selected=null;resetCover();clearExtra();clearArchive();clearBoard();clearWeekly();clearLectures();clearSitePage();figureDraft=[];clearHome();clearLabels();module=next;$('adminDashboard').hidden=next!=='dashboard';$('labelsLayout').hidden=next!=='labels';$('homeLayout').hidden=next!=='home';$('moduleHeading').textContent=moduleNames[next];$('paperLayout').hidden=next!=='paper';$('extraLayout').hidden=next==='dashboard'||next==='labels'||next==='home'||next==='paper'||next==='professor'||next==='archive'||next==='seminars'||next==='lectures'||next==='system'||isSitePage(next)||isBoard(next);$('boardLayout').hidden=!isBoard(next);$('weeklyLayout').hidden=next!=='seminars';$('lectureLayout').hidden=next!=='lectures';$('sitePageLayout').hidden=!isSitePage(next);$('systemLayout').hidden=next!=='system';$('archiveLayout').hidden=next!=='archive';$('piLayout').hidden=next!=='professor';document.querySelectorAll('[data-module]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.module===next)));if(next==='dashboard'){renderAdminDashboard()}else if(next==='paper'){if(records)choose(null,true);else{$('stats').textContent='';$('editor').hidden=true;$('empty').hidden=false}}else if(next==='labels'){loadLabels()}else if(next==='home'){loadHome()}else if(next==='professor'){loadPI()}else if(next==='archive'){loadArchive(true)}else if(next==='seminars'){loadWeekly()}else if(next==='lectures'){loadLectures()}else if(isSitePage(next)){loadSitePage()}else if(next==='system'){resetFileHistory();maintenanceResult=null;renderMaintenance();$('systemStatus').textContent='필요할 때만 이미지 참조 검사를 실행하세요.'}else if(isBoard(next)){$('boardSearch').value='';$('boardAdd').textContent=next==='gallery'?'+ 앨범 추가':'+ 세미나 추가';renderBoardList()}else{$('extraQuery').value='';const extraFilter=$('extraFilter');extraFilter.replaceChildren();for(const [value,label] of [['','전체'],...Object.entries(next==='news'?newsCategoryLabels:memberLabels).filter(([key])=>next==='news'||key!=='alumni')]){const option=el('option','',label);option.value=value;extraFilter.append(option)}extraFilter.value='';extraFilter.setAttribute('aria-label',next==='news'?'소식 분류':'구성원 분류');extraFilter.hidden=!['members','news'].includes(next);$('extraAdd').textContent=next==='news'?'+ 소식 추가':next==='alumni'?'+ 졸업생 추가':'+ 구성원 추가';$('extraSearchLabel').textContent=next==='news'?'소식 검색':next==='alumni'?'졸업생 검색':'구성원 검색';renderExtraList()}updateAdminContext();syncEditorLocation();scheduleAdminUX();if(!force)persistAdminDraft()}
 function extraRecord(){if(!extraSelected||extraSelected.index<0)return null;return module==='news'?records.news[extraSelected.index]:memberGroup(extraSelected.category)[extraSelected.index]}
 function extraValues(){const val=id=>$(id).value.trim();if(module==='news')return {category:val('newsCategory'),date:val('newsDate'),endDate:val('newsEndDate'),title:val('newsEn'),ko:val('newsKo'),url:val('newsUrl')};const category=val('memberCategory');return {category,order:val('memberOrder'),en:val('memberEn'),ko:val('memberKo'),role:val('memberRole'),email:val('memberEmail'),nation:val('memberNation'),grade:val('memberGrade'),...(category==='alumni'?{history:historyValues(),destination:val('alumniDestination')}:{})}}
 
@@ -3094,7 +3094,7 @@ function draftKey(d){if(d.key)return d.key;const c=d.content||{};if(d.module==='
 function firstParkedFor(m){return [...parkedAdminDrafts.values()].find(d=>d.module===m&&singleDraftMatches(d))}
 function draftTitle(d){const c=d.content,v=c.values||c.data||{};const name=String(v.titleKo||v.ko||v.title||v.en||v.titleEn||'').replace(/<[^>]*>/g,'').slice(0,90);const prefix=d.module==='paper'?(c.selected==='new'?'신규 논문':'#'+c.selected):d.module==='archive'?(archiveNames[c.kind]+' '+(c.id===null?'신규':'#'+v.num)):recordDraftModules.has(d.module)?'':moduleNames[d.module];return [prefix,name].filter(Boolean).join(' · ')||'신규 항목'}
 function selectParkedRecord(key){if(!parkCurrentAdminDraft())return false;const previous=currentDraftKey();const opened=openParkedAdminDraft(key);if(!opened&&currentDraftKey()===previous)parkedAdminDrafts.delete(previous);return opened}
-function beginRecordSelection(key){if(busy||batchRunning)return false;if(key&&key===currentDraftKey())return false;if(key&&parkedAdminDrafts.has(key)){selectParkedRecord(key);return false}return parkCurrentAdminDraft()}
+function beginRecordSelection(key){if(busy||batchRunning)return false;if(key&&key===currentDraftKey())return false;if(key&&parkedAdminDrafts.has(key)){selectParkedRecord(key);return false}const ok=parkCurrentAdminDraft();if(ok)clearVisualAdminHighlight();return ok}
 function appendNewDraftRows(frag,m,kind=''){for(const d of parkedAdminDrafts.values()){if(d.module!==m||!draftKey(d).includes(':new:')||draftKey(d)===currentDraftKey()||(kind&&d.content.kind!==kind))continue;const b=el('button','paper-row admin-has-draft');b.type='button';b.dataset.draftKey=draftKey(d);b.append(el('span','muted','미저장 신규 항목'),el('span','name',draftTitle(d)));b.addEventListener('click',()=>selectParkedRecord(draftKey(d)));frag.append(b)}}
 let batchRunning=false,batchPlan=null;
 const draftCopy=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
@@ -4175,7 +4175,7 @@ function navigateVisualRecord(m,parts){
   if(!destination)return false;
  }else return null;
  if(!destination||destination.hidden)return false;
- openVisualAdminNode(destination);return true;
+ return openVisualAdminNode(destination);
 }
 function navigateVisualAdmin(key){
  const m=String(key).split(':')[0],targetKey=m==='research'?key.replace(/:overview-list-body$/,':overview-list'):key.replace(/:list$/,'');
@@ -4184,10 +4184,16 @@ function navigateVisualAdmin(key){
  if(m!==module){setModule(m);if(module!==m)return false}
  const recordResult=navigateVisualRecord(m,String(key).split(':'));
  if(recordResult!==null){if(!recordResult)notify('선택한 항목을 찾거나 열 수 없습니다. 최신 데이터와 미저장 작업을 확인하세요.','error');return recordResult}
- if(m==='paper'&&/^\d+$/.test(key.split(':')[1]||'')){const num=Number(key.split(':')[1]);if(selected!==num)choose(num);if(selected!==num)return false;try{window.focus()}catch{}return true}
+ if(m==='paper'&&/^\d+$/.test(key.split(':')[1]||'')){
+  const num=Number(key.split(':')[1]);
+  if(!records?.publications.some(p=>p.num===num))return false;
+  if(selected!==num)choose(num);
+  if(selected!==num)return false;
+  return openVisualAdminNode($('editor'));
+ }
  if(changed()){
   const same=Array.from($('workspace').querySelectorAll('[data-visual-target]')).find(n=>n.dataset.visualTarget===targetKey&&!n.closest('[hidden]'));
-  if(module===m&&same){openVisualAdminNode(same);return true}
+  if(module===m&&same)return openVisualAdminNode(same);
   notify('저장되지 않은 변경사항이 있습니다. 저장하거나 변경을 취소한 후 다른 항목으로 이동하세요.','error');return false;
  }
  if(module!==m)return false;
@@ -4196,14 +4202,22 @@ function navigateVisualAdmin(key){
  
  if(m==='facilities'){$('siteFacilityQuery').value='';$('siteFacilityCategory').value='';renderSitePage()}
  const target=Array.from($('workspace').querySelectorAll('[data-visual-target]')).find(n=>n.dataset.visualTarget===targetKey&&!n.closest('[hidden]'));
- if(target)openVisualAdminNode(target);else $('moduleHeading').scrollIntoView({block:'start'});
- try{window.focus()}catch{}return true;
+ if(target)return openVisualAdminNode(target);
+ // Only explicit page-level targets may open a whole editor or record list.
+ const pageTargets={home:'homeLayout',introduction:'sitePageLayout',research:'sitePageLayout',facilities:'sitePageLayout',professor:'piLayout',paper:'paperLayout',archive:'archiveLayout',members:'extraLayout',alumni:'extraLayout',news:'extraLayout',gallery:'boardLayout',seminars:'weeklyLayout',lectures:'lectureLayout',labels:'labelsLayout'};
+ const isPage=key===m||m==='archive'&&key==='archive:'+archiveKind||m==='members'&&['research-professor','postdoc','student','researcher'].some(cat=>key==='members:'+cat);
+ if(isPage)return openVisualAdminNode($(pageTargets[m]));
+ notify('선택한 편집 위치를 찾지 못했습니다. 최신 데이터와 공개 페이지를 확인하세요.','error');return false;
+}
+function clearVisualAdminHighlight(){
+ $('workspace').querySelectorAll('.admin-visual-highlight').forEach(n=>n.classList.remove('admin-visual-highlight'));
 }
 function openVisualAdminNode(node){
+ if(!node?.isConnected||node.closest('[hidden]'))return false;
  for(let n=node;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;
- $('workspace').querySelectorAll('.admin-visual-highlight').forEach(n=>n.classList.remove('admin-visual-highlight'));
+ clearVisualAdminHighlight();
  node.classList.add('admin-visual-highlight');requestAnimationFrame(()=>scrollToAdminItem(node));scheduleResearchLocation();
- try{window.focus()}catch{}
+ try{window.focus()}catch{}return true;
 }
 $('adminVisualOpen').addEventListener('click',()=>openVisualEditor(visualModuleTarget(),false));
 $('workspace').addEventListener('input',scheduleVisualUpdate,true);
