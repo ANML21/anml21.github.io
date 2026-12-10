@@ -1127,6 +1127,11 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await maint.locator('#historyFile').selectOption('professor');await maint.locator('#historyLoad').click();
   await maint.getByRole('button',{name:'비교 및 복원',exact:true}).last().click();
   await maint.locator('#historyPreview .history-change summary').first().click();
+  assert(await maint.locator('#historyPreview .history-field').first().isVisible());
+  assert.equal(await maint.locator('#historyPreview .history-raw[open]').count(),0);
+  assert.equal(await maint.locator('#historyPreview .history-compare pre').first().isVisible(),false);
+  const readable=await maint.evaluate(()=>{const diff=historyFieldDifferences({title:'same',url:'https://example.org/p',nested:{name:'A',date:'2026'}},{title:'same',url:'http://example.org/p',nested:{name:'B',date:'2026'}});return diff.map(f=>({label:historyFieldPath(f.path,'publications'),before:f.before,after:f.after}))});
+  assert.deepEqual(readable,[{label:'논문 링크',before:'https://example.org/p',after:'http://example.org/p'},{label:'기타 설정 (nested) › 이름',before:'A',after:'B'}]);
   const beforeRestore=restoreCalls;savedHead='3'.repeat(40);applyMaintenanceRestore=true;dropSaveResponse=true;
   await maint.locator('#historyPreview .history-change').first().getByRole('button',{name:'이전 내용 적용',exact:true}).click();
   await maint.waitForFunction(()=>document.getElementById('notice').textContent.includes('저장 결과 확인 중')&&!document.getElementById('reload').disabled);
