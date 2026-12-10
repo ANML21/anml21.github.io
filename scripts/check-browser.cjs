@@ -1087,8 +1087,8 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await maint.locator('#tabSystem').click();
   const opsApi='https://api.github.com/repos/ANML21/anml21.github.io';
   const opsMain='a'.repeat(40),opsApproved='c'.repeat(40);
-  let opsRequests=0;
-  await maint.route(adminOrigin+'/version',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({version:'anml-auth-v26-retire-legacy',codeRelease:opsApproved,codeMode:'pinned',unexpected:'fixture-private-marker'})}));
+  let opsRequests=0,opsLive=opsApproved,opsDeployMode='waiting';
+  await maint.route(adminOrigin+'/version',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({version:'anml-auth-v26-retire-legacy',codeRelease:opsLive,codeMode:'pinned',unexpected:'fixture-private-marker'})}));
   await maint.route(opsApi+'/**',async route=>{
    const req=route.request(),url=new URL(req.url());opsRequests++;
    assert.equal(req.method(),'GET');assert(!req.headers()['authorization']);assert(!req.headers()['cookie']);
@@ -1096,10 +1096,11 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    let body;
    if(url.pathname.endsWith('/git/ref/heads/main'))body={object:{sha:opsMain}};
    else if(url.pathname.endsWith('/actions/workflows'))body={workflows:names.map((name,i)=>({name,id:i+1}))};
+   else if(url.pathname.endsWith('/actions/runs/103/jobs'))body={total_count:2,jobs:[{name:'gate',status:'completed',conclusion:opsDeployMode==='release-failed'?'success':'failure'},{name:'release',status:'completed',conclusion:opsDeployMode==='release-failed'?'failure':'skipped'}]};
    else{
     const id=Number(url.pathname.match(/\/workflows\/(\d+)\/runs$/)?.[1]);
     assert(id>=1&&id<=6);
-    body={workflow_runs:[{id:100+id,status:id===3?'waiting':'completed',conclusion:id===4?'failure':'success',head_sha:id===2?opsApproved:opsMain,updated_at:'2026-12-10T00:00:00Z',unexpected:'fixture-private-marker'}]};
+    body={workflow_runs:[{id:100+id,status:id===3&&opsDeployMode==='waiting'?'waiting':'completed',conclusion:id===4||id===3&&opsDeployMode!=='waiting'?'failure':'success',event:'workflow_run',head_sha:id===2?opsApproved:opsMain,updated_at:'2026-12-10T00:00:00Z',unexpected:'fixture-private-marker'}]};
    }
    return route.fulfill({contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify(body)});
   });
@@ -1130,6 +1131,14 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   const opsDiagnostic=await maint.locator('#opsDiagnostic').inputValue();
   assert(opsDiagnostic.includes(opsApproved)&&opsDiagnostic.includes('https://github.com/ANML21/anml21.github.io/actions/runs/103'));
   assert(!opsDiagnostic.includes('fixture-private-marker')&&!opsDiagnostic.includes('login:')&&!opsDiagnostic.includes('token'));
+  const opsDeployCard=maint.locator('#opsRows .ops-item').filter({hasText:'관리자 기능 변경 승인'});
+  for(const [mode,live,expected] of [['gate-failed',opsMain,'ok'],['release-failed',opsMain,'action'],['gate-failed',opsApproved,'action']]){
+   opsDeployMode=mode;opsLive=live;
+   await maint.locator('#opsRefresh').click();await maint.waitForFunction(()=>!document.getElementById('opsCopy').disabled);
+   assert.equal(await opsDeployCard.getAttribute('data-group'),expected);
+   if(expected==='ok')assert.match(await opsDeployCard.textContent(),/관리자 버전 적용 확인/);
+   else assert.match(await opsDeployCard.textContent(),/오류 확인 필요/);
+  }
   await maint.unroute(adminOrigin+'/version');await maint.unroute(opsApi+'/**');
   console.log('Read-only operations status, approval waiting, stale Pages, and safe diagnostic fallback passed.');
   await maint.locator('#historyFile').selectOption('professor');await maint.locator('#historyLoad').click();
