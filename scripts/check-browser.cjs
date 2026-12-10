@@ -144,6 +144,62 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    const headers=u.origin===adminOrigin&&publicPolicies.has(rel)?{'Content-Security-Policy':publicPolicies.get(rel)}:u.origin===previewOrigin&&previewPolicies.has(rel)?{'Content-Security-Policy':previewPolicies.get(rel)}:{};
    return route.fulfill({path:target,contentType:mime[path.extname(target)]||'application/octet-stream',headers});
   });
+  // Audit every exposed section target and representative record for each module
+  // against the exact visible destination and its computed highlight style.
+  isolatedMode=true;
+  const highlightAdmin=await context.newPage();
+  await highlightAdmin.goto(adminOrigin+'/admin.html');
+  await highlightAdmin.locator('#workspace').waitFor();
+  await highlightAdmin.locator('#tabPI').click();
+  const [highlightPublic]=await Promise.all([context.waitForEvent('page'),highlightAdmin.locator('#adminPublicLink').click()]);
+  const routes=['','view=introduction','view=professor','view=research&tab=general','view=research&tab=leader','view=facilities','view=lecture',
+   'view=paper','view=leader-paper','view=patent','view=leader-patent','view=international-conference','view=local-conference','view=book',
+   'view=news','view=news&category=lab','view=gallery','view=research-professor','view=postdoc','view=student','view=researcher','view=alumni','view=seminar'];
+  const research=JSON.parse(read('data/professor.json')).sitePages.research;
+  for(const [tab,fields] of [['general',research.fields],['leader',research.leader.fields]])for(const [i,row] of fields.entries())routes.push('view=research&tab='+tab+'&topic='+encodeURIComponent(row.topicId||row.frameworkRole||'field-'+(i+1)));
+  const sendTarget=key=>highlightPublic.evaluate(key=>new Promise(resolve=>{
+   const request=crypto.randomUUID();
+   const receive=e=>{if(e.origin==='https://anml21-auth.mseanml21.workers.dev'&&e.data?.type==='ANML_ADMIN_DIRECT_RESULT'&&e.data.request===request){clearTimeout(timer);window.removeEventListener('message',receive);resolve(e.data.ok)}};
+   const timer=setTimeout(()=>{window.removeEventListener('message',receive);resolve(null)},8000);
+   window.addEventListener('message',receive);
+   window.opener.postMessage({type:'ANML_ADMIN_DIRECT_EDIT',target:key,request},'https://anml21-auth.mseanml21.workers.dev');
+  }),key);
+  const checked=new Set();
+  for(const query of routes){
+   await highlightPublic.goto(previewOrigin+(query?'/section.html?'+query+'&anml-admin-entry=1':'/?anml-admin-entry=1'));
+   if(query)await highlightPublic.waitForFunction(()=>window.ANMLDetailRendered===true);
+   await highlightPublic.locator('.anml-visual-toolbar').waitFor({state:'visible'});
+   await highlightPublic.locator('[data-visual-target]').first().waitFor({state:'attached'});
+   const keys=await highlightPublic.locator('[data-visual-target]').evaluateAll(nodes=>[...new Set(nodes.map(n=>n.dataset.visualTarget))]);
+   const recordModules=new Set();
+   for(const key of keys){
+    const [m,kind,third]=key.split(':');
+    const record=/^paper:\d+$/.test(key)||m==='archive'&&!!third||m==='members'&&third==='person'||m==='alumni'&&kind==='person'||['gallery','news','seminars'].includes(m)&&!!kind;
+    if(record){const type=m+':'+(m==='members'||m==='archive'?kind:'');if(recordModules.has(type))continue;recordModules.add(type)}
+    if(checked.has(key))continue;
+    assert.equal(await sendTarget(key),true,key+' must open');
+    const node=highlightAdmin.locator('#workspace .admin-visual-highlight');
+    assert.equal(await node.count(),1,key+' must highlight exactly one destination');
+    assert(await node.isVisible(),key+' highlight is hidden');
+    const actual=await node.evaluate(n=>({target:n.dataset.visualTarget||n.dataset.previewEditTarget||n.id,color:getComputedStyle(n).backgroundColor,outline:getComputedStyle(n).outlineColor,width:getComputedStyle(n).outlineWidth,cell:n.tagName==='TR'?getComputedStyle(n.cells[0]).backgroundColor:''}));
+    const pageRoots={home:'homeLayout',introduction:'sitePageLayout',research:'sitePageLayout',facilities:'sitePageLayout',professor:'piLayout',paper:'paperLayout',archive:'archiveLayout',members:'extraLayout',alumni:'extraLayout',news:'extraLayout',gallery:'boardLayout',seminars:'weeklyLayout',lectures:'lectureLayout'};
+    const pageLevel=key===m||!third&&['archive','members'].includes(m);
+    const expected=record?({paper:'editor',archive:'archiveEditor',members:'extraEditor',alumni:'extraEditor',news:'extraEditor',gallery:'boardEditor'})[m]||key:pageLevel?pageRoots[m]:key.replace(/:overview-list-body$/,':overview-list');
+    assert.equal(actual.target,expected,key+' wrong destination');
+    assert.equal(actual.color,'rgb(255, 244, 194)',key+' background');
+    assert.equal(actual.outline,'rgb(217, 119, 6)',key+' outline');
+    assert.equal(actual.width,'4px',key+' outline width');
+    if(actual.cell)assert.equal(actual.cell,'rgb(255, 244, 194)',key+' table cell');
+    checked.add(key);
+   }
+  }
+  assert.equal(await sendTarget('professor:missing-target'),false,'An unknown position must not report success');
+  for(let i=0;i<4;i++)assert(checked.has('professor:summary:'+i),'Missing PI slot '+i);
+  assert.equal(saveCalls,0);
+  console.log('Visual highlight: '+checked.size+' targets across '+routes.length+' routes; exact destinations, yellow styles and missing-target rejection passed.');
+  await highlightPublic.close();await highlightAdmin.close();
+  isolatedMode=false;
+  if(process.env.ANML_HIGHLIGHT_ONLY==='1')return;
   const modulePage=await context.newPage();
   await modulePage.goto(adminOrigin+'/module-policy-fixture');
   await modulePage.waitForFunction(()=>window.approvedModule===true&&getComputedStyle(document.querySelector('#fixture')).color==='rgb(1, 2, 3)');

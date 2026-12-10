@@ -264,7 +264,7 @@ function navigateVisualRecord(m,parts){
   if(!destination)return false;
  }else return null;
  if(!destination||destination.hidden)return false;
- openVisualAdminNode(destination);return true;
+ return openVisualAdminNode(destination);
 }
 function navigateVisualAdmin(key){
  const m=String(key).split(':')[0],targetKey=m==='research'?key.replace(/:overview-list-body$/,':overview-list'):key.replace(/:list$/,'');
@@ -273,10 +273,16 @@ function navigateVisualAdmin(key){
  if(m!==module){setModule(m);if(module!==m)return false}
  const recordResult=navigateVisualRecord(m,String(key).split(':'));
  if(recordResult!==null){if(!recordResult)notify('선택한 항목을 찾거나 열 수 없습니다. 최신 데이터와 미저장 작업을 확인하세요.','error');return recordResult}
- if(m==='paper'&&/^\d+$/.test(key.split(':')[1]||'')){const num=Number(key.split(':')[1]);if(selected!==num)choose(num);if(selected!==num)return false;try{window.focus()}catch{}return true}
+ if(m==='paper'&&/^\d+$/.test(key.split(':')[1]||'')){
+  const num=Number(key.split(':')[1]);
+  if(!records?.publications.some(p=>p.num===num))return false;
+  if(selected!==num)choose(num);
+  if(selected!==num)return false;
+  return openVisualAdminNode($('editor'));
+ }
  if(changed()){
   const same=Array.from($('workspace').querySelectorAll('[data-visual-target]')).find(n=>n.dataset.visualTarget===targetKey&&!n.closest('[hidden]'));
-  if(module===m&&same){openVisualAdminNode(same);return true}
+  if(module===m&&same)return openVisualAdminNode(same);
   notify('저장되지 않은 변경사항이 있습니다. 저장하거나 변경을 취소한 후 다른 항목으로 이동하세요.','error');return false;
  }
  if(module!==m)return false;
@@ -285,14 +291,22 @@ function navigateVisualAdmin(key){
  
  if(m==='facilities'){$('siteFacilityQuery').value='';$('siteFacilityCategory').value='';renderSitePage()}
  const target=Array.from($('workspace').querySelectorAll('[data-visual-target]')).find(n=>n.dataset.visualTarget===targetKey&&!n.closest('[hidden]'));
- if(target)openVisualAdminNode(target);else $('moduleHeading').scrollIntoView({block:'start'});
- try{window.focus()}catch{}return true;
+ if(target)return openVisualAdminNode(target);
+ // Only explicit page-level targets may open a whole editor or record list.
+ const pageTargets={home:'homeLayout',introduction:'sitePageLayout',research:'sitePageLayout',facilities:'sitePageLayout',professor:'piLayout',paper:'paperLayout',archive:'archiveLayout',members:'extraLayout',alumni:'extraLayout',news:'extraLayout',gallery:'boardLayout',seminars:'weeklyLayout',lectures:'lectureLayout',labels:'labelsLayout'};
+ const isPage=key===m||m==='archive'&&key==='archive:'+archiveKind||m==='members'&&['research-professor','postdoc','student','researcher'].some(cat=>key==='members:'+cat);
+ if(isPage)return openVisualAdminNode($(pageTargets[m]));
+ notify('선택한 편집 위치를 찾지 못했습니다. 최신 데이터와 공개 페이지를 확인하세요.','error');return false;
+}
+function clearVisualAdminHighlight(){
+ $('workspace').querySelectorAll('.admin-visual-highlight').forEach(n=>n.classList.remove('admin-visual-highlight'));
 }
 function openVisualAdminNode(node){
+ if(!node?.isConnected||node.closest('[hidden]'))return false;
  for(let n=node;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;
- $('workspace').querySelectorAll('.admin-visual-highlight').forEach(n=>n.classList.remove('admin-visual-highlight'));
+ clearVisualAdminHighlight();
  node.classList.add('admin-visual-highlight');requestAnimationFrame(()=>scrollToAdminItem(node));scheduleResearchLocation();
- try{window.focus()}catch{}
+ try{window.focus()}catch{}return true;
 }
 $('adminVisualOpen').addEventListener('click',()=>openVisualEditor(visualModuleTarget(),false));
 $('workspace').addEventListener('input',scheduleVisualUpdate,true);

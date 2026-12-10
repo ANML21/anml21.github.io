@@ -61,7 +61,7 @@
  function bindFields(node,selectors){if(!node)return;for(const [key,selector] of Object.entries(selectors))for(const el of all(selector,node))field(el,key)}
  function markPage(){
   if(view==='home'){
-   for(const [selector,key] of [['.brand-dual','logos'],['#home .hero-copy','hero'],['#research','research'],['#featured-research','featured'],['#news','news'],['#publications','recent'],['.home-gallery-preview','gallery']])mark(q(selector),'home:'+key);
+   for(const [selector,key] of [['.brand-dual','logos'],['#home .hero-copy','hero'],['#research','research'],['#featured-research','featured'],['#news','news'],['#publications','recent'],['.home-impact','impact'],['.home-gallery-preview','gallery']])mark(q(selector),'home:'+key);
    const hero=q('#home .hero-copy');bindFields(hero,{eyebrow:'.hero-university .hero-lang-en,.hero-university .hero-lang-ko',title:'.hero-main-title .hero-lang-en,.hero-main-title .hero-lang-ko',body:'.hero-intro .hero-lang-en,.hero-intro .hero-lang-ko'});
    const research=q('#research');bindFields(research,{title:'.research-mission h2',kicker:'.institute-kicker',body:'.research-mission-lead'});
    all('#research .research-editorial-row').forEach((n,i)=>{field(q('h3',n),'area'+i+'title');field(q('p',n),'area'+i+'body')});
