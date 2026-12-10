@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   backup:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -50,10 +51,20 @@ jobs:
           trap 'rm -f "$cfg"; rm -rf "$work"' EXIT
           printf '%s\n' "$RCLONE_CONFIG" > "$cfg"
           unset RCLONE_CONFIG
-          rc() { rclone --config "$cfg" "$@"; }
+          # Restrict the backup credential to files created by this OAuth app.
+          python3 - "$cfg" <<'PY'
+          import configparser, sys
+          c = configparser.ConfigParser(interpolation=None)
+          c.read(sys.argv[1], encoding="utf-8-sig")
+          if (c.sections() != ["anml"] or c["anml"].get("type") != "drive"
+              or c["anml"].get("scope") != "drive.file" or not c["anml"].get("token")
+              or any(c["anml"].get(k) for k in ("team_drive", "root_folder_id", "service_account_file", "service_account_credentials", "impersonate"))):
+              sys.exit("Use a dedicated [anml] Google Drive remote with drive.file scope and My Drive OAuth.")
+          PY
+          rc() { rclone --config "$cfg" --drive-use-trash=true "$@"; }
           sha="$(git rev-parse HEAD)"
           stamp="$(TZ=Asia/Seoul date +%F)"
-          root="anml:ANML21-Backups"
+          root="anml:ANML21-Backups-GitHub"
           rc mkdir "$root"
           # A verified completion marker prevents duplicate backups of unchanged main.
           completed="$(rc lsf "$root" --recursive --files-only --include "*/complete-$sha.txt")"
@@ -75,11 +86,13 @@ jobs:
             rm -rf "$check"
           }
           if [[ -n "$completed" ]]; then
-            marker="$(printf '%s\n' "$completed" | head -n 1)"
+            [[ "$(printf '%s\n' "$completed" | wc -l)" -eq 1 ]] || { echo "Ambiguous completion markers; review manually."; exit 1; }
+            marker="$completed"
             [[ "$marker" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}_[a-f0-9]{12}/complete-[a-f0-9]{40}\.txt$ ]]
             [[ "$(rc cat "$root/$marker")" == "$sha" ]]
             verify_backup "$root/${marker%/*}"
-            echo "Existing backup reverified: $sha." >> "$GITHUB_STEP_SUMMARY"
+            python3 scripts/retain-drive-backups.py --config "$cfg" --current-folder "${marker%/*}" --current-sha "$sha"
+            echo "Existing backup reverified: $sha. Retention checked." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           dest="$root/${stamp}_${sha:0:12}"
@@ -95,7 +108,8 @@ jobs:
           printf '%s\n' "$sha" > "$work/complete-$sha.txt"
           rc copyto "$work/complete-$sha.txt" "$dest/complete-$sha.txt" --checksum
           [[ "$(rc cat "$dest/complete-$sha.txt")" == "$sha" ]]
-          echo "Verified backup: ANML21-Backups/${stamp}_${sha:0:12}" >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/retain-drive-backups.py --config "$cfg" --current-folder "${dest##*/}" --current-sha "$sha"
+          echo "Verified backup: ANML21-Backups-GitHub/${stamp}_${sha:0:12}. Retention checked." >> "$GITHUB_STEP_SUMMARY"
       - name: Report backup failure
         if: failure()
         run: |
