@@ -171,10 +171,18 @@ body.admin-reordering,body.admin-reordering *{cursor:grabbing!important}
 #workspace .history-field h5{font-size:15px;color:#193d60;margin:0 0 10px;overflow-wrap:anywhere}
 #workspace .history-field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #workspace .history-value{min-width:0;border:1px solid #dce4eb;border-radius:5px;background:#f4f7fa;padding:10px}
-#workspace .history-value[data-kind="previous"]{background:#f5f0fa;border-color:#d9cae9}
+#workspace .history-value[data-kind="previous"]{background:#f7f8fa;border-color:#dce4eb}
 #workspace .history-value-label{display:block;font-size:12px;color:#536779;margin-bottom:6px}
-#workspace .history-readable-value{font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+#workspace .history-readable-value{font-size:15px;line-height:1.75;color:#1d2939;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
 #workspace .history-raw,#workspace .history-full-restore{padding:9px 0;min-width:0}
 #workspace .history-raw>summary,#workspace .history-full-restore>summary{cursor:pointer;font-size:13px;font-weight:600;overflow-wrap:anywhere}
 #workspace .history-change .history-raw .history-compare{margin:10px 0}
 @media(max-width:650px){#workspace .history-field-pair{grid-template-columns:minmax(0,1fr)}#workspace .history-change-body{padding:8px}#workspace .history-field{padding:9px}}
+
+/* Visible-text revision markers: current additions vs previous removals. */
+#workspace .history-added{color:#164da6;background:#e5efff;text-decoration:none;font-weight:600}
+#workspace .history-removed{color:#a51e2d;background:#fce8e8;text-decoration:line-through;text-decoration-thickness:1.5px}
+#workspace .history-readable-value sub,#workspace .history-readable-value sup{font-size:.75em;line-height:0}
+#workspace .history-diff-legend{font-size:13px;line-height:1.65;color:#536779;margin:12px 0}
+#workspace .history-diff-legend span{padding:2px 5px;border-radius:3px}
+#workspace .history-diff-note{font-size:13px;color:#536779;margin:0 0 8px;line-height:1.5;grid-column:1/-1}
