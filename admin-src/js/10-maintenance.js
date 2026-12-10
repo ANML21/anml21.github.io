@@ -463,6 +463,18 @@ async function opsFetch(url,parse=true){
  }catch{return {ok:false,status:0}}finally{clearTimeout(timer)}
 }
 function opsFailure(r){return r?.status===403||r?.status===429?'공개 API 접근 제한 또는 요청 한도':r?.status?'HTTP '+r.status:'네트워크 또는 응답 확인 불가'}
+async function opsDeploymentRun(label,run,head,exact,fallback,release){
+ const row=opsRun(label,run,head,exact,fallback);
+ // A failed automatic preflight is historical if its target is already pinned.
+ // Never infer Preview health or suppress a release job that actually ran.
+ if(label!=='관리자 코드 승인·배포'||!release||opsSha(run?.head_sha)!==release||run?.event!=='workflow_run'||run.status!=='completed'||run.conclusion!=='failure'||!Number.isSafeInteger(run.id)||run.id<=0)return row;
+ const jobs=await opsFetch(opsApi+'/actions/runs/'+run.id+'/jobs?filter=latest&per_page=100');
+ const entries=jobs.value?.jobs;
+ if(!jobs.ok||!Array.isArray(entries)||jobs.value.total_count!==2||entries.length!==2)return row;
+ const gate=entries.find(x=>x.name==='gate'),deploy=entries.find(x=>x.name==='release');
+ if(gate?.status!=='completed'||gate.conclusion!=='failure'||deploy?.status!=='completed'||deploy.conclusion!=='skipped')return row;
+ return opsRow(label,'적용 버전 확인','과거 자동 배포 사전 검사 실패 · 실제 배포 단계 미실행 · 현재 관리자 승인 버전은 해당 실행 대상과 일치 ('+release+')',row.link,'과거 실패 기록은 유지됩니다. 미리보기 버전 일치와 실제 기능은 별도로 확인할 수 있습니다.');
+}
 async function opsCollect(){
  const [version,session,ref,workflows]=await Promise.all([opsFetch('/version'),opsFetch('/session',false),opsFetch(opsApi+'/git/ref/heads/main'),opsFetch(opsApi+'/actions/workflows?per_page=100')]);
  const head=opsSha(ref.value?.object?.sha),release=opsSha(version.value?.codeRelease);
@@ -480,7 +492,7 @@ async function opsCollect(){
   const id=matches[0].id;
   const runs=await opsFetch(opsApi+'/actions/workflows/'+id+'/runs?branch=main&per_page=1');
   if(!runs.ok)return opsRow(label,'미확인',opsFailure(runs),opsLinks.actions,'GitHub 실행 기록에서 직접 확인하세요.');
-  return opsRun(label,runs.value?.workflow_runs?.[0],head,exact,opsLinks.actions);
+  return opsDeploymentRun(label,runs.value?.workflow_runs?.[0],head,exact,opsLinks.actions,version.ok&&version.value?.codeMode==='pinned'?release:'');
  }));
  rows.push(...runRows,opsRow('Google Drive 운영 백업','직접 확인','Apps Script 실제 실행 및 Drive ZIP은 GitHub 결과로 확인할 수 없음',opsLinks.drive,'공용 Drive의 ANML21-Backups 최신 파일과 Apps Script 실행 기록을 확인하세요.'));
  return {checked:new Date().toISOString(),head,release,rows};
@@ -507,6 +519,7 @@ function opsGroup(r){
  return 'ok';
 }
 function opsUserStatus(r){
+ if(r.state==='적용 버전 확인')return '관리자 버전 적용 확인';
  if(r.state==='응답 정상')return '응답 확인';
  if(r.state==='실행 성공')return r.label==='관리자 코드 승인·배포'?'최근 절차 완료':'최근 실행 성공';
  if(r.state==='대기·진행')return r.detail.startsWith('승인 또는')?'승인 대기 가능':'진행 중';
@@ -521,7 +534,8 @@ function opsCard(r){
  const head=el('div','ops-item-head'),label=el('strong','',name),status=el('span','ops-state',opsUserStatus(r));head.append(label,status);
  const link=el('a','ops-link',linkLabel+' ↗');link.href=r.link;link.target='_blank';link.rel='noopener noreferrer';
  let action=description;
- if(r.state==='대기·진행')action=r.detail.startsWith('승인 또는')?'승인 요청이 있을 수 있습니다. 실행 화면에서 Review deployments 버튼을 확인하세요.':'작업이 진행 중입니다. 잠시 후 다시 확인하세요.';
+ if(r.state==='적용 버전 확인')action='이전 자동 배포는 시작 전에 중단됐지만 해당 관리자 버전은 이미 적용되어 있습니다. 이전 실패 기록을 다시 실행할 필요는 없습니다. 미리보기 상태는 별도 점검 항목입니다.';
+ else if(r.state==='대기·진행')action=r.detail.startsWith('승인 또는')?'승인 요청이 있을 수 있습니다. 실행 화면에서 Review deployments 버튼을 확인하세요.':'작업이 진행 중입니다. 잠시 후 다시 확인하세요.';
  else if(r.state==='조치 필요')action=r.label==='관리자 인증'?'현재 로그인 권한을 확인하고 다시 로그인하세요.':'최근 실행에 문제가 있습니다. 아래 실행 화면을 확인하거나 AI 상담용 정보를 복사하세요.';
  else if(r.state==='확인 필요')action='최근 실행이 현재 수정본과 다르거나 종료되었습니다. 최신 실행 결과를 확인하세요.';
  else if(r.state==='미확인')action='자동으로 확인하지 못했습니다. 관련 화면에서 직접 확인하세요. 이것만으로 장애라고 판단하지 않습니다.';
