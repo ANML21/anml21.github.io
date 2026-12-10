@@ -1109,8 +1109,12 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await maint.locator('#opsRows .ops-detail[open]').count(),0);
   assert.equal(await maint.locator('#opsRows .ops-item[data-group="action"]').count(),3);
   assert(!opsStatus.includes(opsApproved));
-  await maint.locator('#opsRows .ops-fold').first().locator('summary').first().click();
-  assert.match(await maint.locator('#opsRows .ops-fold').first().innerText(),/공용 Google Drive 백업/);
+  assert.equal(await maint.locator('#opsRows .ops-item[data-group="periodic"]').count(),3);
+  assert.equal(await maint.locator('#opsRows .ops-item[data-group="check"]').count(),0);
+  assert.match(await maint.locator('#opsRows .ops-metric[data-group="check"]').innerText(),/0/);
+  const periodic=maint.locator('#opsRows .ops-fold').filter({has:maint.locator('summary').filter({hasText:'가끔 확인하면 좋은 항목'})});
+  await periodic.locator('summary').first().click();
+  assert.match(await periodic.innerText(),/공용 Google Drive 백업/);
   assert.equal(opsRequests,8);
   await maint.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('fixture clipboard denied')}}}));
   await maint.locator('#opsCopy').click();
