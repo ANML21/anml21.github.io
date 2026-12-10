@@ -1,9 +1,9 @@
 [
-{"id":"weekly-2026-12-14","date":"2026-12-14","research1":{"ko":"유건","en":"Geon Yu"},"research2":{"ko":"이상기","en":"Sangki Lee"},"journal":{"ko":"윤소연","en":"So Yeon Yun"},"status":"scheduled"},
-{"id":"weekly-2026-12-21","date":"2026-12-21","research1":{"ko":"Dr. Yulin Wang","en":"Dr. Yulin Wang"},"research2":{"ko":"Dr. Manman Ren","en":"Dr. Manman Ren"},"journal":{"ko":"김태훈","en":"Taehoon Kim"},"status":"scheduled"},
-{"id":"weekly-2026-12-28","date":"2026-12-28","research1":{"ko":"윤소연","en":"So Yeon Yun"},"research2":{"ko":"김태훈","en":"Taehoon Kim"},"journal":{"ko":"박연후","en":"Yeon Hu Park"},"status":"scheduled"},
-{"id":"weekly-2027-01-04","date":"2027-01-04","research1":{"ko":"박연후","en":"Yeon Hu Park"},"research2":{"ko":"이지형","en":"Jihyeong Lee"},"journal":{"ko":"이동욱","en":"Dong Wook Lee"},"status":"scheduled"},
-{"id":"weekly-2027-01-11","date":"2027-01-11","research1":{"ko":"이동욱","en":"Dong Wook Lee"},"research2":{"ko":"이진영","en":"Jin Young Lee"},"journal":{"ko":"이지형","en":"Jihyeong Lee"},"status":"scheduled"},
-{"id":"weekly-2027-01-18","date":"2027-01-18","research1":{"ko":"성가연","en":"Khayeun Sung"},"research2":{"ko":"김소연","en":"Soyeon Kim"},"journal":{"ko":"이진영","en":"Jin Young Lee"},"status":"scheduled"},
-{"id":"weekly-2027-01-25","date":"2027-01-25","research1":{"ko":"이상기","en":"Sangki Lee"},"research2":{"ko":"Dr. Yulin Wang","en":"Dr. Yulin Wang"},"journal":{"ko":"성가연","en":"Khayeun Sung"},"status":"scheduled","autoExtended":true}
+{"id":"weekly-2026-12-21","date":"2026-12-21","research1":{"ko":"이상기","en":"Sangki Lee"},"research2":{"ko":"Dr. Yulin Wang","en":"Dr. Yulin Wang"},"journal":{"ko":"윤소연","en":"So Yeon Yun"},"status":"scheduled"},
+{"id":"weekly-2026-12-28","date":"2026-12-28","research1":{"ko":"Dr. Manman Ren","en":"Dr. Manman Ren"},"research2":{"ko":"윤소연","en":"So Yeon Yun"},"journal":{"ko":"김태훈","en":"Taehoon Kim"},"status":"scheduled"},
+{"id":"weekly-2027-01-04","date":"2027-01-04","research1":{"ko":"김태훈","en":"Taehoon Kim"},"research2":{"ko":"박연후","en":"Yeon Hu Park"},"journal":{"ko":"이지형","en":"Jihyeong Lee"},"status":"scheduled"},
+{"id":"weekly-2027-01-11","date":"2027-01-11","research1":{"ko":"이지형","en":"Jihyeong Lee"},"research2":{"ko":"이동욱","en":"Dong Wook Lee"},"journal":{"ko":"박연후","en":"Yeon Hu Park"},"status":"scheduled"},
+{"id":"weekly-2027-01-18","date":"2027-01-18","research1":{"ko":"이진영","en":"Jin Young Lee"},"research2":{"ko":"성가연","en":"Khayeun Sung"},"journal":{"ko":"이동욱","en":"Dong Wook Lee"},"status":"scheduled"},
+{"id":"weekly-2027-01-25","date":"2027-01-25","research1":{"ko":"김소연","en":"Soyeon Kim"},"research2":{"ko":"이상기","en":"Sangki Lee"},"journal":{"ko":"이진영","en":"Jin Young Lee"},"status":"scheduled","autoExtended":true},
+{"id":"weekly-2027-02-01","date":"2027-02-01","research1":{"ko":"Dr. Yulin Wang","en":"Dr. Yulin Wang"},"research2":{"ko":"Dr. Manman Ren","en":"Dr. Manman Ren"},"journal":{"ko":"성가연","en":"Khayeun Sung"},"status":"scheduled"}
 ]
