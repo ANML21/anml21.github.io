@@ -7,7 +7,7 @@ const names=['anml21-preview','anml21-auth'];
 const host=n=>'https://'+n+'.mseanml21.workers.dev';
 const shaPattern=/^[0-9a-f]{40}$/;
 const uuidPattern=/^[0-9a-f-]{36}$/i;
-const build='anml-auth-v27-manual-metrics';
+const {expectedWorkerBuild,assertLiveWorkerVersion}=require('./worker-version.cjs');
 const check=(ok,message)=>{if(!ok)throw Error(message)};
 function bindingsFor(v,sha){
  check(Array.isArray(v.bindings),'Missing binding inventory');
@@ -63,6 +63,7 @@ async function main(){
  check(token&&/^[a-f0-9]{32}$/i.test(account||''),'Cloudflare credentials missing or account ID invalid');
  check(process.env.GITHUB_REF==='refs/heads/main','Release must run on main');
  check(execFileSync('git',['rev-parse','HEAD']).toString().trim()===sha,'Checkout differs from approved SHA');
+ const build=expectedWorkerBuild();
  const root='https://api.cloudflare.com/client/v4/accounts/'+account+'/workers';
  async function api(path,method='GET',body){
   const r=await fetch(root+path,{method,redirect:'error',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),signal:AbortSignal.timeout(25000)});
@@ -74,9 +75,7 @@ async function main(){
   const r=await fetch(host(n)+'/version',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});
   check(r.ok,'Cannot read live /version for '+n);
   const v=await r.json();
-  check(v.version===build&&v.codeMode==='pinned'&&shaPattern.test(v.codeRelease||''),'Incompatible live Worker: '+n);
-  check(n==='anml21-preview'?v.mode==='preview':v.previewOrigin===host('anml21-preview'),'Incorrect origin mode: '+n);
-  return v;
+  return assertLiveWorkerVersion(v,n,build);
  }
  async function active(n){
   const result=await api('/scripts/'+n+'/deployments');

@@ -128,9 +128,9 @@ const {adminScriptBodies,adminScriptPolicy,prepareAdminDocument}=new Function('c
  }
  const obsolete=storageFixture('anml-auth-v24-server-data-integrity','ANML_SPLIT_ACTIVE_V2');
  await assert.rejects(obsolete.read(),/v25/);assert.equal(obsolete.calls.length,0);
- const migration=storageFixture('anml-auth-v26-retire-legacy','legacy fixture');
+ const migration=storageFixture(require('./worker-version.cjs').expectedWorkerBuild(),'legacy fixture');
  await assert.rejects(migration.read(),/분리 데이터 저장소/);assert.equal(migration.calls.length,2);
- const modern=storageFixture('anml-auth-v26-retire-legacy','ANML_SPLIT_ACTIVE_V2');
+ const modern=storageFixture(require('./worker-version.cjs').expectedWorkerBuild(),'ANML_SPLIT_ACTIVE_V2');
  assert.deepEqual((await modern.read()).data,{publications:[]});assert.equal(modern.calls.length,3);
  const homePaperFailure=await loadWithFailure('home','introduction','papers');
  assert(homePaperFailure.dataErrors.has('publications'));assert.equal(homePaperFailure.news.length,1);

@@ -2,6 +2,8 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {createHash,webcrypto}=require('node:crypto');
 const {chromium}=require('playwright');
+const {expectedWorkerBuild}=require('./worker-version.cjs');
+const currentWorkerBuild=expectedWorkerBuild();
 const root=process.cwd(),origin='http://localhost:4173',adminOrigin='https://anml21-auth.mseanml21.workers.dev';
 const previewOrigin='https://anml21-preview.mseanml21.workers.dev';
 const read=p=>fs.readFileSync(p);
@@ -75,7 +77,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(p==='/edit-bridge'&&isolatedMode){const res=await workerHandler.fetch(new Request(u.href),isolatedEnv);return route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:await res.text()})}
    if(p==='/admin-navigation-source'&&isolatedMode)return route.fulfill({contentType:'text/plain',body:read('index.html')});
    if(p==='/session')return json({id:42,login:'fixture',role:'owner'});
-   if(p==='/version')return json(isolatedMode?{version:'anml-auth-v26-retire-legacy',previewOrigin}:{version:'anml-auth-v25-public-rendering'});
+   if(p==='/version')return json(isolatedMode?{version:currentWorkerBuild,previewOrigin}:{version:'anml-auth-v25-public-rendering'});
    if(p==='/api/data-manifest')return json({...manifest,writeProtocol:preparedWrites?'prepared-v1':undefined});
    if(p.startsWith('/api/contents/')){
     if(p==='/api/contents/data/professor.json'&&u.searchParams.get('ref')===old)return json(historyFixture);
@@ -1297,7 +1299,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   let opsRequests=0,opsLive=opsApproved,opsDeployMode='waiting',opsBackupFail=false,opsScholarMode='normal';
   const opsNow=Date.now(),opsRecent=new Date(opsNow).toISOString(),opsOld=new Date(opsNow-3*86400000).toISOString();
   for(const [file,cron] of [['sync-doi.yml','23 20 * * *'],['scholar-metrics.yml','17 0 * * *'],['backup-drive.yml','15 18 * * 6']])assert(read('.github/workflows/'+file).toString().includes("cron: '"+cron+"'"));
-  await maint.route(adminOrigin+'/version',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({version:'anml-auth-v26-retire-legacy',codeRelease:opsLive,codeMode:'pinned',unexpected:'fixture-private-marker'})}));
+  await maint.route(adminOrigin+'/version',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({version:currentWorkerBuild,codeRelease:opsLive,codeMode:'pinned',unexpected:'fixture-private-marker'})}));
   await maint.route(opsApi+'/**',async route=>{
    const req=route.request(),url=new URL(req.url());opsRequests++;
    assert.equal(req.method(),'GET');assert(!req.headers()['authorization']);assert(!req.headers()['cookie']);
@@ -1345,7 +1347,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   const opsDiagnostic=await maint.locator('#opsDiagnostic').inputValue();
   assert(opsDiagnostic.includes(opsApproved)&&opsDiagnostic.includes('https://github.com/ANML21/anml21.github.io/actions/runs/103'));
   assert(!opsDiagnostic.includes('fixture-private-marker')&&!opsDiagnostic.includes('login:')&&!opsDiagnostic.includes('token'));
-  for(const expected of ['Auth Worker 버전: anml-auth-v26-retire-legacy','docs/operations-handover.md','docs/primary-drive-backup.md','최근 성공: '+opsOld,'Fetch Crossref metadata (failure)','단계 #4 (이름 생략)','매일 05:23 KST','매일 09:17 KST','매주 일요일 03:15 KST','프로그래밍 전문 지식이 없는','실제 문제가 없다면'])assert(opsDiagnostic.includes(expected),expected);
+  for(const expected of ['Auth Worker 버전: '+currentWorkerBuild,'docs/operations-handover.md','docs/primary-drive-backup.md','최근 성공: '+opsOld,'Fetch Crossref metadata (failure)','단계 #4 (이름 생략)','매일 05:23 KST','매일 09:17 KST','매주 일요일 03:15 KST','프로그래밍 전문 지식이 없는','실제 문제가 없다면'])assert(opsDiagnostic.includes(expected),expected);
   const opsDeployCard=maint.locator('#opsRows .ops-item').filter({hasText:'관리자 기능 변경 승인'});
   for(const [mode,live,expected] of [['gate-failed',opsMain,'ok'],['release-failed',opsMain,'action'],['gate-failed',opsApproved,'action']]){
    opsDeployMode=mode;opsLive=live;
