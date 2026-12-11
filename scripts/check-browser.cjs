@@ -1338,6 +1338,13 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   const periodic=maint.locator('#opsRows .ops-fold').filter({has:maint.locator('summary').filter({hasText:'가끔 확인하면 좋은 항목'})});
   await periodic.locator('summary').first().click();
   assert.match(await periodic.innerText(),/Google Drive 백업 파일/);
+  const previewCheck=periodic.locator('.ops-item').filter({hasText:'미리보기 상태'});
+  assert.equal(await previewCheck.getByRole('link',{name:'관리자 버전 보기 ↗',exact:true}).getAttribute('href'),adminOrigin+'/version');
+  assert.equal(await previewCheck.getByRole('link',{name:'미리보기 버전 보기 ↗',exact:true}).getAttribute('href'),previewOrigin+'/version');
+  await previewCheck.locator('.ops-detail summary').click();
+  const previewGuide=await previewCheck.innerText();
+  for(const expected of ['저장 전 미리보기 열기','두 버전 비교하기','문제가 있을 때','codeRelease','pinned','팝업 차단',opsLive,currentWorkerBuild])assert(previewGuide.includes(expected),expected);
+  await previewCheck.locator('.ops-detail summary').click();
   assert.equal(await maint.locator('#opsRows .ops-item').filter({hasText:'홈페이지·수정 이력 자동 백업'}).getAttribute('data-group'),'ok');
   assert.equal(opsRequests,9);
   assert.equal(maintenanceScanCalls,beforeOptionalScan);

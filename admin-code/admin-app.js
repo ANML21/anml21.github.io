@@ -1972,11 +1972,12 @@ async function opsCollect(){
  const now=Date.now();
  const [version,session,ref,workflows]=await Promise.all([opsFetch('/version'),opsFetch('/session',false),opsFetch(opsApi+'/git/ref/heads/main'),opsFetch(opsApi+'/actions/workflows?per_page=100')]);
  const head=opsSha(ref.value?.object?.sha),release=opsSha(version.value?.codeRelease);
+ const workerVersion=version.ok&&typeof version.value?.version==='string'&&/^anml-auth-v\d{1,4}(?:-[a-z0-9-]{1,80})?$/.test(version.value.version)?version.value.version:'미확인';
  const rows=[
   opsRow('공개 홈페이지','직접 확인','브라우저에서 실제 공개 페이지 열기',opsLinks.site,'페이지 표시와 최근 변경 반영을 확인하세요.'),
   opsRow('관리자 인증',session.ok?'응답 정상':session.status===401||session.status===403?'조치 필요':'미확인',session.ok?'현재 세션 응답 성공':opsFailure(session),opsLinks.auth,'필요 시 다시 로그인하세요. 저장·권한 회수 검증은 별도입니다.'),
   opsRow('Auth Worker 승인 버전',version.ok&&release&&version.value?.codeMode==='pinned'?'응답 정상':'미확인',release?'고정 버전 '+release:'승인 버전을 확인할 수 없음',opsLinks.auth,'버전 링크에서 codeMode와 codeRelease를 확인하세요.'),
-  opsRow('Preview Worker','직접 확인','관리자 보안 정책상 다른 origin의 실시간 응답은 여기에서 읽지 않음',opsLinks.preview,'Auth와 Preview의 codeRelease 및 pinned 상태가 동일한지 확인하세요.'),
+  opsRow('Preview Worker','직접 확인','관리자와 미리보기는 보안을 위해 별도 주소에서 실행됩니다. 이 화면은 미리보기의 실제 응답을 자동 조회하지 않습니다. 현재 Auth 기준: version='+workerVersion+' / codeRelease='+(release||'미확인')+' / codeMode='+(version.ok&&version.value?.codeMode==='pinned'?'pinned':'미확인'),opsLinks.preview,opsPreviewChecks.map(([title,body])=>title+' — '+body).join(' / ')),
   opsRow('GitHub 저장소',head?'응답 정상':'미확인',head?'현재 main '+head:opsFailure(ref),opsRepo,'저장소와 접근 상태를 확인하세요.')
  ];
  const available=Array.isArray(workflows.value?.workflows)?workflows.value.workflows:[];
@@ -2004,14 +2005,18 @@ async function opsCollect(){
   return row;
  }));
  rows.push(...runRows,opsRow('Drive 실제 파일·보조 백업','직접 확인','주 백업: ANML21-Backups-GitHub / 보조: ANML21-Backups (Apps Script)',opsLinks.drive,'필요할 때 실제 Drive 백업 파일과 Apps Script 실행 기록을 확인하세요. 주 백업: 주간·최근 12개 / 보조: 매월 1일 06~07시 KST·최근 3개. 보조 백업의 실행·실제 파일은 자동 조회하지 않습니다.'));
- const workerVersion=version.ok&&typeof version.value?.version==='string'&&/^anml-auth-v\d{1,4}(?:-[a-z0-9-]{1,80})?$/.test(version.value.version)?version.value.version:'미확인';
  return {checked:new Date(now).toISOString(),head,release,workerVersion,rows};
 }
+const opsPreviewChecks=[
+ ['1. 저장 전 미리보기 열기','편집 메뉴(예: 메인 페이지)에서 제목이나 문구를 잠시 바꾸고 저장하지 않은 채 실제 위치·미리보기 또는 모바일 미리보기를 누르세요. 새 화면이 정상적으로 열리고 변경한 문구와 이미지가 보이는지 확인합니다. 확인 후 창을 닫고 테스트 변경만 취소하세요. 기존 작성 내용이 있다면 변경 취소 대신 테스트 문구만 원래대로 되돌리세요. 공개 홈페이지에 반영할 필요는 없습니다.'],
+ ['2. 두 버전 비교하기','아래 관리자 버전과 미리보기 버전 링크를 각각 열어 version과 codeRelease(40자리 승인 코드)가 같은지 확인하세요. 두 codeMode는 pinned, 미리보기의 mode는 preview여야 합니다. main과 승인 SHA가 다를 수 있으므로 일반 콘텐츠 저장 후에는 main과 같아야 한다고 판단하지 마세요.'],
+ ['3. 문제가 있을 때','창이 안 열리면 브라우저의 팝업 차단을 확인하세요. 버전이 같지만 화면이 비정상이라면 미리보기 창을 닫고 다시 열어 확인합니다. 미저장 내용은 먼저 보존하세요. 버전이 다르면 GitHub Actions의 관리자 코드 승인·배포 상태를 확인하고, 정상이라면 추가 배포하지 마세요. 문제가 계속되면 두 버전 정보, 오류 문구 및 AI 상담용 진단 정보를 전달하세요. 임의로 Worker 코드나 보안 설정을 변경하지 마세요.']
+];
 const opsFriendly={
  '공개 홈페이지':['공개 홈페이지 보기','홈페이지를 열어 최근 수정한 내용과 화면을 확인하세요.','홈페이지 열기'],
  '관리자 인증':['관리자 로그인','현재 로그인 상태를 확인합니다. 문제가 있으면 GitHub 계정을 확인하고 다시 로그인하세요.','인증 정보 보기'],
  'Auth Worker 승인 버전':['관리자 기능 적용 상태','관리자 기능에 적용된 승인 버전을 확인합니다.','버전 정보 보기'],
- 'Preview Worker':['미리보기 상태','실제 편집 화면에서 미리보기를 열어 확인하세요. 버전 정보도 비교할 수 있습니다.','미리보기 버전 보기'],
+ 'Preview Worker':['미리보기 상태','코드 변경·배포 후 또는 미리보기 이상 시 확인하세요. 저장하지 않은 변경이 미리보기에서 보이는지와 관리자·미리보기의 승인 버전 일치를 확인합니다.','미리보기 버전 보기'],
  'GitHub 저장소':['홈페이지 원본 연결','홈페이지 원본 저장소에서 정보를 읽어올 수 있는지 확인합니다.','원본 저장소 열기'],
  '자동 코드·데이터 검사':['홈페이지 오류 자동 검사','최근 수정한 홈페이지가 자동 검사를 통과했는지 확인합니다.','검사 결과 보기'],
  '공개 홈페이지 배포':['공개 홈페이지 반영','최근 수정 내용의 공개 홈페이지 배포 결과를 확인합니다.','반영 결과 보기'],
@@ -2053,8 +2058,13 @@ function opsCard(r){
  if(r.failure)detail.append(el('p','','실패 단계: '+r.failure));
  if(r.schedule)detail.append(el('p','','실행 주기: '+r.schedule));
  if(r.scheduleWarning)detail.append(el('p','',r.scheduleWarning));
- detail.append(el('p','',r.action));
- card.append(head,el('p','ops-description',action),link,detail);return card;
+ if(r.label==='Preview Worker'){
+  const steps=el('ol','ops-preview-checks');for(const [title,body] of opsPreviewChecks){const item=el('li');item.append(el('strong','',title),el('p','',body));steps.append(item)}detail.append(steps);
+  const authLink=el('a','ops-link','관리자 버전 보기 ↗');authLink.href=opsLinks.auth;authLink.target='_blank';authLink.rel='noopener noreferrer';
+  const links=el('div','ops-preview-links');links.append(authLink,document.createTextNode(' · '),link);
+  card.append(head,el('p','ops-description',action),links,detail);
+ }else{detail.append(el('p','',r.action));card.append(head,el('p','ops-description',action),link,detail)}
+ return card;
 }
 function opsRender(s){
  const root=$('opsRows');root.replaceChildren();
