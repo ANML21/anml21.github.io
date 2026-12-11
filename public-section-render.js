@@ -523,18 +523,29 @@ const headings=[['Education','학력'],['Professional and Academic Careers','주
 function section(i){const el=make('section','professor-section');el.id='professor-section-'+(i+1);el.append(translated('h2',...headings[i]));main.append(el);return el}
 const pub=section(4);const stats=make('div','professor-stats');const statViews={paper:'paper',patent:'patent',international:'international-conference',local:'local-conference'};window.ANMLContent.professorMetrics().forEach(({key,value,en,ko,sub,subko,unavailable})=>{const card=make('div','professor-stat');const num=make('strong');if(Object.hasOwn(statViews,key)){const link=make('a','professor-stat-link');link.textContent=String(value);link.href='section.html?view='+statViews[key];link.setAttribute('aria-label',en+': '+(unavailable?'Unable to load':value)+' / '+ko+' '+(unavailable?'불러오지 못함':value));num.append(link)}else{num.textContent=value}card.append(num,translated('span',en,ko));if(sub||subko){card.append(translated('small',sub,subko))}stats.append(card)});pub.append(stats);
 const summaryGrid=make('div','professor-summary-grid');summaryGrid.id='professor-summary';summaryGrid.dataset.visualTarget='professor:summary';
+// Keep the editable bilingual string schema. Each line may be a topic: description pair.
+function renderPIInterests(row){
+ const parse=value=>String(value||'').split(/\r?\n|;/).map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf(':');return i>0?[s.slice(0,i).trim(),s.slice(i+1).trim()]:null});
+ const en=parse(row.en),ko=parse(row.ko);
+ if(!en.length||en.length!==ko.length||[...en,...ko].some(pair=>!pair||!pair[0]||!pair[1])){
+  const fallback=translated('p',row.en||row.ko||'',row.ko||row.en||'');fallback.className='professor-interest-fallback';return fallback;
+ }
+ const list=make('dl','professor-interest-list');
+ en.forEach(([title,body],i)=>{const group=make('div','professor-interest-topic');group.append(translated('dt',title,ko[i][0]),translated('dd',body,ko[i][1]));list.append(group)});
+ return list;
+}
 const catalog=new Map(piSummaryCatalog(p).map(x=>[x.id,x]));
 piSummaryGroups(p).forEach((g,index)=>{
  const block=make('section','professor-summary-group');block.id='professor-summary-'+(index+1);block.dataset.summaryIndex=String(index);block.dataset.visualTarget='professor:summary:'+index;block.append(translated('h2',g.titleEn,g.titleKo));
  for(const id of g.items){const x=catalog.get(id);if(!x)continue;const r=x.row,item=make('div','professor-summary-item');
  if(g.showDate&&r.date){const date=translated('span',r.date,r.date.replace('Present','현재'));date.className='professor-date';item.append(date)}
- const body=translated('div',r.en||r.ko||'',r.ko||r.en||'');body.className='professor-summary-copy';item.append(body);
+ const body=x.kind==='interests'?renderPIInterests(r):translated('div',r.en||r.ko||'',r.ko||r.en||'');body.classList.add('professor-summary-copy');item.append(body);
  if(g.showThesis&&r.thesis){const thesis=make('p','professor-thesis');thesis.append(translated('span','Thesis: ','학위논문: '),document.createTextNode(r.thesis));item.append(thesis)}block.append(item)}
  summaryGrid.append(block);
 });main.append(summaryGrid);
 const full=translated('h2','Curriculum Vitae','전체 이력');full.className='professor-full-cv';main.append(full);
 cv.forEach((entries,i)=>{const parent=section(i),list=make('div','professor-cv');entries.forEach(row=>{const item=make('div','professor-cv-row');const date=translated('span',row.date,row.date.includes('Present')?row.date.replace('Present','현재'):row.date);date.className='professor-date';const content=make('div','professor-cv-content');content.append(translated('div',row.en,row.ko));if(row.thesis){const thesis=make('p','professor-thesis');thesis.append(translated('span','Thesis: ','학위논문: '),document.createTextNode(row.thesis));content.append(thesis)}item.append(date,content);list.append(item)});parent.append(list)});
-section(3).append(translated('p',p.interests.en,p.interests.ko));
+section(3).append(renderPIInterests(p.interests));
 const personal=section(5);p.personal.forEach(row=>personal.append(translated('p',row.en,row.ko)));
 const cvSections=[...main.querySelectorAll('.professor-section')].filter(sec=>sec!==pub);
 accordionControls(cvSections[0],cvSections.map(sec=>makeAccordion(sec,false)).filter(Boolean));revealAccordionHash();
