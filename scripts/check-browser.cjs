@@ -257,6 +257,12 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await page.title(),'Prof. Seong-Ju Hwang | ANML21 · Yonsei University');
   assert.equal(new URL(page.url()).pathname,'/section-professor.html');
   assert.equal(await page.locator('.professor-summary-group').count(),4);
+  assert.equal(await page.locator('.professor-summary-grid .professor-interest-topic').count(),6);
+  assert.equal(await page.locator('#professor-section-4 .professor-interest-topic').count(),6);
+  assert.equal(await page.locator('.professor-summary-grid .professor-interest-topic dt').first().textContent(),'Functional Nanomaterials');
+  await page.locator('[data-language="ko"]').click();
+  assert.equal(await page.locator('.professor-summary-grid .professor-interest-topic dt').first().textContent(),'기능성 나노소재');
+  await page.locator('[data-language="en"]').click();
   assert.equal(await page.locator('.professor-section details[open]').count(),0);
   assert.equal(await page.locator('#professor-section-2 .professor-cv-row').count(),38);
   assert.equal(await page.locator('#professor-section-3 .professor-cv-row').count(),29);

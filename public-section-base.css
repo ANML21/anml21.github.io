@@ -137,6 +137,13 @@ html[lang="ko"] .hero h1{line-height:1.18;letter-spacing:normal}
 .professor-page .professor-summary-group h2{font-size:var(--site-size-heading);font-weight:650;line-height:1.4;margin:0 0 14px}
 .professor-summary-item{padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .professor-summary-item:last-child{border:0;margin:0;padding:0}.professor-summary-item .professor-date{display:block;margin-bottom:3px}.professor-summary-copy{font-size:var(--site-size-meta);line-height:1.65}
+.professor-interest-list{margin:0;display:grid;gap:10px;font-size:var(--site-size-meta);line-height:1.6}
+.professor-interest-topic{min-width:0}
+.professor-interest-topic dt{font-weight:650;color:var(--navy);margin:0 0 2px}
+.professor-interest-topic dd{margin:0;color:var(--muted);overflow-wrap:anywhere}
+.professor-interest-fallback{white-space:pre-line}
+.professor-page #professor-section-4 .professor-interest-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+@media(max-width:740px){.professor-page #professor-section-4 .professor-interest-list{grid-template-columns:minmax(0,1fr)}}
 .professor-page #professor-section-5{padding:18px 0 24px;border-top:1px solid var(--line)}
 .professor-page .professor-full-cv{font-size:var(--site-size-heading);margin:28px 0 14px}
 .professor-page .professor-section.accordion-section{padding:0;margin:0 0 12px;border-bottom:1px solid var(--line)}

@@ -453,8 +453,8 @@
     ]
   },
   "interests": {
-    "en": "2D nanosheets, graphene, 1D nanowires, nanohybrids; electrodes for Li/Na/Mg-ion, Li–S and Li/Zn–air batteries and supercapacitors; photocatalysts, electrocatalysts; mesoporous adsorbents for recovering greenhouse gases; high-Tc superconductors; advanced spectroscopic analysis of nanomaterials.",
-    "ko": "2차원 나노시트, 그래핀, 1차원 나노와이어, 나노혼성체; 리튬·나트륨·마그네슘 이온전지, 리튬–황 및 리튬·아연–공기 전지와 슈퍼커패시터용 전극; 광촉매 및 전기화학 촉매; 온실가스 회수용 mesoporous 흡착제; 고온 초전도체; 나노소재 첨단 분광 분석."
+    "en": "Functional Nanomaterials: 2D nanosheets, graphene, 1D nanowires, and nanohybrids\nElectrochemical Energy Storage: electrodes for Li/Na/Mg-ion, Li–S and Li/Zn–air batteries, and supercapacitors\nCatalysis: photocatalysts and electrocatalysts\nGreenhouse Gas Recovery: mesoporous adsorbents\nSuperconducting Materials: high-Tc superconductors\nAdvanced Characterization: advanced spectroscopic analysis of nanomaterials",
+    "ko": "기능성 나노소재: 2차원 나노시트, 그래핀, 1차원 나노와이어 및 나노혼성체\n전기화학적 에너지 저장: 리튬·나트륨·마그네슘 이온전지, 리튬–황 및 리튬·아연–공기 전지, 슈퍼커패시터용 전극\n촉매 소재: 광촉매 및 전기화학 촉매\n온실가스 회수: 메조다공성 흡착제\n초전도 소재: 고온 초전도체\n첨단 분석: 나노소재의 첨단 분광 분석"
   },
   "stats": [
     {
