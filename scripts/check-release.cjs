@@ -1,6 +1,7 @@
 // Exercise the full Worker against isolated, deterministic release fixtures.
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const worker=fs.readFileSync('auth-worker.js','utf8');
+const {expectedWorkerBuild}=require('./worker-version.cjs');
 const source=worker+'\nlet fetch;\nexport function bindReleaseFixture(mock){fetch=mock}\nexport {seal};';
 const admin='https://anml21-auth.mseanml21.workers.dev',preview='https://anml21-preview.mseanml21.workers.dev',site='https://anml21.github.io';
 const approved='a'.repeat(40),main='b'.repeat(40);
@@ -44,8 +45,8 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  repoPermissions={pull:true};const denied=await callback();assert.equal(denied.status,403);const deniedText=await denied.text();assert.match(deniedText,/href="\/login">다른 GitHub 계정으로 로그인/);assert.match(deniedText,/인증 계정: fixture-owner/);assert.match(deniedText,/Write 이상 권한이 없음/);assert(!deniedText.includes('fixture-login-token'));assert.equal(denied.headers.get('Set-Cookie'),null);
  repoPermissions=undefined;const missingPermission=await callback();assert.equal(missingPermission.status,403);assert.match(await missingPermission.text(),/저장소 권한 정보가 없음/);
  repoPermissions={admin:true};const allowed=await callback();assert.equal(allowed.status,303);assert.equal(allowed.headers.get('Location'),admin+'/admin.html');assert.match(allowed.headers.get('Set-Cookie'),/__Host-anml_session=/);
- let r=await get(admin+'/version');assert.equal((await r.json()).codeRelease,approved);
- r=await get(preview+'/version');assert.equal((await r.json()).codeMode,'pinned');
+ let r=await get(admin+'/version');const authVersion=await r.json();assert.equal(authVersion.codeRelease,approved);assert.equal(authVersion.version,expectedWorkerBuild());
+ r=await get(preview+'/version');const previewVersion=await r.json();assert.equal(previewVersion.codeMode,'pinned');assert.equal(previewVersion.version,expectedWorkerBuild());
  r=await get(admin+'/session',env,true);assert.equal(r.status,200);assert.equal((await r.json()).role,'owner');
  for(const permissions of [{push:true,pull:true},{maintain:true,push:true,pull:true}]){
   repoPermissions=permissions;

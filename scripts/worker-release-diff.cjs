@@ -2,6 +2,7 @@
 // not just the last commit: missed/declined releases must not disappear.
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {execFileSync}=require('node:child_process');
+const {expectedWorkerBuild,assertLiveWorkerVersion,testWorkerVersion}=require('./worker-version.cjs');
 const shaPattern=/^[0-9a-f]{40}$/;
 const liveData=new Set(['data/papers.json','data/patents.json','data/international-conferences.json','data/local-conferences.json','data/books.json','data/members.json','data/professor.json','data/news.json','data/gallery.json','data/seminars.json']);
 function kind(path){
@@ -17,11 +18,12 @@ function decision(paths){
  return kinds.includes('worker')?'manual-worker':kinds.includes('release')?'promote':'skip';
 }
 function selfTest(){
+ testWorkerVersion();
  assert.equal(decision(['data/papers.json','covers/gallery-1.webp','README.md']),'skip');
  assert.equal(decision(['.github/workflows/promote-worker.yml','scripts/worker-release-diff.cjs','admin-src/js/17-visual-preview.js']),'skip');
  assert.equal(decision(['admin-code/admin-app.js','data/news.json']),'promote');
  assert.equal(decision(['index.html','public-home-base.css','fonts/font.woff2']),'promote');
- assert.equal(decision(['scholar-metrics.json']),'promote'); // Currently pinned by v26.
+ assert.equal(decision(['scholar-metrics.json']),'promote'); // Metrics snapshot is a pinned runtime asset.
  assert.equal(decision(['auth-worker.js','editor-navigation.js']),'manual-worker');
  assert.equal(decision(['unknown-runtime-file']),'promote');
  assert.equal(decision([]),'skip');
@@ -31,12 +33,12 @@ async function main(){
  const sha=process.env.CANDIDATE_SHA;
  assert(shaPattern.test(sha||'')&&process.env.GITHUB_REF==='refs/heads/main');
  assert.equal(execFileSync('git',['rev-parse','HEAD']).toString().trim(),sha);
+ const build=expectedWorkerBuild();
  const versions=await Promise.all(['anml21-preview','anml21-auth'].map(async name=>{
   const response=await fetch('https://'+name+'.mseanml21.workers.dev/version',{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000)});
   if(!response.ok)throw Error('Cannot read '+name+' live version');
   const v=await response.json();
-  if(v.version!=='anml-auth-v26-retire-legacy'||v.codeMode!=='pinned'||!shaPattern.test(v.codeRelease||'')||(name==='anml21-preview'?v.mode!=='preview':v.previewOrigin!=='https://anml21-preview.mseanml21.workers.dev'))throw Error('Unexpected live version for '+name);
-  return v.codeRelease;
+  return assertLiveWorkerVersion(v,name,build).codeRelease;
  }));
  assert.equal(versions[0],versions[1],'Live Worker release mismatch; reconcile manually');
  const old=versions[0];
