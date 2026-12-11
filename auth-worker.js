@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v26-retire-legacy';
+const BUILD = 'anml-auth-v27-manual-metrics';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const PREVIEW = 'https://anml21-preview.mseanml21.workers.dev';
@@ -201,6 +201,17 @@ function plain(v){return !!v&&typeof v==='object'&&!Array.isArray(v)}
 function safeUrl(s){if(typeof s!=='string')return false;if(!s)return true;return /^https?:\/\/[^/\s?#@]+(?:[/?#]|$)/i.test(s)&&!/[\x00-\x20\x7f\\]/.test(s)}
 function safeImage(s,allowExternal=false){return typeof s==='string'&&(!s||/^(?:covers\/)?[A-Za-z0-9_.-]+\.(?:jpe?g|png|webp)$/i.test(s)||(allowExternal&&safeUrl(s)&&s.startsWith('https://')))}
 /* BEGIN GENERATED ANML DATA CONTRACT */
+// Manual metrics are editable professor data, independent of the automated snapshot.
+function validManualCitationMetrics(m){
+ if(!m||typeof m!=='object'||Array.isArray(m)||!['OpenAlex','Google Scholar','Scopus','Web of Science'].includes(m.source))return false;
+ if(!Number.isSafeInteger(m.citations)||m.citations<0||!Number.isSafeInteger(m.h_index)||m.h_index<0||m.h_index>Math.sqrt(m.citations))return false;
+ if(m.i10_index!==null&&(!Number.isSafeInteger(m.i10_index)||(m.h_index>=10?m.i10_index<m.h_index:m.i10_index>m.h_index)||m.i10_index<0||m.i10_index>Math.floor(m.citations/10)))return false;
+ if(typeof m.updated_at!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(m.updated_at))return false;
+ const d=new Date(m.updated_at+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===m.updated_at;
+}
+function validCitationMetricsSettings(v){
+ return v===undefined||!!v&&typeof v==='object'&&!Array.isArray(v)&&['auto','manual'].includes(v.mode)&&(v.mode==='manual'?validManualCitationMetrics(v.manual):v.manual===undefined||validManualCitationMetrics(v.manual));
+}
 function validateANMLData(path,content){
  const DATA_PATHS=new Set(["data/papers.json","data/patents.json","data/international-conferences.json","data/local-conferences.json","data/books.json","data/members.json","data/professor.json","data/news.json","data/gallery.json","data/seminars.json"]);
  const requireOK=(test,message)=>{if(!test)throw Error(path+' · '+message)};
@@ -293,6 +304,7 @@ function validateANMLData(path,content){
 
  // Keep the browser's PI-summary and page structure checks authoritative here.
  if(path==='data/professor.json'){
+  requireOK(validCitationMetricsSettings(d.citationMetrics),'인용 지표 수동 입력값 또는 갱신 방식 오류');
   const profileText=(o,keys)=>plain(o)&&keys.every(k=>nonempty(o[k]));
   requireOK(['name','position','affiliation'].every(k=>profileText(d[k],['en','ko'])),'PI 이름·직함·소속의 한영 내용 오류');
   requireOK(!d.email||(typeof d.email==='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)),'PI 이메일 형식 오류');

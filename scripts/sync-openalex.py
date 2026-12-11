@@ -54,6 +54,10 @@ def self_test():
 
 def main():
     try:
+        settings = json.loads((DEST.parent / 'data/professor.json').read_text(encoding='utf-8')).get('citationMetrics', {})
+        if settings.get('mode') == 'manual':
+            print('Manual citation metrics enabled; automatic lookup skipped')
+            return
         headers = {"Accept": "application/json", "User-Agent": "ANML21 research metrics maintenance"}
         key = os.environ.get("OPENALEX_API_KEY", "").strip()
         if key:

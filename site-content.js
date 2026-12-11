@@ -1,4 +1,15 @@
 /* BEGIN GENERATED ANML DATA CONTRACT */
+// Manual metrics are editable professor data, independent of the automated snapshot.
+function validManualCitationMetrics(m){
+ if(!m||typeof m!=='object'||Array.isArray(m)||!['OpenAlex','Google Scholar','Scopus','Web of Science'].includes(m.source))return false;
+ if(!Number.isSafeInteger(m.citations)||m.citations<0||!Number.isSafeInteger(m.h_index)||m.h_index<0||m.h_index>Math.sqrt(m.citations))return false;
+ if(m.i10_index!==null&&(!Number.isSafeInteger(m.i10_index)||(m.h_index>=10?m.i10_index<m.h_index:m.i10_index>m.h_index)||m.i10_index<0||m.i10_index>Math.floor(m.citations/10)))return false;
+ if(typeof m.updated_at!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(m.updated_at))return false;
+ const d=new Date(m.updated_at+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===m.updated_at;
+}
+function validCitationMetricsSettings(v){
+ return v===undefined||!!v&&typeof v==='object'&&!Array.isArray(v)&&['auto','manual'].includes(v.mode)&&(v.mode==='manual'?validManualCitationMetrics(v.manual):v.manual===undefined||validManualCitationMetrics(v.manual));
+}
 function validateANMLData(path,content){
  const DATA_PATHS=new Set(["data/papers.json","data/patents.json","data/international-conferences.json","data/local-conferences.json","data/books.json","data/members.json","data/professor.json","data/news.json","data/gallery.json","data/seminars.json"]);
  const requireOK=(test,message)=>{if(!test)throw Error(path+' · '+message)};
@@ -91,6 +102,7 @@ function validateANMLData(path,content){
 
  // Keep the browser's PI-summary and page structure checks authoritative here.
  if(path==='data/professor.json'){
+  requireOK(validCitationMetricsSettings(d.citationMetrics),'인용 지표 수동 입력값 또는 갱신 방식 오류');
   const profileText=(o,keys)=>plain(o)&&keys.every(k=>nonempty(o[k]));
   requireOK(['name','position','affiliation'].every(k=>profileText(d[k],['en','ko'])),'PI 이름·직함·소속의 한영 내용 오류');
   requireOK(!d.email||(typeof d.email==='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)),'PI 이메일 형식 오류');
@@ -250,16 +262,18 @@ window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
 
 // Support the legacy stored record during migration without relabeling its values.
 window.ANMLValidateImpactMetrics=d=>{
+ if(d?.manualOverride===true)return validManualCitationMetrics(d);
  if(!d||!Number.isSafeInteger(d.citations)||!Number.isSafeInteger(d.h_index)||d.h_index<=0||d.citations<d.h_index)return false;
  if(d.source==='OpenAlex')return d.orcid==='0000-0003-0233-1826'&&Number.isSafeInteger(d.i10_index)&&d.i10_index>=0&&d.i10_index>=Math.min(d.h_index,10)&&d.citations>=10*d.i10_index&&(/^[A]\d+$/.test(d.author_id||'')&&d.method==='api'||d.author_id===null&&d.method==='manual');
  return (d.source===undefined||d.source==='Google Scholar')&&d.author_id==='W7ATlgIAAAAJ';
 };
+window.ANMLReadImpactMetrics=()=>window.ANMLProfessorSettingsReady.then(p=>{const settings=p.citationMetrics;if(settings?.mode==='manual'){if(!validManualCitationMetrics(settings.manual))throw Error('Invalid manual metrics');return {...settings.manual,manualOverride:true}}return window.ANMLReadPublishedJSON('scholar-metrics.json')});
 window.ANMLShowScholarSource=(container,d)=>{
  if(!container||!window.ANMLValidateImpactMetrics(d))return;
  const p=document.createElement('p');p.className='scholar-source';
- const openalex=d.source==='OpenAlex',a=document.createElement('a');a.href=openalex?(d.author_id?'https://openalex.org/authors/'+d.author_id:'https://openalex.org/'):'https://scholar.google.com/citations?user='+encodeURIComponent(d.author_id);a.target='_blank';a.rel='noopener noreferrer';a.textContent=openalex?'OpenAlex':'Google Scholar';
+ const openalex=d.source==='OpenAlex',a=document.createElement(d.manualOverride?'span':'a');a.href=openalex?(d.author_id?'https://openalex.org/authors/'+d.author_id:'https://openalex.org/'):'https://scholar.google.com/citations?user='+encodeURIComponent(d.author_id);a.target='_blank';a.rel='noopener noreferrer';a.textContent=d.manualOverride?d.source:openalex?'OpenAlex':'Google Scholar';if(d.manualOverride)a.removeAttribute('href');
  const date=String(d.updated_at||'').slice(0,10),label=document.createElement('span');
- const stamp=/^\d{4}-\d{2}-\d{2}$/.test(date)?date:'',manual=openalex&&d.method==='manual';
+ const stamp=/^\d{4}-\d{2}-\d{2}$/.test(date)?date:'',manual=d.manualOverride===true||openalex&&d.method==='manual';
  label.dataset.en=stamp?' · '+(manual?'Checked ':'Updated ')+stamp:'';
  label.dataset.ko=stamp?' · '+stamp+(manual?' 확인':' 갱신'):'';
  label.textContent=document.documentElement.lang==='ko'?label.dataset.ko:label.dataset.en;

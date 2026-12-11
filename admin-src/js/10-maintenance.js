@@ -205,7 +205,7 @@ async function loadFileHistory(append=false){
 function historyRecordName(row){
  return String(row?.titleKo||row?.titleEn||row?.title||row?.ko||row?.en||row?.date||row?.code||'이름 없는 항목');
 }
-const historyPIFields=['name','position','affiliation','photo','tel','fax','email','scholar','cv','interests','stats','personal','piSummary'];
+const historyPIFields=['name','position','affiliation','photo','tel','fax','email','scholar','cv','interests','stats','personal','piSummary','citationMetrics'];
 function historyPIProfile(value){
  return Object.fromEntries(historyPIFields.filter(key=>Object.hasOwn(value,key)).map(key=>[key,value[key]]));
 }
@@ -254,7 +254,7 @@ function historyDifferences(key,current,historical){
  }
  return {changes,ambiguous};
 }
-const historyFieldLabels={num:'번호',year:'연도',title:'제목',titleKo:'한글 제목',titleEn:'영문 제목',authors:'저자',journal:'학술지',status:'상태',date:'날짜',dateLabel:'표시 날짜',citation:'권·호·페이지',publisher:'출판사',url:'링크 주소',doi:'DOI',impact:'Impact Factor',sourceLinks:'원본 링크',originalDetailUrls:'기존 상세 페이지 주소',legacyId:'기존 항목 식별자',directLink:'직접 연결 여부',titleRuns:'제목 서식',text:'텍스트',tags:'서식',name:'이름',ko:'한글 이름·내용',en:'영문 이름·내용',position:'직함',affiliation:'소속',photo:'사진',image:'이미지',cover:'표지 이미지',tel:'전화',fax:'팩스',email:'이메일',scholar:'Google Scholar',cv:'주요 경력',interests:'연구 관심 분야',stats:'연구 지표',personal:'개인 정보',piSummary:'교수 소개 요약',homepage:'메인 페이지',siteLabels:'메뉴·제목',sitePages:'페이지 설정',lectures:'강의',level:'과정',semester:'학기',code:'과목 코드',role:'직함·과정',nation:'국적',grade:'학기',history:'이력',destination:'현재 소속 및 진로',description:'설명',descriptionKo:'한글 설명',descriptionEn:'영문 설명',content:'내용',body:'본문',label:'표시 이름',order:'순서',id:'항목 식별자',enabled:'사용 여부',visible:'표시 여부',href:'링크 주소'};
+const historyFieldLabels={num:'번호',year:'연도',title:'제목',titleKo:'한글 제목',titleEn:'영문 제목',authors:'저자',journal:'학술지',status:'상태',date:'날짜',dateLabel:'표시 날짜',citation:'권·호·페이지',publisher:'출판사',url:'링크 주소',doi:'DOI',impact:'Impact Factor',sourceLinks:'원본 링크',originalDetailUrls:'기존 상세 페이지 주소',legacyId:'기존 항목 식별자',directLink:'직접 연결 여부',titleRuns:'제목 서식',text:'텍스트',tags:'서식',name:'이름',ko:'한글 이름·내용',en:'영문 이름·내용',position:'직함',affiliation:'소속',photo:'사진',image:'이미지',cover:'표지 이미지',tel:'전화',fax:'팩스',email:'이메일',scholar:'Google Scholar',cv:'주요 경력',interests:'연구 관심 분야',stats:'연구 지표',citationMetrics:'인용 지표 관리',mode:'갱신 방식',manual:'수동 입력값',source:'데이터 출처',citations:'총 피인용수',h_index:'h-index',i10_index:'i10-index',updated_at:'지표 확인일',personal:'개인 정보',piSummary:'교수 소개 요약',homepage:'메인 페이지',siteLabels:'메뉴·제목',sitePages:'페이지 설정',lectures:'강의',level:'과정',semester:'학기',code:'과목 코드',role:'직함·과정',nation:'국적',grade:'학기',history:'이력',destination:'현재 소속 및 진로',description:'설명',descriptionKo:'한글 설명',descriptionEn:'영문 설명',content:'내용',body:'본문',label:'표시 이름',order:'순서',id:'항목 식별자',enabled:'사용 여부',visible:'표시 여부',href:'링크 주소'};
 function historyFieldName(key){return typeof key==='number'?'항목 '+(key+1):Object.hasOwn(historyFieldLabels,key)?historyFieldLabels[key]:'기타 설정 ('+key+')'}
 function historyFieldPath(path,key){
  return path.map(k=>k==='url'&&key==='publications'?'논문 링크':historyFieldName(k)).join(' › ')||'항목 전체';
