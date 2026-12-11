@@ -1,6 +1,10 @@
 {
-  "author_id": "W7ATlgIAAAAJ",
-  "citations": 17367,
-  "h_index": 69,
-  "updated_at": "2026-12-11T02:00:25.759445+00:00"
+  "source": "OpenAlex",
+  "orcid": "0000-0003-0233-1826",
+  "author_id": null,
+  "citations": 15730,
+  "h_index": 65,
+  "i10_index": 253,
+  "updated_at": "2026-12-11",
+  "method": "manual"
 }
