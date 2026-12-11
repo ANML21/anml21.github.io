@@ -160,11 +160,41 @@ function mountHomeSlideshow(preview,slides){
   const frame=make('a','home-slide');frame.href='section.html?view=gallery';frame.setAttribute('aria-label',slide.en||slide.ko||'Gallery');
   const img=make('img');img.src=window.ANMLPreviewAsset(slide.image);img.alt=slide.en||slide.ko||'';img.loading=i===0?'eager':'lazy';img.decoding='async';frame.append(img);track.append(frame);return frame
  });
+ // Boundary copies make both directions continuous without traversing the intervening photos.
+ const count=frames.length,loop=count>1;
+ if(loop){
+  const boundaryCopy=frame=>{const copy=frame.cloneNode(true);copy.classList.add('home-slide-copy');copy.setAttribute('aria-hidden','true');copy.tabIndex=-1;copy.removeAttribute('aria-label');copy.querySelector('img').alt='';copy.querySelector('img').loading='eager';return copy};
+  track.prepend(boundaryCopy(frames[count-1]));track.append(boundaryCopy(frames[0]));
+ }
  old?.replaceWith(viewport);
  let index=0,timer=null,paused=reduced.matches,hover=false,focused=false,pointer=null;
+ let moving=false,settleTimer=null,position=loop?1:0;
+ const realPosition=i=>i+(loop?1:0);
+ function translate(p){position=p;track.style.transform='translateX(-'+(p*100)+'%)'}
+ function jump(p){track.style.transition='none';translate(p);void track.offsetWidth;track.style.removeProperty('transition')}
+ function settle(){clearTimeout(settleTimer);settleTimer=null;if(!moving)return;moving=false;if(position!==realPosition(index))jump(realPosition(index))}
+ track.addEventListener('transitionend',e=>{if(e.target===track&&e.propertyName==='transform'&&moving)settle()});
+ jump(position);
  const dots=[],controls=make('div','home-slide-dots');
  function setCaption(){if(!caption)return;caption.dataset.en=slides[index].en||slides[index].ko||'Gallery';caption.dataset.ko=slides[index].ko||slides[index].en||'갤러리';caption.textContent=document.documentElement.lang==='ko'?caption.dataset.ko:caption.dataset.en}
- function show(i){index=(i+slides.length)%slides.length;track.style.transform='translateX(-'+(index*100)+'%)';frames.forEach((f,j)=>{f.tabIndex=j===index?0:-1;f.setAttribute('aria-hidden',String(j!==index))});dots.forEach((d,j)=>{d.classList.toggle('active',j===index);d.setAttribute('aria-current',String(j===index))});setCaption()}
+ function show(i){
+  const previous=index,next=((i%count)+count)%count;
+  // If a new command interrupts a transition, start from the last logical photo.
+  if(moving){settle();jump(realPosition(previous))}
+  index=next;
+  const target=realPosition(next),forward=loop&&previous===count-1&&next===0&&(i>previous||count>2),backward=loop&&previous===0&&next===count-1&&(i<previous||count>2);
+  const adjacent=forward||backward||Math.abs(next-previous)===1;
+  if(next!==previous&&adjacent&&!reduced.matches){
+   moving=true;translate(forward?count+1:backward?0:target);
+   // transitionend can be suppressed by hidden tabs or interrupted CSS animations.
+   settleTimer=setTimeout(settle,700);
+  }else jump(target);
+  const hadSlideFocus=frames.includes(document.activeElement);
+  frames.forEach((f,j)=>{f.tabIndex=j===index?0:-1;f.setAttribute('aria-hidden',String(j!==index))});
+  dots.forEach((d,j)=>{d.classList.toggle('active',j===index);d.setAttribute('aria-current',String(j===index))});
+  if(hadSlideFocus&&previous!==next)frames[index].focus({preventScroll:true});
+  setCaption();
+ }
  function restart(){clearInterval(timer);if(slides.length>1&&!paused&&!hover&&!focused&&!document.hidden)timer=setInterval(()=>show(index+1),5000)}
  function manual(i){show(i);restart()}
  function arrow(direction){const b=make('button','home-slide-arrow '+(direction<0?'prev':'next'));b.type='button';window.ANMLAccessibleLabel(b,direction<0?'Previous photo':'Next photo',direction<0?'이전 사진':'다음 사진');b.addEventListener('click',()=>manual(index+direction));return b}
@@ -176,7 +206,7 @@ function mountHomeSlideshow(preview,slides){
   preview.addEventListener('focusin',()=>{focused=true;restart()});preview.addEventListener('focusout',e=>{if(!preview.contains(e.relatedTarget)){focused=false;restart()}});
   viewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(index+(e.key==='ArrowLeft'?-1:1))}});
   viewport.addEventListener('touchstart',e=>{pointer=e.touches[0]?.clientX??null},{passive:true});viewport.addEventListener('touchend',e=>{if(pointer!==null){const dx=(e.changedTouches[0]?.clientX??pointer)-pointer;if(Math.abs(dx)>45)manual(index+(dx<0?1:-1));pointer=null}},{passive:true});viewport.addEventListener('touchcancel',()=>{pointer=null},{passive:true});
-  document.addEventListener('visibilitychange',restart);reduced.addEventListener?.('change',()=>{if(reduced.matches){paused=true;pauseLabel()}restart()})
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&moving){settle();jump(realPosition(index))}restart()});reduced.addEventListener?.('change',()=>{if(reduced.matches){if(moving){settle();jump(realPosition(index))}paused=true;pauseLabel()}restart()})
  }
  show(0);restart()
 }
