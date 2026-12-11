@@ -218,6 +218,47 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   page.setDefaultTimeout(20000);
   await page.goto(origin+'/');
   await page.waitForFunction(()=>document.querySelector('#recent-news article')&&document.querySelector('#recent-publications article'));
+  // Infinite gallery loop: boundary transitions cover exactly one photo in either direction.
+  const gallery=page.locator('.home-gallery-preview'),galleryTrack=gallery.locator('.home-slide-track');
+  await galleryTrack.waitFor();
+  const photoDots=gallery.locator('.home-slide-dot'),photoCount=await photoDots.count();
+  assert(photoCount>=3,'Expected multiple homepage gallery photos');
+  assert.equal(await gallery.locator('.home-slide-copy').count(),2);
+  assert.equal(await gallery.locator('.home-slide-copy[aria-hidden=true][tabindex="-1"]').count(),2);
+  const position=()=>galleryTrack.evaluate(e=>Math.round(-new DOMMatrixReadOnly(getComputedStyle(e).transform).m41/e.clientWidth));
+  const target=()=>galleryTrack.evaluate(e=>Number(e.style.transform.match(/-?([0-9]+)%/)?.[1])/100);
+  const settled=async expected=>{await page.waitForFunction(expected=>{const e=document.querySelector('.home-slide-track');return Math.abs(-new DOMMatrixReadOnly(getComputedStyle(e).transform).m41/e.clientWidth-expected)<.01},expected);assert.equal(await position(),expected)};
+  await photoDots.last().click();await settled(photoCount);
+  await gallery.getByRole('button',{name:/Next photo|다음 사진/}).click();
+  assert.equal(await target(),photoCount+1);
+  assert.equal(await photoDots.first().getAttribute('aria-current'),'true');
+  await settled(1);
+  await gallery.getByRole('button',{name:/Previous photo|이전 사진/}).click();
+  assert.equal(await target(),0);
+  assert.equal(await photoDots.last().getAttribute('aria-current'),'true');
+  await settled(photoCount);
+  await page.keyboard.press('ArrowRight');await settled(1);
+  await gallery.locator('.home-slideshow').evaluate(e=>{
+   e.dispatchEvent(new TouchEvent('touchstart',{touches:[new Touch({identifier:1,target:e,clientX:40})]}));
+   e.dispatchEvent(new TouchEvent('touchend',{changedTouches:[new Touch({identifier:1,target:e,clientX:140})]}));
+  });
+  await settled(photoCount);
+  // Rapid repeated clicks remain in the valid logical range.
+  const nextPhoto=gallery.getByRole('button',{name:/Next photo|다음 사진/});
+  await nextPhoto.evaluate(e=>{e.click();e.click();e.click()});
+  await settled(3);
+  assert.equal(await photoDots.nth(2).getAttribute('aria-current'),'true');
+  // Autoplay uses the same boundary transition and restarts after manual interaction.
+  await photoDots.last().click();await settled(photoCount);
+  await page.evaluate(()=>document.activeElement?.blur());
+  await page.mouse.move(1,1);
+  await page.waitForFunction(expected=>document.querySelector('.home-slide-track')?.style.transform==='translateX(-'+((expected+1)*100)+'%)',photoCount,{timeout:10000});
+  assert.equal(await photoDots.first().getAttribute('aria-current'),'true');
+  await settled(1);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await photoDots.last().click();await nextPhoto.click();await settled(1);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  console.log('Home gallery infinite loop: next/previous, keyboard, swipe, rapid input and reduced motion passed.');
   const menu=page.locator('header.top .menu');
   await menu.click();
   await page.keyboard.press('Tab');
