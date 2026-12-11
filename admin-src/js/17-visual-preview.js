@@ -111,7 +111,7 @@ function makeSingleRenderedPreview(key){
  else if(module==='professor'&&piDraft){
   Object.assign(data.professor,copy(historyPIProfile(piDraft)));if(piPhotoData)data.professor.photo=putImage('covers/preview-pi.webp',piPhotoData);
  }else if(module==='home'&&homeDraft){
-  const draft=copy(homeDraft);data.professor.siteLabels={...data.professor.siteLabels,...draft.sectionLabels};delete draft.sectionLabels;data.professor.homepage=draft;
+  const draft=copy(homeDraft);data.professor.siteLabels={...data.professor.siteLabels,...draft.sectionLabels};delete draft.sectionLabels;if(Object.hasOwn(draft,'citationMetrics'))data.professor.citationMetrics=draft.citationMetrics;delete draft.citationMetrics;data.professor.homepage=draft;
   for(const img of homeImages.values())putImage(img.path,img.data);
  }else if(isSitePage(module)&&sitePageDraft){
   const draft=copy(sitePageDraft);if(module==='research'){data.professor.siteLabels={...data.professor.siteLabels,...draft._frameworkLabels};delete draft._frameworkLabels}

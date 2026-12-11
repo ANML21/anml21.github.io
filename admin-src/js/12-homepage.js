@@ -24,6 +24,8 @@ function homeDefaults(saved={}){
  return {version:1,...homeContentDefaults(saved),logos:homeLogoSettings(saved.logos),order,hidden:Array.isArray(saved.hidden)?saved.hidden.filter(x=>homeDefaultOrder.includes(x)):[],featured:Array.isArray(saved.featured)?saved.featured.slice(0,3).map(x=>({num:Number(x.num),image:x.image||'',titleEn:x.titleEn||'',titleKo:x.titleKo||'',noteEn:x.noteEn||'',noteKo:x.noteKo||'',show:homeFeatureVisibility(x.show)})):null,news:list(saved.news,true),recent:list(saved.recent),gallery:{enabled:saved.gallery?.enabled!==false,photos:Array.isArray(saved.gallery?.photos)?saved.gallery.photos.slice(0,10).map(r=>({albumId:String(r.albumId||''),image:r.image||''})):saved.gallery?.albumId?[{albumId:String(saved.gallery.albumId),image:saved.gallery.image||homeAlbums().find(a=>String(a.id)===String(saved.gallery.albumId))?.images?.[0]||''}]:[]}}
 }
 function homeSectionLabels(saved={}){return Object.fromEntries(siteLabelCatalog.filter(([group])=>group==='메인 페이지').map(([,key,en,ko])=>{const v=saved?.[key];return [key,{en:typeof v?.en==='string'&&v.en.trim()?v.en:en,ko:typeof v?.ko==='string'&&v.ko.trim()?v.ko:ko}]}))}
+// Citation settings belong to the professor record, never to homepage JSON.
+function homeSettingsDraft(p){const d={...homeDefaults(p.homepage||{}),sectionLabels:homeSectionLabels(p.siteLabels)};if(p.citationMetrics!==undefined)d.citationMetrics=draftCopy(p.citationMetrics);return d}
 function renderHomeSectionLabels(parent,items){const section=adminRolePanel(parent,'edit','섹션 제목 및 문구','home-section-labels'),fields=el('div','fields');section.append(el('p','hint','이 메인페이지 섹션에 표시되는 한글·영문 제목을 편집합니다.'),fields);for(const [key,label] of items){const v=homeDraft.sectionLabels[key];for(const [lang,name] of [['ko','한글'],['en','영문']]){const input=homeInput(fields,label+' ('+name+')',v[lang],x=>v[lang]=x);input.dataset.adminRequired='1';input.maxLength=240}}}
 function homeChanged(){return !!homeDraft&&JSON.stringify(homeDraft)!==homeBaseline}
 function homeStatus(){if(module!=='home')return;$('homeDirty').textContent=homeChanged()?'저장되지 않은 변경사항':'';$('homeSave').disabled=busy||!homeChanged()}
@@ -79,7 +81,7 @@ function homeFeaturePreview(box,p,r,data){
 }
 function homeNewsLabel(n){return (n.category==='highlight'?'[주요 소식] ':'[연구실 소식] ')+n.date+' · '+(n.ko||n.title)}
 function homeAlbumLabel(a){return a.date+' · '+(a.titleKo||a.titleEn||'앨범')}
-function loadHome(){lastPreviewEdit=null;if(!records)return;homeImages.clear();homeGalleryAlbum='';homeGalleryImage='';homeDraft=homeDefaults(records.professor.homepage||{});homeDraft.sectionLabels=homeSectionLabels(records.professor.siteLabels);homeBaseline=JSON.stringify(homeDraft);$('stats').textContent='메인 페이지 표시 설정';$('homeFields').replaceChildren();renderHome()}
+function loadHome(){lastPreviewEdit=null;if(!records)return;homeImages.clear();homeGalleryAlbum='';homeGalleryImage='';homeDraft=homeSettingsDraft(records.professor);homeBaseline=JSON.stringify(homeDraft);$('stats').textContent='메인 페이지 표시 설정';$('homeFields').replaceChildren();renderHome()}
 async function prepareLogo(file){
  if(!file||file.size>15*1024*1024)throw Error('로고 원본은 15MB 이하로 선택하세요.');
  const svg=/\.svg$/i.test(file.name)||file.type==='image/svg+xml';
@@ -215,8 +217,9 @@ function renderHome(){
    if(!preview.length)result.append(el('p','hint','표시할 항목이 없습니다.'));
   }
  }
- const impact=homeBlock(root,'연구 실적 지표','메인페이지의 출판 논문 수, 총 피인용 수, h-index 영역 제목을 관리합니다. 실적 숫자는 기존 자동 연동을 유지합니다.');
+ const impact=homeBlock(root,'연구 실적 지표','메인페이지의 연구 실적 제목과 인용 지표를 관리합니다. 출판 논문 수는 등록 논문에서 자동 집계하며, 피인용수와 h-index 설정은 PI 관리와 공유합니다.');
  renderHomeSectionLabels(impact,[['home.impactKicker','상단 소제목'],['home.impact','섹션 제목']]);
+ renderCitationMetricsEditor(impact,homeDraft,homeStatus,'home');
  const g=homeDraft.gallery,gb=homeBlock(root,'구성원 및 갤러리','구성원 영역 제목과 연구실 사진 슬라이드쇼를 관리합니다. 여러 앨범에서 최대 10장의 사진을 선택할 수 있습니다.');
  renderHomeSectionLabels(gb,[['home.peopleKicker','상단 소제목'],['home.people','섹션 제목']]);
  const galleryOptions=adminRolePanel(gb,'options','슬라이드 표시 및 사진 선택');
@@ -248,6 +251,7 @@ async function saveHome(preparation=null){const {prep,report}=savePreparationCon
  if(busy||module!=='home'||!homeChanged())return;
  const draft=JSON.parse(JSON.stringify(homeDraft));
  try{
+  if(!validCitationMetricsSettings(draft.citationMetrics))throw Error('인용 지표 관리: 출처, 피인용수, h-index, 선택 i10-index 및 확인일을 확인하세요.');
   const checkText=(obj,keys,label)=>{for(const k of keys){obj[k]=String(obj[k]||'').trim();if(!obj[k])throw Error(label+'의 한글·영문 필수 문구를 입력하세요.');if(obj[k].length>1200)throw Error(label+' 문구는 1200자 이내로 입력하세요.')}};
   for(const [key,v] of Object.entries(draft.sectionLabels||{}))for(const lang of ['en','ko']){v[lang]=String(v[lang]||'').trim();if(!plainInline(v[lang]).trim()||plainInline(v[lang]).length>240)throw Error('메인페이지 섹션 제목을 확인하세요. (1~240자)')}
   checkText(draft.hero,Object.keys(homeHeroDefaults).filter(k=>k!=='image'),'메인 배너');
@@ -267,7 +271,14 @@ async function saveHome(preparation=null){const {prep,report}=savePreparationCon
  try{
   const latest=prep?prep.latest:await readLatest();assertAdminWriteScope(latest);
   const sectionLabels=draft.sectionLabels;delete draft.sectionLabels;
-  const original=JSON.parse(homeBaseline).sectionLabels||{};
+  const baseline=JSON.parse(homeBaseline),original=baseline.sectionLabels||{};
+  const citation=draft.citationMetrics;delete draft.citationMetrics;
+  // Apply only an explicitly changed shared setting; never overwrite a newer PI edit.
+  if(!draftEqual(citation,baseline.citationMetrics)){
+   const current=latest.data.professor.citationMetrics;
+   if(!draftEqual(current,baseline.citationMetrics)&&!draftEqual(current,citation))throw Error('다른 메뉴 또는 관리자가 인용 지표를 변경했습니다. 최신 데이터를 다시 불러오고 확인하세요.');
+   if(citation===undefined)delete latest.data.professor.citationMetrics;else latest.data.professor.citationMetrics=citation;
+  }
   latest.data.professor.siteLabels={...latest.data.professor.siteLabels};
   for(const [key,v] of Object.entries(sectionLabels||{}))if(JSON.stringify(v)!==JSON.stringify(original[key]))latest.data.professor.siteLabels[key]=v;
   latest.data.professor.homepage=draft;
