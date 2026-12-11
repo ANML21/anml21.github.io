@@ -50,4 +50,12 @@ AI 요청 예시:
 
 ## 미리보기 점검
 
-[관리자 버전](https://anml21-auth.mseanml21.workers.dev/version)과 [미리보기 버전](https://anml21-preview.mseanml21.workers.dev/version)을 비교합니다. 두 링크에서 version(버전)과 codeRelease(승인 SHA)가 서로 같고 codeMode가 모두 pinned이면 배포 상태가 정상입니다. 불일치하면 관리자 코드 승인·배포 상태를 확인하세요.
+[관리자 버전](https://anml21-auth.mseanml21.workers.dev/version)과 [미리보기 버전](https://anml21-preview.mseanml21.workers.dev/version)을 비교합니다. 두 링크에서 version(버전)과 codeRelease(승인 SHA)가 서로 같고 codeMode가 모두 pinned이면 배포 상태가 정상입니다.
+
+**불일치 시 해결 방법:**
+
+1. GitHub Actions → Promote approved Worker release에서 진행 중인 배포나 승인 대기 요청을 먼저 확인하세요. 완료 후 두 버전을 다시 비교합니다.
+2. 계속 불일치하면 최신 main의 자동 검사 및 Pages 배포 성공을 확인하세요. 두 Worker의 SHA가 다르면 자동 배포가 차단되므로 수동 복구가 필요합니다. Cloudflare에서 이전 정상 버전·SHA를 기록하고, 동일한 호환 Worker 소스인지 확인한 뒤 Settings → Variables and Secrets → CODE_RELEASE_SHA를 동일한 검증 완료 SHA로 설정합니다.
+3. version 자체가 다르면 해당 검증 SHA의 auth-worker.js 원본을 두 Worker에 먼저 호환 배포합니다. 기존 Secrets는 유지하고 CODE_RELEASE_SHA를 비우지 마세요. 두 버전 링크를 다시 확인합니다.
+
+[관리자 코드 승인·배포](https://github.com/ANML21/anml21.github.io/actions/workflows/promote-worker.yml) · [Cloudflare](https://dash.cloudflare.com/) · [운영 승인 체크리스트](../README.md#v26-이후-운영-승인-체크리스트)

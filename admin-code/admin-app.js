@@ -1968,6 +1968,8 @@ async function opsDeploymentRun(label,run,head,exact,fallback,release,jobs){
  if(gate?.status!=='completed'||gate.conclusion!=='failure'||deploy?.status!=='completed'||deploy.conclusion!=='skipped')return row;
  return opsRow(label,'적용 버전 확인','과거 자동 배포 사전 검사 실패 · 실제 배포 단계 미실행 · 현재 관리자 승인 버전은 해당 실행 대상과 일치 ('+release+')',row.link,'과거 실패 기록은 유지됩니다. 미리보기 버전 일치와 실제 기능은 별도로 확인할 수 있습니다.');
 }
+const opsPreviewNormal="두 링크에서 version(버전)과 codeRelease(승인 SHA)가 서로 같고 codeMode가 모두 pinned이면 배포 상태가 정상입니다.";
+const opsPreviewRecovery=["GitHub Actions → Promote approved Worker release에서 진행 중인 배포나 승인 대기 요청을 먼저 확인하세요. 완료 후 두 버전을 다시 비교합니다.","계속 불일치하면 최신 main의 자동 검사 및 Pages 배포 성공을 확인하세요. 두 Worker의 SHA가 다르면 자동 배포가 차단되므로 수동 복구가 필요합니다. Cloudflare에서 이전 정상 버전·SHA를 기록하고, 동일한 호환 Worker 소스인지 확인한 뒤 Settings → Variables and Secrets → CODE_RELEASE_SHA를 동일한 검증 완료 SHA로 설정합니다.","version 자체가 다르면 해당 검증 SHA의 auth-worker.js 원본을 두 Worker에 먼저 호환 배포합니다. 기존 Secrets는 유지하고 CODE_RELEASE_SHA를 비우지 마세요. 두 버전 링크를 다시 확인합니다."];
 async function opsCollect(){
  const now=Date.now();
  const [version,session,ref,workflows]=await Promise.all([opsFetch('/version'),opsFetch('/session',false),opsFetch(opsApi+'/git/ref/heads/main'),opsFetch(opsApi+'/actions/workflows?per_page=100')]);
@@ -1977,7 +1979,7 @@ async function opsCollect(){
   opsRow('공개 홈페이지','직접 확인','브라우저에서 실제 공개 페이지 열기',opsLinks.site,'페이지 표시와 최근 변경 반영을 확인하세요.'),
   opsRow('관리자 인증',session.ok?'응답 정상':session.status===401||session.status===403?'조치 필요':'미확인',session.ok?'현재 세션 응답 성공':opsFailure(session),opsLinks.auth,'필요 시 다시 로그인하세요. 저장·권한 회수 검증은 별도입니다.'),
   opsRow('Auth Worker 승인 버전',version.ok&&release&&version.value?.codeMode==='pinned'?'응답 정상':'미확인',release?'고정 버전 '+release:'승인 버전을 확인할 수 없음',opsLinks.auth,'버전 링크에서 codeMode와 codeRelease를 확인하세요.'),
-  opsRow('Preview Worker','직접 확인','미리보기 버전은 직접 비교합니다.',opsLinks.preview,'두 링크에서 version(버전)과 codeRelease(승인 SHA)가 서로 같고 codeMode가 모두 pinned이면 배포 상태가 정상입니다. 불일치하면 관리자 코드 승인·배포 상태를 확인하세요.'),
+  opsRow('Preview Worker','직접 확인','미리보기 버전은 직접 비교합니다.',opsLinks.preview,[opsPreviewNormal,'불일치 시 해결 방법: '+opsPreviewRecovery.join(' / '),'운영 승인 체크리스트: '+opsRepo+'/blob/main/README.md#v26-이후-운영-승인-체크리스트'].join(' ')),
   opsRow('GitHub 저장소',head?'응답 정상':'미확인',head?'현재 main '+head:opsFailure(ref),opsRepo,'저장소와 접근 상태를 확인하세요.')
  ];
  const available=Array.isArray(workflows.value?.workflows)?workflows.value.workflows:[];
@@ -2054,7 +2056,9 @@ function opsCard(r){
  if(r.schedule)detail.append(el('p','','실행 주기: '+r.schedule));
  if(r.scheduleWarning)detail.append(el('p','',r.scheduleWarning));
  if(r.label==='Preview Worker'){
-  detail.append(el('p','',r.action));
+  detail.append(el('p','',opsPreviewNormal),el('strong','','불일치 시 해결 방법'));
+  const steps=el('ol');for(const text of opsPreviewRecovery)steps.append(el('li','',text));detail.append(steps);
+  const recoveryLinks=el('p');for(const [label,url] of [['관리자 코드 승인·배포',opsRepo+'/actions/workflows/promote-worker.yml'],['Cloudflare', 'https://dash.cloudflare.com/'],['운영 승인 체크리스트',opsRepo+'/blob/main/README.md#v26-이후-운영-승인-체크리스트']]){if(recoveryLinks.childElementCount)recoveryLinks.append(document.createTextNode(' · '));const a=el('a','ops-link',label+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';recoveryLinks.append(a)}detail.append(recoveryLinks);
   const authLink=el('a','ops-link','관리자 버전 보기 ↗');authLink.href=opsLinks.auth;authLink.target='_blank';authLink.rel='noopener noreferrer';
   const links=el('div','ops-preview-links');links.append(authLink,document.createTextNode(' · '),link);
   card.append(head,el('p','ops-description',action),links,detail);
