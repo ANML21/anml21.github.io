@@ -367,6 +367,17 @@ function setBusy(value,protect=true){busy=value;busyProtect=value&&protect;const
 async function gh(path,method='GET',body,signal){if(method!=='GET'&&batchRefresh?.uncertain&&!(method==='POST'&&path==='/write/commit'&&body?.ticket&&body.ticket===batchRefresh.journal.prepared?.ticket))throw Error('저장 결과를 확인한 뒤 다시 진행하세요.');if(method!=='GET'&&adminRecoveryAuthBlocked)throw Error('GitHub 401: 기존 관리자 계정의 로그인 상태를 먼저 확인하세요.');const res=await fetch('/api'+path,{method,signal,headers:{Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),cache:'no-store',redirect:'error'});let data;try{data=await res.json()}catch{data={}}if(!res.ok){throw Error('GitHub '+res.status+': '+(data.message||res.statusText))}return data}
 function decode(b64){return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)))}
 /* BEGIN GENERATED ANML DATA CONTRACT */
+// Manual metrics are editable professor data, independent of the automated snapshot.
+function validManualCitationMetrics(m){
+ if(!m||typeof m!=='object'||Array.isArray(m)||!['OpenAlex','Google Scholar','Scopus','Web of Science'].includes(m.source))return false;
+ if(!Number.isSafeInteger(m.citations)||m.citations<0||!Number.isSafeInteger(m.h_index)||m.h_index<0||m.h_index>Math.sqrt(m.citations))return false;
+ if(m.i10_index!==null&&(!Number.isSafeInteger(m.i10_index)||(m.h_index>=10?m.i10_index<m.h_index:m.i10_index>m.h_index)||m.i10_index<0||m.i10_index>Math.floor(m.citations/10)))return false;
+ if(typeof m.updated_at!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(m.updated_at))return false;
+ const d=new Date(m.updated_at+'T00:00:00Z');return Number.isFinite(+d)&&d.toISOString().slice(0,10)===m.updated_at;
+}
+function validCitationMetricsSettings(v){
+ return v===undefined||!!v&&typeof v==='object'&&!Array.isArray(v)&&['auto','manual'].includes(v.mode)&&(v.mode==='manual'?validManualCitationMetrics(v.manual):v.manual===undefined||validManualCitationMetrics(v.manual));
+}
 function validateANMLData(path,content){
  const DATA_PATHS=new Set(["data/papers.json","data/patents.json","data/international-conferences.json","data/local-conferences.json","data/books.json","data/members.json","data/professor.json","data/news.json","data/gallery.json","data/seminars.json"]);
  const requireOK=(test,message)=>{if(!test)throw Error(path+' · '+message)};
@@ -459,6 +470,7 @@ function validateANMLData(path,content){
 
  // Keep the browser's PI-summary and page structure checks authoritative here.
  if(path==='data/professor.json'){
+  requireOK(validCitationMetricsSettings(d.citationMetrics),'인용 지표 수동 입력값 또는 갱신 방식 오류');
   const profileText=(o,keys)=>plain(o)&&keys.every(k=>nonempty(o[k]));
   requireOK(['name','position','affiliation'].every(k=>profileText(d[k],['en','ko'])),'PI 이름·직함·소속의 한영 내용 오류');
   requireOK(!d.email||(typeof d.email==='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)),'PI 이메일 형식 오류');
@@ -879,6 +891,32 @@ function renderPISummary(parent){
 }
 function validPIPhoto(v){return !v||/^covers\/[A-Za-z0-9_.-]+\.(jpg|jpeg|png|webp)$/i.test(v)||validPIHttps(v)}
 function validPIHttps(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
+function renderCitationMetricsEditor(parent){
+ const panel=el('div','pi-entry');panel.dataset.adminRole='edit';parent.append(panel);
+ panel.append(el('strong','','인용 지표 관리'),el('p','hint','기본값은 OpenAlex 자동 갱신입니다. API에 문제가 생기면 수동 입력으로 전환하세요. 메인 페이지와 논문 목록에 동일한 지표가 표시됩니다.'));
+ const settings=piDraft.citationMetrics||{mode:'auto'};
+ const initial=settings.manual||{};
+ const modeWrap=el('div','full'),modeLabel=el('label','','갱신 방식'),mode=el('select');mode.id='piCitationMode';modeLabel.htmlFor=mode.id;mode.setAttribute('aria-label','인용 지표 갱신 방식');
+ for(const [v,t] of [['auto','OpenAlex 자동 갱신 (기본값)'],['manual','수동 입력']]){const o=el('option','',t);o.value=v;mode.append(o)}mode.value=settings.mode;modeWrap.append(modeLabel,mode);panel.append(modeWrap);
+ const grid=piFields(panel),sourceWrap=el('div','full'),sourceLabel=el('label','','데이터 출처'),source=el('select');source.id='piCitationSource';sourceLabel.htmlFor=source.id;
+ for(const s of ['OpenAlex','Google Scholar','Scopus','Web of Science']){const o=el('option','',s);o.value=s;source.append(o)}source.value=initial.source||'OpenAlex';sourceWrap.append(sourceLabel,source);grid.append(sourceWrap);
+ const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
+ const citation=piField(grid,'총 피인용수',initial.citations??'',sync,{type:'number',full:true});
+ const h=piField(grid,'h-index',initial.h_index??'',sync,{type:'number'});
+ const i10=piField(grid,'i10-index (선택)',initial.i10_index??'',sync,{type:'number'});
+ const date=piField(grid,'지표 확인일',initial.updated_at||today(),sync,{type:'date',full:true});
+ for(const input of [citation,h,i10]){input.min='0';input.step='1';input.max=String(Number.MAX_SAFE_INTEGER)}
+ const help=el('p','hint'),sample=el('div','pi-entry');sample.dataset.adminRole='preview';sample.setAttribute('aria-live','polite');panel.append(help,sample);
+ const val=input=>input.value.trim()===''?null:Number(input.value);
+ let auto=null,touched=!!settings.manual;
+ function value(){return {source:source.value,citations:val(citation),h_index:val(h),i10_index:val(i10),updated_at:date.value}}
+ function seed(){if(!auto||touched)return;citation.value=String(auto.citations);h.value=String(auto.h_index);i10.value=Number.isSafeInteger(auto.i10_index)?String(auto.i10_index):'';source.value=auto.source==='Google Scholar'?'Google Scholar':'OpenAlex';date.value=String(auto.updated_at||'').slice(0,10)||today()}
+ function paint(){const manual=mode.value==='manual';for(const input of [source,citation,h,i10,date])input.disabled=!manual;help.textContent=manual?'수동값은 자동 조회로 덮어쓰지 않습니다. 자동 조회는 중지되며 저장 후 공개 홈페이지에 반영됩니다.':'매일 OpenAlex에서 자동 조회합니다. API 오류 시 마지막 정상 자동값을 유지합니다.';const v=manual?value():auto;const ok=manual?validManualCitationMetrics(v):!!v;sample.replaceChildren(el('strong','','홈페이지 표시 미리보기'),el('p','',ok?v.citations.toLocaleString('en-US')+' · h-index '+v.h_index:'— · h-index —'),el('p','hint',ok?(v.source||'Google Scholar')+' · '+String(v.updated_at||'').slice(0,10):manual?'정확한 숫자와 확인일을 입력하세요.':'자동 지표를 불러오는 중이거나 조회할 수 없습니다.'))}
+ function sync(){touched=true;const m=value();piDraft.citationMetrics=mode.value==='manual'?{mode:'manual',manual:m}:validManualCitationMetrics(m)?{mode:'auto',manual:m}:{mode:'auto'};paint();piStatus()}
+ mode.addEventListener('change',()=>{if(mode.value==='manual')seed();sync()});source.addEventListener('change',sync);paint();
+ // Read-only public API, already permitted by the administrator CSP. No token or secret.
+ fetch('https://api.github.com/repos/ANML21/anml21.github.io/contents/scholar-metrics.json',{credentials:'omit',cache:'no-store',headers:{Accept:'application/vnd.github+json'}}).then(r=>{if(!r.ok)throw Error('Metrics unavailable');return r.json()}).then(file=>{if(file.encoding!=='base64')throw Error('Metrics format');const d=JSON.parse(decode(file.content));if(!Number.isSafeInteger(d.citations)||d.citations<0||!Number.isSafeInteger(d.h_index)||d.h_index<0||d.h_index>Math.sqrt(d.citations)||!['OpenAlex','Google Scholar',undefined].includes(d.source))throw Error('Metrics invalid');auto=d;if(mode.value==='auto')seed();paint()}).catch(()=>paint());
+}
 function loadPI(recovery=null){lastPreviewEdit=null;if(!records?.professor){notify('PI 데이터가 없습니다.','error');return}piDraft=JSON.parse(JSON.stringify(records.professor));function prepare(p){for(const x of piSummaryCatalog(p))if(x.kind!=='interests'&&!x.row.piId)x.row.piId=x.id;if(!p.piSummary)p.piSummary=piSummaryDefault(p);return p}
 prepare(piDraft);piBaseline=JSON.stringify(piDraft);piPhotoData=recovery?.photo||'';if(recovery)piDraft=prepare(recovery.data);piFieldNumber=0;piSummaryPreview=null;piSummaryRedraw=null;$('piSections').replaceChildren();$('stats').textContent='학력 '+piDraft.cv.education.length+'건 · 경력 '+piDraft.cv.career.length+'건 · 수상 '+piDraft.cv.awards.length+'건';
 renderPISummary(piSection('상단 요약 구성',true));
@@ -898,8 +936,9 @@ photoFile.addEventListener('change',async()=>{const file=photoFile.files[0];if(!
 renderPhoto();for(const [k,label] of Object.entries(piLabels)){const panel=piSection(label+' ('+piDraft.cv[k].length+'건)');piEntries(panel,piDraft.cv[k],[{key:'date',label:'기간 / 연도',full:true,placeholder:'2026-Present'},{key:'en',label:'영문 내용',area:true},{key:'ko',label:'한글 내용',area:true},...(k==='education'?[{key:'thesis',label:'학위논문 제목 (선택)',area:true,full:true}]:[])],()=>({date:'',en:'',ko:''}))}
 const interestPanel=piSection('연구 관심 분야');interestPanel.append(el('p','hint','한 줄에 주제: 세부 내용 형식으로 입력하세요. 한글과 영문의 주제 수와 순서를 맞추면 홈페이지에 주제별로 표시됩니다. 기존 문단 형식도 사용할 수 있습니다.'));const interests=piFields(interestPanel);piBind(interests,'연구 관심 분야 (영문)','interests.en',{area:true,rows:10});piBind(interests,'연구 관심 분야 (한글)','interests.ko',{area:true,rows:10});
 const statPanel=piSection('연구 실적 (자동 집계)');const statGrid=piFields(statPanel);for(const r of piDraft.stats){const entries=records[r.key];const linked=r.key==='paper'||Array.isArray(entries);const n=r.key==='paper'?records.publications.filter(x=>x.status==='published').length:linked?entries.length:r.value;const wrap=el('div','pi-entry');wrap.append(el('strong','',r.ko+' · '+n+'건'));if(r.key==='international'||r.key==='local')wrap.append(el('p','hint',linked?'초청 발표 '+entries.filter(x=>x.invited===true).length+'건':r.subko));wrap.append(el('p','hint',linked?'등록 목록 자동 집계':'목록 이전 전 · 기존 기록 수치 유지'));statGrid.append(wrap)}statPanel.append(el('p','hint','논문은 출판 완료 항목만 집계하며, 특허·학회는 등록 목록 기준으로 자동 집계합니다. Invited, Keynote, Plenary는 초청 발표에 포함됩니다.'));
+renderCitationMetricsEditor(statPanel);
 const personal=piSection('기타 관심사');piEntries(personal,piDraft.personal,[{key:'en',label:'영문 내용',area:true},{key:'ko',label:'한글 내용',area:true}],()=>({en:'',ko:''}));piStatus();syncEditorLocation()}
-function validatePI(d){validatePISummary(d);for(const k of ['name','position','affiliation'])if(!d[k].en.trim()||!d[k].ko.trim())throw Error('이름, 직함 및 소속의 한글·영문 내용을 입력하세요.');if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))throw Error('이메일 형식을 확인하세요.');if(d.scholar&&!validPIHttps(d.scholar))throw Error('Google Scholar 주소는 HTTPS URL이어야 합니다.');if(!piPhotoData&&!validPIPhoto(d.photo))throw Error('사진은 HTTPS 주소 또는 covers/ 이미지 경로를 사용하세요.');for(const [k,label] of Object.entries(piLabels))for(const r of d.cv[k])if(!r.date.trim()||!r.en.trim()||!r.ko.trim())throw Error(label+'의 모든 항목에 기간, 영문 및 한글 내용을 입력하세요.');for(const r of d.personal)if(!r.en.trim()||!r.ko.trim())throw Error('기타 관심사의 한글·영문 내용을 입력하세요.')}
+function validatePI(d){if(!validCitationMetricsSettings(d.citationMetrics))throw Error('인용 지표 관리: 출처, 피인용수, h-index, 선택 i10-index 및 확인일을 확인하세요.');validatePISummary(d);for(const k of ['name','position','affiliation'])if(!d[k].en.trim()||!d[k].ko.trim())throw Error('이름, 직함 및 소속의 한글·영문 내용을 입력하세요.');if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email))throw Error('이메일 형식을 확인하세요.');if(d.scholar&&!validPIHttps(d.scholar))throw Error('Google Scholar 주소는 HTTPS URL이어야 합니다.');if(!piPhotoData&&!validPIPhoto(d.photo))throw Error('사진은 HTTPS 주소 또는 covers/ 이미지 경로를 사용하세요.');for(const [k,label] of Object.entries(piLabels))for(const r of d.cv[k])if(!r.date.trim()||!r.en.trim()||!r.ko.trim())throw Error(label+'의 모든 항목에 기간, 영문 및 한글 내용을 입력하세요.');for(const r of d.personal)if(!r.en.trim()||!r.ko.trim())throw Error('기타 관심사의 한글·영문 내용을 입력하세요.')}
 async function savePI(preparation=null){const {prep,report}=savePreparationContext(preparation);if(busy||module!=='professor'||!piChanged())return;const draft=JSON.parse(JSON.stringify(piDraft));try{validatePI(draft)}catch(e){report(e.message,'error');return}if(!prep&&!confirm('PI 프로필 변경사항을 공개 홈페이지에 반영할까요?'))return;if(!prep){publishBegin();publishJob.writing=true;setBusy(true);}report('GitHub에 저장 중…');let committed='';try{const latest=prep?prep.latest:await readLatest();assertAdminWriteScope(latest);let img=null;if(piPhotoData){draft.photo='covers/pi-admin-'+crypto.randomUUID()+'.webp';img={path:draft.photo,data:piPhotoData}}if(JSON.stringify(historyPIProfile(latest.data.professor))!==JSON.stringify(historyPIProfile(records.professor)))throw Error('다른 관리자가 PI 정보를 변경했습니다. 최신 데이터를 다시 불러오세요.');Object.assign(latest.data.professor,historyPIProfile(draft));if(recordPreparedSave(prep,latest.data,img))return;committed=await commitData(latest.data,latest,'Update PI profile',img);install(await readLatest());loadPI();report('저장 완료. GitHub Pages 배포 후 반영됩니다.','success',committed)}catch(e){report(committed?'커밋은 생성됐지만 재조회하지 못했습니다. 최신 데이터를 불러오세요. '+e.message:e.message,'error',committed)}finally{if(!prep)setBusy(false);piStatus()}}
 $('piReset').addEventListener('click',()=>{if(!busy&&discardOK())loadPI()});$('piSave').addEventListener('click',savePI);
 
@@ -1503,7 +1542,7 @@ async function loadFileHistory(append=false){
 function historyRecordName(row){
  return String(row?.titleKo||row?.titleEn||row?.title||row?.ko||row?.en||row?.date||row?.code||'이름 없는 항목');
 }
-const historyPIFields=['name','position','affiliation','photo','tel','fax','email','scholar','cv','interests','stats','personal','piSummary'];
+const historyPIFields=['name','position','affiliation','photo','tel','fax','email','scholar','cv','interests','stats','personal','piSummary','citationMetrics'];
 function historyPIProfile(value){
  return Object.fromEntries(historyPIFields.filter(key=>Object.hasOwn(value,key)).map(key=>[key,value[key]]));
 }
@@ -1552,7 +1591,7 @@ function historyDifferences(key,current,historical){
  }
  return {changes,ambiguous};
 }
-const historyFieldLabels={num:'번호',year:'연도',title:'제목',titleKo:'한글 제목',titleEn:'영문 제목',authors:'저자',journal:'학술지',status:'상태',date:'날짜',dateLabel:'표시 날짜',citation:'권·호·페이지',publisher:'출판사',url:'링크 주소',doi:'DOI',impact:'Impact Factor',sourceLinks:'원본 링크',originalDetailUrls:'기존 상세 페이지 주소',legacyId:'기존 항목 식별자',directLink:'직접 연결 여부',titleRuns:'제목 서식',text:'텍스트',tags:'서식',name:'이름',ko:'한글 이름·내용',en:'영문 이름·내용',position:'직함',affiliation:'소속',photo:'사진',image:'이미지',cover:'표지 이미지',tel:'전화',fax:'팩스',email:'이메일',scholar:'Google Scholar',cv:'주요 경력',interests:'연구 관심 분야',stats:'연구 지표',personal:'개인 정보',piSummary:'교수 소개 요약',homepage:'메인 페이지',siteLabels:'메뉴·제목',sitePages:'페이지 설정',lectures:'강의',level:'과정',semester:'학기',code:'과목 코드',role:'직함·과정',nation:'국적',grade:'학기',history:'이력',destination:'현재 소속 및 진로',description:'설명',descriptionKo:'한글 설명',descriptionEn:'영문 설명',content:'내용',body:'본문',label:'표시 이름',order:'순서',id:'항목 식별자',enabled:'사용 여부',visible:'표시 여부',href:'링크 주소'};
+const historyFieldLabels={num:'번호',year:'연도',title:'제목',titleKo:'한글 제목',titleEn:'영문 제목',authors:'저자',journal:'학술지',status:'상태',date:'날짜',dateLabel:'표시 날짜',citation:'권·호·페이지',publisher:'출판사',url:'링크 주소',doi:'DOI',impact:'Impact Factor',sourceLinks:'원본 링크',originalDetailUrls:'기존 상세 페이지 주소',legacyId:'기존 항목 식별자',directLink:'직접 연결 여부',titleRuns:'제목 서식',text:'텍스트',tags:'서식',name:'이름',ko:'한글 이름·내용',en:'영문 이름·내용',position:'직함',affiliation:'소속',photo:'사진',image:'이미지',cover:'표지 이미지',tel:'전화',fax:'팩스',email:'이메일',scholar:'Google Scholar',cv:'주요 경력',interests:'연구 관심 분야',stats:'연구 지표',citationMetrics:'인용 지표 관리',mode:'갱신 방식',manual:'수동 입력값',source:'데이터 출처',citations:'총 피인용수',h_index:'h-index',i10_index:'i10-index',updated_at:'지표 확인일',personal:'개인 정보',piSummary:'교수 소개 요약',homepage:'메인 페이지',siteLabels:'메뉴·제목',sitePages:'페이지 설정',lectures:'강의',level:'과정',semester:'학기',code:'과목 코드',role:'직함·과정',nation:'국적',grade:'학기',history:'이력',destination:'현재 소속 및 진로',description:'설명',descriptionKo:'한글 설명',descriptionEn:'영문 설명',content:'내용',body:'본문',label:'표시 이름',order:'순서',id:'항목 식별자',enabled:'사용 여부',visible:'표시 여부',href:'링크 주소'};
 function historyFieldName(key){return typeof key==='number'?'항목 '+(key+1):Object.hasOwn(historyFieldLabels,key)?historyFieldLabels[key]:'기타 설정 ('+key+')'}
 function historyFieldPath(path,key){
  return path.map(k=>k==='url'&&key==='publications'?'논문 링크':historyFieldName(k)).join(' › ')||'항목 전체';

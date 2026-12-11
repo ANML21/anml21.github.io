@@ -419,6 +419,22 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   }
   console.log('Gallery alignment: desktop/mobile, switching both directions, interrupted smooth scroll, rapid clicks, single result and keyboard passed.');
   await page.close();
+  // Manual values bypass the automated snapshot on both public views.
+  const manualPage=await context.newPage();
+  const manualProfile=JSON.parse(read('data/professor.json').toString());
+  manualProfile.citationMetrics={mode:'manual',manual:{source:'Scopus',citations:16000,h_index:65,i10_index:null,updated_at:'2026-12-11'}};
+  let manualAutoReads=0;
+  await manualPage.route('**/data/professor.json',route=>route.fulfill({contentType:'application/json',body:JSON.stringify(manualProfile)}));
+  await manualPage.route('**/scholar-metrics.json',route=>{manualAutoReads++;return route.abort()});
+  await manualPage.goto(origin+'/');
+  await manualPage.waitForFunction(()=>document.getElementById('home-citations')?.textContent==='16,000');
+  assert.equal(await manualPage.locator('#home-h-index').textContent(),'65');
+  assert.match(await manualPage.locator('.home-impact .scholar-source').textContent(),/Scopus/);
+  await manualPage.goto(origin+'/section.html?view=paper');
+  await manualPage.waitForFunction(()=>document.querySelector('.paper-overview')?.textContent.includes('16,000'));
+  assert.match(await manualPage.locator('.scholar-source').textContent(),/Scopus/);
+  assert.equal(manualAutoReads,0);
+  await manualPage.close();
   console.log('Public Chromium checks passed.');
 
   const editor=await context.newPage();editor.setDefaultTimeout(30000);
@@ -428,6 +444,21 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await editor.locator('#tabPI').click();
   const slot=editor.locator('[data-pi-summary-slot="0"]');
   await slot.waitFor({state:'visible'});
+  const citationPanel=editor.locator('#piSections details').filter({hasText:'연구 실적 (자동 집계)'});
+  await citationPanel.locator('summary').first().click();
+  const citationMode=editor.getByLabel('인용 지표 갱신 방식',{exact:true});
+  assert.equal(await citationMode.inputValue(),'auto');
+  assert(await citationPanel.getByLabel('총 피인용수',{exact:true}).isDisabled());
+  await citationMode.selectOption('manual');
+  await citationPanel.getByLabel('총 피인용수',{exact:true}).fill('16000');
+  await citationPanel.getByLabel('h-index',{exact:true}).fill('65');
+  await citationPanel.getByLabel('i10-index (선택)',{exact:true}).fill('250');
+  await citationPanel.getByLabel('지표 확인일',{exact:true}).fill('2026-12-11');
+  await citationPanel.getByLabel('데이터 출처',{exact:true}).selectOption('Google Scholar');
+  assert.match(await citationPanel.locator('[data-admin-role="preview"]').innerText(),/16,000.*h-index 65/);
+  await citationMode.selectOption('auto');
+  assert(await citationPanel.getByLabel('총 피인용수',{exact:true}).isDisabled());
+  await editor.locator('#piReset').click();
   const selectedInterests=editor.locator('[data-pi-summary-id="interests"] .pi-interest-topic');
   assert.equal(await selectedInterests.count(),6);
   assert.equal(await selectedInterests.first().locator('dt').textContent(),'기능성 나노소재');

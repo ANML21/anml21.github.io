@@ -7,7 +7,7 @@ const names=['anml21-preview','anml21-auth'];
 const host=n=>'https://'+n+'.mseanml21.workers.dev';
 const shaPattern=/^[0-9a-f]{40}$/;
 const uuidPattern=/^[0-9a-f-]{36}$/i;
-const build='anml-auth-v26-retire-legacy';
+const build='anml-auth-v27-manual-metrics';
 const check=(ok,message)=>{if(!ok)throw Error(message)};
 function bindingsFor(v,sha){
  check(Array.isArray(v.bindings),'Missing binding inventory');

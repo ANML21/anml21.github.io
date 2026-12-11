@@ -119,3 +119,8 @@ Worker 승격은 기존 승인 워크플로에서 확인합니다. Pages 배포�
 - 최초 전환 값은 운영자가 확인한 2026-12-11 수치이며 `method: manual`로 표시합니다. 첫 정상 API 응답 후 실제 OpenAlex author ID와 `method: api`를 저장합니다. 조회 실패·잘못된 ORCID·이름·지표는 기존 수치를 덮어쓰지 않고 작업을 실패 처리합니다.
 - 기본 조회는 키 없이 시도합니다. 공유 실행 환경의 한도나 정책으로 실패하면 OpenAlex 무료 계정에서 API 키를 발급받아 GitHub Actions repository secret `OPENALEX_API_KEY`로만 등록하세요. 코드·문서·로그에 키를 기록하지 않습니다. 기존 `SERPAPI_KEY`는 전환 검증 후 삭제해도 됩니다.
 - Actions의 Update OpenAlex metrics를 수동 실행하여 결과 및 공개 홈페이지의 OpenAlex 출처를 확인하세요. 지표 데이터의 Worker 고정 자산 정책 및 승인 절차는 그대로 유지합니다.
+
+### 인용 지표 비상 수동 관리
+
+- 관리자 → PI → 연구 실적 (자동 집계) → 인용 지표 관리: 자동/수동 전환, 출처·총 피인용수·h-index·선택 i10-index·확인일 입력 후 기존 PI 저장. 수동값은 `data/professor.json`의 `citationMetrics`에 저장하며 기존 이력·복원·백업 대상입니다. 자동값은 별도 파일로 보존합니다. 수동 모드에서는 다음 OpenAlex 실행부터 API 조회를 생략합니다. 자동 복귀 후 마지막 자동값을 표시하고 다음 실행 또는 수동 Actions 실행으로 갱신합니다.
+- 이번 Worker v27은 수동값에 대한 서버 검증을 추가합니다. 검증된 동일 SHA와 Worker 원본을 두 Worker에 수동 호환 배포하고 /version 및 실제 저장·미리보기를 확인해야 합니다.
