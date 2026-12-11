@@ -601,6 +601,28 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await addLecture.scrollIntoViewIfNeeded();await addLecture.focus();
   await editor.waitForFunction(key=>document.getElementById('researchLocationPublic').href.endsWith('#lecture-'+key.split(':').slice(2).join('-')),lectureKey);
   await editor.locator('#tabHome').click();
+  const impactPanel=editor.locator('#homeFields > details[data-visual-target="home:impact"]');
+  if(!(await impactPanel.evaluate(e=>e.open)))await impactPanel.locator(':scope > summary').click();
+  const homeMetricMode=impactPanel.getByLabel('인용 지표 갱신 방식',{exact:true});
+  assert.equal(await homeMetricMode.inputValue(),'auto');
+  await homeMetricMode.selectOption('manual');
+  await impactPanel.getByLabel('총 피인용수',{exact:true}).fill('16100');
+  await impactPanel.getByLabel('h-index',{exact:true}).fill('66');
+  await impactPanel.getByLabel('i10-index (선택)',{exact:true}).fill('');
+  await impactPanel.getByLabel('지표 확인일',{exact:true}).fill('2026-12-11');
+  await impactPanel.getByLabel('데이터 출처',{exact:true}).selectOption('Scopus');
+  assert.match(await impactPanel.locator('[data-admin-role="preview"]').innerText(),/16,100.*h-index 66/);
+  const metricWrites=saveCalls;
+  const [metricPreview]=await Promise.all([context.waitForEvent('page'),editor.locator('#adminRenderPreview').click()]);
+  await metricPreview.waitForFunction(()=>document.getElementById('home-citations')?.textContent==='16,100');
+  const metricProfile=await metricPreview.evaluate(async()=>(await window.ANMLDraftPreviewReady)['data/professor.json']);
+  assert.equal(metricProfile.citationMetrics.manual.citations,16100);
+  assert.equal(metricProfile.citationMetrics.manual.source,'Scopus');
+  assert(!Object.hasOwn(metricProfile.homepage,'citationMetrics'));
+  assert.equal(saveCalls,metricWrites);
+  await metricPreview.close();
+  await editor.locator('#homeReset').click();
+  await editor.waitForFunction(()=>document.getElementById('adminSaveBar').hidden);
   // Featured date modes must preserve old boolean visibility, affect only the
   // selected card, and agree in the inline and actual bilingual page previews.
   const featureGroup=editor.locator('#homeFields > details[data-visual-target="home:featured"]');

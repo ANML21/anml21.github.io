@@ -518,7 +518,7 @@ function singleDraftMatches(d){return !!d&&d.version===1&&d.account===adminDraft
 function settingsDraftSource(m,p){
  if(m==='professor'||m==='labels')return p;
  if(m==='lectures')return p.lectures||[];
- if(m==='home')return {...homeDefaults(p.homepage||{}),sectionLabels:homeSectionLabels(p.siteLabels)};
+ if(m==='home')return homeSettingsDraft(p);
  if(m==='research')return {...p.sitePages.research,_frameworkLabels:labFrameworkLabels(p.siteLabels)};
  if(m==='introduction'||m==='facilities')return p.sitePages[m];
 }
@@ -648,7 +648,7 @@ function applyAdminDraft(d){
   else if(module==='lectures'){lectureDraft=c.data;renderLectures()}
   else if(module==='professor'){loadPI(c)}
   else if(module==='labels'){labelsDraft=c.data;renderLabels()}
-  else if(module==='home'){homeDraft=c.data;homeDraft.sectionLabels=homeSectionLabels(homeDraft.sectionLabels||records.professor.siteLabels);homeImages.clear();for(const [key,value] of c.images||[])homeImages.set(key,value);renderHome()}
+  else if(module==='home'){homeDraft=c.data;if(!Object.hasOwn(homeDraft,'citationMetrics')&&records.professor.citationMetrics!==undefined)homeDraft.citationMetrics=draftCopy(records.professor.citationMetrics);homeDraft.sectionLabels=homeSectionLabels(homeDraft.sectionLabels||records.professor.siteLabels);homeImages.clear();for(const [key,value] of c.images||[])homeImages.set(key,value);renderHome()}
   else if(isSitePage(module)){sitePageDraft=c.data;if(module==='research')sitePageDraft._frameworkLabels=labFrameworkLabels({...records.professor.siteLabels,...sitePageDraft._frameworkLabels});sitePageImages.clear();for(const [key,value] of c.images||[])sitePageImages.set(key,value);renderSitePage()}
   if(recordDraftModules.has(module)&&draftKey(d)!==d.module)activeRecordDraftKey=draftKey(d);
   if(d.previewKey)lastPreviewEdit={module,key:d.previewKey,row:null,list:d.previewKey.endsWith(':list')};

@@ -142,6 +142,8 @@ const draftEqual=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function mergeAdminDraftValue(base,current,incoming,path='data'){
  if(draftEqual(base,incoming))return draftCopy(current);
  if(draftEqual(base,current)||draftEqual(current,incoming))return draftCopy(incoming);
+ // A citation source, mode and its numeric values form one indivisible record.
+ if(path.endsWith('.citationMetrics'))throw Error('인용 지표를 PI와 메인 페이지에서 서로 다르게 수정했습니다. 한쪽의 변경을 확인하세요.');
  const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
  if(object(base)&&object(current)&&object(incoming)){
   const result={};for(const k of new Set([...Object.keys(base),...Object.keys(current),...Object.keys(incoming)])){

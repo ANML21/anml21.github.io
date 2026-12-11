@@ -234,9 +234,11 @@ function collectAdminReview(){
   if(piDraft.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(piDraft.email))err(fieldIn(profile,'이메일'),'이메일 형식을 확인하세요.');
   if(piDraft.scholar&&!validPIHttps(piDraft.scholar))err(fieldIn(profile,'Google Scholar'),'Google Scholar 주소는 HTTPS URL이어야 합니다.');
   if(!piPhotoData&&!validPIPhoto(piDraft.photo))err(fieldIn(profile,'프로필 사진'),'사진은 HTTPS 주소 또는 covers/ 이미지 경로를 사용하세요.');
+  if(!validCitationMetricsSettings(piDraft.citationMetrics))err(group('professor:stats'),'인용 지표 관리: 출처, 숫자 및 확인일을 확인하세요.');
   validateFallback(()=>validatePI(piDraft),summary||profile);
  }else if(module==='home'&&homeDraft){
   checkRequiredRoot($('homeFields'));const d=homeDraft,old=parse(homeBaseline);
+  if(!validCitationMetricsSettings(d.citationMetrics))err(group('home:impact'),'인용 지표 관리: 출처, 숫자 및 확인일을 확인하세요.');
   for(const [key,label] of homeFontGroups)if(!Number.isFinite(d.fontSitePx[key])||d.fontSitePx[key]<8||d.fontSitePx[key]>100)err(fieldIn(group('home:font'),label),'글자 크기는 8~100px 범위로 입력하세요.',label);
   imageProblem(group('home:hero'),d.hero.image,safeCover,'메인 배너');
   if(!safeCover(d.hero.image))err(group('home:hero'),'배너 이미지를 확인하세요.');
