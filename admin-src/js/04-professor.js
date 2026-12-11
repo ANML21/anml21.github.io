@@ -41,6 +41,15 @@ function piFields(parent){const div=el('div','fields');if(parent.classList.conta
 function piBind(parent,label,path,opts={}){return piField(parent,label,piGet(piDraft,path),v=>piSet(piDraft,path,v),opts)}
 function piBilingual(parent,label,path,area=false){piBind(parent,label+' (영문)',path+'.en',{area});piBind(parent,label+' (한글)',path+'.ko',{area})}
 function piEntries(parent,arr,fields,makeNew){const list=el('div');parent.append(list);function draw(){list.replaceChildren();arr.forEach((row,index)=>{const box=el('div','pi-entry');box.dataset.editorLocation=String(index+1)+' · '+(row.date||row.ko||row.en||'신규 항목');box.editorLocationRow=row;const header=el('div','pi-entry-header');header.append(el('strong','','#'+(index+1)+' '+(row.date||row.en?.slice(0,36)||'신규 항목')));for(const [title,delta] of [['↑',-1],['↓',1]]){const btn=el('button','',title);btn.type='button';btn.disabled=index+delta<0||index+delta>=arr.length;btn.setAttribute('aria-label',delta<0?'위로 이동':'아래로 이동');btn.addEventListener('click',()=>{[arr[index],arr[index+delta]]=[arr[index+delta],arr[index]];draw();piStatus()});header.append(btn)}const remove=el('button','danger','삭제');remove.type='button';remove.addEventListener('click',()=>{if(confirm('이 항목을 삭제할까요?')){const id=row.piId;arr.splice(index,1);if(id)for(const g of piDraft.piSummary||[])g.items=g.items.filter(x=>x!==id);draw();piSummaryRedraw?.();piStatus()}});header.append(remove);box.append(header);const grid=piFields(box);for(const f of fields)piField(grid,f.label,row[f.key]||'',v=>{if(f.key==='thesis'&&!v)delete row.thesis;else row[f.key]=v},f);bindAdminReorder(box,arr,index,()=>{draw();piStatus()});list.append(box)})}const add=el('button','','+ 항목 추가');add.type='button';add.addEventListener('click',()=>{arr.push({...makeNew(),piId:'pi-'+crypto.randomUUID()});draw();piSummaryRedraw?.();piStatus();list.lastElementChild?.scrollIntoView({block:'nearest'})});parent.append(add);draw()}
+// Use the same topic-pair rules as the public PI renderer.
+function adminPIInterestContent(row,language='ko'){
+ const parse=value=>String(value||'').split(/\r?\n|;/).map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf(':');return i>0?[s.slice(0,i).trim(),s.slice(i+1).trim()]:null});
+ const en=parse(row.en),ko=parse(row.ko);
+ if(!en.length||en.length!==ko.length||[...en,...ko].some(pair=>!pair||!pair[0]||!pair[1]))return el('div','pi-interest-fallback',row[language]||row.ko||row.en||'미입력 항목');
+ const list=el('dl','pi-interest-list');
+ for(const [title,body] of (language==='en'?en:ko)){const group=el('div','pi-interest-topic');group.append(el('dt','',title),el('dd','',body));list.append(group)}
+ return list;
+}
 function renderPISummary(parent){
  parent.append(el('p','hint','공개 PI 페이지의 2×2 요약 영역입니다. 한영 제목과 기존 원본 항목을 자유롭게 조합하세요. 요약에서 제외해도 원본은 삭제되지 않습니다.'));
  const slots=el('div','pi-summary-config'),controls=el('div','row'),preview=el('div','pi-summary-preview');
@@ -59,7 +68,9 @@ function renderPISummary(parent){
  }
  function drawPreview(){
   const sources=catalog();preview.classList.toggle('pi-summary-mobile',layout.value==='mobile');
-  preview.replaceChildren(...groups.map(g=>{const col=el('div','pi-summary-preview-group');col.append(el('strong','',lang.value==='ko'?g.titleKo:g.titleEn));for(const id of g.items){const x=sources.get(id);if(!x)continue;const r=x.row,entry=el('div','pi-summary-preview-item');if(g.showDate&&r.date)entry.append(el('small','',lang.value==='ko'?r.date.replace('Present','현재'):r.date));if(x.kind==='interests'){const values=[r.en,r.ko].map(v=>String(v||'').split(/\r?\n|;/).map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf(':');return i>0?[s.slice(0,i).trim(),s.slice(i+1).trim()]:null}));const rows=values[lang.value==='ko'?1:0];if(rows.length&&values[0].length===values[1].length&&values.flat().every(pair=>pair&&pair[0]&&pair[1])){for(const [title,body] of rows){const group=el('div');group.append(el('strong','',title),el('div','',body));entry.append(group)}}else entry.append(el('div','',r[lang.value]||r.ko||r.en||'미입력 항목'))}else entry.append(el('div','',r[lang.value]||r.ko||r.en||'미입력 항목'));if(g.showThesis&&r.thesis)entry.append(el('small','',(lang.value==='ko'?'학위논문: ':'Thesis: ')+r.thesis));col.append(entry)}return col}));
+  const interests=sources.get('interests');
+  if(interests)for(const node of slots.querySelectorAll('[data-pi-summary-id="interests"] .pi-summary-row-text'))node.replaceChildren(adminPIInterestContent(interests.row));
+  preview.replaceChildren(...groups.map(g=>{const col=el('div','pi-summary-preview-group');col.append(el('strong','',lang.value==='ko'?g.titleKo:g.titleEn));for(const id of g.items){const x=sources.get(id);if(!x)continue;const r=x.row,entry=el('div','pi-summary-preview-item');if(g.showDate&&r.date)entry.append(el('small','',lang.value==='ko'?r.date.replace('Present','현재'):r.date));if(x.kind==='interests')entry.append(adminPIInterestContent(r,lang.value));else entry.append(el('div','',r[lang.value]||r.ko||r.en||'미입력 항목'));if(g.showThesis&&r.thesis)entry.append(el('small','',(lang.value==='ko'?'학위논문: ':'Thesis: ')+r.thesis));col.append(entry)}return col}));
  }
  function draw(){
   const sources=catalog();slots.replaceChildren();
@@ -77,7 +88,9 @@ function renderPISummary(parent){
     const bar=el('div','pi-summary-row-head'),handle=el('span','admin-reorder-grip','⋮⋮');handle.setAttribute('aria-hidden','true');bar.append(handle,el('small','',labels[x?.kind]||'원본 없음'));
     for(const [t,delta] of [['↑',-1],['↓',1]]){const b=btn(t,()=>{[g.items[j],g.items[j+delta]]=[g.items[j+delta],g.items[j]];update()},delta<0?'항목 위로':'항목 아래로');b.disabled=j+delta<0||j+delta>=g.items.length;bar.append(b)}
     bar.append(btn('제외',()=>{g.items.splice(j,1);update()},'요약에서 제외'));
-    item.append(bar,el('div','pi-summary-row-text',[r.date,r.ko||r.en||'원본 없음'].filter(Boolean).join(' · ')));
+    const copy=el('div','pi-summary-row-text');
+    if(x?.kind==='interests')copy.append(adminPIInterestContent(r));else copy.textContent=[r.date,r.ko||r.en||'원본 없음'].filter(Boolean).join(' · ');
+    item.append(bar,copy);
     const actions=el('div','pi-summary-move'),dest=select('이동 또는 복사 대상',groups.map((target,k)=>[String(k),positions[k]+' · '+(target.titleKo||'제목 없음')]).filter(([k])=>Number(k)!==i));
     actions.append(dest,btn('이동',()=>move(i,j,Number(dest.value))),btn('복사',()=>move(i,j,Number(dest.value),null,true)));item.append(actions);
     bindAdminReorder(item,g.items,j,update,{family:slots});list.append(item);

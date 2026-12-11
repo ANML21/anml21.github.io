@@ -428,6 +428,15 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await editor.locator('#tabPI').click();
   const slot=editor.locator('[data-pi-summary-slot="0"]');
   await slot.waitFor({state:'visible'});
+  const selectedInterests=editor.locator('[data-pi-summary-id="interests"] .pi-interest-topic');
+  assert.equal(await selectedInterests.count(),6);
+  assert.equal(await selectedInterests.first().locator('dt').textContent(),'기능성 나노소재');
+  const summaryInterestPreview=editor.locator('.pi-summary-preview .pi-interest-topic');
+  assert.equal(await summaryInterestPreview.count(),6);
+  assert.equal(await summaryInterestPreview.first().locator('dt').textContent(),'기능성 나노소재');
+  await editor.getByLabel('요약 미리보기 언어',{exact:true}).selectOption('en');
+  assert.equal(await summaryInterestPreview.first().locator('dt').textContent(),'Functional Nanomaterials');
+  await editor.getByLabel('요약 미리보기 언어',{exact:true}).selectOption('ko');
   await slot.getByLabel('소주제 제목 (한글)',{exact:true}).fill('검수용 학력 및 경력');
   await slot.getByLabel('원본 항목 검색',{exact:true}).fill('연세대학교 정교수');
   await slot.getByRole('button',{name:'+ 항목 추가',exact:true}).click();
