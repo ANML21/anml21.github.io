@@ -50,4 +50,4 @@ AI 요청 예시:
 
 ## 미리보기 점검
 
-코드 변경·배포 후 또는 미리보기 문제가 발생했을 때만 확인합니다. 편집 메뉴에서 테스트 문구를 잠시 수정하고 저장 전 실제 위치·미리보기 또는 모바일 미리보기를 열어 표시를 확인합니다. 테스트 문구만 복원하고 공개 저장은 하지 않습니다. 두 버전 링크에서 `version`, `codeRelease`가 같은지, 양쪽 `codeMode`가 `pinned`이고 Preview의 `mode`가 `preview`인지 확인합니다. 일반 콘텐츠 커밋 때문에 main과 승인 SHA가 달라질 수 있습니다. 문제가 있으면 팝업 차단 여부와 GitHub Actions의 관리자 코드 승인·배포를 확인하고, 작성 내용을 보존한 상태로 실제 오류 문구와 두 버전 및 운영 진단을 전달합니다. 정상일 때 재배포하지 않습니다.
+[관리자 버전](https://anml21-auth.mseanml21.workers.dev/version)과 [미리보기 버전](https://anml21-preview.mseanml21.workers.dev/version)을 비교합니다. 두 링크에서 version(버전)과 codeRelease(승인 SHA)가 서로 같고 codeMode가 모두 pinned이면 배포 상태가 정상입니다. 불일치하면 관리자 코드 승인·배포 상태를 확인하세요.

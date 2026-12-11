@@ -1343,7 +1343,8 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(await previewCheck.getByRole('link',{name:'미리보기 버전 보기 ↗',exact:true}).getAttribute('href'),previewOrigin+'/version');
   await previewCheck.locator('.ops-detail summary').click();
   const previewGuide=await previewCheck.innerText();
-  for(const expected of ['저장 전 미리보기 열기','두 버전 비교하기','문제가 있을 때','codeRelease','pinned','팝업 차단',opsLive,currentWorkerBuild])assert(previewGuide.includes(expected),expected);
+  for(const expected of ['version(버전)','codeRelease(승인 SHA)','codeMode','pinned','불일치하면 관리자 코드 승인·배포 상태를 확인하세요.'])assert(previewGuide.includes(expected),expected);
+  assert(!previewGuide.includes('팝업 차단')&&!previewGuide.includes('저장 전 미리보기 열기'));
   await previewCheck.locator('.ops-detail summary').click();
   assert.equal(await maint.locator('#opsRows .ops-item').filter({hasText:'홈페이지·수정 이력 자동 백업'}).getAttribute('data-group'),'ok');
   assert.equal(opsRequests,9);
