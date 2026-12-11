@@ -1207,7 +1207,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await maint.route(opsApi+'/**',async route=>{
    const req=route.request(),url=new URL(req.url());opsRequests++;
    assert.equal(req.method(),'GET');assert(!req.headers()['authorization']);assert(!req.headers()['cookie']);
-   const names=['Validate website data','Publish verified GitHub Pages','Promote approved Worker release','Sync publication DOI metadata','Update Google Scholar metrics','Backup website to Google Drive'];
+   const names=['Validate website data','Publish verified GitHub Pages','Promote approved Worker release','Sync publication DOI metadata','Update OpenAlex metrics','Backup website to Google Drive'];
    let body;
    if(url.pathname.endsWith('/git/ref/heads/main'))body={object:{sha:opsMain}};
    else if(url.pathname.endsWith('/actions/workflows'))body={workflows:names.map((name,i)=>({name,id:i+1}))};

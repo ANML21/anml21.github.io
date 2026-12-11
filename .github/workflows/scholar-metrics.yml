@@ -1,4 +1,4 @@
-name: Update Google Scholar metrics
+name: Update OpenAlex metrics
 on:
   schedule:
     - cron: '17 0 * * *'
@@ -17,39 +17,10 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Fetch and validate Scholar metrics
+      - name: Fetch and validate OpenAlex metrics
         env:
-          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import os, json, urllib.request, urllib.parse
-          from datetime import datetime, timezone
-          from pathlib import Path
-          key = os.environ.get("SERPAPI_KEY")
-          if not key:
-              raise SystemExit("SERPAPI_KEY is not configured")
-          params = urllib.parse.urlencode({
-              "engine": "google_scholar_author",
-              "author_id": "W7ATlgIAAAAJ",
-              "hl": "en",
-              "api_key": key,
-          })
-          try:
-              with urllib.request.urlopen("https://serpapi.com/search.json?" + params, timeout=60) as response:
-                  data = json.load(response)
-              table = data["cited_by"]["table"]
-              metrics = {k: v["all"] for row in table for k, v in row.items()}
-              citations, h_index = metrics["citations"], metrics["h_index"]
-              if type(citations) is not int or type(h_index) is not int or not (citations >= h_index > 0):
-                  raise ValueError("Invalid metrics")
-          except Exception:
-              raise SystemExit("Scholar query or validation failed; previous data retained") from None
-          result = {"author_id": "W7ATlgIAAAAJ", "citations": citations,
-                    "h_index": h_index, "updated_at": datetime.now(timezone.utc).isoformat()}
-          Path("scholar-metrics.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-          print("Scholar metrics validated")
-          PY
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python3 scripts/sync-openalex.py
       - name: Save metrics only
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,7 +29,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add scholar-metrics.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Update Google Scholar metrics"
+          git commit -m "Update OpenAlex metrics"
           for attempt in 1 2 3; do
             git -c credential.helper= -c 'credential.helper=!gh auth git-credential' pull --rebase origin main
             if git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main; then

@@ -248,14 +248,20 @@ window.ANMLRenderInline=renderInline;window.ANMLPlainInline=plainInline;})();
  }));
 })();
 
+// Support the legacy stored record during migration without relabeling its values.
+window.ANMLValidateImpactMetrics=d=>{
+ if(!d||!Number.isSafeInteger(d.citations)||!Number.isSafeInteger(d.h_index)||d.h_index<=0||d.citations<d.h_index)return false;
+ if(d.source==='OpenAlex')return d.orcid==='0000-0003-0233-1826'&&Number.isSafeInteger(d.i10_index)&&d.i10_index>=0&&d.i10_index>=Math.min(d.h_index,10)&&d.citations>=10*d.i10_index&&(/^[A]\d+$/.test(d.author_id||'')&&d.method==='api'||d.author_id===null&&d.method==='manual');
+ return (d.source===undefined||d.source==='Google Scholar')&&d.author_id==='W7ATlgIAAAAJ';
+};
 window.ANMLShowScholarSource=(container,d)=>{
- if(!container||!d||!/^[A-Za-z0-9_-]{12}$/.test(d.author_id))return;
+ if(!container||!window.ANMLValidateImpactMetrics(d))return;
  const p=document.createElement('p');p.className='scholar-source';
- const a=document.createElement('a');a.href='https://scholar.google.com/citations?user='+encodeURIComponent(d.author_id);a.target='_blank';a.rel='noopener noreferrer';a.textContent='Google Scholar';
+ const openalex=d.source==='OpenAlex',a=document.createElement('a');a.href=openalex?(d.author_id?'https://openalex.org/authors/'+d.author_id:'https://openalex.org/'):'https://scholar.google.com/citations?user='+encodeURIComponent(d.author_id);a.target='_blank';a.rel='noopener noreferrer';a.textContent=openalex?'OpenAlex':'Google Scholar';
  const date=String(d.updated_at||'').slice(0,10),label=document.createElement('span');
- const stamp=/^\d{4}-\d{2}-\d{2}$/.test(date)?date:'';
- label.dataset.en=stamp?' · Updated '+stamp:'';
- label.dataset.ko=stamp?' · '+stamp+' 갱신':'';
+ const stamp=/^\d{4}-\d{2}-\d{2}$/.test(date)?date:'',manual=openalex&&d.method==='manual';
+ label.dataset.en=stamp?' · '+(manual?'Checked ':'Updated ')+stamp:'';
+ label.dataset.ko=stamp?' · '+stamp+(manual?' 확인':' 갱신'):'';
  label.textContent=document.documentElement.lang==='ko'?label.dataset.ko:label.dataset.en;
  p.append(a,label);container.append(p);
 };

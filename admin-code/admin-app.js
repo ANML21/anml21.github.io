@@ -1829,13 +1829,13 @@ const opsDefs=[
  ['공개 홈페이지 배포',/^publish verified github pages$/i,true],
  ['관리자 코드 승인·배포',/^promote approved worker release$/i,false],
  ['논문 DOI 자동 갱신',/doi/i,false],
- ['Scholar 지표 자동 갱신',/scholar/i,false],
+ ['OpenAlex 지표 자동 갱신',/openalex/i,false],
  ['주 백업 (GitHub Actions)',/^backup website to google drive$/i,false]
 ];
 // UTC schedules mirror the repository cron configuration; see browser regression tests.
 const opsSchedules={
  '논문 DOI 자동 갱신':{hour:20,minute:23,day:null,grace:6,label:'매일 05:23 KST'},
- 'Scholar 지표 자동 갱신':{hour:0,minute:17,day:null,grace:6,label:'매일 09:17 KST'},
+ 'OpenAlex 지표 자동 갱신':{hour:0,minute:17,day:null,grace:6,label:'매일 09:17 KST'},
  '주 백업 (GitHub Actions)':{hour:18,minute:15,day:6,grace:12,label:'매주 일요일 03:15 KST',since:Date.parse('2026-12-10T05:05:35Z')}
 };
 const opsFailed=new Set(['failure','timed_out','action_required','startup_failure']);
@@ -1845,9 +1845,9 @@ const opsKnownSteps=new Set([
  'Require successful validation of this exact main commit','Recheck approved commit after approval','Inspect or promote both pinned Workers',
  'Verify the artifact is still the latest main commit','Deploy the verified Pages artifact',
  'Validate shared data contract','Test manual priority rules','Fetch Crossref metadata','Validate updated data','Save only changed publication records',
- 'Fetch and validate Scholar metrics','Save metrics only','Verify a disposable backup snapshot','Build static route pages with GitHub Pages Jekyll','Upload the verified Pages artifact',
+ 'Fetch and validate OpenAlex metrics','Save metrics only','Verify a disposable backup snapshot','Build static route pages with GitHub Pages Jekyll','Upload the verified Pages artifact',
  'Run node scripts/check-ci-policy.cjs','Run node scripts/promote-worker.cjs --test','Run node scripts/worker-release-diff.cjs --test','Run node scripts/build-admin.cjs',
- 'Run node scripts/check-site.cjs','Run node scripts/validate-data.cjs','Run node scripts/sync-doi.cjs --test','Run node scripts/audit-links.mjs --test',
+ 'Run node scripts/check-site.cjs','Run node scripts/validate-data.cjs','Run node scripts/sync-doi.cjs --test','Run python3 scripts/sync-openalex.py --test','Run node scripts/audit-links.mjs --test',
  'Run python3 scripts/retain-drive-backups.py --test','Run node scripts/check-maintenance.cjs','Run node scripts/check-release.cjs','Run node scripts/check-data-integrity.cjs',
  'Run node scripts/check-static-seo.cjs','Run npm ci --prefix scripts --ignore-scripts --no-audit --no-fund','Run node scripts/node_modules/playwright/cli.js install --with-deps chromium','Run node scripts/check-browser.cjs'
 ]);
@@ -1977,7 +1977,7 @@ const opsFriendly={
  '공개 홈페이지 배포':['공개 홈페이지 반영','최근 수정 내용의 공개 홈페이지 배포 결과를 확인합니다.','반영 결과 보기'],
  '관리자 코드 승인·배포':['관리자 기능 변경 승인','관리자 기능 변경을 승인하거나 최근 승인 절차를 확인합니다.','승인·실행 화면 열기'],
  '논문 DOI 자동 갱신':['논문 정보 자동 갱신','논문 정보 자동 갱신의 최근 실행을 확인합니다.','갱신 결과 보기'],
- 'Scholar 지표 자동 갱신':['인용 지표 자동 갱신','Google Scholar 인용 지표의 최근 갱신 실행을 확인합니다.','갱신 결과 보기'],
+ 'OpenAlex 지표 자동 갱신':['인용 지표 자동 갱신','OpenAlex 인용 지표의 최근 갱신 실행을 확인합니다.','갱신 결과 보기'],
  '주 백업 (GitHub Actions)':['홈페이지·수정 이력 자동 백업','매주 일요일 03:15에 홈페이지 파일과 수정 이력을 Drive에 저장하고 복원 가능성을 검사합니다. 최근 검증된 복구 지점 12개를 보존합니다.','백업 실행 기록 보기'],
  'Drive 실제 파일·보조 백업':['Google Drive 백업 파일','ANML21-Backups-GitHub(주 백업)와 ANML21-Backups(Apps Script)의 실제 파일을 필요할 때 확인하세요.','Google Drive 열기']
 };

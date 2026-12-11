@@ -12,7 +12,7 @@
 
 저장소 설정의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 선택하고, Actions의 **Publish verified GitHub Pages**를 `main`에서 한 번 실행합니다. `github-pages` 환경은 `main`의 배포를 허용하도록 설정합니다.
 
-이 워크플로는 `Validate website data`의 검사와 Jekyll 빌드를 재사용합니다. 검사 성공 후 해당 SHA의 빌드 결과를 업로드하고, 배포 직전에 최신 `main` SHA를 다시 확인합니다. 검증 실패 시 현재 공개본을 유지합니다. DOI·Scholar·링크 자동 갱신은 데이터 커밋 후 이 워크플로를 호출합니다. 관리자 페이지에서는 GitHub 저장과 Pages 반영을 각각 확인합니다.
+이 워크플로는 `Validate website data`의 검사와 Jekyll 빌드를 재사용합니다. 검사 성공 후 해당 SHA의 빌드 결과를 업로드하고, 배포 직전에 최신 `main` SHA를 다시 확인합니다. 검증 실패 시 현재 공개본을 유지합니다. DOI·OpenAlex·링크 자동 갱신은 데이터 커밋 후 이 워크플로를 호출합니다. 관리자 페이지에서는 GitHub 저장과 Pages 반영을 각각 확인합니다.
 
 Worker 승격은 기존 승인 워크플로에서 확인합니다. Pages 배포의 성공 여부는 **Publish verified GitHub Pages**의 배포 작업에서 확인합니다. 중간에 새 커밋이 반영되거나 실행이 실패한 경우 최신 `main`의 검사 결과를 확인하고 필요하면 워크플로를 다시 실행합니다.
 
@@ -79,7 +79,7 @@ Worker 승격은 기존 승인 워크플로에서 확인합니다. Pages 배포�
 ### 자동 검사 및 공급망 보안 (8단계)
 
 - main의 모든 push와 pull request에 Validate website data를 실행합니다. 경로 필터로 새 파일의 검사가 누락되지 않게 합니다.
-- 기존 7개 워크플로 모두 외부 Actions를 전체 커밋 SHA로 고정하며 checkout 자격 증명을 보존하지 않습니다. 검증·백업·성능·링크 보고서 4개는 contents: read만 사용합니다. DOI·Scholar·링크 자동 갱신 3개는 main/스케줄/수동 실행에 한해 필요한 contents: write 및 pages: write를 유지하고, 쓰기 단계에서 명시적 인증을 사용합니다. scripts/check-ci-policy.cjs는 기본 정책을 검사하지만 조직 강제 정책이나 실제 원격 쓰기 성공을 보장하지 않습니다.
+- 기존 7개 워크플로 모두 외부 Actions를 전체 커밋 SHA로 고정하며 checkout 자격 증명을 보존하지 않습니다. 검증·백업·성능·링크 보고서 4개는 contents: read만 사용합니다. DOI·OpenAlex·링크 자동 갱신 3개는 main/스케줄/수동 실행에 한해 필요한 contents: write 및 pages: write를 유지하고, 쓰기 단계에서 명시적 인증을 사용합니다. scripts/check-ci-policy.cjs는 기본 정책을 검사하지만 조직 강제 정책이나 실제 원격 쓰기 성공을 보장하지 않습니다.
 - 브라우저 테스트는 scripts/package.json 및 scripts/package-lock.json으로 Playwright 1.56.1과 하위 의존성을 고정합니다. 로컬에서는 npm ci --prefix scripts --ignore-scripts --no-audit --no-fund, node scripts/node_modules/playwright/cli.js install chromium, node scripts/check-browser.cjs 순서로 실행하세요. 테스트 전에 정적 경로 페이지를 빌드해야 합니다.
 - Action 또는 의존성 업데이트는 별도의 검토 브랜치에서 공식 배포 정보와 변경 내용을 확인하고 전체 자동 검사를 통과한 후 적용합니다. 전체 SHA 고정은 자동 보안 패치 적용을 의미하지 않습니다.
 - GitHub Pages의 관리형 빌드, Actions가 내부적으로 사용하는 이미지·도구, 러너 OS 패키지(rclone 포함), Chromium 다운로드와 Cloudflare 자체 런타임은 이 작업에서 완전히 고정하지 않았습니다. 저장소 보호 규칙과 Actions 허용 정책, 비밀키 및 백업 실제 성공은 운영자가 별도 확인해야 합니다.
@@ -111,3 +111,11 @@ Worker 승격은 기존 승인 워크플로에서 확인합니다. Pages 배포�
 - Preview와 공개 홈페이지는 링크로 직접 확인합니다. 주 백업의 실행 상태는 GitHub Actions에서 조회하고, 공용 Drive 실제 파일 및 보조 Apps Script 기록은 가끔 별도 확인합니다. 첫 검증 성공 전에는 기존 Apps Script를 유지합니다.
 - 문제 발생 시 **AI 상담용 진단 정보 복사**를 사용합니다. 복사되는 것은 고정 항목명, 공개 링크, 상태, SHA 및 시각뿐이며 인증 토큰·세션·원본 로그·사용자 데이터는 포함하지 않습니다. 관리자 자체에 접속할 수 없으면 [Actions](https://github.com/ANML21/anml21.github.io/actions), [Auth 버전](https://anml21-auth.mseanml21.workers.dev/version), [Preview 버전](https://anml21-preview.mseanml21.workers.dev/version)을 직접 확인합니다.
 - AI에게는 오류 화면과 실패 실행 링크, 위 진단 정보만 제공합니다. 비밀키·토큰·쿠키·복구 코드는 공유하지 않습니다. 검토용 브랜치에서 수정하고 자동 검사를 통과한 후 병합하며, 보호 규칙 해제·강제 push·백업 덮어쓰기는 피합니다. 복구 시 이전 정상 Worker와 승인 SHA를 함께 확인합니다.
+
+## 인용 지표 (OpenAlex)
+
+- OpenAlex 공식 API에서 황성주 교수의 ORCID `0000-0003-0233-1826`으로 매일 09:17 KST에 조회합니다. 총 피인용수와 h-index를 표시하며 i10-index도 저장합니다. 기존 PI Google Scholar 프로필 링크는 별도로 유지합니다.
+- 기존 워크플로 파일명과 `scholar-metrics.json` 경로는 호환성을 위해 유지합니다. 파일의 `source`가 실제 지표 출처입니다. 이전 Scholar 값을 OpenAlex로 표기하지 않습니다.
+- 최초 전환 값은 운영자가 확인한 2026-12-11 수치이며 `method: manual`로 표시합니다. 첫 정상 API 응답 후 실제 OpenAlex author ID와 `method: api`를 저장합니다. 조회 실패·잘못된 ORCID·이름·지표는 기존 수치를 덮어쓰지 않고 작업을 실패 처리합니다.
+- 기본 조회는 키 없이 시도합니다. 공유 실행 환경의 한도나 정책으로 실패하면 OpenAlex 무료 계정에서 API 키를 발급받아 GitHub Actions repository secret `OPENALEX_API_KEY`로만 등록하세요. 코드·문서·로그에 키를 기록하지 않습니다. 기존 `SERPAPI_KEY`는 전환 검증 후 삭제해도 됩니다.
+- Actions의 Update OpenAlex metrics를 수동 실행하여 결과 및 공개 홈페이지의 OpenAlex 출처를 확인하세요. 지표 데이터의 Worker 고정 자산 정책 및 승인 절차는 그대로 유지합니다.
