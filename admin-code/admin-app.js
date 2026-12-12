@@ -1970,6 +1970,14 @@ async function opsDeploymentRun(label,run,head,exact,fallback,release,jobs){
 }
 const opsPreviewNormal="두 링크에서 version(버전)과 codeRelease(승인 SHA)가 서로 같고 codeMode가 모두 pinned이면 배포 상태가 정상입니다.";
 const opsPreviewRecovery=["GitHub Actions → Promote approved Worker release에서 진행 중인 배포나 승인 대기 요청을 먼저 확인하세요. 완료 후 두 버전을 다시 비교합니다.","계속 불일치하면 최신 main의 자동 검사 및 Pages 배포 성공을 확인하세요. 두 Worker의 SHA가 다르면 자동 배포가 차단되므로 수동 복구가 필요합니다. Cloudflare에서 이전 정상 버전·SHA를 기록하고, 동일한 호환 Worker 소스인지 확인한 뒤 Settings → Variables and Secrets → CODE_RELEASE_SHA를 동일한 검증 완료 SHA로 설정합니다.","version 자체가 다르면 해당 검증 SHA의 auth-worker.js 원본을 두 Worker에 먼저 호환 배포합니다. 기존 Secrets는 유지하고 CODE_RELEASE_SHA를 비우지 마세요. 두 버전 링크를 다시 확인합니다."];
+// Pages calls the same validation workflow before deploying. Only an exact-main
+// success can replace an older successful standalone validation; never hide a
+// current failure or a running validation. No additional API request is needed.
+function opsUsePagesValidation(rows){
+ const check=rows.find(r=>r.label==='자동 코드·데이터 검사'),pages=rows.find(r=>r.label==='공개 홈페이지 배포');
+ if(!check||!pages||check.state!=='확인 필요'||!check.detail.startsWith('최근 실행은 성공했으나 현재 main과의 일치 미확인')||pages.state!=='실행 성공')return rows;
+ return rows.map(r=>r!==check?r:{...check,state:'실행 성공',detail:'최신 main 전체 검사 성공 (공개 홈페이지 배포 내부 검사)'+pages.detail.replace(/^최근 실행 성공/,''),link:pages.link,lastSuccess:pages.lastSuccess,action:'공개 홈페이지 배포 과정에서 동일한 전체 자동 검사를 통과했습니다. 별도의 검사 재실행은 필요하지 않습니다.'});
+}
 async function opsCollect(){
  const now=Date.now();
  const [version,session,ref,workflows]=await Promise.all([opsFetch('/version'),opsFetch('/session',false),opsFetch(opsApi+'/git/ref/heads/main'),opsFetch(opsApi+'/actions/workflows?per_page=100')]);
@@ -2006,7 +2014,7 @@ async function opsCollect(){
   }
   return row;
  }));
- rows.push(...runRows,opsRow('Drive 실제 파일·보조 백업','직접 확인','주 백업: ANML21-Backups-GitHub / 보조: ANML21-Backups (Apps Script)',opsLinks.drive,'필요할 때 실제 Drive 백업 파일과 Apps Script 실행 기록을 확인하세요. 주 백업: 주간·최근 12개 / 보조: 매월 1일 06~07시 KST·최근 3개. 보조 백업의 실행·실제 파일은 자동 조회하지 않습니다.'));
+ rows.push(...opsUsePagesValidation(runRows),opsRow('Drive 실제 파일·보조 백업','직접 확인','주 백업: ANML21-Backups-GitHub / 보조: ANML21-Backups (Apps Script)',opsLinks.drive,'필요할 때 실제 Drive 백업 파일과 Apps Script 실행 기록을 확인하세요. 주 백업: 주간·최근 12개 / 보조: 매월 1일 06~07시 KST·최근 3개. 보조 백업의 실행·실제 파일은 자동 조회하지 않습니다.'));
  return {checked:new Date(now).toISOString(),head,release,workerVersion,rows};
 }
 const opsFriendly={

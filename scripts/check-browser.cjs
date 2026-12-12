@@ -1296,7 +1296,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert.equal(maintenanceScanCalls,beforeOptionalScan);
   const opsApi='https://api.github.com/repos/ANML21/anml21.github.io';
   const opsMain='a'.repeat(40),opsApproved='c'.repeat(40);
-  let opsRequests=0,opsLive=opsApproved,opsDeployMode='waiting',opsBackupFail=false,opsScholarMode='normal';
+  let opsRequests=0,opsLive=opsApproved,opsDeployMode='waiting',opsBackupFail=false,opsScholarMode='normal',opsValidationMode='normal';
   const opsNow=Date.now(),opsRecent=new Date(opsNow).toISOString(),opsOld=new Date(opsNow-3*86400000).toISOString();
   for(const [file,cron] of [['sync-doi.yml','23 20 * * *'],['scholar-metrics.yml','17 0 * * *'],['backup-drive.yml','15 18 * * 6']])assert(read('.github/workflows/'+file).toString().includes("cron: '"+cron+"'"));
   await maint.route(adminOrigin+'/version',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({version:currentWorkerBuild,codeRelease:opsLive,codeMode:'pinned',unexpected:'fixture-private-marker'})}));
@@ -1307,6 +1307,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    let body;
    if(url.pathname.endsWith('/git/ref/heads/main'))body={object:{sha:opsMain}};
    else if(url.pathname.endsWith('/actions/workflows'))body={workflows:names.map((name,i)=>({name,id:i+1}))};
+   else if(url.pathname.endsWith('/actions/runs/101/jobs'))body={total_count:1,jobs:[{name:'validate',status:'completed',conclusion:'failure',steps:[{name:'Run node scripts/validate-data.cjs',conclusion:'failure'}]}]};
    else if(url.pathname.endsWith('/actions/runs/103/jobs'))body={total_count:2,jobs:[{name:'gate',status:'completed',conclusion:opsDeployMode==='release-failed'?'success':'failure'},{name:'release',status:'completed',conclusion:opsDeployMode==='release-failed'?'failure':'skipped'}]};
    else if(url.pathname.endsWith('/actions/runs/104/jobs'))body={total_count:1,jobs:[{name:'sync',conclusion:'failure',steps:[{number:3,name:'Fetch Crossref metadata',conclusion:'failure'},{number:4,name:'fixture-private-marker',conclusion:'failure'}],unexpected:'fixture-private-marker'}]};
    else if(url.pathname.endsWith('/actions/runs/106/jobs'))body={total_count:1,jobs:[{name:'backup',conclusion:'failure',steps:[{number:2,name:'Back up and verify',conclusion:'failure'}]}]};
@@ -1314,7 +1315,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
     const id=Number(url.pathname.match(/\/workflows\/(\d+)\/runs$/)?.[1]);
     assert(id>=1&&id<=6);
     const scheduled=id>=4,manual=id===5&&opsScholarMode==='manual',date=id===5&&opsScholarMode==='stale'?opsOld:opsRecent;
-    body={workflow_runs:[{id:100+id,status:id===3&&opsDeployMode==='waiting'?'waiting':'completed',conclusion:id===4||id===3&&opsDeployMode!=='waiting'||id===6&&opsBackupFail?'failure':'success',event:scheduled?(manual?'workflow_dispatch':'schedule'):'workflow_run',head_sha:id===2?opsApproved:opsMain,created_at:date,updated_at:date,unexpected:'fixture-private-marker'},...(id===4||manual?[{id:200+id,status:'completed',conclusion:'success',event:'schedule',head_sha:opsMain,created_at:opsOld,updated_at:opsOld}]:[])]};
+    body={workflow_runs:[{id:100+id,status:id===3&&opsDeployMode==='waiting'?'waiting':'completed',conclusion:id===1&&opsValidationMode==='failed'||id===4||id===3&&opsDeployMode!=='waiting'||id===6&&opsBackupFail?'failure':'success',event:scheduled?(manual?'workflow_dispatch':'schedule'):'workflow_run',head_sha:id===1&&opsValidationMode==='stale'||id===1&&opsValidationMode==='both-stale'||id===2&&(opsValidationMode==='normal'||opsValidationMode==='both-stale')?opsApproved:opsMain,created_at:date,updated_at:date,unexpected:'fixture-private-marker'},...(id===4||manual?[{id:200+id,status:'completed',conclusion:'success',event:'schedule',head_sha:opsMain,created_at:opsOld,updated_at:opsOld}]:[])]};
    }
    return route.fulfill({contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify(body)});
   });
@@ -1364,6 +1365,17 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    if(expected==='ok')assert.match(await opsDeployCard.textContent(),/관리자 버전 적용 확인/);
    else assert.match(await opsDeployCard.textContent(),/오류 확인 필요/);
   }
+  const validationCard=maint.locator('#opsRows .ops-item').filter({hasText:'홈페이지 오류 자동 검사'});
+  for(const [mode,group] of [['stale','ok'],['both-stale','action'],['failed','action']]){
+   opsValidationMode=mode;await maint.locator('#opsRefresh').click();await maint.waitForFunction(()=>!document.getElementById('opsCopy').disabled);
+   assert.equal(await validationCard.getAttribute('data-group'),group);
+   if(mode==='stale'){
+    assert.match(await validationCard.textContent(),/공개 홈페이지 배포 내부 검사/);
+    assert.equal(await validationCard.locator('a.ops-link').getAttribute('href'), 'https://github.com/ANML21/anml21.github.io/actions/runs/102');
+   }
+   if(mode==='failed')assert.match(await validationCard.textContent(),/오류 확인 필요/);
+  }
+  opsValidationMode='normal';
   opsBackupFail=true;
   await maint.locator('#opsRefresh').click();await maint.waitForFunction(()=>!document.getElementById('opsCopy').disabled);
   const backupCard=maint.locator('#opsRows .ops-item').filter({hasText:'홈페이지·수정 이력 자동 백업'});

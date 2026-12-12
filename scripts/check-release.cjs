@@ -31,6 +31,7 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
   }
   if(u.origin===site){
    if(u.pathname==='/data/papers.json')return new Response(badLiveType?'<script>untrusted</script>':'[{"fixture":"live"}]',{headers:{'Content-Type':badLiveType?'text/html':'application/json'}});
+   if(u.pathname==='/scholar-metrics.json')return new Response(badLiveType?'<script>untrusted</script>':fs.readFileSync('scholar-metrics.json','utf8'),{headers:{'Content-Type':badLiveType?'text/html':'application/json'}});
    if(u.pathname==='/covers/fixture.webp')return new Response('image-fixture',{headers:{'Content-Type':'image/webp'}});
    throw Error('Mutable source used for release code');
   }
@@ -73,6 +74,11 @@ const env={CODE_RELEASE_SHA:approved,PREVIEW_ISOLATION:'1',GITHUB_CLIENT_ID:'tes
  r=await get(preview+'/site-footer.css');assert.equal(r.status,200);assert.match(r.headers.get('Content-Type'),/^text\/css/);
  r=await get(admin+'/admin-navigation-source',env,true);assert.equal(r.status,200);assert.equal(await r.text(),fs.readFileSync('index.html','utf8'));assert.match(r.headers.get('Content-Type'),/^text\/plain/);
  r=await get(preview+'/data/papers.json');assert.equal(r.status,200);assert.deepEqual(await r.json(),[{fixture:'live'}]);assert.equal(r.headers.get('X-ANML-Code-Release'),null);
+ r=await get(preview+'/scholar-metrics.json');assert.equal(r.status,200);assert.deepEqual(await r.json(),JSON.parse(fs.readFileSync('scholar-metrics.json','utf8')));assert.equal(r.headers.get('X-ANML-Code-Release'),null);assert.equal(r.headers.get('Cache-Control'),'no-cache');assert.match(r.headers.get('Content-Security-Policy'),/default-src 'none'/);
+ assert(calls.includes(site+'/scholar-metrics.json'));assert(!calls.some(x=>x.startsWith('https://raw.githubusercontent.com/')&&x.endsWith('/scholar-metrics.json')));
+ assert.equal((await get(admin+'/scholar-metrics.json')).status,404);
+ assert.equal((await instance.default.fetch(new Request(preview+'/scholar-metrics.json',{method:'POST'}),env)).status,405);
+ badLiveType=true;assert.notEqual((await get(preview+'/scholar-metrics.json')).status,200);badLiveType=false;
  r=await get(preview+'/covers/fixture.webp');assert.equal(r.status,200);assert.match(r.headers.get('Content-Type'),/^image\/webp/);
  badLiveType=true;r=await get(preview+'/data/papers.json');assert.notEqual(r.status,200);badLiveType=false;
  assert.equal((await get(preview+'/unknown.js')).status,502);

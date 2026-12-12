@@ -59,3 +59,5 @@ AI 요청 예시:
 3. version 자체가 다르면 해당 검증 SHA의 auth-worker.js 원본을 두 Worker에 먼저 호환 배포합니다. 기존 Secrets는 유지하고 CODE_RELEASE_SHA를 비우지 마세요. 두 버전 링크를 다시 확인합니다.
 
 [관리자 코드 승인·배포](https://github.com/ANML21/anml21.github.io/actions/workflows/promote-worker.yml) · [Cloudflare](https://dash.cloudflare.com/) · [운영 승인 체크리스트](../README.md#v26-이후-운영-승인-체크리스트)
+
+- 공개 홈페이지 배포는 내부에서 동일한 전체 자동 검사를 실행합니다. 최신 main 배포가 성공한 경우 이전 커밋의 독립 검사 성공 기록만으로 추가 조치를 요구하지 않습니다. v28부터 OpenAlex 지표 갱신만으로 별도 Worker 승인 없이 미리보기에 최신 공개 수치가 반영됩니다.
