@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v27-manual-metrics';
+const BUILD = 'anml-auth-v28-live-metrics';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const PREVIEW = 'https://anml21-preview.mseanml21.workers.dev';
@@ -730,12 +730,14 @@ function publicPath(path){
  return /\.(?:css|js|json|woff2?|ttf|otf|jpe?g|png|webp|gif|svg|ico|avif|pdf|txt|xml|webmanifest)$/i.test(p);
 }
 // Only live data and images may be fetched from mutable Pages.
+// The metrics snapshot is public read-only data, never part of the editable DATA_PATHS.
+const isLivePublicData=path=>DATA_PATHS.has(path)||path==='scholar-metrics.json';
 async function livePublicAsset(request,url){
  if(!['GET','HEAD'].includes(request.method))return response('Method not allowed',405,'text/plain; charset=utf-8',{'Allow':'GET, HEAD'});
  if(!publicPath(url.pathname))return response('Not found',404);
  const upstream=new URL(SITE);upstream.pathname=url.pathname;upstream.search=url.search;
  const livePath=decodeURIComponent(url.pathname).slice(1);
- if(!DATA_PATHS.has(livePath)&&!LIVE_IMAGE.test(livePath))return response('Not found',404);
+ if(!isLivePublicData(livePath)&&!LIVE_IMAGE.test(livePath))return response('Not found',404);
  // New, minimal headers (not a copy of the inbound request).
  const headers=new Headers();
  for(const name of ['Accept','Accept-Language','If-None-Match','If-Modified-Since','Range']){
@@ -772,7 +774,7 @@ async function pinnedPublicSite(request,url,sha){
  if(!['GET','HEAD'].includes(request.method))return response('Method not allowed',405,'text/plain; charset=utf-8',{'Allow':'GET, HEAD'});
  if(!publicPath(url.pathname))return response('Not found',404);
  const path=url.pathname==='/'?'index.html':decodeURIComponent(url.pathname).slice(1);
- const isData=DATA_PATHS.has(path),isImage=LIVE_IMAGE.test(path);
+ const isData=isLivePublicData(path),isImage=LIVE_IMAGE.test(path);
  if(isData||isImage){
   const asset=await livePublicAsset(request,url);
   const type=asset.headers.get('Content-Type')||'';

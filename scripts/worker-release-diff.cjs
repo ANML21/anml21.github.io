@@ -7,7 +7,7 @@ const shaPattern=/^[0-9a-f]{40}$/;
 const liveData=new Set(['data/papers.json','data/patents.json','data/international-conferences.json','data/local-conferences.json','data/books.json','data/members.json','data/professor.json','data/news.json','data/gallery.json','data/seminars.json']);
 function kind(path){
  if(path==='auth-worker.js')return 'worker';
- if(liveData.has(path)||/\.(?:jpe?g|png|webp|gif|svg|ico|avif)$/i.test(path))return 'live';
+ if(path==='scholar-metrics.json'||liveData.has(path)||/\.(?:jpe?g|png|webp|gif|svg|ico|avif)$/i.test(path))return 'live';
  if(/^(?:\.github\/|docs\/|scripts\/|admin-src\/)/.test(path)||/\.md$/i.test(path))return 'maintenance';
  // Runtime HTML, JS/CSS, fonts, pinned JSON and other public assets.
  // Unknown files are conservative: require review rather than silently skip.
@@ -23,7 +23,8 @@ function selfTest(){
  assert.equal(decision(['.github/workflows/promote-worker.yml','scripts/worker-release-diff.cjs','admin-src/js/17-visual-preview.js']),'skip');
  assert.equal(decision(['admin-code/admin-app.js','data/news.json']),'promote');
  assert.equal(decision(['index.html','public-home-base.css','fonts/font.woff2']),'promote');
- assert.equal(decision(['scholar-metrics.json']),'promote'); // Metrics snapshot is a pinned runtime asset.
+ assert.equal(decision(['scholar-metrics.json']),'skip'); // Live read-only citation snapshot.
+ assert.equal(decision(['scholar-metrics.json','admin-code/admin-app.js']),'promote');
  assert.equal(decision(['auth-worker.js','editor-navigation.js']),'manual-worker');
  assert.equal(decision(['unknown-runtime-file']),'promote');
  assert.equal(decision([]),'skip');
