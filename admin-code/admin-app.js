@@ -3420,7 +3420,10 @@ async function reviewBatch(){
   for(const d of drafts.filter(x=>selected.includes(draftKey(x)))){
    try{
     const p=await prepareBatchDraft(d);
-    for(const x of p.issues){messages.push((x.level==='error'?'수정 필수':'확인 권장')+' · '+moduleNames[d.module]+' · '+x.message+(x.context?' ('+x.context+')':''));if(x.level==='error'){errors++;blocking.push(x)}else warnings.push(moduleNames[d.module]+' · '+x.message)}
+    for(const x of p.issues){messages.push((x.level==='error'?'수정 필수':'확인 권장')+' · '+moduleNames[d.module]+' · '+x.message+(x.context?' ('+x.context+')':''));if(x.level==='error'){errors++;blocking.push(x)}else {
+     const label=d.module==='paper'?draftTitle(d):moduleNames[d.module];
+     warnings.push(label+'\n   '+x.message+(x.context?' ('+x.context+')':''));
+    }}
     if(!p.data)continue;
     const images=draftCopy(Array.isArray(p.images)?p.images:p.images?[p.images]:[]);
     merged=mergeDraftRecord(records,merged,p.data,d,images);
@@ -3725,7 +3728,10 @@ async function resolveUncertainBatch(job,retry=false){
 }
 async function saveBatch(){
  const plan=batchPlan;if(!plan||busy||batchRunning||batchRefresh||adminRecoveryAuthBlocked)return;
- if(!confirm(plan.selected.length+'개 항목의 변경사항을 하나의 커밋으로 공개 홈페이지에 반영할까요?'+(plan.warnings?.length?'\\n\\n확인 권장 사항:\\n'+plan.warnings.join('\\n'):'')))return;
+ const notice=plan.warnings?.length
+  ?'\n\n확인 권장 사항 '+plan.warnings.length+'건 (저장 가능)\n'+plan.warnings.map((warning,i)=>(i+1)+'. '+warning).join('\n\n')
+  :'';
+ if(!confirm('선택한 '+plan.selected.length+'개 항목을 한 번에 저장하고 공개 홈페이지에 반영할까요?'+notice))return;
  hideSaveErrors();
  const transaction=crypto.randomUUID();draftTransaction=transaction;
  const backup=persistAdminDraft();let attempt=null;
