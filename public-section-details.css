@@ -1163,7 +1163,7 @@ main.detail-page .detail-content:has(.archive-entry[data-visual-target^="archive
   display:block;min-width:0;width:100%;margin:0;padding:0;color:var(--ink);font-weight:400;
   border:0;border-bottom:1px solid #aabdd2;
  }
- & .archive-records>.news-year>h2{display:block;position:static;margin:0;padding:18px 0 12px;color:#10243d;line-height:1.25;font-weight:660;letter-spacing:-.035em;border:0}
+ & .archive-records>.news-year>h2{display:block;position:static;margin:0;padding:18px 0 12px;color:var(--blue);line-height:1.25;font-weight:660;letter-spacing:-.035em;border:0}
  & .archive-records>.news-year>.archive-entry:not([hidden]){
   display:grid;grid-template-columns:3ch minmax(0,1fr);align-items:baseline;gap:16px;
   margin:0;padding:18px 0 24px;border:0;border-top:1px solid #d6e1e9;width:100%;min-width:0;box-sizing:border-box
