@@ -1154,3 +1154,29 @@ main.research-page[data-branch] #detail-group:before{content:"";width:24px;heigh
 
 main.detail-page .detail-content .linked-record{background-color:#e5f1ff!important;box-shadow:inset 3px 0 #104cb1}
 main.detail-page[data-branch=leader] .detail-content .linked-record{background-color:#def4ef!important;box-shadow:inset 3px 0 #086963}
+
+/* Books use flat year groups. Keep year, record number and text in separate tracks. */
+main.detail-page .detail-content:has(.archive-entry[data-visual-target^="archive:book:"]){
+ min-width:0;
+ & .archive-records{display:block;min-width:0;width:100%;max-width:100%}
+ & .archive-records>.news-year:not([hidden]){
+  display:block;min-width:0;width:100%;margin:0;padding:0;color:var(--ink);font-weight:400;
+  border:0;border-bottom:1px solid #aabdd2;
+ }
+ & .archive-records>.news-year>h2{display:block;position:static;margin:0;padding:18px 0 12px;color:#10243d;line-height:1.25;font-weight:660;letter-spacing:-.035em;border:0}
+ & .archive-records>.news-year>.archive-entry:not([hidden]){
+  display:grid;grid-template-columns:3ch minmax(0,1fr);align-items:baseline;gap:16px;
+  margin:0;padding:18px 0 24px;border:0;border-top:1px solid #d6e1e9;width:100%;min-width:0;box-sizing:border-box
+ }
+ & .archive-entry>.archive-num{grid-area:1/1;padding:0;text-align:right;color:#526b88}
+ & .archive-entry>.archive-body{grid-area:1/2;display:block;min-width:0;width:auto;max-width:100%;margin:0;padding:0}
+ & .archive-body :is(h3,p){white-space:normal;word-break:normal;overflow-wrap:anywhere;line-height:1.5;max-width:100%}
+ & .archive-body .archive-authors{margin:6px 0 4px;font-weight:450}
+ & .archive-body .archive-details{margin:0;color:#52657b;font-weight:500}
+ @media(max-width:760px){
+  & .archive-records>.news-year>h2{padding:14px 0 9px}
+  & .archive-records>.news-year>.archive-entry:not([hidden]){grid-template-columns:2ch minmax(0,1fr);gap:9px;padding:14px 0 18px}
+  & .archive-tools{min-width:0;max-width:100%;box-sizing:border-box}
+  & .archive-tools :is(input,select){min-width:0;max-width:100%}
+ }
+}
