@@ -33,3 +33,70 @@
 
 #home .home-news-title-link{color:inherit;text-decoration:none}
 #home .home-news-title-link:hover,#home .home-news-title-link:focus-visible{text-decoration:underline;text-underline-offset:3px}
+
+html[lang=ko] .hero-lang-en,html[lang=en] .hero-lang-ko,html[lang=ko] .en-only,html[lang=en] .ko-only{display:none!important}
+/* Integrated homepage */
+#home{--accent:#104cb1;--rule:#cbd6df;--ink:#10233b;--meta:17px;--body:19px;--heading:34px}
+#home .section{font-family:Manrope,'Pretendard Variable',sans-serif;color:var(--ink);background:white;padding-block:clamp(52px,6vw,100px)}
+#home .section .editorial-kicker,#home .research-index,#home .pi-name-prefix{display:none}
+#home .section .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 32px}
+#home .section .section-head :is(h2,h3){font-size:var(--heading);font-weight:720;letter-spacing:-.035em;line-height:1.25;margin:0}
+#home .section :is(.section-more,.featured-read,.people-links a){font-size:15px;color:var(--accent);border-bottom:1px solid;padding:0 0 4px;white-space:nowrap}
+#home .home-research-integrated .research-integrated-grid{display:flex;flex-direction:column;gap:48px}
+#home .research-integrated-grid .research-integrated-areas{order:-1;width:100%;padding:0;border:0}
+#home .research-integrated-areas .research-editorial-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;border:0}
+#home .research-editorial-list .research-editorial-row{display:block;padding:24px 0 0;border:0;border-top:1px solid var(--rule);background:none}
+#home .research-editorial-row .card-body{padding:0}
+#home .research-editorial-row .card-body h3{font-size:23px;margin:0 0 14px}
+#home .research-editorial-row .card-body p{font-size:18px;line-height:1.75;color:#42536a}
+#home #research-institute{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;background:#edf7f5;color:#0c585f;border:0;border-top:2px solid #086963;padding:clamp(22px,3vw,46px);width:100%}
+#home #research-institute h2{font-size:clamp(23px,2vw,30px);color:inherit}
+#home #research-institute .institute-kicker{font-size:var(--meta);color:inherit}
+#home #research-institute .research-mission-lead{font-size:16px;color:var(--ink)}
+#home #research-institute .section-more{color:#086963}
+#home .section:is(.home-featured,.home-impact){background:#f2f7fa}
+#home .home-featured .featured-grid.selectable{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:7%;align-items:start}
+#home .featured-grid.selectable .featured-paper[hidden]{display:none!important}
+#home .featured-grid.selectable .featured-paper:not([hidden]){display:flex;flex-direction:column;grid-area:auto;gap:20px;border:0;padding:0;background:none;min-width:0;width:100%}
+#home .featured-grid.selectable .featured-paper .featured-image:not([hidden]){display:block;width:100%;height:clamp(180px,17vw,295px);background:none;min-height:0}
+#home .featured-grid.selectable .featured-image img{height:100%;width:100%;object-fit:contain}
+#home .featured-grid .featured-copy{padding:0}
+#home .featured-grid .featured-copy h3{font-size:25px;line-height:1.32;margin:14px 0}
+#home .featured-grid .featured-authors,#home .home-updates .item .recent-paper-authors{font-size:var(--meta);color:#516176;line-height:1.65}
+#home .featured-choices{border-top:2px solid var(--accent)}
+#home .featured-choice{display:block;text-align:left;padding:24px 0;width:100%;font:inherit;color:inherit;background:none;cursor:pointer;border:0;border-bottom:1px solid var(--rule)}
+#home .featured-choice:is(:hover,[aria-pressed=true]){color:var(--accent)}
+#home .featured-choice .choice-title{display:block;margin-top:9px;font-size:20px;line-height:1.4;font-weight:620}
+#home .home-updates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7%}
+#home .home-updates .item{display:flex;flex-direction:column;gap:7px;padding:20px 0;border:0;border-top:1px solid var(--rule)}
+#home .home-updates .item h3{font-size:var(--body);line-height:1.6;font-weight:560;margin:0}
+#home .home-updates .item :is(.home-news-meta,small){order:-1;margin:0}
+#home .home-updates .item small,#home .home-updates .item .home-news-meta>small,#home .featured-grid .featured-journal,#home .featured-grid .featured-journal span{color:var(--accent);font-size:var(--meta);font-weight:700}
+#home .featured-grid .featured-journal{display:flex;gap:12px;flex-wrap:wrap}
+#home .home-impact .impact-grid strong{font-size:46px;color:var(--accent)}
+#home .home-impact .impact-grid span,#home .gallery-preview-caption>span{font-size:var(--meta)}
+#home .home-people .people-editorial{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:5%}
+#home .home-people .pi-profile{display:block}
+#home .home-people .pi-photo{display:none}
+#home .home-people .pi-info .people-role{font-size:18px;color:var(--accent)}
+#home .home-people .pi-info .pi-name,#home .home-people .pi-name span{font-size:var(--heading)}
+#home .home-people .pi-info p{font-size:var(--meta)}
+#home .home-people .pi-info a[href^=mailto]{font-size:var(--body)}
+#home .hero h1.hero-main-title,#home .hero h1.hero-main-title>span{font-size:clamp(40px,4.4vw,60px);white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+#home .hero .hero-affiliation{font-size:18px}
+#home .hero .hero-action{font-size:15px}
+@media(max-width:760px){
+ #home{--heading:25px;--body:16px;--meta:14px}
+ #home .hero-copy{min-width:0;max-width:100%}
+ #home .hero h1.hero-main-title,#home .hero h1.hero-main-title>.hero-lang-en{font-size:clamp(26px,7.4vw,36px)!important;line-height:1.2}
+ html[lang=ko] #home .hero h1.hero-main-title>.hero-lang-ko{display:block;font-size:clamp(27px,8.1vw,39px)!important;line-height:1.23}
+ #home .hero .hero-affiliation,#home .hero .hero-action{font-size:13px}
+ #home .hero .hero-intro{font-size:14px}
+ #home .research-integrated-areas .research-editorial-list,#home #research-institute,#home .home-featured .featured-grid.selectable,#home .home-updates,#home .home-people .people-editorial{grid-template-columns:minmax(0,1fr);gap:28px}
+ #home .research-editorial-row .card-body h3,#home .featured-grid .featured-copy h3{font-size:20px}
+ #home .research-editorial-row .card-body p{font-size:16px}
+ #home .featured-choice .choice-title{font-size:17px}
+ #home .home-impact .impact-grid strong{font-size:clamp(23px,6.7vw,30px)}
+ #home .section .section-head{margin-bottom:22px}
+ #home .section .section-more{font-size:13px}
+}

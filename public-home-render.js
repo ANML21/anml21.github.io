@@ -7,6 +7,8 @@ window.ANMLHomeHeroReady=Promise.resolve(window.ANMLProfessorSettingsReady).then
   if(typeof v==='string'&&v.trim()&&v.trim().length<=1200&&node)renderInline(node,v.trim());
  }
  if(typeof hero.image==='string'&&/^covers\/[A-Za-z0-9_.-]+\.(webp|png|jpe?g)$/i.test(hero.image))document.getElementById('home').style.setProperty('--home-hero-image','url("'+window.ANMLPreviewAsset(hero.image)+'")');
+ const name=document.querySelector('.hero-main-title .hero-lang-ko');
+ if(name?.textContent==='나노에너지신소재연구실')name.replaceChildren('나노에너지',document.createElement('wbr'),'신소재연구실');
 }).catch(()=>{});
 Promise.allSettled([window.ANMLHomeHeroReady,window.ANMLTypographyReady,window.ANMLInitialFontsReady]).then(()=>window.ANMLHeroIntroStart?.());
 
@@ -85,6 +87,7 @@ function renderList(target,rows,type){
   let articleUrl=null;
   if(typeof r.url==='string'&&r.url.trim()){try{const u=new URL(r.url);if(['https:','http:'].includes(u.protocol)&&!u.username&&!u.password)articleUrl=u.href}catch{}}
   if(articleUrl){const a=bilingual('a','home-news-title-link',r.title,r.ko||r.title);a.href=articleUrl;a.target='_blank';a.rel='noopener noreferrer';h.append(a)}
+  else if(newsKey(r)){const a=bilingual('a','home-news-title-link',r.title,r.ko||r.title);a.href='section.html?view=news#notice-'+encodeURIComponent(newsKey(r));h.append(a)}
   else{h.dataset.en=r.title;h.dataset.ko=r.ko||r.title;renderInline(h,document.documentElement.lang==='ko'?h.dataset.ko:h.dataset.en);}
   const meta=make('div','home-news-meta');meta.append(make('small','',String(r.date).slice(0,7).replace(/-/g,'.')));
   if(r.category==='highlight'){const label=make('span','home-news-highlight','Highlights');label.dataset.ko='주요 소식';meta.append(label)}
@@ -151,13 +154,28 @@ for(const {p,c} of picks){
 }
 if(papersFailed)showLoadError(target,'Unable to load research highlights.','대표 연구 성과를 불러오지 못했습니다.');
 else if(!picks.length)document.getElementById('featured-research').hidden=true;
+if(picks.length>1&&!window.ANMLDraftPreview){
+ const cards=Array.from(target.querySelectorAll('.featured-paper'));
+ const choices=make('div','featured-choices');
+ const buttons=cards.map((card,i)=>{
+  const button=make('button','featured-choice');button.type='button';
+  const journal=card.querySelector('.featured-journal'),title=card.querySelector('h3 a');
+  if(journal)button.append(journal.cloneNode(true));
+  const label=make('span','choice-title');
+  if(title){label.append(...Array.from(title.childNodes,n=>n.cloneNode(true)));Object.assign(label.dataset,title.dataset)}
+  else label.textContent=String(i+1);
+  button.append(label);button.addEventListener('click',()=>select(i));choices.append(button);return button;
+ });
+ function select(index){cards.forEach((card,i)=>{card.hidden=i!==index;buttons[i].setAttribute('aria-pressed',String(index===i))})}
+ target.classList.add('selectable');target.append(choices);select(0);
+}
 function mountHomeSlideshow(preview,slides){
  if(!preview||!slides.length)return;
  const caption=preview.querySelector('.gallery-preview-caption span'),old=preview.querySelector(':scope > a');
  const viewport=make('div','home-slideshow'),track=make('div','home-slide-track');viewport.setAttribute('role','region');window.ANMLAccessibleLabel(viewport,'Research group photographs','연구실 사진');viewport.append(track);
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
  const frames=slides.map((slide,i)=>{
-  const frame=make('a','home-slide');frame.href='section.html?view=gallery';frame.setAttribute('aria-label',slide.en||slide.ko||'Gallery');
+  const frame=make('a','home-slide');frame.href='section.html?view=gallery'+(slide.id?'#album-'+encodeURIComponent(slide.id):'');frame.setAttribute('aria-label',slide.en||slide.ko||'Gallery');
   const img=make('img');img.src=window.ANMLPreviewAsset(slide.image);img.alt=slide.en||slide.ko||'';img.loading=i===0?'eager':'lazy';img.decoding='async';frame.append(img);track.append(frame);return frame
  });
  // Boundary copies make both directions continuous without traversing the intervening photos.
@@ -218,7 +236,7 @@ if(homeConfig.gallery){
   if(requested.length){
    const albums=await read('data/gallery.json').catch(()=>null);
    if(albums){const slides=[],seen=new Set();
-    for(const r of requested){const album=albums.find(a=>String(a.id)===String(r.albumId)),image=r.image?(album?.images?.includes(r.image)?r.image:''):album?.images?.[0];if(!safeImage(image)||seen.has(image))continue;seen.add(image);slides.push({image,en:album.titleEn||album.titleKo||'Gallery',ko:album.titleKo||album.titleEn||'갤러리'})}
+    for(const r of requested){const album=albums.find(a=>String(a.id)===String(r.albumId)),image=r.image?(album?.images?.includes(r.image)?r.image:''):album?.images?.[0];if(!safeImage(image)||seen.has(image))continue;seen.add(image);slides.push({image,id:album.id,en:album.titleEn||album.titleKo||'Gallery',ko:album.titleKo||album.titleEn||'갤러리'})}
     if(slides.length)mountHomeSlideshow(preview,slides);else if(preview)preview.hidden=true;
    }
   }

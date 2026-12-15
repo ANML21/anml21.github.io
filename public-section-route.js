@@ -62,6 +62,7 @@ document.querySelectorAll('.top .links a').forEach(a=>{if(a.getAttribute('href')
 if(key==='research'){const group=document.querySelector('.research-nav-group');group?.querySelector('.nav-parent')?.classList.add('is-current');function syncResearchNav(){const params=(window.ANMLRouteParams?window.ANMLRouteParams():new URLSearchParams(location.search)),tab=params.get('tab')||(location.hash.startsWith('#leader-field-')?'leader':'general'),topic=params.get('topic')||'';for(const a of group?.querySelectorAll('.submenu a')||[]){const p=new URL(a.href,location.href).searchParams;if(p.get('view')==='research'&&p.get('tab')===tab&&(p.get('topic')||'')===topic)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}syncResearchNav();window.addEventListener('popstate',syncResearchNav);window.addEventListener('hashchange',syncResearchNav);window.addEventListener('research-tab-change',syncResearchNav);}
 if(['introduction','research','facilities'].includes(key)){group.textContent='ANML21';delete group.dataset.ko}
 if(key==='research'){document.querySelector('.detail-page').classList.add('research-page');title.textContent='Research Fields';title.dataset.ko='연구 분야'}
+if(['leader-paper','leader-patent'].includes(key))document.querySelector('.detail-page').dataset.branch='leader';
 window.ANMLPageContext={pages,id,key,page,main,group,title,translated,renderLeaderProgram,renderResearchApproach};
 })();
 window.ANMLLanguage.initialize();
