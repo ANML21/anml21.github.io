@@ -31,7 +31,14 @@ const read=async(path)=>{
  if(path==='data/gallery.json'&&!Array.isArray(data))throw Error('Invalid gallery');
  return data;
 };
-const homeConfig=await window.ANMLProfessorSettingsReady.then(p=>p.homepage||{}).catch(()=>({}));
+const profile=await window.ANMLProfessorSettingsReady.catch(()=>null);
+const homeConfig=profile?.homepage||{};
+const portrait=document.querySelector('#people .pi-photo img');
+if(portrait&&safeImage(profile?.photo))portrait.src=window.ANMLPreviewAsset(profile.photo);
+const email=document.querySelector('#people .pi-info a[href^="mailto:"]');
+if(email&&typeof profile?.email==='string'&&/^[^@\s?]+@[^@\s?]+$/.test(profile.email)){
+ email.href='mailto:'+profile.email;email.textContent=profile.email;
+}
 
 // Editable homepage content. Static HTML remains the default if settings are absent.
 const homeText=(v)=>typeof v==='string'&&v.trim()&&v.length<=1200?v.trim():null;
@@ -41,7 +48,9 @@ for(const [selector,key] of [['.research-mission .institute-kicker','kicker'],['
 textPair('.research-mission h2',researchSettings.title,researchSettings.titleKo);
 if(Array.isArray(researchSettings.areas)&&researchSettings.areas.length>=1&&researchSettings.areas.length<=6&&researchSettings.areas.every(v=>v&&['titleEn','titleKo','descriptionEn','descriptionKo'].every(k=>homeText(v[k])))){
  const list=document.querySelector('.research-editorial-list');list.replaceChildren();
- researchSettings.areas.forEach((v,i)=>{const row=make('article','research-editorial-row'),n=make('span','research-index',String(i+1).padStart(2,'0')),copy=make('div','card-body'),title=bilingual('h3','',v.titleEn,v.titleKo),description=bilingual('p','',v.descriptionEn,v.descriptionKo);n.setAttribute('aria-hidden','true');copy.append(title,description);row.append(n,copy);list.append(row)})
+ researchSettings.areas.forEach((v,i)=>{const row=make('a','research-editorial-row'),n=make('span','research-index',String(i+1).padStart(2,'0')),copy=make('div','card-body'),title=bilingual('h3','',v.titleEn,v.titleKo),description=bilingual('p','',v.descriptionEn,v.descriptionKo);n.setAttribute('aria-hidden','true');const topic=['storage','photo','materials'][i];
+ row.href='section.html?view=research&tab=general'+(topic?'&topic='+topic:'');
+ copy.append(title,description);row.append(n,copy);list.append(row)})
 }
 
 const latestPapers=papers.filter(eligible).sort((a,b)=>b.num-a.num);
@@ -82,14 +91,14 @@ function homePaperAuthors(p,cls){
 function renderList(target,rows,type){
  target.replaceChildren();
  for(const r of rows){const item=make('article','item'),h=make('h3');
- if(type==='paper'){const a=paperLink(r);ANMLContent.renderTitle(a,r);h.append(a);item.append(h);const authors=homePaperAuthors(r,'recent-paper-authors');if(authors)item.append(authors);item.append(make('small','',[r.journal,r.citation,r.status==='in press'?'In press':null,ANMLContent.paperDate(r)||String(r.year)].filter(Boolean).join(' · ')))}
+ if(type==='paper'){const a=paperLink(r);ANMLContent.renderTitle(a,r);h.append(a);item.append(h);const authors=homePaperAuthors(r,'recent-paper-authors');if(authors)item.append(authors);const meta=make('small','recent-journal',[r.journal,r.year].filter(Boolean).join(' / '));meta.title=[r.citation,r.status==='in press'?'In press':'',ANMLContent.paperDate(r)].filter(Boolean).join(' · ');item.append(meta)}
  else{
   let articleUrl=null;
   if(typeof r.url==='string'&&r.url.trim()){try{const u=new URL(r.url);if(['https:','http:'].includes(u.protocol)&&!u.username&&!u.password)articleUrl=u.href}catch{}}
   if(articleUrl){const a=bilingual('a','home-news-title-link',r.title,r.ko||r.title);a.href=articleUrl;a.target='_blank';a.rel='noopener noreferrer';h.append(a)}
   else if(newsKey(r)){const a=bilingual('a','home-news-title-link',r.title,r.ko||r.title);a.href='section.html?view=news#notice-'+encodeURIComponent(newsKey(r));h.append(a)}
   else{h.dataset.en=r.title;h.dataset.ko=r.ko||r.title;renderInline(h,document.documentElement.lang==='ko'?h.dataset.ko:h.dataset.en);}
-  const meta=make('div','home-news-meta');meta.append(make('small','',String(r.date).slice(0,7).replace(/-/g,'.')));
+  const meta=make('div','home-news-meta');meta.append(make('small','',String(r.date).replace(/-/g,'.')));
   if(r.category==='highlight'){const label=make('span','home-news-highlight','Highlights');label.dataset.ko='주요 소식';meta.append(label)}
   item.append(meta,h)
  }
@@ -150,11 +159,11 @@ for(const {p,c} of picks){
  const bib=make('div','featured-bibliography');for(const key of ['publisher','citation'])if(show(key)&&String(p[key]??'').trim())bib.append(make('span','',String(p[key]).trim()));if(bib.childElementCount)copy.append(bib);
  const noteEn=String(c.noteEn||'').trim(),noteKo=String(c.noteKo||'').trim(),sourceNote=String(p.note||'').trim();
  if(show('note')&&(noteEn||noteKo||sourceNote))copy.append(bilingual('p','featured-note',noteEn||noteKo||sourceNote,noteKo||noteEn||sourceNote));
- if(show('link')){const more=paperLink(p,'featured-read');more.textContent='Read publication ↗';more.dataset.ko='논문 보기 ↗';copy.append(more)}if(copy.childElementCount)card.append(copy);else card.classList.add('featured-image-only');target.append(card)
+ if(show('link')){const more=paperLink(p,'featured-read');more.textContent='Read publication';more.dataset.ko='논문 원문 보기';copy.append(more)}if(copy.childElementCount)card.append(copy);else card.classList.add('featured-image-only');target.append(card)
 }
 if(papersFailed)showLoadError(target,'Unable to load research highlights.','대표 연구 성과를 불러오지 못했습니다.');
 else if(!picks.length)document.getElementById('featured-research').hidden=true;
-if(picks.length>1&&!window.ANMLDraftPreview){
+if(picks.length>1){
  const cards=Array.from(target.querySelectorAll('.featured-paper'));
  const choices=make('div','featured-choices');
  const buttons=cards.map((card,i)=>{
@@ -194,7 +203,7 @@ function mountHomeSlideshow(preview,slides){
  track.addEventListener('transitionend',e=>{if(e.target===track&&e.propertyName==='transform'&&moving)settle()});
  jump(position);
  const dots=[],controls=make('div','home-slide-dots');
- function setCaption(){if(!caption)return;caption.dataset.en=slides[index].en||slides[index].ko||'Gallery';caption.dataset.ko=slides[index].ko||slides[index].en||'갤러리';caption.textContent=document.documentElement.lang==='ko'?caption.dataset.ko:caption.dataset.en}
+ function setCaption(){if(!caption)return;const albumLink=caption.closest("a");if(albumLink)albumLink.href=frames[index].href;caption.dataset.en=slides[index].en||slides[index].ko||'Gallery';caption.dataset.ko=slides[index].ko||slides[index].en||'갤러리';caption.textContent=document.documentElement.lang==='ko'?caption.dataset.ko:caption.dataset.en}
  function show(i){
   const previous=index,next=((i%count)+count)%count;
   // If a new command interrupts a transition, start from the last logical photo.
@@ -219,7 +228,7 @@ function mountHomeSlideshow(preview,slides){
  if(slides.length>1){
   viewport.append(arrow(-1),arrow(1));
   slides.forEach((_,i)=>{const dot=make('button','home-slide-dot');dot.type='button';window.ANMLAccessibleLabel(dot,'Photo '+(i+1),'사진 '+(i+1));dot.addEventListener('click',()=>manual(i));dots.push(dot);controls.append(dot)});
-  const pause=make('button','home-slide-pause');pause.type='button';function pauseLabel(){pause.textContent=paused?'▶':'Ⅱ';window.ANMLAccessibleLabel(pause,paused?'Play slideshow':'Pause slideshow',paused?'슬라이드쇼 재생':'슬라이드쇼 정지',true)}pauseLabel();pause.addEventListener('click',()=>{paused=!paused;pauseLabel();restart()});controls.append(pause);preview.append(controls);
+  const pause=make('button','home-slide-pause');pause.type='button';function pauseLabel(){pause.textContent=paused?'▶':'Ⅱ';window.ANMLAccessibleLabel(pause,paused?'Play slideshow':'Pause slideshow',paused?'슬라이드쇼 재생':'슬라이드쇼 정지',true)}pauseLabel();pause.addEventListener('click',()=>{paused=!paused;pauseLabel();restart()});controls.append(pause);(caption?.closest(".gallery-preview-caption")||preview).append(controls);
   preview.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;restart()}});preview.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;restart()}});
   preview.addEventListener('focusin',()=>{focused=true;restart()});preview.addEventListener('focusout',e=>{if(!preview.contains(e.relatedTarget)){focused=false;restart()}});
   viewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(index+(e.key==='ArrowLeft'?-1:1))}});

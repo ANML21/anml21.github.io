@@ -220,6 +220,48 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   page.setDefaultTimeout(20000);
   await page.goto(origin+'/');
   await page.waitForFunction(()=>document.querySelector('#recent-news article')&&document.querySelector('#recent-publications article'));
+  // Approved H layout on the live, data-backed homepage.
+  await page.waitForSelector('.featured-grid .featured-choice');
+  const homeLayout=async tab=>tab.evaluate(()=>{
+   const one=s=>document.querySelector(s),style=s=>getComputedStyle(one(s));
+   const px=s=>parseFloat(style(s).fontSize);
+   const cols=style('.featured-grid').gridTemplateColumns.split(' ').map(parseFloat);
+   return {
+    colors:['#research-institute','.home-impact','.impact-grid strong'].map((s,i)=>style(s)[i===2?'color':'backgroundColor']),
+    sizes:['#research .section-head h3','.card-body h3','.card-body p','.featured-copy h3','.choice-title','#news .item h3','.recent-paper-authors','.impact-grid strong','.pi-info h3'].map(px),
+    topics:[...document.querySelectorAll('.research-editorial-row')].map(a=>new URL(a.href).searchParams.get('topic')),
+    cols,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+    photo:style('.pi-photo').display,hero:one('.hero-main-title').scrollWidth-one('.hero-main-title').clientWidth
+   };
+  });
+  const hDesktop=await homeLayout(page);
+  console.log('H desktop',JSON.stringify(hDesktop));
+  assert.deepEqual(hDesktop.colors,['rgb(8, 40, 76)','rgb(6, 40, 77)','rgb(255, 255, 255)']);
+  assert.deepEqual(hDesktop.sizes,[34,23,18,25,20,19,17,46,34]);
+  assert.deepEqual(hDesktop.topics.slice(0,3),['storage','photo','materials']);
+  assert.equal(hDesktop.cols.length,2);
+  assert(Math.abs(hDesktop.cols[0]/hDesktop.cols[1]-9/11)<.01);
+  assert.notEqual(hDesktop.photo,'none');
+  assert(hDesktop.overflow<=1);
+  const verifyHomeSpacing=async tab=>{
+   const box=await tab.evaluate(()=>{
+    const news=document.querySelector('#news'),recent=document.querySelector('#publications');
+    return [getComputedStyle(news).paddingRight,getComputedStyle(recent).paddingLeft,
+     getComputedStyle(news).backgroundColor,news.getBoundingClientRect().width,
+     document.querySelector('.home-updates').getBoundingClientRect().width];
+   });
+   assert.deepEqual(box.slice(0,3),['0px','0px','rgb(255, 255, 255)']);
+   return box;
+  };
+  await verifyHomeSpacing(page);
+  const choices=page.locator('.featured-choice');
+  for(let i=(await choices.count())-1;i>=0;i--){
+   await choices.nth(i).click();
+   assert.equal(await choices.nth(i).getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('.featured-paper:not([hidden])').count(),1);
+   assert.equal(await page.locator('.featured-paper').nth(i).isVisible(),true);
+  }
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   // The old index column must not constrain titles or descriptions when numbers are hidden.
   const mobileResearch=await context.newPage();
   await mobileResearch.addInitScript(()=>localStorage.setItem('anml21-language','ko'));
@@ -227,6 +269,17 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await mobileResearch.waitForSelector('#recent-news article',{state:'attached'});
   for(const width of [320,360,390,430,768,820]){
    await mobileResearch.setViewportSize({width,height:844});
+   const layout=await homeLayout(mobileResearch);
+   console.log('H responsive',width,JSON.stringify(layout));
+   assert.deepEqual(layout.colors,hDesktop.colors);
+   assert(layout.overflow<=1 && layout.hero<=1);
+   if(width<=760){
+    const box=await verifyHomeSpacing(mobileResearch);
+    assert(Math.abs(box[3]-box[4])<1);
+    assert.equal(layout.cols.length,1);
+    assert.deepEqual(layout.sizes.slice(0,7),[24,19,16,20,17,17,17]);
+    assert.equal(layout.sizes[8],21);
+   }
    const widths=await mobileResearch.locator('#home .research-integrated-areas .research-editorial-row').evaluateAll(rows=>rows.map(row=>[row.clientWidth,...Array.from(row.querySelectorAll('.card-body,h3,p'),el=>el.clientWidth)]));
    assert(widths.length>0 && widths.every(([row,...parts])=>row>width*.6 && parts.length>=3 && parts.every(w=>w>=row*.9)), 'Research width at '+width+'px: '+JSON.stringify(widths));
    console.log('Research width',width,JSON.stringify(widths));
