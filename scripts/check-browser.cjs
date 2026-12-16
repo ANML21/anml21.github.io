@@ -220,6 +220,19 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   page.setDefaultTimeout(20000);
   await page.goto(origin+'/');
   await page.waitForFunction(()=>document.querySelector('#recent-news article')&&document.querySelector('#recent-publications article'));
+  // The old index column must not constrain titles or descriptions when numbers are hidden.
+  const mobileResearch=await context.newPage();
+  await mobileResearch.addInitScript(()=>localStorage.setItem('anml21-language','ko'));
+  await mobileResearch.goto(origin+'/');
+  await mobileResearch.waitForSelector('#recent-news article',{state:'attached'});
+  for(const width of [320,360,390,430,768,820]){
+   await mobileResearch.setViewportSize({width,height:844});
+   const widths=await mobileResearch.locator('#home .research-integrated-areas .research-editorial-row').evaluateAll(rows=>rows.map(row=>[row.clientWidth,...Array.from(row.querySelectorAll('.card-body,h3,p'),el=>el.clientWidth)]));
+   assert(widths.length>0 && widths.every(([row,...parts])=>row>width*.6 && parts.length>=3 && parts.every(w=>w>=row*.9)), 'Research width at '+width+'px: '+JSON.stringify(widths));
+   console.log('Research width',width,JSON.stringify(widths));
+  }
+  await mobileResearch.evaluate(()=>localStorage.removeItem('anml21-language'));
+  await mobileResearch.close();
   // Infinite gallery loop: boundary transitions cover exactly one photo in either direction.
   const gallery=page.locator('.home-gallery-preview'),galleryTrack=gallery.locator('.home-slide-track');
   await galleryTrack.waitFor();
