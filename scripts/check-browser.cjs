@@ -243,6 +243,25 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   assert(Math.abs(hDesktop.cols[0]/hDesktop.cols[1]-9/11)<.01);
   assert.notEqual(hDesktop.photo,'none');
   assert(hDesktop.overflow<=1);
+  const verifyHomeSpacing=async tab=>{
+   const box=await tab.evaluate(()=>{
+    const news=document.querySelector('#news'),recent=document.querySelector('#publications');
+    return [getComputedStyle(news).paddingRight,getComputedStyle(recent).paddingLeft,
+     getComputedStyle(news).backgroundColor,news.getBoundingClientRect().width,
+     document.querySelector('.home-updates').getBoundingClientRect().width];
+   });
+   assert.deepEqual(box.slice(0,3),['0px','0px','rgb(255, 255, 255)']);
+   return box;
+  };
+  await verifyHomeSpacing(page);
+  const choices=page.locator('.featured-choice');
+  for(let i=(await choices.count())-1;i>=0;i--){
+   await choices.nth(i).click();
+   assert.equal(await choices.nth(i).getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('.featured-paper:not([hidden])').count(),1);
+   assert.equal(await page.locator('.featured-paper').nth(i).isVisible(),true);
+  }
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   // The old index column must not constrain titles or descriptions when numbers are hidden.
   const mobileResearch=await context.newPage();
   await mobileResearch.addInitScript(()=>localStorage.setItem('anml21-language','ko'));
@@ -255,6 +274,8 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    assert.deepEqual(layout.colors,hDesktop.colors);
    assert(layout.overflow<=1 && layout.hero<=1);
    if(width<=760){
+    const box=await verifyHomeSpacing(mobileResearch);
+    assert(Math.abs(box[3]-box[4])<1);
     assert.equal(layout.cols.length,1);
     assert.deepEqual(layout.sizes.slice(0,7),[24,19,16,20,17,17,17]);
     assert.equal(layout.sizes[8],21);
