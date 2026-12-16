@@ -221,7 +221,7 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
   await page.goto(origin+'/');
   await page.waitForFunction(()=>document.querySelector('#recent-news article')&&document.querySelector('#recent-publications article'));
   // The old index column must not constrain titles or descriptions when numbers are hidden.
-  const mobileResearch=await context.newPage();
+  const mobileResearch=await browser.newPage({serviceWorkers:"block"});
   await mobileResearch.addInitScript(()=>localStorage.setItem('anml21-language','ko'));
   await mobileResearch.goto(origin+'/');
   await mobileResearch.waitForSelector('#recent-news article',{state:'attached'});
