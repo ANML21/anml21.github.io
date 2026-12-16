@@ -7,3 +7,15 @@ footer .foot{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px;align-it
 .footer-related-links a{color:#bacbdc;font-size:var(--site-size-meta);line-height:1.65;transition:color .18s}
 .footer-related-links a:hover,.footer-related-links a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:690px){footer .foot{grid-template-columns:1fr;row-gap:22px}}
+
+footer#contact.unified{padding:52px 0;background:#f2f6fa;color:#10243d;border-top:1px solid #d6e1e9;text-align:left;font-family:Manrope,'Pretendard Variable',sans-serif}
+footer#contact.unified .wrap .foot{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:4%;align-items:start;width:100%;margin:0;padding:0;border:0}
+footer#contact.unified .wrap{display:block}
+footer#contact.unified .wrap div{max-width:none;min-width:0}
+footer#contact.unified :is(h3,b){display:block;font-size:18px;line-height:1.4;color:#10243d;font-weight:700;margin:0 0 14px}
+footer#contact.unified :is(p,a){font-size:16px;line-height:1.65;color:#354c67;letter-spacing:normal;margin:0;font-weight:450;overflow-wrap:anywhere}
+footer#contact.unified .footer-related-links,footer#contact.unified .contact-lines{display:grid;justify-items:start;gap:5px;margin:0}
+footer#contact.unified .contact-lines{margin-top:10px;gap:2px}
+footer#contact.unified .contact-lines a{color:#104cb1;font-weight:600}
+footer#contact.unified a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){footer#contact.unified{padding:32px 0}footer#contact.unified .wrap .foot{grid-template-columns:1fr;gap:26px}footer#contact.unified :is(h3,b){margin-bottom:8px}footer#contact.unified :is(p,a){font-size:15px}}

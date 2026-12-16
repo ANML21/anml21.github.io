@@ -292,3 +292,891 @@ html.gallery-lightbox-open{overflow:hidden}
 @keyframes gallery-photo-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 @media(max-width:600px){.gallery-lightbox{padding:56px 42px 18px;gap:10px}.gallery-lightbox button{width:36px;height:36px;font-size:28px}.gallery-lightbox-close{right:10px}.gallery-lightbox-prev{left:3px}.gallery-lightbox-next{right:3px}.gallery-lightbox-toolbar{font-size:12px;gap:8px}}
 @media(prefers-reduced-motion:reduce){.gallery-lightbox[open],.gallery-lightbox-image{animation:none}}
+
+/* update-section */
+
+/* Shared detail navigation, typography and publication lists */
+.detail-page .detail-hero{background:linear-gradient(115deg,#0c1c33 0%,#143968 100%);border-bottom-color:#2966c8}
+.detail-page .detail-hero .eyebrow{color:#abcdfb}
+.detail-page .detail-hero .wrap::after{background:radial-gradient(circle,#97bdf2 1.5px,transparent 2px) 0 0/16px 16px}
+.detail-page .detail-layout{--navy:#0c1c33;--muted:#4c6076;--line:#d6e1e9;--blue:#104cb1;--latin:Manrope;--paper:#f3f6fa;--ink:#0c1c33;color:var(--ink);font-family:Manrope,'Pretendard Variable',sans-serif;letter-spacing:-.012em}
+.detail-page .detail-layout :lang(ko){font-family:Manrope,'Pretendard Variable',sans-serif}
+.detail-page .detail-side{border-right:0;padding-right:0}
+.detail-page .detail-side h2{font-weight:700;letter-spacing:-.025em}
+.detail-page .detail-side a{padding:13px 14px;color:#485b73}
+.detail-page .detail-side a:is(:hover,[aria-current=page]){color:var(--blue);background:var(--paper);box-shadow:inset 3px 0 var(--blue)}
+.paper-page .paper-overview{margin:0;gap:0;background:#f3f6fa;padding:26px 0}
+.paper-page .paper-metric{border:0;background:none;padding:2px 12%;gap:8px}
+.paper-page .paper-metric+.paper-metric{border-left:1px solid #ccd9e7}
+.paper-page .paper-metric strong{font:600 clamp(36px,3vw,52px)/1.06 Manrope,sans-serif;letter-spacing:-.052em;color:var(--navy)}
+.paper-page .paper-metric span{color:var(--muted);font-weight:550}
+.paper-page .detail-content .scholar-source{margin:10px 0 26px;text-align:right;font-size:14px;color:var(--muted)}
+.paper-page .scholar-source a,.paper-page .paper-results strong,.paper-page .paper-year-count,.paper-page .paper-citation em,.paper-page .paper-title-link:hover,.paper-page .paper-note,.paper-page .section-accordion>summary:hover>h2{color:var(--blue)}
+.paper-page .paper-controls{gap:18px;border:0;padding-bottom:0;margin-top:20px}
+.paper-page .detail-content .paper-controls :is(input[type=search],select){border:1px solid #c3cfdf;border-radius:4px;min-height:48px;color:var(--ink);font-weight:500}
+.paper-page .detail-content .paper-controls :is(input[type=search],select):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.paper-page .detail-content .paper-controls input[type=search]{background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23526582' stroke-width='1.8'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat 14px center/20px 20px;padding-left:45px}
+.detail-page .accordion-controls button{font-size:15px;border:0;background:none;color:var(--blue);padding:6px 10px;font-weight:600}
+.detail-page .accordion-controls button:hover{background:var(--paper)}
+.detail-page .accordion-controls button+button{border-left:1px solid var(--line);border-radius:0;padding-left:18px}
+.paper-page .paper-list{border-top:2px solid #122b4b}
+.detail-page .section-accordion>summary::after{border-color:var(--blue)}
+.detail-page .detail-content .section-accordion>summary{padding:21px 6px 21px 0}
+.detail-page .detail-content .section-accordion>summary>h2{font-weight:660;letter-spacing:-.04em;font-size:clamp(24px,1.9vw,32px);gap:14px}
+.detail-page .paper-year-count{letter-spacing:0;font-weight:600}
+.detail-page .section-accordion[open]>summary{border-bottom:1px solid var(--line)}
+.paper-page .paper-item{padding:26px 0;column-gap:20px}
+.paper-page .paper-index{font-weight:550;color:#61738a;padding-top:5px}
+.paper-page .paper-details h3{font-size:clamp(19px,1.42vw,24px);line-height:1.37;font-weight:660;letter-spacing:-.025em;margin:0 0 9px}
+.paper-page .paper-authors{font-weight:450;line-height:1.6;margin:0 0 10px;color:#465970}
+.paper-page .paper-citation em{font-weight:680}
+.paper-page .paper-status:not([data-status=published]){background:var(--paper);border:0;color:#294d83;padding:3px 8px}
+@media(min-width:750px){.paper-page .paper-results{margin:23px 0 0;line-height:36px;width:45%}.paper-page .accordion-controls{margin:-36px 0 14px auto;width:55%}}
+@media(max-width:820px){.detail-page .detail-side a{padding:9px 11px}.paper-page .paper-overview{padding:18px 0}.paper-page .paper-metric{padding:2px 10px;gap:6px}.paper-page .paper-metric strong{font-size:clamp(23px,6.6vw,36px)}.paper-page .paper-metric span{font-size:14px}.paper-page .paper-item{column-gap:9px;padding:20px 0}.paper-page .paper-controls{gap:12px}.paper-page .paper-details h3{font-size:18px}}
+
+@media(min-width:821px){
+ .detail-page .wrap.detail-layout{width:min(90%,1440px);--sidebar-width:clamp(152px,14vw,206px);--sidebar-gap:clamp(34px,5vw,88px);padding-top:clamp(38px,3.7vw,60px)}
+}
+.paper-page .paper-overview{padding:0;gap:clamp(14px,2vw,36px);background:transparent;grid-template-columns:1fr 1.24fr 1fr}
+.paper-page .paper-overview .paper-metric{padding:16px 0 6px;border:0;border-top:2px solid #104cb1;gap:8px}
+.paper-page .paper-metric span{order:-1;font-weight:600;font-size:16px;letter-spacing:-.015em;color:#415674}
+.paper-page .paper-metric strong{font-size:clamp(36px,3.25vw,52px);font-weight:590;letter-spacing:-.056em;line-height:1.1;font-variant-numeric:lining-nums}
+.paper-page .paper-metric:nth-child(2) strong{color:var(--blue)}
+.paper-page .detail-content .scholar-source{margin:7px 0 24px}
+.paper-page .detail-content .paper-controls{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(150px,.95fr) minmax(195px,1.25fr);gap:0;background:#f3f6fa;border:0;border-radius:5px;padding:7px 0}
+.paper-page .detail-content .paper-controls>div.paper-control:not(.archive-invited-filter){display:flex;flex-direction:row;align-items:center;gap:8px;padding:0 16px;position:relative}
+.paper-page .paper-controls .paper-control+.paper-control{border-left:1px solid #ccd7e6}
+.paper-page .detail-content .paper-controls>div.paper-control:not(.archive-invited-filter)>label{flex:none;color:#394f70;font-weight:600;font-size:14px}
+.paper-page .detail-content .paper-controls :is(input[type=search],select){min-height:44px;height:44px;border:0;background-color:transparent;font-size:16px;padding-left:4px}
+.paper-page .detail-content .paper-controls select{background-position:right 3px center;padding-right:23px;cursor:pointer}
+.paper-page .detail-content .paper-controls input[type=search]{padding-left:30px;background-position:0 center}
+.detail-page .detail-content .section-accordion>summary>h2.paper-year-heading{font-size:clamp(26px,2.4vw,38px);letter-spacing:-.045em;line-height:1.18;font-weight:620;align-items:baseline}
+.detail-page .detail-content .paper-review-group .section-accordion>summary>h2.paper-year-heading{font-size:clamp(22px,1.7vw,28px);letter-spacing:-.025em}
+.detail-page .paper-year-heading .paper-year-count{font-size:16px;letter-spacing:0}
+.paper-page .paper-list .paper-item{grid-template-columns:3.4ch minmax(0,1fr);column-gap:clamp(12px,1.15vw,20px)}
+.paper-page .paper-list .paper-item.has-cover{grid-template-columns:3.4ch minmax(0,1fr) auto}
+.paper-page .paper-index{text-align:right;font-size:15px;padding-top:4px}
+@media(max-width:1080px){
+ .paper-page .detail-content .paper-controls{grid-template-columns:minmax(0,1fr) 145px 198px}
+ .paper-page .detail-content .paper-controls>div.paper-control:not(.archive-invited-filter){padding:0 10px;gap:4px}
+}
+@media(max-width:700px){
+ .paper-page .detail-content .paper-controls{grid-template-columns: .85fr 1.15fr;padding:0}
+ .paper-page .paper-controls .paper-control:first-child{grid-column:1/-1;border-bottom:1px solid #ccd7e6}
+ .paper-page .paper-controls .paper-control:nth-child(2){border-left:0}
+ .paper-page .detail-content .paper-controls>div.paper-control:not(:first-child):not(.archive-invited-filter)>label{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+ .paper-page .paper-overview{gap:10px}
+ .paper-page .paper-metric strong{font-size:clamp(22px,6.5vw,36px)}
+ .paper-page .paper-metric span{font-size:14px}
+ .paper-page .paper-overview .paper-metric{padding:10px 0 0;gap:4px}
+ .paper-page .paper-list .paper-item{column-gap:9px;grid-template-columns:27px minmax(0,1fr)}
+ .paper-page .paper-list .paper-item.has-cover{grid-template-columns:27px minmax(0,1fr)}
+ .paper-page .paper-list .paper-cover{grid-column:2}
+ .paper-page .paper-index{font-size:13px}
+}
+
+/* Profiles, research, equipment and boards */
+.detail-page .detail-content :is(.intro-editorial-kicker,.intro-chapter-number,.research-field-number,.professor-date,.member-degree,.lecture-code,.news-year,.paper-year-count,.facility-model-heading,.archive-num){color:var(--blue);font-weight:650}
+.detail-page .detail-content :is(.intro-editorial-lead,.professor-name,.research-field-block h2){color:var(--navy);letter-spacing:-.035em;line-height:1.32}
+.detail-page .detail-content :is(.professor-position,.archive-authors,.archive-details,.member-info p,.facility-info p){color:var(--muted);line-height:1.65}
+.detail-page .detail-content :is(.leader-program-panel,.weekly-next,.research-topic-navigation,.archive-tools,.news-controls,.professor-contacts){background:var(--paper);border-color:var(--line);border-radius:4px}
+.detail-page .detail-content :is(.research-tabs button[aria-selected=true],.news-category-tab[aria-pressed=true]){background:var(--blue);border-color:var(--blue);color:white}
+.detail-page .detail-content :is(.research-field-block,.research-topic-subsection,.professor-summary-group,.member-card,.facility-card,.lecture-card,.album-card){border-radius:0;box-shadow:none;border-color:var(--line);border-top:2px solid var(--blue)}
+.detail-page .detail-content :is(.member-card,.facility-card,.lecture-card){padding-block:22px}
+.detail-page .detail-content :is(.archive-entry,.news-record){padding-block:22px;border-color:var(--line)}
+.detail-page .detail-content :is(.archive-body h3,.member-info h3,.facility-info h3,.album-card h3,.lecture-card h3){font-size:calc(var(--site-size-item) * 1.1);font-weight:660;line-height:1.4;letter-spacing:-.024em}
+.detail-page .detail-content :is(.archive-summary strong,.professor-stat strong){color:var(--blue);font-family:Manrope,'Pretendard Variable',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.detail-page .detail-content :is(.weekly-schedule,.alumni-table) th{background:var(--paper);color:var(--navy);border-color:var(--line)}
+.detail-page .detail-content :is(.album-card,.member-card,.facility-card):hover{border-top-color:var(--navy)}
+@media(max-width:700px){
+ .detail-page .detail-content :is(.archive-entry,.news-record,.member-card,.facility-card,.lecture-card){padding-block:16px}
+}
+
+/* Archive totals follow the primary publication metric. */
+.detail-page .detail-content .archive-summary{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr) minmax(0,1fr);
+ column-gap:clamp(14px,2vw,36px);row-gap:8px;margin:0 0 24px;align-items:baseline
+}
+.detail-page .detail-content .archive-summary>span:not(.archive-invited-total){
+ grid-row:1;border-top:2px solid var(--blue);padding-top:16px;
+ font-size:16px;font-weight:600;letter-spacing:-.015em;color:#415674
+}
+.detail-page .detail-content .archive-summary strong{
+ grid-area:2/1;color:var(--navy);font:590 clamp(36px,3.25vw,52px)/1.1 Manrope,sans-serif;
+ letter-spacing:-.056em;font-variant-numeric:lining-nums
+}
+.detail-page .detail-content .archive-summary .archive-invited-total{
+ grid-area:2/2;color:var(--blue);font:590 clamp(36px,3.25vw,52px)/1.1 Manrope,sans-serif;
+ letter-spacing:-.056em;font-variant-numeric:lining-nums
+}
+.detail-page .detail-content .archive-summary .archive-invited-total::first-letter{font-size:0}
+.detail-page .detail-content .news-controls.archive-tools{
+ grid-template-columns:minmax(0,2fr) minmax(170px,1fr);gap:0;
+ padding:7px 0;background:var(--paper);border:0;border-radius:5px
+}
+.detail-page .detail-content .archive-tools>div:not(.archive-invited-filter){
+ display:flex;align-items:center;padding:0 16px;gap:10px;min-width:0
+}
+.detail-page .detail-content .archive-tools>div:nth-child(2){border-left:1px solid #ccd7e6}
+.detail-page .detail-content .archive-tools label{margin:0;flex:none;color:#394f70;font-size:15px;font-weight:600}
+.detail-page .detail-content .archive-tools :is(input[type=search],select){
+ min-width:0;width:100%;border:0;background-color:transparent;height:44px;padding-block:0;color:var(--navy)
+}
+.detail-page .detail-content .archive-tools :is(input,select):focus-visible{outline:2px solid var(--blue)}
+.detail-page .detail-content .archive-invited-filter{padding:10px 16px 5px;border-top:1px solid var(--line);accent-color:var(--blue)}
+.detail-page .detail-content .archive-records{border-top:2px solid #122b4b}
+.detail-page .detail-content .news-year .archive-entry{grid-template-columns:3.4ch minmax(0,1fr);gap:clamp(12px,1.15vw,20px);padding:26px 0}
+.detail-page .detail-content .archive-entry .archive-num{font:550 15px/1.4 Manrope,sans-serif;padding-top:4px;text-align:right;color:#61738a}
+.detail-page .detail-content .archive-body h3{font-size:clamp(19px,1.42vw,24px);line-height:1.37;letter-spacing:-.025em;margin:0 0 9px}
+.detail-page .detail-content .archive-body .archive-authors{margin:0 0 10px;line-height:1.6;font-weight:450;color:#465970}
+
+/* Profiles and teaching */
+.detail-page .detail-content .professor-profile{padding:clamp(18px,2.2vw,34px);background:var(--paper);border-top:2px solid var(--blue);margin-bottom:28px}
+.detail-page .detail-content .professor-name{font-size:clamp(26px,2.4vw,38px)}
+.detail-page .detail-content .professor-cv-row{position:relative;border:0;border-left:1px solid #c5d4e7;margin-left:6px;padding:10px 0 18px 23px}
+.detail-page .detail-content .professor-cv-row::before{content:"";position:absolute;left:-5px;top:18px;width:9px;height:9px;background:var(--blue);border-radius:50%;box-shadow:0 0 0 4px white}
+.detail-page .detail-content .professor-cv-row:last-child{padding-bottom:8px}
+.detail-page .detail-content .lecture-card{padding:20px;background:var(--paper);border-width:2px 0 0}
+.detail-page .detail-content .lecture-code{font-variant-numeric:tabular-nums}
+.detail-page .detail-content .member-grid{gap:12px clamp(20px,3vw,42px)}
+.detail-page .detail-content .member-grid .member-card{padding:22px 0;border-width:1px 0 0;border-color:var(--line);align-items:center}
+.detail-page .detail-content .member-grid .member-card:first-child{border-color:var(--line)}
+.detail-page .detail-content .member-info h2{font-size:clamp(20px,1.55vw,25px);letter-spacing:-.03em;margin-bottom:8px}
+.detail-page .detail-content .member-info .member-degree{color:var(--blue);font-weight:650;margin-bottom:10px}
+.detail-page .detail-content .alumni-table{border-top:2px solid var(--navy)}
+.detail-page .detail-content .alumni-table tbody tr:nth-child(even){background:#f7f9fc}
+.detail-page .detail-content .alumni-table tbody tr:hover{background:#eef4ff}
+.detail-page .detail-content .alumni-year{color:var(--blue);font-weight:650}
+
+/* Editorial sections, equipment and events */
+.detail-page .detail-content .intro-editorial-overview{border-top:2px solid var(--blue);background:var(--paper);padding:clamp(18px,3vw,44px)}
+.detail-page .detail-content .intro-editorial-chapter{border-top:1px solid var(--line);padding-block:clamp(24px,3vw,44px)}
+.detail-page .detail-content :is(.intro-chapter-number,.research-field-number,.facility-number){font:620 clamp(23px,2vw,32px)/1.2 Manrope,sans-serif;color:var(--blue);letter-spacing:-.04em}
+.detail-page .detail-content :is(.research-field-heading,.intro-chapter-heading,.facility-heading){letter-spacing:-.03em;line-height:1.32}
+.detail-page .detail-content .research-field-copy p{line-height:1.78;color:var(--muted)}
+.detail-page .detail-content .facility-model-grid .facility-card{padding:0;border:0;border-top:2px solid var(--blue)}
+.detail-page .detail-content .facility-info{padding:18px 14px}
+.detail-page .detail-content .facility-spec{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.detail-page .detail-content .album-grid{gap:clamp(16px,2vw,30px)}
+.detail-page .detail-content .album-grid .album-card{border:0;border-bottom:1px solid var(--line)}
+.detail-page .detail-content .album-card summary :is(small,h3,p){margin-inline:0}
+.detail-page .detail-content .album-card summary small,.detail-page .detail-content .news-record>small{color:var(--blue);font-weight:650;font-variant-numeric:tabular-nums}
+.detail-page .detail-content .news-record:not(.archive-entry)>h3{font-size:clamp(18px,1.42vw,24px);line-height:1.45;letter-spacing:-.025em;margin-top:6px}
+.detail-page .detail-content .weekly-next{border:0;border-radius:0;border-top:2px solid var(--blue);padding:clamp(18px,2.4vw,34px)}
+.detail-page .detail-content .weekly-next>small{color:var(--blue)}
+.detail-page .detail-content .weekly-next h2{font-size:clamp(24px,2.4vw,38px);letter-spacing:-.04em}
+.detail-page .detail-content .weekly-schedule .weekly-current td{background:#edf4ff;color:var(--navy)}
+@media(max-width:820px){
+ .detail-page .detail-content .archive-body h3{font-size:18px}
+ .detail-page .detail-content .news-year .archive-entry{padding:20px 0}
+}
+@media(max-width:700px){
+ .detail-page .detail-content .archive-summary{grid-template-columns:1fr 1.24fr 1fr;gap:4px 10px}
+ .detail-page .detail-content .archive-summary>span:not(.archive-invited-total){font-size:14px;padding-top:10px}
+ .detail-page .detail-content .archive-summary strong,.detail-page .detail-content .archive-summary .archive-invited-total{font-size:clamp(22px,6.5vw,36px)}
+ .detail-page .detail-content .news-controls.archive-tools{grid-template-columns:minmax(0,1fr);padding:0}
+ .detail-page .detail-content .archive-tools>div:nth-child(2){border:0;border-top:1px solid #ccd7e6}
+ .detail-page .detail-content .news-year .archive-entry{grid-template-columns:27px minmax(0,1fr);gap:9px}
+ .detail-page .detail-content .archive-entry .archive-num{font-size:13px}
+ .detail-page .detail-content .member-grid .member-card{padding:16px 0}
+}
+.detail-page .detail-content .member-grid{border-top:2px solid var(--blue)}
+
+/* Approved publication sizes and matching detail elements */
+@media(min-width:821px){
+ main.detail-page :is(.paper-metric strong){font-size:38px!important}
+ main.detail-page :is(.archive-summary strong,.archive-summary .archive-invited-total){font-size:38px!important}
+ main.detail-page :is(.paper-metric span){font-size:16px!important}
+ main.detail-page :is(.archive-summary>span:not(.archive-invited-total)){font-size:16px!important}
+ main.detail-page :is(.scholar-source,.scholar-source a){font-size:13px!important}
+ main.detail-page :is(.paper-control input,.paper-control select){font-size:16px!important}
+ main.detail-page :is(.archive-tools input[type=search],.archive-tools select){font-size:16px!important}
+ main.detail-page :is(.paper-results,.paper-results strong){font-size:16px!important}
+ main.detail-page :is(.accordion-controls button){font-size:15px!important}
+ main.detail-page :is(.paper-review-group .paper-year-heading){font-size:25px!important}
+ main.detail-page :is(.paper-year-group:not(.paper-review-group) .paper-year-heading){font-size:28px!important}
+ main.detail-page :is(.news-year .paper-year-heading){font-size:28px!important}
+ main.detail-page :is(.paper-year-count){font-size:16px!important}
+ main.detail-page :is(.paper-index){font-size:16px!important}
+ main.detail-page :is(.archive-num){font-size:16px!important}
+ main.detail-page :is(.paper-details h3,.paper-title-link){font-size:20px!important}
+ main.detail-page :is(.archive-body h3){font-size:20px!important}
+ main.detail-page :is(.paper-authors){font-size:16px!important}
+ main.detail-page :is(.archive-authors){font-size:16px!important}
+ main.detail-page :is(.paper-citation em){font-size:16px!important}
+ main.detail-page :is(.paper-status){font-size:16px!important}
+ main.detail-page :is(.paper-citation){font-size:16px!important}
+ main.detail-page :is(.archive-details){font-size:16px!important}
+ main.detail-page :is(.paper-note){font-size:16px!important}
+ main.detail-page :is(.detail-side h2){font-size:16px!important}
+ main.detail-page :is(.detail-side a){font-size:15px!important}
+ main.detail-page :is(#detail-group){font-size:15px!important}
+ main.detail-page :is(#detail-title){font-size:43px!important}
+}
+@media(max-width:820px){
+ main.detail-page :is(.paper-metric strong){font-size:22px!important}
+ main.detail-page :is(.archive-summary strong,.archive-summary .archive-invited-total){font-size:22px!important}
+ main.detail-page :is(.paper-metric span){font-size:13px!important}
+ main.detail-page :is(.archive-summary>span:not(.archive-invited-total)){font-size:13px!important}
+ main.detail-page :is(.scholar-source,.scholar-source a){font-size:11px!important}
+ main.detail-page :is(.paper-control input,.paper-control select){font-size:13px!important}
+ main.detail-page :is(.archive-tools input[type=search],.archive-tools select){font-size:13px!important}
+ main.detail-page :is(.paper-results,.paper-results strong){font-size:14px!important}
+ main.detail-page :is(.accordion-controls button){font-size:13px!important}
+ main.detail-page :is(.paper-year-group:not(.paper-review-group) .paper-year-heading){font-size:22px!important}
+ main.detail-page :is(.news-year .paper-year-heading){font-size:22px!important}
+ main.detail-page :is(.paper-year-count){font-size:13px!important}
+ main.detail-page :is(.paper-index){font-size:13px!important}
+ main.detail-page :is(.archive-num){font-size:13px!important}
+ main.detail-page :is(.paper-details h3,.paper-title-link){font-size:16px!important}
+ main.detail-page :is(.archive-body h3){font-size:16px!important}
+ main.detail-page :is(.paper-authors){font-size:14px!important}
+ main.detail-page :is(.archive-authors){font-size:14px!important}
+ main.detail-page :is(.paper-citation em){font-size:13px!important}
+ main.detail-page :is(.paper-status){font-size:13px!important}
+ main.detail-page :is(.paper-citation){font-size:13px!important}
+ main.detail-page :is(.archive-details){font-size:13px!important}
+ main.detail-page :is(.paper-note){font-size:14px!important}
+ main.detail-page :is(.detail-side h2){font-size:15px!important}
+ main.detail-page :is(.detail-side a){font-size:13px!important}
+ main.detail-page :is(#detail-group){font-size:13px!important}
+ main.detail-page :is(#detail-title){font-size:31px!important}
+}
+
+/* Shared search and filter bar */
+main.detail-page .detail-layout .detail-content :is(.news-controls,.paper-controls){
+ display:grid;grid-template-columns:minmax(0,2fr) minmax(215px,1fr);gap:0;margin:20px 0;
+ padding:7px 0;background:#f3f6fa;border:0;border-radius:5px;align-items:center;
+ &.paper-controls{grid-template-columns:minmax(0,1.8fr) minmax(150px,.95fr) minmax(194px,1.25fr)}
+ &>div:not(.archive-invited-filter){display:flex;align-items:center;flex-direction:row;gap:8px;min-width:0;padding:0 16px;border:0}
+ &>div+div:not(.archive-invited-filter){border-left:1px solid #ccd7e6}
+ &>div:not(.archive-invited-filter)>label{margin:0;flex:none;color:#394f70;font-size:15px;font-weight:600;white-space:nowrap}
+ & :is(input[type=search],select){box-sizing:border-box;flex:1;min-width:0;width:100%;min-height:44px;height:44px;margin:0;
+ border:0;border-radius:4px;background-color:transparent;color:#0c1c33;font-size:16px;font-weight:500;padding:0 4px;box-shadow:none}
+ & input[type=search]{padding-left:30px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23526582' stroke-width='1.8'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat 0 center/20px 20px}
+ & select{appearance:none;cursor:pointer;padding-right:23px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23394f70' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 3px center/16px 16px}
+ & :is(input[type=search],select):focus{outline:2px solid #104cb1;outline-offset:2px}
+ &>.archive-invited-filter{grid-column:1/-1}
+ @media(max-width:820px){
+  &, &.paper-controls{grid-template-columns:minmax(0,1fr);padding:0}
+  &.paper-controls{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+  &.paper-controls>div:not(:first-child)>label{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+  &>div:not(.archive-invited-filter){padding:0 10px}
+  &>div:first-child{grid-column:1/-1;border-bottom:1px solid #ccd7e6}
+  &>div:nth-child(2):not(.archive-invited-filter){border:0}
+  & :is(input[type=search],select),&>div:not(.archive-invited-filter)>label{font-size:13px}
+ }
+}
+
+/* intro-review */
+main.introduction-page .detail-content .intro-editorial-overview{padding:0;background:white;border:0;gap:28px;margin-bottom:42px}
+main.introduction-page .intro-editorial-overview .intro-editorial-lead{padding:0;border:0}
+main.introduction-page .intro-editorial-lead .intro-editorial-kicker{color:var(--blue);font-size:15px;letter-spacing:.06em;margin:0 0 12px}
+main.introduction-page .intro-editorial-kicker:before{background:var(--blue)}
+main.introduction-page .intro-editorial-overview .intro-lead h2{font-size:32px;font-weight:660;line-height:1.36;letter-spacing:-.035em;text-wrap:balance;color:var(--navy)}
+main.introduction-page .intro-campus-figure .intro-campus-banner{display:grid;grid-template-columns:minmax(0,1fr) 44%;min-height:216px;height:auto;background:linear-gradient(112deg,#0c1c33,#143968)}
+main.introduction-page .intro-campus-banner .intro-campus-copy{padding:16px clamp(18px,2.6vw,38px)}
+main.introduction-page .intro-campus-copy:before{background:#8dbdfd;height:2px;margin-bottom:8px}
+main.introduction-page .intro-campus-copy strong{font-size:34px;letter-spacing:-.035em}
+main.introduction-page .intro-campus-copy .intro-campus-university{margin:4px 0;font-size:21px}
+main.introduction-page .intro-campus-copy .intro-campus-department{font-size:15px;color:#d9e8fc}
+main.introduction-page .intro-campus-banner .intro-campus-photo{width:100%;height:100%;object-fit:cover;min-height:0;aspect-ratio:auto;contain:size;min-width:0;object-position:center}
+main.introduction-page .intro-editorial-overview .leader-program-panel{border:0;border-top:2px solid var(--blue);background:var(--paper);padding:24px;border-radius:0}
+main.introduction-page .leader-program-heading .leader-program-meta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+main.introduction-page .leader-program-meta :is(.leader-program-kicker,.leader-program-period){font-size:15px;color:var(--blue);background:none;padding:0;border:0}
+main.introduction-page .leader-program-heading h3{font-size:21px;line-height:1.35;letter-spacing:-.025em;color:var(--navy)}
+main.introduction-page .leader-program-panel .leader-program-topic{font-size:16px;line-height:1.7;color:#415674}
+main.introduction-page .detail-content .intro-editorial-chapters{border-top:2px solid var(--navy)}
+main.introduction-page .detail-content .intro-editorial-chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.55fr);gap:18px 4%;border:0;border-bottom:1px solid var(--line);padding:34px 0}
+main.introduction-page .intro-editorial-chapter .intro-chapter-heading{display:flex;flex-direction:column;align-items:start;gap:10px}
+main.introduction-page .intro-chapter-heading .intro-chapter-number{font-size:18px;color:var(--blue);font-weight:650}
+main.introduction-page .intro-chapter-heading h3{font-size:23px;font-weight:660;color:var(--navy);letter-spacing:-.025em;line-height:1.35;margin:0;text-wrap:balance}
+main.introduction-page .intro-editorial-chapter .intro-chapter-copy>p{font-size:17px;line-height:1.8;color:#354a62;margin:0}
+main.introduction-page .intro-chapter-copy:has(.intro-application-grid){display:contents}
+main.introduction-page .intro-chapter-copy .intro-application-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:4px 0 0}
+main.introduction-page .intro-application-grid .intro-application{border:0;border-top:2px solid var(--blue);background:var(--paper);padding:22px}
+main.introduction-page .intro-application-grid h4{font-size:19px;color:var(--navy);margin:0 0 8px}
+main.introduction-page .intro-application-grid .intro-application p{font-size:16px;line-height:1.7}
+main.introduction-page .intro-editorial-next .textlink{color:var(--blue);font-size:16px;border-bottom:1px solid;padding-bottom:4px}
+@media(max-width:820px){
+ main.introduction-page .intro-editorial-overview .intro-lead h2{font-size:24px}
+ main.introduction-page .intro-campus-figure .intro-campus-banner,main.introduction-page .detail-content .intro-editorial-chapter,main.introduction-page .intro-chapter-copy .intro-application-grid{grid-template-columns:minmax(0,1fr)}
+ main.introduction-page .intro-campus-banner .intro-campus-photo{height:clamp(134.4px,36vw,186px)}
+ main.introduction-page .intro-campus-copy strong{font-size:27px}
+ main.introduction-page .intro-editorial-overview .leader-program-panel,main.introduction-page .intro-application-grid .intro-application{padding:16px}
+ main.introduction-page .intro-editorial-chapter .intro-chapter-heading{flex-direction:row;align-items:baseline}
+ main.introduction-page .intro-chapter-heading h3{font-size:20px}
+ main.introduction-page .leader-program-heading h3{font-size:18px}
+ main.introduction-page .intro-editorial-chapter .intro-chapter-copy>p,main.introduction-page .intro-application-grid .intro-application p,main.introduction-page .leader-program-panel .leader-program-topic{font-size:15px}
+}
+@media (min-width:821px){
+ main.detail-page.introduction-page .detail-content .intro-editorial-kicker{font-size:17px!important}
+ main.detail-page.introduction-page .detail-content .intro-editorial-lead h2{font-size:30px!important}
+ main.detail-page.introduction-page .detail-content .intro-campus-copy strong{font-size:35px!important}
+ main.detail-page.introduction-page .detail-content .intro-campus-university{font-size:22px!important}
+ main.detail-page.introduction-page .detail-content .intro-campus-department{font-size:17px!important}
+ main.detail-page.introduction-page .detail-content .leader-program-kicker{font-size:17px!important}
+ main.detail-page.introduction-page .detail-content .leader-program-period{font-size:17px!important}
+ main.detail-page.introduction-page .detail-content .leader-program-heading h3{font-size:24px!important}
+ main.detail-page.introduction-page .detail-content .leader-program-topic{font-size:18px!important}
+ main.detail-page.introduction-page .detail-content .intro-chapter-number{font-size:20px!important}
+ main.detail-page.introduction-page .detail-content .intro-chapter-heading h3{font-size:24px!important}
+ main.detail-page.introduction-page .detail-content .intro-chapter-copy>p{font-size:18px!important}
+ main.detail-page.introduction-page .detail-content .intro-application h4{font-size:20px!important}
+ main.detail-page.introduction-page .detail-content .intro-application p{font-size:18px!important}
+ main.detail-page.introduction-page .detail-content .intro-next .textlink{font-size:15px!important}
+}
+
+/* pi-review */
+main.professor-page .detail-content .professor-profile{display:grid;grid-template-columns:minmax(170px,24%) minmax(0,1fr);align-items:center;gap:clamp(26px,4vw,60px);padding:0 0 32px;margin:0;background:white;border:0}
+main.professor-page .professor-profile .professor-photo{border-radius:0;object-position:center top;box-shadow:-7px 7px 0 #e4ecf8;margin-left:7px;width:calc(100% - 7px)}
+main.professor-page .professor-profile .professor-bio{min-width:0;border-top:2px solid var(--blue);padding-top:20px}
+main.professor-page .detail-content .professor-profile .professor-name{font-size:34px;line-height:1.2;letter-spacing:-.035em;margin:0 0 10px}
+main.professor-page .professor-profile .professor-bio>p{margin:4px 0;font-size:16px;line-height:1.55;color:var(--muted)}
+main.professor-page .professor-profile .professor-bio>.professor-position{color:var(--blue);font-weight:650;font-size:18px}
+main.professor-page .detail-content .professor-profile .professor-contacts{margin-top:18px;padding:16px 0 0;grid-template-columns:max-content minmax(0,1fr);border-top:1px solid var(--line);background:none;gap:5px 24px;font-size:15px}
+main.professor-page .professor-contacts a{color:var(--blue)}
+main.professor-page .detail-content .professor-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+main.professor-page .detail-content .professor-stats .professor-stat{padding:14px 0;border:0;border-top:2px solid var(--blue);background:none;gap:6px}
+main.professor-page .detail-content .professor-stats .professor-stat strong{font-size:38px;font-weight:590;color:var(--navy)}
+main.professor-page .professor-stat .professor-stat-link{font-size:inherit;color:inherit}
+main.professor-page .professor-stats .professor-stat span{order:-1;font-size:16px;color:#415674;font-weight:600}
+main.professor-page .professor-stat small{font-size:13px;color:var(--blue)}
+main.professor-page .detail-content .professor-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 5%;margin:35px 0}
+main.professor-page .detail-content .professor-summary-grid .professor-summary-group{border-top:2px solid var(--navy);padding-top:17px}
+main.professor-page .detail-content :is(.professor-summary-group,.professor-section)>h2,main.professor-page .detail-content .professor-full-cv{font-size:24px;letter-spacing:-.03em;margin:0 0 20px;color:var(--navy)}
+main.professor-page .professor-summary-group .professor-summary-item{position:relative;margin:0 0 0 5px;padding:0 0 20px 19px;border:0;border-left:1px solid #c8d6e9}
+main.professor-page .professor-summary-item>.professor-date:before{content:'';position:absolute;left:-5px;top:7px;background:var(--blue);border-radius:100%;width:9px;height:9px;box-shadow:0 0 0 4px white}
+main.professor-page .professor-summary-group .professor-date{font-size:15px;display:block;margin-bottom:4px}
+main.professor-page .professor-summary-group .professor-summary-copy,main.professor-page .professor-cv-content{font-size:16px;line-height:1.6}
+main.professor-page .professor-thesis{font-size:14px;line-height:1.6;color:var(--muted)}
+main.professor-page .professor-summary-grid .professor-summary-group:nth-child(n+3){grid-column:1/-1}
+main.professor-page .professor-summary-group:has(.professor-interest-list) .professor-summary-item{border:0;padding:0;margin:0}
+main.professor-page .professor-summary-copy.professor-interest-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:1px;background:#d8e3ef;counter-reset:topic}
+main.professor-page .professor-interest-list .professor-interest-topic{padding:22px 24px;background:#f3f6fa;counter-increment:topic}
+main.professor-page .professor-interest-topic dt:before{content:counter(topic,decimal-leading-zero);display:block;color:var(--blue);font:650 14px Manrope,sans-serif;margin-bottom:10px}
+main.professor-page .professor-interest-topic dt{font-size:18px;margin-bottom:7px}
+main.professor-page .professor-interest-topic dd{font-size:16px;line-height:1.6}
+main.professor-page #professor-summary-4 .professor-summary-item{display:grid;grid-template-columns:24% 1fr;gap:14px;border-left:none;border-bottom:1px solid var(--line);padding:14px 0;margin:0}
+main.professor-page #professor-summary-4 .professor-date:before{display:none}
+main.professor-page .detail-content .professor-section summary h2{font-size:20px}
+@media(max-width:820px){
+ main.professor-page .detail-content .professor-profile{grid-template-columns:1fr;gap:20px}
+ main.professor-page .professor-profile .professor-photo{width:145px;justify-self:center}
+ main.professor-page .detail-content .professor-profile .professor-name{font-size:27px}
+ main.professor-page .professor-profile .professor-bio>p,main.professor-page .professor-summary-group .professor-summary-copy,main.professor-page .professor-interest-topic dd,main.professor-page .professor-cv-content{font-size:14px}
+ main.professor-page .professor-profile .professor-bio>.professor-position{font-size:16px}
+ main.professor-page .detail-content .professor-profile .professor-contacts{gap:6px 12px;font-size:14px}
+ main.professor-page .detail-content .professor-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ main.professor-page .detail-content .professor-stats .professor-stat strong{font-size:22px}
+ main.professor-page .professor-stats .professor-stat span{font-size:13px}
+ main.professor-page .detail-content .professor-summary-grid,main.professor-page .professor-summary-copy.professor-interest-list{grid-template-columns:1fr}
+ main.professor-page #professor-summary-4 .professor-summary-item{grid-template-columns:1fr;gap:0}
+ main.professor-page .professor-interest-list .professor-interest-topic{padding:16px}
+}
+@media(min-width:821px){
+ main.detail-page :is(.professor-name){font-size:32px!important}
+ main.detail-page :is(.professor-position){font-size:18px!important}
+ main.detail-page :is(.professor-bio>p:not(.professor-position)){font-size:17px!important}
+ main.detail-page :is(.professor-contacts dt){font-size:16px!important}
+ main.detail-page :is(.professor-contacts dd,.professor-contacts a){font-size:16px!important}
+ main.detail-page :is(.professor-stat strong,.professor-stat-link){font-size:32px!important}
+ main.detail-page :is(.professor-stat span){font-size:16px!important}
+ main.detail-page :is(.professor-stat small){font-size:16px!important}
+ main.detail-page :is(.professor-interest-topic dt){font-size:18px!important}
+ main.detail-page :is(.professor-interest-topic dd){font-size:16px!important}
+ main.detail-page :is(.professor-date){font-size:16px!important}
+ main.detail-page :is(.professor-summary-copy:not(.professor-interest-list)){font-size:17px!important}
+ main.detail-page :is(.professor-thesis){font-size:15px!important}
+ main.detail-page :is(.professor-cv-content){font-size:16px!important}
+ main.detail-page :is(.professor-summary-group>h2,.professor-section>h2,.professor-full-cv){font-size:26px!important}
+ main.detail-page :is(.professor-section summary h2){font-size:22px!important}
+}
+
+/* members-review */
+main.detail-page .detail-content .member-filters{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:var(--paper);border:0;margin:0 0 25px}
+main.detail-page .detail-content .member-filters button{padding:10px 17px;background:none;color:#415674;border:0;border-radius:3px;font-size:15px;font-weight:600}
+main.detail-page .detail-content .member-filters button[aria-pressed=true]{background:var(--navy);color:white}
+main.detail-page .detail-content .member-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,3vw,48px);border:0}
+main.detail-page .detail-content .member-grid .member-card{grid-template-columns:clamp(110px,9vw,148px) minmax(0,1fr);align-items:start;border:0;border-top:1px solid #cbd7e4;gap:clamp(16px,1.6vw,26px);padding:26px 0}
+main.detail-page .detail-content .member-grid .member-card[hidden]{display:none}
+main.detail-page .member-grid .member-card .member-photo-frame{border-radius:2px;background:var(--paper)}
+main.detail-page .member-photo-frame .member-photo{object-position:center 22%}
+main.detail-page .member-grid .member-info{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column}
+main.detail-page .member-grid .member-info h2{font-size:22px;letter-spacing:-.025em;line-height:1.35;margin:0 0 12px}
+main.detail-page .member-grid .member-info .member-degree{order:-1;font-weight:650;color:var(--blue);font-size:15px;margin:0 0 5px;line-height:1.4}
+main.detail-page .member-grid .member-detail{font-size:15px;line-height:1.55;color:#415674;margin:2px 0}
+main.detail-page .member-grid .member-detail a{color:var(--navy);font-size:15px;font-weight:550}
+main.detail-page .member-grid .member-detail:has(a){border-top:1px solid var(--line);margin-top:10px;padding-top:9px}
+main.detail-page .alumni-content .members-note{font-size:18px;font-weight:650;color:var(--navy);margin:0 0 20px}
+main.detail-page .alumni-content .news-controls{padding:16px 20px;gap:22px;background:var(--paper);border:0;grid-template-columns:minmax(0,2fr) minmax(160px,1fr)}
+main.detail-page .alumni-content .news-controls label{font-size:14px;color:#415674;font-weight:650}
+main.detail-page .alumni-content .news-controls :is(input,select){min-width:0;background-color:white;font-size:16px;border-color:#c9d6e6;border-radius:3px}
+main.detail-page .alumni-content .alumni-table{border-top:2px solid var(--navy)}
+main.detail-page .alumni-content .alumni-table th{font-size:15px;padding:15px 16px}
+main.detail-page .alumni-content .alumni-table td{font-size:16px;padding:18px 16px;line-height:1.55;vertical-align:middle;color:#415674}
+main.detail-page .alumni-content .alumni-table td.alumni-name{font-size:17px;color:var(--navy);font-weight:680}
+main.detail-page .alumni-table td:nth-child(2)>div{font-size:15px;color:var(--blue);font-weight:550;font-variant-numeric:tabular-nums}
+main.detail-page .alumni-table td:nth-child(2)>div+div{margin-top:5px}
+@media(max-width:1100px){main.detail-page .detail-content .member-grid{grid-template-columns:1fr}}
+@media(max-width:820px){
+ main.detail-page .detail-content .member-filters button{padding:8px 10px;font-size:13px}
+ main.detail-page .detail-content .member-grid .member-card{grid-template-columns:min(29%,110px) minmax(0,1fr);gap:15px;padding:20px 0}
+ main.detail-page .member-grid .member-info h2{font-size:19px;margin-bottom:6px}
+ main.detail-page .member-grid .member-info .member-degree,main.detail-page .member-grid .member-detail,main.detail-page .member-grid .member-detail a{font-size:14px}
+ main.detail-page .alumni-content .news-controls{grid-template-columns:1fr;padding:14px;gap:12px}
+ main.detail-page .alumni-content .alumni-table td{padding:7px 10px;font-size:14px;min-width:0}
+ main.detail-page .alumni-table td:nth-child(2)>div{font-size:14px}
+}
+@media(min-width:821px){
+ main.detail-page :is(.member-info h2){font-size:24px!important}
+ main.detail-page :is(.member-degree){font-size:16px!important}
+ main.detail-page :is(.member-detail){font-size:16px!important}
+ main.detail-page :is(.member-detail a){font-size:16px!important}
+ main.detail-page :is(.member-filters button){font-size:16px!important}
+ main.detail-page :is(.alumni-table th,.alumni-mobile-label){font-size:16px!important}
+ main.detail-page :is(.alumni-table td:nth-child(2)>div){font-size:16px!important}
+}
+
+/* research-review */
+main.detail-page.research-page .detail-content :is(.research-tabs button){font-size:18px!important}
+main.detail-page.research-page .detail-content :is(.research-overview){font-size:18px!important}
+main.detail-page.research-page .detail-content :is(.research-leader-meta span:first-child){font-size:18px!important}
+main.detail-page.research-page .detail-content :is(.research-leader-period){font-size:18px!important}
+main.detail-page.research-page .detail-content :is(.research-leader-heading h2){font-size:24px!important}
+main.detail-page.research-page .detail-content :is(.defect-approach-kicker){font-size:18px!important}
+main.detail-page.research-page .detail-content :is(.lab-framework h2,.defect-approach h2){font-size:24px!important}
+main.detail-page.research-page .detail-content :is(.lab-framework-role){font-size:17px!important}
+main.detail-page.research-page .detail-content :is(.lab-framework-name){font-size:20px!important}
+main.detail-page.research-page .detail-content :is(.framework-core-word){font-size:19px!important}
+main.detail-page.research-page .detail-content :is(.framework-core-label){font-size:18px!important}
+main.detail-page.research-page .detail-content :is(.framework-strategy-label){font-size:19px!important}
+main.detail-page.research-page .detail-content :is(.framework-caption){font-size:17px!important}
+main.detail-page.research-page .detail-content :is(.framework-goal-label,.framework-analysis-label,.framework-application){font-size:19px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-heading){font-size:26px!important}
+main.detail-page.research-page .detail-content :is(.research-field-heading a){font-size:24px!important}
+main.detail-page.research-page .detail-content :is(.research-field-copy p){font-size:18px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-more){font-size:15px!important}
+main.detail-page.research-page .detail-content :is(.intro-next .textlink){font-size:15px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-back){font-size:15px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-description h2,.research-topic-subsection>h2){font-size:24px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-body,.research-topic-subsection-body){font-size:18px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-publications h2,.research-topic-publications h3){font-size:19px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-publications a){font-size:19px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-publications small){font-size:16px!important}
+@media(max-width:820px){
+main.detail-page.research-page .detail-content :is(.research-tabs button){font-size:15px!important}
+main.detail-page.research-page .detail-content :is(.research-overview){font-size:15px!important}
+main.detail-page.research-page .detail-content :is(.research-leader-meta span:first-child){font-size:14px!important}
+main.detail-page.research-page .detail-content :is(.research-leader-period){font-size:14px!important}
+main.detail-page.research-page .detail-content :is(.research-leader-heading h2){font-size:20px!important}
+main.detail-page.research-page .detail-content :is(.defect-approach-kicker){font-size:14px!important}
+main.detail-page.research-page .detail-content :is(.lab-framework h2,.defect-approach h2){font-size:20px!important}
+main.detail-page.research-page .detail-content :is(.lab-framework-role){font-size:13px!important}
+main.detail-page.research-page .detail-content :is(.lab-framework-name){font-size:15px!important}
+main.detail-page.research-page .detail-content :is(.framework-core-word){font-size:15px!important}
+main.detail-page.research-page .detail-content :is(.framework-core-label){font-size:14px!important}
+main.detail-page.research-page .detail-content :is(.framework-strategy-label){font-size:14px!important}
+main.detail-page.research-page .detail-content :is(.framework-caption){font-size:13px!important}
+main.detail-page.research-page .detail-content :is(.framework-goal-label,.framework-analysis-label,.framework-application){font-size:15px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-heading){font-size:21px!important}
+main.detail-page.research-page .detail-content :is(.research-field-heading a){font-size:20px!important}
+main.detail-page.research-page .detail-content :is(.research-field-copy p){font-size:15px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-more){font-size:14px!important}
+main.detail-page.research-page .detail-content :is(.intro-next .textlink){font-size:14px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-back){font-size:14px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-description h2,.research-topic-subsection>h2){font-size:20px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-body,.research-topic-subsection-body){font-size:15px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-publications h2,.research-topic-publications h3){font-size:17px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-publications a){font-size:16px!important}
+main.detail-page.research-page .detail-content :is(.research-topic-publications small){font-size:13px!important}
+}
+main.research-page .research-tabs button{background:white!important;color:#53657a!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0}
+main.research-page .research-tabs button[aria-selected=true]{color:#104cb1!important;border-bottom-color:#104cb1!important}
+main.research-page :is(#research-panel-general,#research-panel-leader) :is(.research-general-heading,.research-leader-heading){padding:0;border:0;background:white;margin:0 0 24px}
+main.research-page .detail-content :is(.research-overview,.research-field-copy p,.research-topic-body,.research-topic-subsection-body){line-height:1.8!important;color:#354a62!important;word-break:keep-all;overflow-wrap:anywhere}
+main.research-page :is(#research-panel-general,#research-panel-leader) :is(.lab-framework,.defect-approach){padding:clamp(14px,2vw,28px);background:#f3f6fa;border:0;border-top:2px solid #104cb1;border-radius:0;margin:26px 0 40px}
+main.research-page .detail-content :is(.defect-approach-kicker,.research-leader-meta span,.research-topic-more,.research-topic-back,.intro-next .textlink,.framework-caption){color:#104cb1!important;font-weight:650}
+main.research-page .detail-content :is(.research-field-heading a,.research-topic-heading,.research-topic-detail h2,.lab-framework h2,.defect-approach h2,.research-leader-heading h2){color:#0c1c33!important;font-weight:660;letter-spacing:-.025em;line-height:1.36}
+main.research-page :is(#research-panel-general,#research-panel-leader) .research-field-list{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:2px solid #0c1c33}
+main.research-page :is(#research-panel-general,#research-panel-leader) .research-field-block{padding:28px 0;border:0;border-bottom:1px solid #d6e1e9;background:white;gap:24px}
+main.research-page .research-field-copy{min-width:0}
+main.research-page .research-field-text-only .research-field-copy{grid-column:1/-1;min-height:0!important}
+main.research-page .research-topic-detail>section{padding:26px 0;border-top:1px solid #d6e1e9}
+main.research-page .research-topic-detail .research-topic-description{border-top:2px solid #104cb1}
+main.research-page .research-topic-publications li{padding:16px 0;border-bottom:1px solid #d6e1e9}
+main.research-page .research-topic-publications small{display:block;color:#104cb1;margin-top:6px}
+@media(max-width:820px){main.research-page :is(#research-panel-general,#research-panel-leader) .research-field-block{grid-template-columns:minmax(0,1fr);padding:20px 0;gap:14px}main.research-page .research-tabs button{padding:12px 4px}}
+main.research-page #research-panel-general .research-general-heading{display:none}
+main.research-page :is(.lab-framework-icon,.framework-strategy-icon):has(>.review-symbol)>:not(.review-symbol){display:none}
+main.research-page :is(.lab-framework-icon,.framework-strategy-icon)>.review-symbol{display:inline}
+
+/* research-flow */
+main.detail-page.research-page :is(#research-panel-general,#research-panel-leader) :is(.lab-framework,.defect-approach){
+ --ink-flow:#102844;--accent-flow:#1558ad;--rule-flow:#d8e3ef;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ background:white;border:0;padding:0;margin:36px 0 48px;gap:0;align-items:stretch;
+ &>.defect-approach-kicker,&>h2{grid-column:1/-1;text-align:left;margin:0;padding:0}
+ &>h2{margin:7px 0 23px;text-wrap:balance}
+ & .lab-framework-graph,& .defect-framework{display:contents}
+ & .lab-framework-connector,& .framework-strategy:before,& .framework-strategy:after,& .framework-output:before,& .framework-core:after{display:none}
+ & .lab-framework-design,& .framework-core{
+ grid-area:auto;grid-column:1;grid-row:3 / span 4;background:linear-gradient(126deg,#0d2341,#163e6a);color:white;
+ display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:8px;padding:28px 18px;border:0;min-width:0}
+ & .lab-framework-design .lab-framework-icon,& .lab-framework-analysis .lab-framework-icon{width:55px;height:55px;flex:0 0 55px;margin-bottom:7px}
+ & .lab-framework-design .lab-framework-icon,& .lab-framework-design .lab-framework-role,& .framework-core-word{color:#a8d6ff}
+ & .framework-lattice{margin:0;width:100px;height:73px}
+ & .framework-core-label{margin:0}
+ & .lab-framework-role{letter-spacing:.02em}
+ & .lab-framework-apps{grid-column:2;grid-row:3 / span 4;display:grid;grid-template-columns:1fr;gap:0}
+ & .lab-framework-app,& .framework-strategy{
+ display:flex;align-items:center;justify-content:flex-start;text-align:left;flex-direction:row;gap:14px;
+ background:white;border:0;border-bottom:1px solid var(--rule-flow);min-height:64px;margin:0;padding:14px clamp(16px,2.2vw,36px);color:var(--ink-flow)}
+ & .framework-strategy{grid-area:auto;grid-column:2}
+ & .framework-left-top{grid-row:3}
+ & .framework-right-top{grid-row:4}
+ & .framework-left-bottom{grid-row:5}
+ & .framework-right-bottom{grid-row:6}
+ & .lab-framework-app:first-child,& .framework-left-top{border-top:1px solid var(--rule-flow)}
+ & .lab-framework-app .lab-framework-icon,& .framework-strategy-icon{color:var(--accent-flow);width:32px;height:32px;flex:0 0 32px}
+ & .lab-framework-analysis,& .framework-output{grid-column:3;grid-row:3 / span 4;min-width:0;background:#eff5fb;color:var(--ink-flow);border:0;margin:0;padding:20px clamp(18px,2vw,32px)}
+ & .lab-framework-analysis{flex-direction:column;text-align:center;gap:8px}
+ & .lab-framework-analysis :is(.lab-framework-role,.lab-framework-icon){color:var(--accent-flow)}
+ & .framework-output{display:grid;align-content:center;gap:0}
+ & .framework-output>div{display:flex;flex-direction:column;align-items:start;border:0;border-bottom:1px solid #cfdeed;padding:13px 0;gap:4px}
+ & .framework-output>div:first-child{padding-top:0}
+ & .framework-output>div:last-child{padding-bottom:0;border:0}
+ & .framework-output :is(.framework-goal-label,.framework-analysis-label,.framework-application){color:var(--ink-flow);margin:0;line-height:1.45}
+ & .framework-output .framework-caption{letter-spacing:0}
+ & .framework-applications{display:flex;flex-wrap:wrap;flex-direction:row;gap:4px 8px}
+ & :is(.lab-framework-name,.framework-strategy-label,.framework-core-label,.framework-output>div){word-break:keep-all;overflow-wrap:anywhere}
+ @media(max-width:900px){
+  grid-template-columns:minmax(0,1fr);margin:24px 0 32px;
+  & .lab-framework-design,& .framework-core,& .lab-framework-apps,& .framework-strategy,& .lab-framework-analysis,& .framework-output{grid-column:1;grid-row:auto}
+  & .lab-framework-design,& .lab-framework-analysis{flex-direction:row;text-align:left;justify-content:start;gap:16px;padding:18px 20px}
+  & .lab-framework-node:not(.lab-framework-app) .lab-framework-icon{width:40px;height:40px;flex-basis:40px;margin:0}
+  & .framework-core{padding:18px;gap:5px}
+  & .lab-framework-app,& .framework-strategy{min-height:54px;padding:11px 0;margin:0 18px}
+  & .lab-framework-app:first-child,& .framework-left-top{border-top:0}
+  & .lab-framework-app:last-child,& .framework-right-bottom{border-bottom:0}
+ }
+}
+main.research-page #research-panel-leader > nav.intro-next{display:flex;justify-content:flex-end;text-align:right}
+
+/* research-list */
+@media(min-width:821px){
+ main.detail-page.research-page #research-panel-general .research-field-list{
+  display:flex;flex-wrap:wrap;align-items:stretch;gap:0 clamp(20px,2.5vw,40px);
+  border-top:2px solid #0c1c33
+ }
+ main.detail-page.research-page #research-panel-general .research-field-list .research-field-block{
+  flex:1 1 29%;min-width:0;max-width:none;width:auto;display:flex;flex-direction:column;
+  align-items:stretch;justify-content:flex-start;gap:20px;padding:26px 0;
+  border:0;border-bottom:1px solid #ccd8e4
+ }
+ main.detail-page.research-page #research-panel-general .research-field-block .research-field-copy{
+  order:1;flex:1;display:flex;flex-direction:column;align-items:flex-start;min-height:0;padding:0
+ }
+ main.detail-page.research-page #research-panel-general .research-field-copy p{margin:0 0 18px}
+ main.detail-page.research-page #research-panel-general .research-field-copy .research-topic-more{margin-top:auto;color:#104cb1}
+ main.detail-page.research-page #research-panel-general .research-topic-image-link{order:0;align-self:stretch;margin:0;width:100%;max-width:none}
+ main.detail-page.research-page #research-panel-general .research-field-block .research-field-image{
+  width:100%;max-width:none;height:clamp(150px,14vw,206px);aspect-ratio:auto;margin:0;padding:0;border:0;background:white
+ }
+ main.detail-page.research-page #research-panel-general .research-field-block .research-field-image img{
+  display:block;width:100%;height:100%;max-height:none;object-fit:contain
+ }
+ main.detail-page.research-page #research-panel-general .research-field-text-only .research-topic-image-link{display:none}
+}
+@media(min-width:821px){
+ main.detail-page.research-page #research-panel-leader .research-field-list{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,2.5vw,40px);align-items:stretch
+ }
+ main.detail-page.research-page #research-panel-leader .research-field-list .research-field-block{
+  display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:26px 0
+ }
+ main.detail-page.research-page #research-panel-leader .research-field-copy{
+  display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:0;min-height:0
+ }
+ main.detail-page.research-page #research-panel-leader .research-field-heading h2{word-break:keep-all}
+ main.detail-page.research-page #research-panel-leader .research-field-copy p{margin:0 0 18px}
+ main.detail-page.research-page #research-panel-leader .research-field-copy .research-topic-more{margin-top:auto}
+}
+
+/* research-diagrams */
+main.detail-page.research-page #research-panel-general .research-field-list .research-field-block .research-field-image:has(img[src*="research-admin-"]) {
+ background-color:#f3f7fc;background-size:contain;background-position:center;background-repeat:no-repeat;
+ height:clamp(180px,16vw,240px);width:100%;max-width:none;border:0;padding:0
+}
+#research-panel-general .research-field-image:has(img[src*="research-admin-7bed7071-dfed-42bd-894b-a21051309f3e.webp"]){background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22208%22%20viewBox%3D%220%200%20360%20208%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M139%2095L162%20105%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%2095L116%20105%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%20105L139%20115%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%20105L93%20115%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%20115L116%20125%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%20115L70%20125%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M70%20125L93%20135%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M70%20125L47%20135%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M47%20135L70%20145%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20105L185%20115%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20105L139%20115%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20115L162%20125%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20115L116%20125%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%20125L139%20135%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%20125L93%20135%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%20135L116%20145%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%20135L70%20145%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M70%20145L93%20155%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20115L208%20125%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20115L162%20125%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20125L185%20135%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20125L139%20135%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20135L162%20145%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20135L116%20145%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%20145L139%20155%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%20145L93%20155%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%20155L116%20165%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%20125L231%20135%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%20125L185%20135%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20135L208%20145%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20135L162%20145%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20145L185%20155%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20145L139%20155%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20155L162%20165%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20155L116%20165%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%20165L139%20175%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M231%20135L254%20145%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M231%20135L208%20145%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%20145L231%20155%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%20145L185%20155%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20155L208%20165%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20155L162%20165%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20165L185%20175%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20165L139%20175%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20175L162%20185%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M254%20145L231%20155%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M231%20155L208%20165%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%20165L185%20175%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20175L162%20185%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%2295%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22105%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2293%22%20cy%3D%22115%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22125%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%22135%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22105%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%22115%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22125%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2293%22%20cy%3D%22135%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22145%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22115%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22125%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%22135%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22145%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2293%22%20cy%3D%22155%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22208%22%20cy%3D%22125%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22135%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22145%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%22155%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22165%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%22135%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22208%22%20cy%3D%22145%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22155%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22165%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%22175%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22254%22%20cy%3D%22145%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%22155%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22208%22%20cy%3D%22165%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22175%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22185%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M139%2070L162%2080%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%2070L116%2080%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%2080L139%2090%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%2080L93%2090%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%2090L116%20100%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%2090L70%20100%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M70%20100L93%20110%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M70%20100L47%20110%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M47%20110L70%20120%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%2080L185%2090%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%2080L139%2090%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%2090L162%20100%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%2090L116%20100%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%20100L139%20110%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%20100L93%20110%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%20110L116%20120%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%20110L70%20120%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M70%20120L93%20130%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%2090L208%20100%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%2090L162%20100%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20100L185%20110%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20100L139%20110%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20110L162%20120%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20110L116%20120%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%20120L139%20130%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%20120L93%20130%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%20130L116%20140%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%20100L231%20110%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%20100L185%20110%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20110L208%20120%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20110L162%20120%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20120L185%20130%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20120L139%20130%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20130L162%20140%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20130L116%20140%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%20140L139%20150%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M231%20110L254%20120%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M231%20110L208%20120%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%20120L231%20130%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%20120L185%20130%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20130L208%20140%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20130L162%20140%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20140L185%20150%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20140L139%20150%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20150L162%20160%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M254%20120L231%20130%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M231%20130L208%20140%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%20140L185%20150%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20150L162%20160%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%2270%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%2280%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2293%22%20cy%3D%2290%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22100%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%22110%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%2280%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%2290%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22100%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2293%22%20cy%3D%22110%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22120%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%2290%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22100%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%22110%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22120%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2293%22%20cy%3D%22130%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22208%22%20cy%3D%22100%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22110%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22120%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%22130%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22140%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%22110%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22208%22%20cy%3D%22120%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22130%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22140%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%22150%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22254%22%20cy%3D%22120%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%22130%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22208%22%20cy%3D%22140%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22150%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22160%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M139%2045L162%2055%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%2045L116%2055%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%2055L139%2065%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%2055L93%2065%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%2065L116%2075%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%2065L70%2075%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M70%2075L93%2085%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M70%2075L47%2085%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M47%2085L70%2095%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%2055L185%2065%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%2055L139%2065%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%2065L162%2075%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%2065L116%2075%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%2075L139%2085%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%2075L93%2085%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%2085L116%2095%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%2085L70%2095%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M70%2095L93%20105%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%2065L208%2075%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%2065L162%2075%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%2075L185%2085%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%2075L139%2085%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%2085L162%2095%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%2085L116%2095%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%2095L139%20105%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%2095L93%20105%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M93%20105L116%20115%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%2075L231%2085%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%2075L185%2085%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%2085L208%2095%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%2085L162%2095%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%2095L185%20105%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%2095L139%20105%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20105L162%20115%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20105L116%20115%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M116%20115L139%20125%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M231%2085L254%2095%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M231%2085L208%2095%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%2095L231%20105%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%2095L185%20105%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20105L208%20115%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20105L162%20115%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20115L185%20125%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M162%20115L139%20125%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M139%20125L162%20135%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M254%2095L231%20105%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M231%20105L208%20115%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M208%20115L185%20125%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M185%20125L162%20135%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%2245%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%2255%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2293%22%20cy%3D%2265%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2275%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2285%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%2255%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%2265%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%2275%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2293%22%20cy%3D%2285%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2295%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%2265%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%2275%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%2285%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%2295%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2293%22%20cy%3D%22105%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22208%22%20cy%3D%2275%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%2285%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%2295%22%20r%3D%229%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%222.5%22/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%22105%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22115%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%2285%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22208%22%20cy%3D%2295%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22105%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22115%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22139%22%20cy%3D%22125%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22254%22%20cy%3D%2295%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22231%22%20cy%3D%22105%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22208%22%20cy%3D%22115%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22125%22%20r%3D%226.8999999999999995%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22135%22%20r%3D%226.8999999999999995%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M170%2088L244%2030M171%20102L259%20111%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%221.3%22%20fill%3D%22none%22%20stroke-dasharray%3D%224%204%22/%3E%3Ccircle%20cx%3D%22277%22%20cy%3D%2268%22%20r%3D%2250%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23173760%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M277%2068L309.0%2068.0%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Ccircle%20cx%3D%22309.0%22%20cy%3D%2268.0%22%20r%3D%228%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M277%2068L293.0%2095.71281292110203%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Ccircle%20cx%3D%22293.0%22%20cy%3D%2295.71281292110203%22%20r%3D%228%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M277%2068L261.0%2095.71281292110204%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Ccircle%20cx%3D%22261.0%22%20cy%3D%2295.71281292110204%22%20r%3D%228%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M277%2068L245.0%2068.0%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Ccircle%20cx%3D%22245.0%22%20cy%3D%2268.0%22%20r%3D%228%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M277%2068L261.0%2040.28718707889797%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Ccircle%20cx%3D%22261.0%22%20cy%3D%2240.28718707889797%22%20r%3D%228%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M277%2068L293.0%2040.287187078897965%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Ccircle%20cx%3D%22293.0%22%20cy%3D%2240.287187078897965%22%20r%3D%228%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22277%22%20cy%3D%2268%22%20r%3D%2211%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%222.5%22/%3E%3C/svg%3E")!important}
+#research-panel-general .research-field-image img[src*="research-admin-7bed7071-dfed-42bd-894b-a21051309f3e.webp"]{opacity:0!important}
+#research-panel-general .research-field-image:has(img[src*="research-admin-762dbc8a-f1f2-482e-8b8e-47cd99d25b53.webp"]){background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22208%22%20viewBox%3D%220%200%20360%20208%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M53%2061l24%20-15h37l-24%2015Z%22%20stroke%3D%22%232566B6%22%20stroke-width%3D%221.5%22%20fill%3D%22%232566B6%22%20/%3E%3Cpath%20d%3D%22M53%2061v5h37l24%20-15v-5l-24%2015Z%22%20stroke%3D%22%232566B6%22%20stroke-width%3D%221%22%20fill%3D%22%23E4EFFB%22%20/%3E%3Ccircle%20cx%3D%2281%22%20cy%3D%2274%22%20r%3D%227%22%20fill%3D%22%23EA9434%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ctext%20x%3D%2281%22%20y%3D%2278%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%2B%3C/text%3E%3Cpath%20d%3D%22M53%2094l24%20-15h37l-24%2015Z%22%20stroke%3D%22%232566B6%22%20stroke-width%3D%221.5%22%20fill%3D%22%232566B6%22%20/%3E%3Cpath%20d%3D%22M53%2094v5h37l24%20-15v-5l-24%2015Z%22%20stroke%3D%22%232566B6%22%20stroke-width%3D%221%22%20fill%3D%22%23E4EFFB%22%20/%3E%3Ccircle%20cx%3D%2281%22%20cy%3D%22107%22%20r%3D%227%22%20fill%3D%22%23EA9434%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ctext%20x%3D%2281%22%20y%3D%22111%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%2B%3C/text%3E%3Cpath%20d%3D%22M53%20127l24%20-15h37l-24%2015Z%22%20stroke%3D%22%232566B6%22%20stroke-width%3D%221.5%22%20fill%3D%22%232566B6%22%20/%3E%3Cpath%20d%3D%22M53%20127v5h37l24%20-15v-5l-24%2015Z%22%20stroke%3D%22%232566B6%22%20stroke-width%3D%221%22%20fill%3D%22%23E4EFFB%22%20/%3E%3Ccircle%20cx%3D%2281%22%20cy%3D%22140%22%20r%3D%227%22%20fill%3D%22%23EA9434%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ctext%20x%3D%2281%22%20y%3D%22144%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%2B%3C/text%3E%3Cpath%20d%3D%22M53%20160l24%20-15h37l-24%2015Z%22%20stroke%3D%22%232566B6%22%20stroke-width%3D%221.5%22%20fill%3D%22%232566B6%22%20/%3E%3Cpath%20d%3D%22M53%20160v5h37l24%20-15v-5l-24%2015Z%22%20stroke%3D%22%232566B6%22%20stroke-width%3D%221%22%20fill%3D%22%23E4EFFB%22%20/%3E%3Cpath%20d%3D%22M246%2061l24%20-15h37l-24%2015Z%22%20stroke%3D%22%23173760%22%20stroke-width%3D%221.5%22%20fill%3D%22%23173760%22%20/%3E%3Cpath%20d%3D%22M246%2061v5h37l24%20-15v-5l-24%2015Z%22%20stroke%3D%22%23173760%22%20stroke-width%3D%221%22%20fill%3D%22%23E4EFFB%22%20/%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%2274%22%20r%3D%227%22%20fill%3D%22%23EA9434%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ctext%20x%3D%22274%22%20y%3D%2278%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%2B%3C/text%3E%3Cpath%20d%3D%22M246%2094l24%20-15h37l-24%2015Z%22%20stroke%3D%22%23173760%22%20stroke-width%3D%221.5%22%20fill%3D%22%23173760%22%20/%3E%3Cpath%20d%3D%22M246%2094v5h37l24%20-15v-5l-24%2015Z%22%20stroke%3D%22%23173760%22%20stroke-width%3D%221%22%20fill%3D%22%23E4EFFB%22%20/%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%22107%22%20r%3D%227%22%20fill%3D%22%23EA9434%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ctext%20x%3D%22274%22%20y%3D%22111%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%2B%3C/text%3E%3Cpath%20d%3D%22M246%20127l24%20-15h37l-24%2015Z%22%20stroke%3D%22%23173760%22%20stroke-width%3D%221.5%22%20fill%3D%22%23173760%22%20/%3E%3Cpath%20d%3D%22M246%20127v5h37l24%20-15v-5l-24%2015Z%22%20stroke%3D%22%23173760%22%20stroke-width%3D%221%22%20fill%3D%22%23E4EFFB%22%20/%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%22140%22%20r%3D%227%22%20fill%3D%22%23EA9434%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ctext%20x%3D%22274%22%20y%3D%22144%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%2B%3C/text%3E%3Cpath%20d%3D%22M246%20160l24%20-15h37l-24%2015Z%22%20stroke%3D%22%23173760%22%20stroke-width%3D%221.5%22%20fill%3D%22%23173760%22%20/%3E%3Cpath%20d%3D%22M246%20160v5h37l24%20-15v-5l-24%2015Z%22%20stroke%3D%22%23173760%22%20stroke-width%3D%221%22%20fill%3D%22%23E4EFFB%22%20/%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%2268%22%20r%3D%2210%22%20fill%3D%22%23EA9434%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ctext%20x%3D%22136%22%20y%3D%2273%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%2B%3C/text%3E%3Ccircle%20cx%3D%22183%22%20cy%3D%2268%22%20r%3D%2210%22%20fill%3D%22%23EA9434%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ctext%20x%3D%22183%22%20y%3D%2273%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%2B%3C/text%3E%3Ccircle%20cx%3D%22222%22%20cy%3D%2268%22%20r%3D%2210%22%20fill%3D%22%23EA9434%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ctext%20x%3D%22222%22%20y%3D%2273%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%2B%3C/text%3E%3Ccircle%20cx%3D%22155%22%20cy%3D%22139%22%20r%3D%2210%22%20fill%3D%22%23EA9434%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ctext%20x%3D%22155%22%20y%3D%22144%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%2B%3C/text%3E%3Ccircle%20cx%3D%22202%22%20cy%3D%22139%22%20r%3D%2210%22%20fill%3D%22%23EA9434%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ctext%20x%3D%22202%22%20y%3D%22144%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3E%2B%3C/text%3E%3Cpath%20d%3D%22M117%2097H240%22%20stroke%3D%22%232566B6%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M0%200L-9%20-4L-9%204Z%22%20stroke%3D%22%232566B6%22%20stroke-width%3D%221%22%20fill%3D%22%232566B6%22%20transform%3D%22translate%28240%2097%29%20rotate%280%29%22/%3E%3Cpath%20d%3D%22M240%20112H117%22%20stroke%3D%22%2353B6BF%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M0%200L-9%20-4L-9%204Z%22%20stroke%3D%22%2353B6BF%22%20stroke-width%3D%221%22%20fill%3D%22%2353B6BF%22%20transform%3D%22translate%28117%20112%29%20rotate%28180%29%22/%3E%3Cpath%20d%3D%22M84%2040V24H276V40%22%20stroke%3D%22%23173760%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2224%22%20r%3D%2214%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23173760%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%22180%22%20y%3D%2229%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%20fill%3D%22%23173760%22%20text-anchor%3D%22middle%22%3Ee%E2%81%BB%3C/text%3E%3C/svg%3E")!important}
+#research-panel-general .research-field-image img[src*="research-admin-762dbc8a-f1f2-482e-8b8e-47cd99d25b53.webp"]{opacity:0!important}
+#research-panel-general .research-field-image:has(img[src*="research-admin-a38ac465-a1bf-4449-a073-2525c14c00eb.webp"]){background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22208%22%20viewBox%3D%220%200%20360%20208%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M154%2091L178%20102%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M154%2091L130%20102%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M130%20102L154%20113%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M130%20102L106%20113%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M106%20113L130%20124%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M106%20113L82%20124%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M82%20124L106%20135%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M178%20102L202%20113%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M178%20102L154%20113%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M154%20113L178%20124%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M154%20113L130%20124%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M130%20124L154%20135%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M130%20124L106%20135%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M106%20135L130%20146%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M202%20113L226%20124%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M202%20113L178%20124%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M178%20124L202%20135%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M178%20124L154%20135%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M154%20135L178%20146%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M154%20135L130%20146%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M130%20146L154%20157%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M226%20124L250%20135%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M226%20124L202%20135%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M202%20135L226%20146%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M202%20135L178%20146%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M178%20146L202%20157%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M178%20146L154%20157%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M154%20157L178%20168%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M250%20135L274%20146%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M250%20135L226%20146%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M226%20146L250%20157%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M226%20146L202%20157%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M202%20157L226%20168%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M202%20157L178%20168%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M178%20168L202%20179%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M274%20146L250%20157%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M250%20157L226%20168%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M226%20168L202%20179%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Ccircle%20cx%3D%22154%22%20cy%3D%2291%22%20r%3D%227.199999999999999%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22102%22%20r%3D%227.199999999999999%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22106%22%20cy%3D%22113%22%20r%3D%227.199999999999999%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%22124%22%20r%3D%227.199999999999999%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22102%22%20r%3D%227.199999999999999%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22154%22%20cy%3D%22113%22%20r%3D%227.199999999999999%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22124%22%20r%3D%227.199999999999999%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22106%22%20cy%3D%22135%22%20r%3D%227.199999999999999%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22202%22%20cy%3D%22113%22%20r%3D%227.199999999999999%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22124%22%20r%3D%227.199999999999999%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22154%22%20cy%3D%22135%22%20r%3D%227.199999999999999%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22146%22%20r%3D%227.199999999999999%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22226%22%20cy%3D%22124%22%20r%3D%227.199999999999999%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22202%22%20cy%3D%22135%22%20r%3D%227.199999999999999%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22146%22%20r%3D%227.199999999999999%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22154%22%20cy%3D%22157%22%20r%3D%227.199999999999999%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%22135%22%20r%3D%227.199999999999999%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22226%22%20cy%3D%22146%22%20r%3D%227.199999999999999%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22202%22%20cy%3D%22157%22%20r%3D%227.199999999999999%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22168%22%20r%3D%227.199999999999999%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22274%22%20cy%3D%22146%22%20r%3D%227.199999999999999%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%22157%22%20r%3D%227.199999999999999%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22226%22%20cy%3D%22168%22%20r%3D%227.199999999999999%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22202%22%20cy%3D%22179%22%20r%3D%227.199999999999999%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M59%2026l48%2054%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M0%200L-9%20-4L-9%204Z%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%221%22%20fill%3D%22%23EA9434%22%20transform%3D%22translate%28107%2080%29%20rotate%2848%29%22/%3E%3Cpath%20d%3D%22M76%2028l48%2054%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M0%200L-9%20-4L-9%204Z%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%221%22%20fill%3D%22%23EA9434%22%20transform%3D%22translate%28124%2082%29%20rotate%2848%29%22/%3E%3Cpath%20d%3D%22M93%2030l48%2054%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M0%200L-9%20-4L-9%204Z%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%221%22%20fill%3D%22%23EA9434%22%20transform%3D%22translate%28141%2084%29%20rotate%2848%29%22/%3E%3Ctext%20x%3D%22131%22%20y%3D%2235%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2219%22%20font-weight%3D%22bold%22%20fill%3D%22%23EA9434%22%20text-anchor%3D%22middle%22%3Eh%CE%BD%3C/text%3E%3Ccircle%20cx%3D%22154%22%20cy%3D%22131%22%20r%3D%2216%22%20fill%3D%22%2353B6BF%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ctext%20x%3D%22154%22%20y%3D%22136%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3Eh%E2%81%BA%3C/text%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%22115%22%20r%3D%2216%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ctext%20x%3D%22205%22%20y%3D%22120%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%20fill%3D%22%23FFFFFF%22%20text-anchor%3D%22middle%22%3Ee%E2%81%BB%3C/text%3E%3Cpath%20d%3D%22M222%20105Q245%2099%20257%2061%22%20stroke%3D%22%232566B6%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M0%200L-9%20-4L-9%204Z%22%20stroke%3D%22%232566B6%22%20stroke-width%3D%221%22%20fill%3D%22%232566B6%22%20transform%3D%22translate%28257%2061%29%20rotate%28-70%29%22/%3E%3Cpath%20d%3D%22M137%20137Q103%20128%2078%20143%22%20stroke%3D%22%2353B6BF%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M0%200L-9%20-4L-9%204Z%22%20stroke%3D%22%2353B6BF%22%20stroke-width%3D%221%22%20fill%3D%22%2353B6BF%22%20transform%3D%22translate%2878%20143%29%20rotate%28154%29%22/%3E%3Ccircle%20cx%3D%22261%22%20cy%3D%2240%22%20r%3D%2211%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22276%22%20cy%3D%2240%22%20r%3D%2211%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%22157%22%20r%3D%2211%22%20fill%3D%22%2353B6BF%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%22157%22%20r%3D%2211%22%20fill%3D%22%2353B6BF%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3C/svg%3E")!important}
+#research-panel-general .research-field-image img[src*="research-admin-a38ac465-a1bf-4449-a073-2525c14c00eb.webp"]{opacity:0!important}
+#research-panel-general .research-field-image:has(img[src*="research-admin-1a149658-9c48-4fa2-944a-a1a3aabcf717.webp"]){background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22208%22%20viewBox%3D%220%200%20360%20208%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M50%20138H310V160H50Z%22%20stroke%3D%22%23173760%22%20stroke-width%3D%221%22%20fill%3D%22%23173760%22%20/%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%22132%22%20r%3D%2213%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%22157%22%20r%3D%2213%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2289%22%20cy%3D%22132%22%20r%3D%2213%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2289%22%20cy%3D%22157%22%20r%3D%2213%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22115%22%20cy%3D%22132%22%20r%3D%2213%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22115%22%20cy%3D%22157%22%20r%3D%2213%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22141%22%20cy%3D%22132%22%20r%3D%2213%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22141%22%20cy%3D%22157%22%20r%3D%2213%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22167%22%20cy%3D%22132%22%20r%3D%2213%22%20fill%3D%22%23EA9434%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22167%22%20cy%3D%22157%22%20r%3D%2213%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22193%22%20cy%3D%22132%22%20r%3D%2213%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22193%22%20cy%3D%22157%22%20r%3D%2213%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22219%22%20cy%3D%22132%22%20r%3D%2213%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22219%22%20cy%3D%22157%22%20r%3D%2213%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22245%22%20cy%3D%22132%22%20r%3D%2213%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22245%22%20cy%3D%22157%22%20r%3D%2213%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22271%22%20cy%3D%22132%22%20r%3D%2213%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22271%22%20cy%3D%22157%22%20r%3D%2213%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22297%22%20cy%3D%22132%22%20r%3D%2213%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22297%22%20cy%3D%22157%22%20r%3D%2213%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%2270%22%20r%3D%2212%22%20fill%3D%22%2353B6BF%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2291%22%20cy%3D%2262%22%20r%3D%227%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22167%22%20cy%3D%22106%22%20r%3D%2212%22%20fill%3D%22%2353B6BF%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22182%22%20cy%3D%2298%22%20r%3D%227%22%20fill%3D%22%23A2C7E9%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M98%2070Q131%2068%20148%2095%22%20stroke%3D%22%2353B6BF%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M0%200L-9%20-4L-9%204Z%22%20stroke%3D%22%2353B6BF%22%20stroke-width%3D%221%22%20fill%3D%22%2353B6BF%22%20transform%3D%22translate%28148%2095%29%20rotate%2858%29%22/%3E%3Ccircle%20cx%3D%22273%22%20cy%3D%2242%22%20r%3D%2212%22%20fill%3D%22%2353B6BF%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22289%22%20cy%3D%2242%22%20r%3D%2212%22%20fill%3D%22%2353B6BF%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M191%2096Q230%2090%20253%2053%22%20stroke%3D%22%2353B6BF%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M0%200L-9%20-4L-9%204Z%22%20stroke%3D%22%2353B6BF%22%20stroke-width%3D%221%22%20fill%3D%22%2353B6BF%22%20transform%3D%22translate%28253%2053%29%20rotate%28-52%29%22/%3E%3Cpath%20d%3D%22M81%20181H167V149%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M0%200L-9%20-4L-9%204Z%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%221%22%20fill%3D%22%23EA9434%22%20transform%3D%22translate%28167%20149%29%20rotate%28-90%29%22/%3E%3Ctext%20x%3D%2261%22%20y%3D%22186%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22bold%22%20fill%3D%22%23173760%22%20text-anchor%3D%22middle%22%3Ee%E2%81%BB%3C/text%3E%3Cpath%20d%3D%22M34%20112H326%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20stroke-dasharray%3D%224%206%22/%3E%3C/svg%3E")!important}
+#research-panel-general .research-field-image img[src*="research-admin-1a149658-9c48-4fa2-944a-a1a3aabcf717.webp"]{opacity:0!important}
+#research-panel-general .research-field-image:has(img[src*="research-admin-2dc537a7-601e-4a31-b5bd-a31c684c8702.webp"]){background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22360%22%20height%3D%22208%22%20viewBox%3D%220%200%20360%20208%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M94%2096L115%20106%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M94%2096L73%20106%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M73%20106L94%20116%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M73%20106L52%20116%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M52%20116L73%20126%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M52%20116L31%20126%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M31%20126L52%20136%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M115%20106L136%20116%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M115%20106L94%20116%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M94%20116L115%20126%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M94%20116L73%20126%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M73%20126L94%20136%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M73%20126L52%20136%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M52%20136L73%20146%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M136%20116L157%20126%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M136%20116L115%20126%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M115%20126L136%20136%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M115%20126L94%20136%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M94%20136L115%20146%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M94%20136L73%20146%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M73%20146L94%20156%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M157%20126L136%20136%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M136%20136L115%20146%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M115%20146L94%20156%22%20stroke%3D%22%237098c1%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Ccircle%20cx%3D%2294%22%20cy%3D%2296%22%20r%3D%226.3%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2273%22%20cy%3D%22106%22%20r%3D%226.3%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%22116%22%20r%3D%226.3%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%22126%22%20r%3D%226.3%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22115%22%20cy%3D%22106%22%20r%3D%226.3%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2294%22%20cy%3D%22116%22%20r%3D%226.3%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2273%22%20cy%3D%22126%22%20r%3D%226.3%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%22136%22%20r%3D%226.3%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%22116%22%20r%3D%226.3%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22115%22%20cy%3D%22126%22%20r%3D%226.3%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2294%22%20cy%3D%22136%22%20r%3D%226.3%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2273%22%20cy%3D%22146%22%20r%3D%226.3%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22157%22%20cy%3D%22126%22%20r%3D%226.3%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%22136%22%20r%3D%226.3%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22115%22%20cy%3D%22146%22%20r%3D%226.3%22%20fill%3D%22%232566B6%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2294%22%20cy%3D%22156%22%20r%3D%226.3%22%20fill%3D%22%23173760%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M41%2035L94%20119%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M49%2035L99%20119%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M57%2035L104%20119%22%20stroke%3D%22%23EA9434%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M104%20119L185%2039%22%20stroke%3D%22%2353B6BF%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M104%20119L185%2058%22%20stroke%3D%22%2353B6BF%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M104%20119L185%2077%22%20stroke%3D%22%2353B6BF%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M196%2039V163H322%22%20stroke%3D%22%23173760%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M197%2070H320%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20stroke-dasharray%3D%222%205%22/%3E%3Cpath%20d%3D%22M197%20101H320%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20stroke-dasharray%3D%222%205%22/%3E%3Cpath%20d%3D%22M197%20132H320%22%20stroke%3D%22%23A2C7E9%22%20stroke-width%3D%221%22%20fill%3D%22none%22%20stroke-dasharray%3D%222%205%22/%3E%3Cpath%20d%3D%22M200%20111.00%20L201%20111.00%20L202%20110.99%20L203%20110.97%20L204%20110.93%20L205%20110.83%20L206%20110.60%20L207%20110.14%20L208%20109.30%20L209%20107.90%20L210%20105.79%20L211%20102.91%20L212%2099.40%20L213%2095.65%20L214%2092.25%20L215%2089.86%20L216%2089.00%20L217%2089.86%20L218%2092.25%20L219%2095.65%20L220%2099.40%20L221%20102.90%20L222%20105.77%20L223%20107.85%20L224%20109.18%20L225%20109.87%20L226%20110.02%20L227%20109.67%20L228%20108.74%20L229%20107.06%20L230%20104.35%20L231%20100.35%20L232%2094.85%20L233%2087.82%20L234%2079.54%20L235%2070.61%20L236%2061.93%20L237%2054.62%20L238%2049.72%20L239%2047.99%20L240%2049.71%20L241%2054.60%20L242%2061.90%20L243%2070.55%20L244%2079.44%20L245%2087.66%20L246%2094.59%20L247%2099.96%20L248%20103.77%20L249%20106.21%20L250%20107.57%20L251%20108.11%20L252%20108.06%20L253%20107.58%20L254%20106.80%20L255%20105.80%20L256%20104.63%20L257%20103.35%20L258%20102.02%20L259%20100.72%20L260%2099.51%20L261%2098.47%20L262%2097.67%20L263%2097.17%20L264%2097.00%20L265%2097.17%20L266%2097.67%20L267%2098.47%20L268%2099.51%20L269%20100.72%20L270%20102.02%20L271%20103.35%20L272%20104.65%20L273%20105.85%20L274%20106.93%20L275%20107.86%20L276%20108.63%20L277%20109.26%20L278%20109.74%20L279%20110.09%20L280%20110.30%20L281%20110.33%20L282%20110.10%20L283%20109.47%20L284%20108.19%20L285%20106.01%20L286%20102.67%20L287%2098.10%20L288%2092.53%20L289%2086.58%20L290%2081.17%20L291%2077.37%20L292%2076.00%20L293%2077.37%20L294%2081.17%20L295%2086.58%20L296%2092.54%20L297%2098.12%20L298%20102.70%20L299%20106.04%20L300%20108.21%20L301%20109.37%20L302%20109.70%20L303%20109.25%20L304%20107.96%20L305%20105.81%20L306%20103.01%20L307%20100.09%20L308%2097.85%20L309%2097.00%20L310%2097.85%20L311%20100.10%20L312%20103.02%20L313%20105.85%20L314%20108.07%20L315%20109.52%20L316%20110.35%20L317%20110.74%20L318%20110.91%20L319%20110.97%20L320%20110.99%20L321%20111.00%22%20stroke%3D%22%232566B6%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20/%3E%3Cpath%20d%3D%22M200%20149.00%20L201%20149.00%20L202%20148.99%20L203%20148.97%20L204%20148.93%20L205%20148.83%20L206%20148.60%20L207%20148.14%20L208%20147.30%20L209%20145.90%20L210%20143.79%20L211%20140.91%20L212%20137.40%20L213%20133.65%20L214%20130.25%20L215%20127.86%20L216%20127.00%20L217%20127.86%20L218%20130.25%20L219%20133.65%20L220%20137.40%20L221%20140.91%20L222%20143.79%20L223%20145.90%20L224%20147.30%20L225%20148.14%20L226%20148.59%20L227%20148.81%20L228%20148.90%20L229%20148.89%20L230%20148.81%20L231%20148.60%20L232%20148.21%20L233%20147.51%20L234%20146.33%20L235%20144.47%20L236%20141.73%20L237%20137.97%20L238%20133.18%20L239%20127.52%20L240%20121.42%20L241%20115.49%20L242%20110.49%20L243%20107.12%20L244%20105.90%20L245%20107.02%20L246%20110.27%20L247%20115.12%20L248%20120.84%20L249%20126.66%20L250%20131.94%20L251%20136.24%20L252%20139.37%20L253%20141.32%20L254%20142.25%20L255%20142.36%20L256%20141.86%20L257%20140.96%20L258%20139.84%20L259%20138.63%20L260%20137.47%20L261%20136.46%20L262%20135.67%20L263%20135.17%20L264%20135.00%20L265%20135.17%20L266%20135.67%20L267%20136.47%20L268%20137.51%20L269%20138.72%20L270%20140.02%20L271%20141.35%20L272%20142.65%20L273%20143.85%20L274%20144.91%20L275%20145.82%20L276%20146.52%20L277%20146.99%20L278%20147.11%20L279%20146.76%20L280%20145.70%20L281%20143.67%20L282%20140.45%20L283%20135.96%20L284%20130.44%20L285%20124.52%20L286%20119.14%20L287%20115.35%20L288%20113.99%20L289%20115.37%20L290%20119.17%20L291%20124.58%20L292%20130.54%20L293%20136.12%20L294%20140.71%20L295%20144.07%20L296%20146.29%20L297%20147.63%20L298%20148.35%20L299%20148.70%20L300%20148.80%20L301%20148.70%20L302%20148.33%20L303%20147.52%20L304%20146.06%20L305%20143.85%20L306%20141.02%20L307%20138.10%20L308%20135.85%20L309%20135.00%20L310%20135.85%20L311%20138.10%20L312%20141.02%20L313%20143.85%20L314%20146.07%20L315%20147.52%20L316%20148.35%20L317%20148.74%20L318%20148.91%20L319%20148.97%20L320%20148.99%20L321%20149.00%22%20stroke%3D%22%2353B6BF%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20/%3E%3C/svg%3E")!important}
+#research-panel-general .research-field-image img[src*="research-admin-2dc537a7-601e-4a31-b5bd-a31c684c8702.webp"]{opacity:0!important}
+
+/* facilities-review */
+main.detail-page.facilities-page .detail-content :is(.facility-jump a){font-size:16px!important}
+main.detail-page.facilities-page .detail-content :is(.accordion-controls button){font-size:15px!important}
+main.detail-page.facilities-page .detail-content :is(.facility-number){font-size:24px!important}
+main.detail-page.facilities-page .detail-content :is(.facility-heading span:not(.facility-number)){font-size:26px!important}
+main.detail-page.facilities-page .detail-content :is(.facility-info h3,.facility-model-heading){font-size:20px!important}
+main.detail-page.facilities-page .detail-content :is(.facility-spec){font-size:17px!important}
+@media(max-width:820px){
+main.detail-page.facilities-page .detail-content :is(.facility-jump a){font-size:14px!important}
+main.detail-page.facilities-page .detail-content :is(.accordion-controls button){font-size:13px!important}
+main.detail-page.facilities-page .detail-content :is(.facility-number){font-size:15px!important}
+main.detail-page.facilities-page .detail-content :is(.facility-heading span:not(.facility-number)){font-size:20px!important}
+main.detail-page.facilities-page .detail-content :is(.facility-info h3,.facility-model-heading){font-size:16px!important}
+main.detail-page.facilities-page .detail-content :is(.facility-spec){font-size:14px!important}
+}
+main.facilities-page .detail-content .facility-jump{padding:17px 20px;background:#f3f6fa;border:0;border-top:2px solid #104cb1;gap:12px 24px;color:#104cb1}
+main.facilities-page .facility-jump a{white-space:normal;word-break:keep-all}
+main.facilities-page .detail-content .facility-section{border-top:1px solid #c6d4e1;scroll-margin-top:110px}
+main.facilities-page .detail-content .facility-heading{color:#0c1c33;letter-spacing:-.025em;gap:16px}
+main.facilities-page .facility-heading .facility-number{color:#104cb1;letter-spacing:0}
+main.facilities-page .detail-content :is(.facility-card,.facility-model-group){border:0;border-top:2px solid #163961;border-radius:0;box-shadow:none}
+main.facilities-page .detail-content .facility-model-grid .facility-card{border:0}
+main.facilities-page .detail-content .facility-model-heading{padding:12px 14px;color:#103967;background:#edf4fb;border:0}
+main.facilities-page .detail-content .facility-photo-frame{border:0;background:#f5f8fb}
+main.facilities-page .detail-content .facility-photo{padding:10px;object-fit:contain;background:#f5f8fb}
+main.facilities-page .detail-content .facility-info{padding:14px 4px 22px}
+main.facilities-page .detail-content .facility-info h3{margin:0 0 6px;line-height:1.4;letter-spacing:-.015em;color:#0c1c33}
+main.facilities-page .detail-content .facility-spec{line-height:1.55;color:#49617a;overflow-wrap:anywhere}
+main.facilities-page .detail-content .facility-spec:first-of-type{color:#104cb1;font-weight:600}
+
+/* news-review */
+main.detail-page.news-page .detail-content :is(.news-category-tab span:first-child){font-size:19px!important}
+main.detail-page.news-page .detail-content :is(.news-category-count){font-size:17px!important}
+main.detail-page.news-page .detail-content :is(.news-controls label){font-size:15px!important}
+main.detail-page.news-page .detail-content :is(.news-controls input,.news-controls select){font-size:16px!important}
+main.detail-page.news-page .detail-content :is(.accordion-controls button){font-size:15px!important}
+main.detail-page.news-page .detail-content :is(.paper-year-heading){font-size:28px!important}
+main.detail-page.news-page .detail-content :is(.paper-year-count){font-size:17px!important}
+main.detail-page.news-page .detail-content :is(.news-record>small){font-size:18px!important}
+main.detail-page.news-page .detail-content :is(.news-record>h3){font-size:19px!important}
+main.detail-page.news-page .detail-content :is(.news-source-link){font-size:15px!important}
+@media(max-width:820px){
+main.detail-page.news-page .detail-content :is(.news-category-tab span:first-child){font-size:15px!important}
+main.detail-page.news-page .detail-content :is(.news-category-count){font-size:13px!important}
+main.detail-page.news-page .detail-content :is(.news-controls label){font-size:13px!important}
+main.detail-page.news-page .detail-content :is(.news-controls input,.news-controls select){font-size:13px!important}
+main.detail-page.news-page .detail-content :is(.accordion-controls button){font-size:13px!important}
+main.detail-page.news-page .detail-content :is(.paper-year-heading){font-size:22px!important}
+main.detail-page.news-page .detail-content :is(.paper-year-count){font-size:13px!important}
+main.detail-page.news-page .detail-content :is(.news-record>small){font-size:13px!important}
+main.detail-page.news-page .detail-content :is(.news-record>h3){font-size:16px!important}
+main.detail-page.news-page .detail-content :is(.news-source-link){font-size:14px!important}
+}
+main.news-page .news-category-tabs .news-category-tab{background:white;color:#475e75;border:0;border-bottom:3px solid transparent}
+main.detail-page.news-page .detail-content .news-category-tabs .news-category-tab[aria-pressed=true]{background:#fff;color:#104cb1;border-bottom:3px solid #104cb1}
+main.detail-page.news-page .detail-content .news-category-tab[aria-pressed=true]>span{color:inherit}
+main.news-page .news-category-tab .news-category-count{color:inherit;font-variant-numeric:tabular-nums}
+main.news-page .detail-content .news-controls{background:#f3f6fa;padding:16px;border:0}
+main.news-page .news-controls :is(input,select){background:white;border:1px solid #ccd8e4;border-radius:3px}
+main.news-page .news-archive .news-year{border-top:1px solid #acbfd3}
+main.news-page .news-year .paper-year-heading{color:#0c1c33;font-weight:660}
+main.news-page .news-year .paper-year-count{color:#104cb1;font-weight:600}
+main.news-page .news-archive .news-record{padding:22px 0;background:white;border:0;border-top:1px solid #d6e1e9}
+main.news-page .news-archive .news-record[hidden]{display:none}
+main.news-page .news-archive .news-record>small{color:#104cb1;font-weight:650;font-variant-numeric:tabular-nums}
+main.news-page .news-archive .news-record>h3{line-height:1.6;font-weight:550;word-break:keep-all;overflow-wrap:anywhere;color:#10243d;margin:5px 0}
+main.news-page .news-archive .news-source-link{color:#104cb1;justify-self:start;border-bottom:1px solid currentColor;text-decoration:none}
+main.news-page .news-archive .news-thumb img{object-fit:contain;border-radius:0}
+@media(min-width:960px){
+main.news-page .news-archive .news-record:not([hidden]){display:grid;grid-template-columns:105px minmax(0,1fr);gap:6px 20px;align-items:start}
+main.news-page .news-archive .news-record.has-news-thumb:not([hidden]){grid-template-columns:105px minmax(0,1fr) clamp(145px,20%,210px)}
+main.news-page .news-archive .news-record>small{grid-column:1;grid-row:1;padding-top:4px}
+main.news-page .news-archive .news-record>h3{grid-column:2;grid-row:1;margin:0}
+main.news-page .news-archive .news-record>.news-source-link{grid-column:2;grid-row:2}
+main.news-page .news-archive .news-record>.news-thumb{grid-column:3;grid-row:1/3}
+}
+
+/* gallery-review */
+main.detail-page .detail-content:has(.album-grid) :is(.album-card summary small,.album-date){font-size:17px!important}
+main.detail-page .detail-content:has(.album-grid) :is(.album-card summary h3){font-size:20px!important}
+main.detail-page .detail-content:has(.album-grid) :is(.album-card summary p){font-size:15px!important}
+main.detail-page .detail-content:has(.album-grid) :is(.news-controls label){font-size:15px!important}
+main.detail-page .detail-content:has(.album-grid) :is(.news-controls input,.news-controls select){font-size:16px!important}
+main.detail-page .detail-content:has(.album-grid) :is(.record-pagination button){font-size:15px!important}
+@media(max-width:820px){
+main.detail-page .detail-content:has(.album-grid) :is(.album-card summary small,.album-date){font-size:13px!important}
+main.detail-page .detail-content:has(.album-grid) :is(.album-card summary h3){font-size:16px!important}
+main.detail-page .detail-content:has(.album-grid) :is(.album-card summary p){font-size:14px!important}
+main.detail-page .detail-content:has(.album-grid) :is(.news-controls label){font-size:13px!important}
+main.detail-page .detail-content:has(.album-grid) :is(.news-controls input,.news-controls select){font-size:13px!important}
+main.detail-page .detail-content:has(.album-grid) :is(.record-pagination button){font-size:14px!important}
+}
+main.detail-page .detail-content:has(.album-grid) .album-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;border-top:2px solid #102844;padding-top:24px}
+main.detail-page .detail-content:has(.album-grid) .album-grid .album-card{background:#fff;border-radius:0;border:0;border-bottom:1px solid #d6e1e9;box-shadow:none}
+main.detail-page .album-grid .album-card summary{padding:0 0 20px}
+main.detail-page .album-grid .album-card summary img{background:#f3f6fa;object-fit:contain;aspect-ratio:4/3}
+main.detail-page .album-grid .album-card summary small{margin:16px 0 0;color:#104cb1;font-weight:650;font-variant-numeric:tabular-nums}
+main.detail-page .album-grid .album-card summary h3{margin:6px 0 0;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;font-weight:650;color:#102844}
+main.detail-page .album-grid .album-card summary p{margin:auto 0 0;padding-top:14px;color:#104cb1;font-weight:600}
+main.detail-page .album-grid .album-card:not([open]) summary p:after{content:'  ↗'}
+main.detail-page .album-grid .album-card[open] summary p{display:none}
+main.detail-page .album-grid .album-card[open] .album-photos:has(a:only-child){display:flex;justify-content:center;background:#f3f6fa}
+main.detail-page .album-grid .album-card[open] .album-photos a:only-child img{width:100%;height:auto;max-height:64vh;object-fit:contain}
+@media(max-width:1000px){main.detail-page .detail-content:has(.album-grid) .album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}}
+@media(max-width:520px){main.detail-page .detail-content:has(.album-grid) .album-grid{grid-template-columns:1fr}}
+
+/* seminar-review */
+main.detail-page .detail-content :is(.weekly-intro){font-size:17px!important}
+main.detail-page .detail-content :is(.weekly-next>small){font-size:17px!important}
+main.detail-page .detail-content :is(.weekly-next>h2){font-size:30px!important}
+main.detail-page .detail-content :is(.weekly-next>p){font-size:16px!important}
+main.detail-page .detail-content :is(.weekly-role-group h3){font-size:17px!important}
+main.detail-page .detail-content :is(.weekly-slot-index){font-size:17px!important}
+main.detail-page .detail-content :is(.weekly-speaker>span:last-child){font-size:20px!important}
+main.detail-page .detail-content :is(.weekly-upcoming h2){font-size:26px!important}
+main.detail-page .detail-content :is(.weekly-schedule thead th){font-size:17px!important}
+main.detail-page .detail-content :is(.weekly-date){font-size:17px!important}
+main.detail-page .detail-content :is(.weekly-schedule tbody td span){font-size:17px!important}
+main.detail-page .detail-content :is(.weekly-history>summary){font-size:20px!important}
+@media(max-width:820px){
+main.detail-page .detail-content :is(.weekly-intro){font-size:14px!important}
+main.detail-page .detail-content :is(.weekly-next>small){font-size:14px!important}
+main.detail-page .detail-content :is(.weekly-next>h2){font-size:24px!important}
+main.detail-page .detail-content :is(.weekly-next>p){font-size:14px!important}
+main.detail-page .detail-content :is(.weekly-role-group h3){font-size:15px!important}
+main.detail-page .detail-content :is(.weekly-slot-index){font-size:13px!important}
+main.detail-page .detail-content :is(.weekly-speaker>span:last-child){font-size:17px!important}
+main.detail-page .detail-content :is(.weekly-upcoming h2){font-size:20px!important}
+main.detail-page .detail-content :is(.weekly-schedule thead th){font-size:13px!important}
+main.detail-page .detail-content :is(.weekly-date){font-size:13px!important}
+main.detail-page .detail-content :is(.weekly-schedule tbody td span){font-size:14px!important}
+main.detail-page .detail-content :is(.weekly-history>summary){font-size:16px!important}
+}
+main.detail-page .detail-content.seminar-content{
+ --rule:#d6e1e9;
+ & .weekly-intro{color:#455975;margin-bottom:16px}
+ & .weekly-next{display:grid;grid-template-columns:minmax(196px,24%) minmax(0,1fr);grid-template-rows:auto auto auto;padding:24px;column-gap:24px;align-content:center;margin-bottom:40px;background:#f3f6fa;border-top:2px solid #104cb1}
+ & .weekly-next>:is(small,h2,p){grid-column:1;align-self:center;text-align:left;margin:0;line-height:1.45}
+ & .weekly-next h2{font-weight:660;color:#102844;font-variant-numeric:tabular-nums}
+ & .weekly-next h2:only-of-type:last-child{grid-column:1/-1}
+ & .weekly-speakers{grid-area:1/2/4/3;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0;margin:0;background:white}
+ & .weekly-role-group{border:0;border-radius:0;padding:0;background:white}
+ & .weekly-role-group h3{background:transparent;color:#104cb1;padding:12px 16px;border-bottom:1px solid var(--rule);letter-spacing:-.015em}
+ & .weekly-journal-group,& .weekly-research-people .weekly-speaker+.weekly-speaker{border-left:1px solid var(--rule)}
+ & .weekly-speaker{min-height:0;gap:4px;padding:12px 16px}
+ & .weekly-slot-index{color:#104cb1}
+ & .weekly-upcoming h2{color:#102844;letter-spacing:-.025em;font-weight:660;margin-bottom:18px}
+ & .weekly-table-wrap{border:0;border-radius:0}
+ & .weekly-schedule{table-layout:fixed;width:100%;min-width:0;border-top:2px solid #102844}
+ & .weekly-schedule :is(td,th){padding:14px 8px;text-align:center;vertical-align:middle;border:0;border-bottom:1px solid var(--rule);color:#243a54;background:white;line-height:1.45;overflow-wrap:anywhere}
+ & .weekly-schedule thead th{background:#f3f6fa;color:#102844;border-right:1px solid var(--rule);padding:10px 6px}
+ & .weekly-schedule thead .weekly-journal-head{border-right:0}
+ & .weekly-schedule .weekly-date{font-variant-numeric:tabular-nums;color:#104cb1;font-weight:600}
+ & .weekly-schedule .weekly-current :is(th,td){background:#edf4ff;color:#104cb1;font-weight:650}
+ & .weekly-schedule .weekly-cancelled :is(th,td){color:#68798d;background:#fafbfd}
+ & .weekly-history{border:0;border-block:1px solid var(--rule);border-radius:0;margin-top:28px}
+ & .weekly-history summary{color:#102844;background:white;padding:18px 4px}
+ & .weekly-history-body{padding:0}
+ @media(max-width:1000px){
+ & .weekly-next{display:block;padding:16px}
+ & .weekly-speakers{margin-top:16px}
+ }
+ @media(max-width:650px){
+ & .weekly-speakers{grid-template-columns:1fr}
+ & .weekly-journal-group{border:0;border-top:1px solid var(--rule)}
+ & .weekly-speaker{padding:10px}
+ & .weekly-schedule :is(td,th){padding:10px 3px;white-space:normal}
+ & .weekly-schedule tbody .weekly-date{white-space:normal;overflow-wrap:anywhere}
+ & .weekly-schedule thead tr:first-child>th:first-child{width:29%}
+ & .weekly-schedule thead tr:first-child>.weekly-research-head{width:46%}
+ }
+}
+
+/* lecture-review */
+main.detail-page.lecture-page .detail-content :is(.lecture-level-title){font-size:26px!important}
+main.detail-page.lecture-page .detail-content :is(.lecture-card h3){font-size:19px!important}
+main.detail-page.lecture-page .detail-content :is(.lecture-empty){font-size:16px!important}
+main.detail-page.lecture-page .detail-content :is(.lecture-name){font-size:18px!important}
+main.detail-page.lecture-page .detail-content :is(.lecture-code){font-size:16px!important}
+@media(max-width:820px){
+main.detail-page.lecture-page .detail-content :is(.lecture-level-title){font-size:21px!important}
+main.detail-page.lecture-page .detail-content :is(.lecture-card h3){font-size:17px!important}
+main.detail-page.lecture-page .detail-content :is(.lecture-empty){font-size:14px!important}
+main.detail-page.lecture-page .detail-content :is(.lecture-name){font-size:15px!important}
+main.detail-page.lecture-page .detail-content :is(.lecture-code){font-size:13px!important}
+}
+main.detail-page.lecture-page .detail-content{
+ & .lecture-level+.lecture-level{margin-top:44px}
+ & .lecture-level-title{color:#0c1c33;letter-spacing:-.025em;font-weight:660;margin:0 0 16px}
+ & .lecture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+ & .lecture-card{border:0;border-block:2px solid #104cb1;border-bottom:1px solid #ccd8e5;background:white;padding:0;min-height:0;border-radius:0}
+ & .lecture-card h3{background:#f3f6fa;color:#104cb1;margin:0;padding:14px 20px;line-height:1.4}
+ & .lecture-empty{color:#526780;border:0;margin:0;padding:22px 20px}
+ & .lecture-list li{display:flex;align-items:baseline;justify-content:space-between;padding:18px 20px;border:0;gap:6px 16px;flex-wrap:wrap}
+ & .lecture-list li+li{border-top:1px solid #d6e1e9}
+ & .lecture-name{font-weight:600;color:#102844;line-height:1.5;word-break:keep-all}
+ & .lecture-code{color:#104cb1;font-weight:550;white-space:normal;overflow-wrap:anywhere}
+ @media(max-width:820px){
+ & .lecture-grid{grid-template-columns:1fr;gap:18px}
+ & .lecture-level+.lecture-level{margin-top:32px}
+ & .lecture-card :is(h3,li,.lecture-empty){padding:13px 14px}
+ }
+}
+
+/* leader-theme */
+main.detail-page[data-branch="leader"]{
+ --project:#086963;--deep:#0c585f;--pale:#edf7f5;--edge:#c5dfdb;
+ & .detail-layout{--blue:var(--project);--paper:var(--pale);--line:var(--edge)}
+ & .detail-hero{background:linear-gradient(115deg,#092939,#0d525b);border-bottom-color:#24938d}
+ & .detail-hero #detail-group{color:#a2eee3}
+ & .detail-hero .wrap::after{background:radial-gradient(circle,#8cdace 1.5px,transparent 2px) 0 0/16px 16px}
+ & .detail-side a[aria-current=page]{background:var(--deep);color:white;box-shadow:none}
+ & .detail-side a:not([aria-current=page]):hover{background:var(--pale);color:var(--project)}
+ & .research-tabs button[aria-selected=true]{color:var(--project)!important;border-bottom-color:var(--project)!important}
+ & .detail-content :is(.research-topic-back,.research-topic-more,.research-leader-meta span,.intro-next .textlink,.framework-caption,.defect-approach-kicker,.research-topic-heading,.defect-approach h2,.research-topic-detail h2,.research-topic-detail h3,.research-topic-publications small){color:var(--project)!important}
+ & .detail-content .intro-next .textlink{border-color:var(--project)}
+ & #research-panel-leader .defect-approach{--accent-flow:var(--project);--rule-flow:var(--edge)}
+ & #research-panel-leader .defect-approach .framework-core{background:linear-gradient(126deg,#092939,#0d525b)}
+ & #research-panel-leader .defect-approach .framework-core-word{color:#a2eee3}
+ & #research-panel-leader .defect-approach .framework-output{background:var(--pale)}
+ & #research-panel-leader .defect-approach .framework-output>div{border-color:var(--edge)}
+ & #research-panel-leader .research-field-list,& .research-topic-detail .research-topic-description,& .paper-overview .paper-metric,& .paper-list,& .archive-records,& .archive-summary>*{border-top-color:var(--project)}
+ & .detail-content :is(.paper-controls,.archive-tools,.section-empty-state){background:var(--pale);border-color:var(--project)}
+ & .detail-content :is(.paper-metric strong,.archive-summary strong,.paper-year-count,.paper-citation em,.paper-results strong,.accordion-controls button,.paper-title-link:hover,.archive-body a:hover,.research-field-heading a:hover){color:var(--project)!important}
+ & .detail-content :is(input,select,button,a):focus-visible{outline-color:var(--project)!important}
+}
+
+html[lang=ko] .hero-lang-en,html[lang=en] .hero-lang-ko,html[lang=ko] .en-only,html[lang=en] .ko-only{display:none!important}
+
+main.research-page[data-branch] .detail-hero #detail-group{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.025em}
+main.research-page[data-branch] #detail-group:before{content:"";width:24px;height:3px;background:currentColor}
+
+
+main.detail-page .detail-content .linked-record{background-color:#e5f1ff!important;box-shadow:inset 3px 0 #104cb1}
+main.detail-page[data-branch=leader] .detail-content .linked-record{background-color:#def4ef!important;box-shadow:inset 3px 0 #086963}
+
+/* Books use flat year groups. Keep year, record number and text in separate tracks. */
+main.detail-page .detail-content:has(.archive-entry[data-visual-target^="archive:book:"]){
+ min-width:0;
+ & .archive-records{display:block;min-width:0;width:100%;max-width:100%}
+ & .archive-records>.news-year:not([hidden]){
+  display:block;min-width:0;width:100%;margin:0;padding:0;color:var(--ink);font-weight:400;
+  border:0;border-bottom:1px solid #aabdd2;
+ }
+ & .archive-records>.news-year>h2{display:block;position:static;margin:0;padding:18px 0 12px;color:var(--blue);line-height:1.25;font-weight:660;letter-spacing:-.035em;border:0}
+ & .archive-records>.news-year>.archive-entry:not([hidden]){
+  display:grid;grid-template-columns:3ch minmax(0,1fr);align-items:baseline;gap:16px;
+  margin:0;padding:18px 0 24px;border:0;border-top:1px solid #d6e1e9;width:100%;min-width:0;box-sizing:border-box
+ }
+ & .archive-entry>.archive-num{grid-area:1/1;padding:0;text-align:right;color:#526b88}
+ & .archive-entry>.archive-body{grid-area:1/2;display:block;min-width:0;width:auto;max-width:100%;margin:0;padding:0}
+ & .archive-body :is(h3,p){white-space:normal;word-break:normal;overflow-wrap:anywhere;line-height:1.5;max-width:100%}
+ & .archive-body .archive-authors{margin:6px 0 4px;font-weight:450}
+ & .archive-body .archive-details{margin:0;color:#52657b;font-weight:500}
+ @media(max-width:760px){
+  & .archive-records>.news-year>h2{padding:14px 0 9px}
+  & .archive-records>.news-year>.archive-entry:not([hidden]){grid-template-columns:2ch minmax(0,1fr);gap:9px;padding:14px 0 18px}
+  & .archive-tools{min-width:0;max-width:100%;box-sizing:border-box}
+  & .archive-tools :is(input,select){min-width:0;max-width:100%}
+ }
+}
