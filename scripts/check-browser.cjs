@@ -285,6 +285,14 @@ const historyFixture={encoding:'base64',content:Buffer.from(JSON.stringify(histo
    console.log('Research width',width,JSON.stringify(widths));
   }
   await mobileResearch.evaluate(()=>localStorage.removeItem('anml21-language'));
+  await mobileResearch.goto(origin+'/section.html?view=seminar');
+  await mobileResearch.waitForSelector('.weekly-upcoming',{state:'attached'});
+  for(const width of [1440,1152,390,320]){
+   await mobileResearch.setViewportSize({width,height:844});
+   const tables=await mobileResearch.locator('.weekly-table-wrap').evaluateAll(nodes=>nodes.filter(n=>n.clientWidth).map(n=>[getComputedStyle(n).overflowY,n.clientWidth,n.scrollWidth]));
+   console.log('Seminar width',width,JSON.stringify(tables));
+   assert(tables.every(([y,w,sw])=>y==='visible' && sw<=w+1),'Seminar table overflow at '+width+'px');
+  }
   await mobileResearch.close();
   // Infinite gallery loop: boundary transitions cover exactly one photo in either direction.
   const gallery=page.locator('.home-gallery-preview'),galleryTrack=gallery.locator('.home-slide-track');
