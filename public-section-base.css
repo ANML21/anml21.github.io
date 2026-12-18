@@ -189,7 +189,7 @@ html[lang="ko"] .hero h1{line-height:1.18;letter-spacing:normal}
 .members-page .member-degree{font-size:var(--site-size-meta);color:#26717d;font-weight:650;line-height:1.4;margin:0 0 11px}
 .member-detail{font-size:var(--site-size-meta);line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
 .member-detail a{color:#26717d}
-.alumni-table-wrap{width:100%;overflow-x:auto;margin-bottom:18px}
+.alumni-table-wrap{width:100%;overflow-x:auto;overflow-y:hidden;margin-bottom:18px}
 .alumni-table{width:100%;border-collapse:collapse;text-align:left;font-size:var(--site-size-meta);line-height:1.6}
 .alumni-table th{background:#f2f6f8;color:var(--navy);font-size:var(--site-size-meta);padding:13px 12px;border-top:2px solid var(--navy)}
 .alumni-table td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
