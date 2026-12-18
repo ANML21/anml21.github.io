@@ -1180,3 +1180,11 @@ main.detail-page .detail-content:has(.archive-entry[data-visual-target^="archive
   & .archive-tools :is(input,select){min-width:0;max-width:100%}
  }
 }
+
+/* Share the heading row across single and grouped instruments. */
+main.facilities-page .facility-model-group[data-span="1"]{grid-column:span 1}
+main.facilities-page .facility-model-group[data-span="1"] .facility-model-grid{grid-template-columns:minmax(0,1fr)}
+main.facilities-page .detail-content .facility-model-heading{overflow-wrap:anywhere}
+@supports (grid-template-rows:subgrid){
+  main.facilities-page .facility-grid > .facility-model-group{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0;grid-template-columns:minmax(0,1fr)}
+}
