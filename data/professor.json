@@ -626,8 +626,8 @@
           "koText": "전기화학 에너지 저장 소재는 이온과 전자를 가역적으로 수용하면서 반복적인 충방전 과정에서 구조 및 계면 안정성을 유지해야 합니다. 기능성 나노소재의 설계 전략을 금속 이온전지, 금속–황 전지, 금속–공기 전지 및 슈퍼커패시터에 적용하며, 제어된 물성이 용량, 반응속도, 고율 특성 및 장기 수명과 어떻게 연결되는지 연구합니다.",
           "frameworkRole": "storage",
           "topicId": "storage",
-          "summaryEn": "Nanosheets based electrode and interface design for rechargeable batteries and supercapacitors.",
-          "summaryKo": "이차전지와 슈퍼커패시터용 나노시트 기반 전극·계면 설계.",
+          "summaryEn": "Nanosheets based electrode and interface design for rechargeable batteries and supercapacitors",
+          "summaryKo": "이차전지와 슈퍼커패시터용 나노시트 기반 전극·계면 설계",
           "paperNums": [],
           "detailSections": [
             {
