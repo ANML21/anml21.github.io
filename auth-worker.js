@@ -1,5 +1,5 @@
 // ANML21 GitHub App authentication Worker. Configure secrets in Cloudflare, not here.
-const BUILD = 'anml-auth-v28-live-metrics';
+const BUILD = 'anml-auth-v29-read-guard';
 const HOST = 'https://anml21-auth.mseanml21.workers.dev';
 const SITE = 'https://anml21.github.io';
 const PREVIEW = 'https://anml21-preview.mseanml21.workers.dev';
@@ -847,8 +847,41 @@ async function editBridge(){
 }
 /* END ADMIN EDIT BRIDGE */
 
+// Best-effort per-isolate backpressure, not a global quota or an auth boundary.
+// Only count navigation and login reads. Never interrupt a save, logout or callback.
+const bursts = new Map();
+let burstMinute = -1;
+const burstWarnings = new Set();
+function guardReads(request,url){
+ if(request.method!=='GET'&&request.method!=='HEAD')return null;
+ const path=url.pathname;
+ let group;
+ if(url.origin===HOST){
+  if(path==='/login')group='login';
+  else if(['/session','/admin','/admin.html','/admin-navigation-source'].includes(path))group='admin';
+ }else if(url.origin===PREVIEW&&['/','/index.html','/section.html'].includes(path))group='preview';
+ if(!group)return null;
+ const ip=request.headers.get('CF-Connecting-IP');
+ if(!ip||ip.length>64)return null;
+ const now=Date.now(),minute=Math.floor(now/60000);
+ if(minute!==burstMinute){bursts.clear();burstWarnings.clear();burstMinute=minute}
+ const key=group+'|'+ip;
+ if(!bursts.has(key)&&bursts.size>=4096)bursts.delete(bursts.keys().next().value);
+ const count=(bursts.get(key)||0)+1;
+ bursts.set(key,count);
+ if(count<=(group==='login'?20:120))return null;
+ if(!burstWarnings.has(group)){
+  burstWarnings.add(group);
+  console.warn('ANML_REQUEST_LIMIT',group);
+ }
+ const wait=60-Math.floor(now/1000)%60;
+ const msg='요청이 많습니다. '+wait+'초 후 다시 시도하세요.';
+ const api=path==='/session';
+ return response(api?JSON.stringify({message:msg}):msg,429,api?'application/json; charset=utf-8':'text/plain; charset=utf-8',{'Retry-After':String(wait)});
+}
 export default {async fetch(request,env){
  const url=new URL(request.url), path=url.pathname, method=request.method;
+ const limited=guardReads(request,url);if(limited)return limited;
  if(url.origin===PREVIEW){
   if(path==='/version'&&method==='GET'){try{return json({version:BUILD,mode:'preview',...releaseFields(env)})}catch(e){return json({version:BUILD,codeMode:'invalid'},503)}}
   if(/^\/(?:admin(?:[\/.-]|$)|api(?:\/|$)|session(?:\/|$)|login(?:\/|$)|callback(?:\/|$)|logout(?:\/|$)|signed-out(?:\/|$)|edit-bridge(?:\/|$))/i.test(path))return response('Not found',404);
