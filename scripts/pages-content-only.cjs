@@ -25,7 +25,12 @@ function contentOnly(base,current){
  }
  return changed;
 }
+function outputs(run){
+ return run ? ['run='+run.id,'sha='+run.head_sha,'fast=true',''].join('\n') : 'fast=false\n';
+}
 function test(){
+ assert.deepEqual(outputs({id:42,head_sha:'abc'}).trim().split(/\n/),['run=42','sha=abc','fast=true']);
+ assert.equal(outputs(false),'fast=false\n');
  const tree=(...names)=>({truncated:false,tree:['index.html',...names].map(path=>({type:'blob',path,mode:'100644',sha:'a'}))});
  const base=tree('data/papers.json');
  const next=tree('data/papers.json','covers/test.webp');
@@ -52,14 +57,13 @@ function choose(){
  };
  if(!contentOnly(tree(run.head_sha),tree(process.env.GITHUB_SHA)))return false;
  assert(Number.isSafeInteger(run.id));
- fs.appendFileSync(process.env.GITHUB_OUTPUT,'run='+run.id+'\\nsha='+run.head_sha+'\\n');
- return true;
+ return run;
 }
 test();
 if(require.main===module&&!process.argv.includes('--test')){
  let fast=false;
  try{fast=choose()}catch{console.log('Could not verify both snapshots. Using full validation.')}
  console.log(fast?'Content only: retain data, build, integrity and SEO checks.':'Full browser validation required.');
- fs.appendFileSync(process.env.GITHUB_OUTPUT,'fast='+fast+'\n');
+ fs.appendFileSync(process.env.GITHUB_OUTPUT,outputs(fast));
 }
 module.exports={contentOnly};
