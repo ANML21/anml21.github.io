@@ -241,7 +241,7 @@ function deployShow(title,message,state='running',url=''){
  const phase=state==='done'?'done':warning?'deploy-warning':'deploy';
  let friendly=phase==='done'?'수정한 내용이 공개 홈페이지에 반영되었습니다. 이전 화면이 보이면 새로고침해 주세요.':warning?'변경사항은 저장되었습니다. 홈페이지 반영 여부를 아직 확인하지 못했습니다. 다시 저장할 필요는 없습니다.':'저장이 완료되었습니다. 홈페이지 반영을 확인하고 있습니다. 다른 항목을 편집하셔도 됩니다.';
  if(state==='combined')friendly='저장한 내용이 최신 버전에 포함되어 있습니다. 다시 저장할 필요 없이 다른 항목을 편집하셔도 됩니다.';
- if(state==='error'&&title==='GitHub Pages 배포 확인 필요')friendly='원본은 저장됐지만 공개 배포가 완료되지 않았습니다. 작업 결과를 확인하세요. 같은 내용을 다시 저장하지 마세요.';
+ if(state==='error'&&title==='GitHub Pages 배포 확인 필요')friendly='원본은 저장됐지만 공개 배포가 완료되지 않았습니다. 작업 결과를 확인하세요. 다시 저장할 필요는 없습니다.';
  if(publishJob?.reloadWarning)friendly+=' 관리자 화면은 최신 데이터를 다시 불러와 주세요.';
  publishRender(phase,friendly,title+' · '+message+(publishJob?.reloadWarning?' · '+publishJob.reloadWarning:''));
  if(state==='combined')$('deployTitle').textContent=title;
