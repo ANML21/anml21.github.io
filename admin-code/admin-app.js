@@ -240,8 +240,11 @@ function deployShow(title,message,state='running',url=''){
  const warning=state==='error'||/자동 확인 종료|조회 대기|확인 준비 필요|확인 불가/.test(title);
  const phase=state==='done'?'done':warning?'deploy-warning':'deploy';
  let friendly=phase==='done'?'수정한 내용이 공개 홈페이지에 반영되었습니다. 이전 화면이 보이면 새로고침해 주세요.':warning?'변경사항은 저장되었습니다. 홈페이지 반영 여부를 아직 확인하지 못했습니다. 다시 저장할 필요는 없습니다.':'저장이 완료되었습니다. 홈페이지 반영을 확인하고 있습니다. 다른 항목을 편집하셔도 됩니다.';
+ if(state==='combined')friendly='저장한 내용이 최신 버전에 포함되어 있습니다. 다시 저장할 필요 없이 다른 항목을 편집하셔도 됩니다.';
+ if(state==='error'&&title==='GitHub Pages 배포 확인 필요')friendly='원본은 저장됐지만 공개 배포가 완료되지 않았습니다. 작업 결과를 확인하세요. 다시 저장할 필요는 없습니다.';
  if(publishJob?.reloadWarning)friendly+=' 관리자 화면은 최신 데이터를 다시 불러와 주세요.';
  publishRender(phase,friendly,title+' · '+message+(publishJob?.reloadWarning?' · '+publishJob.reloadWarning:''));
+ if(state==='combined')$('deployTitle').textContent=title;
  $('deployActions').href=typeof url==='string'&&/^https:\/\/github\.com\/ANML21\/anml21\.github\.io\/actions\/runs\/\d+$/.test(url)?url:'https://github.com/'+repo+'/actions';
 }
 function trackDeploy(sha,started=Date.now(),context=null){
@@ -277,7 +280,7 @@ async function checkDeploy(manual=false){
  clearTimeout(deployTimer);deployTimer=null;
  if(manual){watch.attempts=0;watch.failures=0;watch.started=Date.now();deployRemember()}
  const controller=new AbortController();deployRequest=controller;updateDeployRefresh();
- const timeout=setTimeout(()=>controller.abort(),15000);let nextDelay=30000,terminal=false;
+ const timeout=setTimeout(()=>controller.abort(),15000);let nextDelay=watch.attempts<=8?10000:30000,terminal=false;
  async function api(path){
   const res=await fetch('/api'+path,{headers:{Accept:'application/vnd.github+json'},cache:'no-store',credentials:'same-origin',signal:controller.signal});
   let data;try{data=await res.json()}catch{data={}}
@@ -315,9 +318,9 @@ async function checkDeploy(manual=false){
   if(successful&&successful.head_sha!==watch.sha&&(!exact||exact.status!=='completed'||exact.conclusion!=='success')&&(!exact||String(successful.created_at)>=String(exact.created_at))){
    if(await includesCommit(successful.head_sha))chosen=successful;
   }
-  if(!chosen||(chosen.status==='completed'&&chosen.conclusion!=='success')){
+  if(!chosen||chosen.conclusion!=='success'){
    const newest=runs[0];
-   if(newest&&newest!==successful&&await includesCommit(newest.head_sha))chosen=newest;
+   if(newest&&newest!==successful&&newest!==exact&&await includesCommit(newest.head_sha))chosen=newest;
   }
   if(deployWatch!==watch)return;
   watch.failures=0;
@@ -327,6 +330,8 @@ async function checkDeploy(manual=false){
    deployShow('GitHub 저장 완료 · 후속 배포 확인 중','이 커밋의 개별 배포가 취소되었습니다. 후속 커밋에 포함되어 배포되는지 확인합니다.','running',chosen.html_url);
   }else if(chosen?.status==='completed'){
    terminal=true;deployShow('GitHub Pages 배포 확인 필요','저장은 완료되었으나 배포 결과가 '+String(chosen.conclusion||'unknown')+'입니다. 배포 이력을 확인하거나 상태를 다시 조회하세요.','error',chosen.html_url);
+  }else if(chosen&&chosen.head_sha!==watch.sha){
+   deployShow('최신 변경사항과 함께 반영 예정','이 저장을 포함하는 후속 배포를 확인하고 있습니다.','combined',chosen.html_url);
   }else if(chosen){
    deployShow(chosen.status==='in_progress'?'GitHub Pages 배포 진행 중':'GitHub Pages 배포 대기 중','GitHub 저장 완료 · 배포 성공 여부를 자동 확인하고 있습니다.','running',chosen.html_url);
   }else{
@@ -1978,7 +1983,7 @@ const opsPreviewRecovery=["GitHub Actions → Promote approved Worker release에
 function opsUsePagesValidation(rows){
  const check=rows.find(r=>r.label==='자동 코드·데이터 검사'),pages=rows.find(r=>r.label==='공개 홈페이지 배포');
  if(!check||!pages||check.state!=='확인 필요'||!check.detail.startsWith('최근 실행은 성공했으나 현재 main과의 일치 미확인')||pages.state!=='실행 성공')return rows;
- return rows.map(r=>r!==check?r:{...check,state:'실행 성공',detail:'최신 main 전체 검사 성공 (공개 홈페이지 배포 내부 검사)'+pages.detail.replace(/^최근 실행 성공/,''),link:pages.link,lastSuccess:pages.lastSuccess,action:'공개 홈페이지 배포 과정에서 동일한 전체 자동 검사를 통과했습니다. 별도의 검사 재실행은 필요하지 않습니다.'});
+ return rows.map(r=>r!==check?r:{...check,state:'실행 성공',detail:'최신 main 배포 검사 성공 (공개 홈페이지 배포 내부 검사)'+pages.detail.replace(/^최근 실행 성공/,''),link:pages.link,lastSuccess:pages.lastSuccess,action:'공개 홈페이지 배포 과정에서 변경 범위에 맞는 자동 검사를 통과했습니다. 별도의 검사 재실행은 필요하지 않습니다.'});
 }
 async function opsCollect(){
  const now=Date.now();
