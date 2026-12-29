@@ -13,7 +13,7 @@ for(const file of files){
   if(file==='pages-build-deployment.yml'&&m[2]==='./.github/workflows/validate-data.yml')continue;
   if(file==='validate-data.yml'&&m[2]==='./.github/actions/build-routes'){
    const local=fs.readFileSync('.github/actions/build-routes/action.yml','utf8');
-   assert.deepEqual(local.split('\n').filter(s=>s.includes('uses:')).map(s=>s.trim()),['- uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # previously verified v1']);
+   assert.deepEqual(local.split('\n').filter(s=>s.includes('uses:')).map(s=>s.trim()),['uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # previously verified v1']);
    assert(source.includes("if: steps.reuse.outputs.ready != 'true'"),'Missing full build fallback');
    continue;
   }
