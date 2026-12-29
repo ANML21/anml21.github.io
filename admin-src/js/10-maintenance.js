@@ -638,7 +638,7 @@ const opsPreviewRecovery=["GitHub Actions → Promote approved Worker release에
 function opsUsePagesValidation(rows){
  const check=rows.find(r=>r.label==='자동 코드·데이터 검사'),pages=rows.find(r=>r.label==='공개 홈페이지 배포');
  if(!check||!pages||check.state!=='확인 필요'||!check.detail.startsWith('최근 실행은 성공했으나 현재 main과의 일치 미확인')||pages.state!=='실행 성공')return rows;
- return rows.map(r=>r!==check?r:{...check,state:'실행 성공',detail:'최신 main 전체 검사 성공 (공개 홈페이지 배포 내부 검사)'+pages.detail.replace(/^최근 실행 성공/,''),link:pages.link,lastSuccess:pages.lastSuccess,action:'공개 홈페이지 배포 과정에서 동일한 전체 자동 검사를 통과했습니다. 별도의 검사 재실행은 필요하지 않습니다.'});
+ return rows.map(r=>r!==check?r:{...check,state:'실행 성공',detail:'최신 main 배포 검사 성공 (공개 홈페이지 배포 내부 검사)'+pages.detail.replace(/^최근 실행 성공/,''),link:pages.link,lastSuccess:pages.lastSuccess,action:'공개 홈페이지 배포 과정에서 변경 범위에 맞는 자동 검사를 통과했습니다. 별도의 검사 재실행은 필요하지 않습니다.'});
 }
 async function opsCollect(){
  const now=Date.now();
