@@ -55,11 +55,17 @@ jobs:
       - run: node scripts/check-maintenance.cjs
       - run: node scripts/check-release.cjs
       - run: node scripts/check-data-integrity.cjs
+      - name: Restore verified static files for content-only updates
+        if: steps.scope.outputs.fast == 'true'
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_RUN: ${{ steps.scope.outputs.run }}
+          BASE_SHA: ${{ steps.scope.outputs.sha }}
+        run: python3 scripts/reuse-pages.py
       - name: Build static route pages with GitHub Pages Jekyll
-        uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # previously verified v1
-        with:
-          source: ./
-          destination: ./_site
+        if: steps.reuse.outputs.ready != 'true'
+        uses: ./.github/actions/build-routes
       - run: node scripts/check-static-seo.cjs
       - if: steps.scope.outputs.fast != 'true'
         run: npm ci --prefix scripts --ignore-scripts --no-audit --no-fund

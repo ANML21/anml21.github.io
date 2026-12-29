@@ -1,0 +1,10 @@
+name: Build static routes
+description: Load the pinned Jekyll container only when a fresh build is needed
+runs:
+  using: composite
+  steps:
+    - name: Build static route pages with GitHub Pages Jekyll
+      uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # previously verified v1
+      with:
+        source: ./
+        destination: ./_site

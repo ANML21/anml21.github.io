@@ -11,6 +11,12 @@ for(const file of files){
   if(!/^\s*(?:-\s*)?uses\s*:/.test(line))continue;
   assert(m,file+' unrecognized action reference: '+line);
   if(file==='pages-build-deployment.yml'&&m[2]==='./.github/workflows/validate-data.yml')continue;
+  if(file==='validate-data.yml'&&m[2]==='./.github/actions/build-routes'){
+   const local=fs.readFileSync('.github/actions/build-routes/action.yml','utf8');
+   assert.deepEqual(local.split('\n').filter(s=>s.includes('uses:')).map(s=>s.trim()),['- uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # previously verified v1']);
+   assert(source.includes("if: steps.reuse.outputs.ready != 'true'"),'Missing full build fallback');
+   continue;
+  }
   assert(/^[\w.-]+\/[\w.-]+(?:\/[\w./-]+)?@[0-9a-f]{40}$/.test(m[2]),file+' action must use a full commit SHA: '+m[2]);
  }
  // The three scheduled/main-only data writers intentionally retain the

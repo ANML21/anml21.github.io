@@ -50,7 +50,10 @@ function choose(){
   assert(/^[0-9a-f]{40}$/.test(sha));
   return api('git/trees/'+sha+'?recursive=1');
  };
- return contentOnly(tree(run.head_sha),tree(process.env.GITHUB_SHA));
+ if(!contentOnly(tree(run.head_sha),tree(process.env.GITHUB_SHA)))return false;
+ assert(Number.isSafeInteger(run.id));
+ fs.appendFileSync(process.env.GITHUB_OUTPUT,'run='+run.id+'\\nsha='+run.head_sha+'\\n');
+ return true;
 }
 test();
 if(require.main===module&&!process.argv.includes('--test')){
